@@ -35,7 +35,7 @@ The independent test suite covers intermediate round states, both hash domains, 
 
 ## Baseline reproduction evidence
 
-The [25 December 2026 results](results/baseline-2026-12-25/README.md) include all three GitHub Actions job logs, a structured results file, SHA-256 checksums and links to the exact jobs. The historical replay and corrected Linux/Windows tests ran on the tagged source commit; the evidence was subsequently committed as ordinary files without changing the historical or implementation source.
+The [research results](results/README.md), beginning with the [25 December 2026 baseline](results/baseline-2026-12-25/README.md), include all three GitHub Actions job logs, a structured results file, SHA-256 checksums and links to the exact jobs. The historical replay and corrected Linux/Windows tests ran on the tagged source commit; the evidence was subsequently committed as ordinary files without changing the historical or implementation source. Subsequent owner-triggered CI runs create their own Git-tracked result directory and commit.
 
 ## Research direction
 

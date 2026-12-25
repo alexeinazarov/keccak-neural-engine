@@ -1,0 +1,39 @@
+{
+  "gate": "windows-cpu",
+  "status": "success",
+  "run_id": 51838008155,
+  "job_id": 160261988328,
+  "url": "https://github.com/alexeinazarov/keccak-neural-engine/actions/runs/51838008155/job/160261988328",
+  "runner": "windows-2025",
+  "torch": "2.7.0+cpu",
+  "reported_job_wall_seconds": 109,
+  "run_created_utc": "2026-12-25T19:41:03Z",
+  "run_updated_utc": "2026-12-25T19:42:56Z",
+  "log_filename": "windows-cpu-51838008155.log",
+  "log_sha256": "e2797e6b8e8633338a0f9fcff8fe09f22dba6a60bf2c93bd588b154442e37711",
+  "log_verified_checks": {
+    "historical_source_hashes": 3,
+    "historical_nist_intermediate_checkpoints": 120,
+    "historical_raw_states_per_version": 130,
+    "historical_numpy_versions": 2,
+    "batch_sizes": [
+      1,
+      3,
+      8,
+      32
+    ],
+    "rounds": 24,
+    "steps_per_round": 5,
+    "raw_full_states": 128,
+    "messages_per_domain": 87,
+    "domains": [
+      "SHA3-256",
+      "Keccak-256"
+    ],
+    "public_api_unittest_methods": 4,
+    "batch_independence": true
+  },
+  "tested_commit": "4e59337d5e7b06bcd02febca12c4251557d345d2",
+  "results_path": "results/baseline-2026-12-25",
+  "note": "Most recent completed baseline gate; full three-run summary is in the baseline directory."
+}

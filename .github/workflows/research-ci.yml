@@ -42,9 +42,29 @@ jobs:
           python -m pip check
           python -m pip freeze
       - name: Reproduce actual archived Rho failure and NumPy history
+        shell: bash
         run: |
-          python ci/replay_rho_failure.py
-          python ci/check_historical.py
+          set -o pipefail
+          mkdir -p study/results
+          python -m pip freeze > study/results/dependencies.txt
+          python ci/replay_rho_failure.py 2>&1 | tee study/results/original-rho.log
+          python ci/check_historical.py 2>&1 | tee study/results/historical-replay.log
+      - name: Hash generated evidence
+        if: always()
+        shell: bash
+        run: |
+          printf 'keccak-evidence-v1\n' > study/evidence-root.txt
+          python ci/hash_artifacts.py
+      - name: Transfer generated evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: research-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            study/results/
+            study/evidence-root.txt
+          if-no-files-found: warn
+          retention-days: 7
   cpu:
     if: ${{ inputs.gate == 'linux-cpu' || inputs.gate == 'windows-cpu' }}
     runs-on: ${{ inputs.gate == 'linux-cpu' && 'ubuntu-24.04' || 'windows-2025' }}
@@ -62,13 +82,36 @@ jobs:
           python -m pip check
           python -m pip freeze
       - name: Exact historical replay
-        run: python ci/check_historical.py
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p study/results
+          python -m pip freeze > study/results/dependencies.txt
+          python ci/check_historical.py 2>&1 | tee study/results/historical-replay.log
       - name: Original error and arithmetic correctness
         working-directory: study
+        shell: bash
         run: |
-          python diagnose.py
-          python validate.py
-          python -m unittest -v test_keccak
+          set -o pipefail
+          python diagnose.py 2>&1 | tee results/original-rho.log
+          python validate.py 2>&1 | tee results/permutation-validation.log
+          python -m unittest -v test_keccak 2>&1 | tee results/hash-api.log
+      - name: Hash generated evidence
+        if: always()
+        shell: bash
+        run: |
+          printf 'keccak-evidence-v1\n' > study/evidence-root.txt
+          python ci/hash_artifacts.py
+      - name: Transfer generated evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: research-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            study/results/
+            study/evidence-root.txt
+          if-no-files-found: warn
+          retention-days: 7
   conversion:
     if: ${{ inputs.gate == 'linux-conversion' }}
     runs-on: ubuntu-24.04
@@ -89,10 +132,30 @@ jobs:
       - name: Strict export and Core ML conversion
         working-directory: study
         run: |
+          set -o pipefail
           mkdir -p results
-          python -u build.py 1
-          python -u build.py 8
-          python -u audit.py
+          python -m pip freeze > results/dependencies.txt
+          python -u build.py 1 2>&1 | tee results/build-f1.log
+          python -u build.py 8 2>&1 | tee results/build-f8.log
+          python -u audit.py 2>&1 | tee results/audit.log
+      - name: Hash generated evidence
+        if: always()
+        shell: bash
+        run: |
+          printf 'keccak-evidence-v1\n' > study/evidence-root.txt
+          python ci/hash_artifacts.py
+      - name: Upload Core ML and offline audit evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: research-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            study/graphs/f1/
+            study/graphs/f8/
+            study/results/
+            study/evidence-root.txt
+          if-no-files-found: warn
+          retention-days: 7
   macos:
     if: ${{ inputs.gate == 'macos-runtime' }}
     runs-on: macos-15
@@ -115,10 +178,80 @@ jobs:
       - name: Build and verify native Core ML CPU prediction
         working-directory: study
         run: |
-          python -u build.py 1
-          PYTHONPATH=. python -u ../ci/mac_vm_gate.py
+          set -o pipefail
+          mkdir -p results
+          python -m pip freeze > results/dependencies.txt
+          python -u build.py 1 2>&1 | tee results/build-f1.log
+          PYTHONPATH=. python -u ../ci/mac_vm_gate.py 2>&1 | tee results/macos-runtime.log
       - name: Available instrumentation (not physical measurement)
         run: |
-          xcodebuild -version
-          xcrun --find coremlcompiler
-          xcrun xctrace list templates
+          set -o pipefail
+          mkdir -p study/results
+          { xcodebuild -version; xcrun --find coremlcompiler; xcrun xctrace list templates; } 2>&1 | tee study/results/instrumentation-inventory.log
+      - name: Hash generated evidence
+        if: always()
+        shell: bash
+        run: |
+          printf 'keccak-evidence-v1\n' > study/evidence-root.txt
+          python ci/hash_artifacts.py
+      - name: Upload macOS CPU-only runtime evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: research-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            study/graphs/f1/
+            study/results/
+            study/evidence-root.txt
+          if-no-files-found: warn
+          retention-days: 7
+
+  publish-evidence:
+    needs: [historical, cpu, conversion, macos]
+    if: ${{ always() && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.actor == github.repository_owner && !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: true
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Download read-only build output
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: research-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: incoming
+      - name: Validate, copy and commit ordinary result files
+        env:
+          GATE: ${{ inputs.gate }}
+          HISTORICAL_RESULT: ${{ needs.historical.result }}
+          CPU_RESULT: ${{ needs.cpu.result }}
+          CONVERSION_RESULT: ${{ needs.conversion.result }}
+          MACOS_RESULT: ${{ needs.macos.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$GATE" in
+            historical-replay) result="$HISTORICAL_RESULT" ;;
+            linux-cpu|windows-cpu) result="$CPU_RESULT" ;;
+            linux-conversion) result="$CONVERSION_RESULT" ;;
+            macos-runtime) result="$MACOS_RESULT" ;;
+            *) exit 1 ;;
+          esac
+          test "$(cat incoming/evidence-root.txt)" = keccak-evidence-v1
+          rm incoming/evidence-root.txt
+          destination="results/runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          python ci/publish_results.py --incoming incoming --destination "$destination" \
+            --gate "$GATE" --tested-commit "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" \
+            --attempt "$GITHUB_RUN_ATTEMPT" --status "$result"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f -- "$destination" results/latest.json results/latest.md
+          git diff --cached --name-only | python -c 'import sys; p=sys.argv[1]+"/"; files=sys.stdin.read().splitlines(); assert files and all(f.startswith(p) or f in {"results/latest.json","results/latest.md"} for f in files)' "$destination"
+          git commit -m "Record $GATE results for run $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+          git push origin HEAD:main

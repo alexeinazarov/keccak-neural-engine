@@ -1,0 +1,20 @@
+Failed to load _MLModelProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLCPUComputeDeviceProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLGPUComputeDeviceProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLNeuralEngineComputeDeviceProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLModelProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLComputePlanProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLModelProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLModelAssetProxy: No module named 'coremltools.libcoremlpython'
+serialized f8 {'input': 'x', 'output': 'abs_192', 'shape': [8, 1600], 'dtype': 'float16', 'ops': 696, 'const_ops': 826, 'input_dependent': 696, 'types': {'gather': 264, 'sub': 216, 'abs': 192, 'mul': 24}, 'constants_B': 90058, 'peak_temp_B': 102400, 'total_temp_B': 9436160, 'logical_io_B': 23841144, 'package_B': 552281}
+32 x 96 observable checkpoints exact
+128 raw full states passed
+sponge domain 6 87 passed
+sponge domain 1 87 passed
+saved package offline evaluation passed f8
+serialized f1 {'input': 'x', 'output': 'abs_192', 'shape': [1, 1600], 'dtype': 'float16', 'ops': 696, 'const_ops': 826, 'input_dependent': 696, 'types': {'gather': 264, 'sub': 216, 'abs': 192, 'mul': 24}, 'constants_B': 90058, 'peak_temp_B': 12800, 'total_temp_B': 1179520, 'logical_io_B': 3412344, 'package_B': 552281}
+32 x 96 observable checkpoints exact
+128 raw full states passed
+sponge domain 6 87 passed
+sponge domain 1 87 passed
+saved package offline evaluation passed f1

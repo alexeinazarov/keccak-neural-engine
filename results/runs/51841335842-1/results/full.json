@@ -1,0 +1,48 @@
+{
+  "8": {
+    "input": "x",
+    "output": "abs_192",
+    "shape": [
+      8,
+      1600
+    ],
+    "dtype": "float16",
+    "ops": 696,
+    "const_ops": 826,
+    "input_dependent": 696,
+    "types": {
+      "gather": 264,
+      "sub": 216,
+      "abs": 192,
+      "mul": 24
+    },
+    "constants_B": 90058,
+    "peak_temp_B": 102400,
+    "total_temp_B": 9436160,
+    "logical_io_B": 23841144,
+    "package_B": 552281
+  },
+  "1": {
+    "input": "x",
+    "output": "abs_192",
+    "shape": [
+      1,
+      1600
+    ],
+    "dtype": "float16",
+    "ops": 696,
+    "const_ops": 826,
+    "input_dependent": 696,
+    "types": {
+      "gather": 264,
+      "sub": 216,
+      "abs": 192,
+      "mul": 24
+    },
+    "constants_B": 90058,
+    "peak_temp_B": 12800,
+    "total_temp_B": 1179520,
+    "logical_io_B": 3412344,
+    "package_B": 552281
+  }
+}

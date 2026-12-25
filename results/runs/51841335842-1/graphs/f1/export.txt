@@ -1,0 +1,1566 @@
+ExportedProgram:
+    class GraphModule(torch.nn.Module):
+        def forward(self, b_row0: "i32[320]", b_row1: "i32[320]", b_row2: "i32[320]", b_row3: "i32[320]", b_row4: "i32[320]", b_left: "i32[320]", b_right: "i32[320]", b_repeat_d: "i32[1600]", b_rp: "i32[1600]", b_one: "f16[1, 1]", b_n1: "i32[1600]", b_n2: "i32[1600]", b_rc0: "f16[1, 1600]", b_rc1: "f16[1, 1600]", b_rc2: "f16[1, 1600]", b_rc3: "f16[1, 1600]", b_rc4: "f16[1, 1600]", b_rc5: "f16[1, 1600]", b_rc6: "f16[1, 1600]", b_rc7: "f16[1, 1600]", b_rc8: "f16[1, 1600]", b_rc9: "f16[1, 1600]", b_rc10: "f16[1, 1600]", b_rc11: "f16[1, 1600]", b_rc12: "f16[1, 1600]", b_rc13: "f16[1, 1600]", b_rc14: "f16[1, 1600]", b_rc15: "f16[1, 1600]", b_rc16: "f16[1, 1600]", b_rc17: "f16[1, 1600]", b_rc18: "f16[1, 1600]", b_rc19: "f16[1, 1600]", b_rc20: "f16[1, 1600]", b_rc21: "f16[1, 1600]", b_rc22: "f16[1, 1600]", b_rc23: "f16[1, 1600]", x: "f16[1, 1600]"):
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select: "f16[1, 320]" = torch.ops.aten.index_select.default(x, 1, b_row0)
+            index_select_1: "f16[1, 320]" = torch.ops.aten.index_select.default(x, 1, b_row1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select, index_select_1);  index_select = index_select_1 = None
+            abs_1: "f16[1, 320]" = torch.ops.aten.abs.default(sub);  sub = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_2: "f16[1, 320]" = torch.ops.aten.index_select.default(x, 1, b_row2)
+            index_select_3: "f16[1, 320]" = torch.ops.aten.index_select.default(x, 1, b_row3)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_1: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_2, index_select_3);  index_select_2 = index_select_3 = None
+            abs_2: "f16[1, 320]" = torch.ops.aten.abs.default(sub_1);  sub_1 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_2: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_1, abs_2);  abs_1 = abs_2 = None
+            abs_3: "f16[1, 320]" = torch.ops.aten.abs.default(sub_2);  sub_2 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_4: "f16[1, 320]" = torch.ops.aten.index_select.default(x, 1, b_row4)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_3: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_3, index_select_4);  abs_3 = index_select_4 = None
+            abs_4: "f16[1, 320]" = torch.ops.aten.abs.default(sub_3);  sub_3 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_5: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_4, 1, b_left)
+            index_select_6: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_4, 1, b_right);  abs_4 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_4: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_5, index_select_6);  index_select_5 = index_select_6 = None
+            abs_5: "f16[1, 320]" = torch.ops.aten.abs.default(sub_4);  sub_4 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_7: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_5, 1, b_repeat_d);  abs_5 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_5: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(x, index_select_7);  x = index_select_7 = None
+            abs_6: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_5);  sub_5 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_8: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_6, 1, b_rp);  abs_6 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_9: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_8, 1, b_n1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            sub_6: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(b_one, index_select_9);  index_select_9 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_10: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_8, 1, b_n2)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            mul: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(sub_6, index_select_10);  sub_6 = index_select_10 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_7: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(index_select_8, mul);  index_select_8 = mul = None
+            abs_7: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_7);  sub_7 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_8: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_7, b_rc0);  abs_7 = b_rc0 = None
+            abs_8: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_8);  sub_8 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_11: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_8, 1, b_row0)
+            index_select_12: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_8, 1, b_row1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_9: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_11, index_select_12);  index_select_11 = index_select_12 = None
+            abs_9: "f16[1, 320]" = torch.ops.aten.abs.default(sub_9);  sub_9 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_13: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_8, 1, b_row2)
+            index_select_14: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_8, 1, b_row3)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_10: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_13, index_select_14);  index_select_13 = index_select_14 = None
+            abs_10: "f16[1, 320]" = torch.ops.aten.abs.default(sub_10);  sub_10 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_11: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_9, abs_10);  abs_9 = abs_10 = None
+            abs_11: "f16[1, 320]" = torch.ops.aten.abs.default(sub_11);  sub_11 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_15: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_8, 1, b_row4)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_12: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_11, index_select_15);  abs_11 = index_select_15 = None
+            abs_12: "f16[1, 320]" = torch.ops.aten.abs.default(sub_12);  sub_12 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_16: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_12, 1, b_left)
+            index_select_17: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_12, 1, b_right);  abs_12 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_13: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_16, index_select_17);  index_select_16 = index_select_17 = None
+            abs_13: "f16[1, 320]" = torch.ops.aten.abs.default(sub_13);  sub_13 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_18: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_13, 1, b_repeat_d);  abs_13 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_14: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_8, index_select_18);  abs_8 = index_select_18 = None
+            abs_14: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_14);  sub_14 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_19: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_14, 1, b_rp);  abs_14 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_20: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_19, 1, b_n1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            sub_15: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(b_one, index_select_20);  index_select_20 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_21: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_19, 1, b_n2)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            mul_1: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(sub_15, index_select_21);  sub_15 = index_select_21 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_16: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(index_select_19, mul_1);  index_select_19 = mul_1 = None
+            abs_15: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_16);  sub_16 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_17: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_15, b_rc1);  abs_15 = b_rc1 = None
+            abs_16: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_17);  sub_17 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_22: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_16, 1, b_row0)
+            index_select_23: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_16, 1, b_row1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_18: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_22, index_select_23);  index_select_22 = index_select_23 = None
+            abs_17: "f16[1, 320]" = torch.ops.aten.abs.default(sub_18);  sub_18 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_24: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_16, 1, b_row2)
+            index_select_25: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_16, 1, b_row3)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_19: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_24, index_select_25);  index_select_24 = index_select_25 = None
+            abs_18: "f16[1, 320]" = torch.ops.aten.abs.default(sub_19);  sub_19 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_20: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_17, abs_18);  abs_17 = abs_18 = None
+            abs_19: "f16[1, 320]" = torch.ops.aten.abs.default(sub_20);  sub_20 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_26: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_16, 1, b_row4)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_21: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_19, index_select_26);  abs_19 = index_select_26 = None
+            abs_20: "f16[1, 320]" = torch.ops.aten.abs.default(sub_21);  sub_21 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_27: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_20, 1, b_left)
+            index_select_28: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_20, 1, b_right);  abs_20 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_22: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_27, index_select_28);  index_select_27 = index_select_28 = None
+            abs_21: "f16[1, 320]" = torch.ops.aten.abs.default(sub_22);  sub_22 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_29: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_21, 1, b_repeat_d);  abs_21 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_23: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_16, index_select_29);  abs_16 = index_select_29 = None
+            abs_22: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_23);  sub_23 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_30: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_22, 1, b_rp);  abs_22 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_31: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_30, 1, b_n1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            sub_24: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(b_one, index_select_31);  index_select_31 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_32: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_30, 1, b_n2)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            mul_2: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(sub_24, index_select_32);  sub_24 = index_select_32 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_25: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(index_select_30, mul_2);  index_select_30 = mul_2 = None
+            abs_23: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_25);  sub_25 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_26: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_23, b_rc2);  abs_23 = b_rc2 = None
+            abs_24: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_26);  sub_26 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_33: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_24, 1, b_row0)
+            index_select_34: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_24, 1, b_row1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_27: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_33, index_select_34);  index_select_33 = index_select_34 = None
+            abs_25: "f16[1, 320]" = torch.ops.aten.abs.default(sub_27);  sub_27 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_35: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_24, 1, b_row2)
+            index_select_36: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_24, 1, b_row3)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_28: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_35, index_select_36);  index_select_35 = index_select_36 = None
+            abs_26: "f16[1, 320]" = torch.ops.aten.abs.default(sub_28);  sub_28 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_29: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_25, abs_26);  abs_25 = abs_26 = None
+            abs_27: "f16[1, 320]" = torch.ops.aten.abs.default(sub_29);  sub_29 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_37: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_24, 1, b_row4)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_30: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_27, index_select_37);  abs_27 = index_select_37 = None
+            abs_28: "f16[1, 320]" = torch.ops.aten.abs.default(sub_30);  sub_30 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_38: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_28, 1, b_left)
+            index_select_39: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_28, 1, b_right);  abs_28 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_31: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_38, index_select_39);  index_select_38 = index_select_39 = None
+            abs_29: "f16[1, 320]" = torch.ops.aten.abs.default(sub_31);  sub_31 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_40: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_29, 1, b_repeat_d);  abs_29 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_32: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_24, index_select_40);  abs_24 = index_select_40 = None
+            abs_30: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_32);  sub_32 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_41: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_30, 1, b_rp);  abs_30 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_42: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_41, 1, b_n1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            sub_33: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(b_one, index_select_42);  index_select_42 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_43: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_41, 1, b_n2)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            mul_3: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(sub_33, index_select_43);  sub_33 = index_select_43 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_34: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(index_select_41, mul_3);  index_select_41 = mul_3 = None
+            abs_31: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_34);  sub_34 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_35: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_31, b_rc3);  abs_31 = b_rc3 = None
+            abs_32: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_35);  sub_35 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_44: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_32, 1, b_row0)
+            index_select_45: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_32, 1, b_row1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_36: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_44, index_select_45);  index_select_44 = index_select_45 = None
+            abs_33: "f16[1, 320]" = torch.ops.aten.abs.default(sub_36);  sub_36 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_46: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_32, 1, b_row2)
+            index_select_47: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_32, 1, b_row3)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_37: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_46, index_select_47);  index_select_46 = index_select_47 = None
+            abs_34: "f16[1, 320]" = torch.ops.aten.abs.default(sub_37);  sub_37 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_38: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_33, abs_34);  abs_33 = abs_34 = None
+            abs_35: "f16[1, 320]" = torch.ops.aten.abs.default(sub_38);  sub_38 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_48: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_32, 1, b_row4)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_39: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_35, index_select_48);  abs_35 = index_select_48 = None
+            abs_36: "f16[1, 320]" = torch.ops.aten.abs.default(sub_39);  sub_39 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_49: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_36, 1, b_left)
+            index_select_50: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_36, 1, b_right);  abs_36 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_40: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_49, index_select_50);  index_select_49 = index_select_50 = None
+            abs_37: "f16[1, 320]" = torch.ops.aten.abs.default(sub_40);  sub_40 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_51: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_37, 1, b_repeat_d);  abs_37 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_41: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_32, index_select_51);  abs_32 = index_select_51 = None
+            abs_38: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_41);  sub_41 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_52: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_38, 1, b_rp);  abs_38 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_53: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_52, 1, b_n1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            sub_42: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(b_one, index_select_53);  index_select_53 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_54: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_52, 1, b_n2)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            mul_4: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(sub_42, index_select_54);  sub_42 = index_select_54 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_43: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(index_select_52, mul_4);  index_select_52 = mul_4 = None
+            abs_39: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_43);  sub_43 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_44: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_39, b_rc4);  abs_39 = b_rc4 = None
+            abs_40: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_44);  sub_44 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_55: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_40, 1, b_row0)
+            index_select_56: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_40, 1, b_row1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_45: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_55, index_select_56);  index_select_55 = index_select_56 = None
+            abs_41: "f16[1, 320]" = torch.ops.aten.abs.default(sub_45);  sub_45 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_57: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_40, 1, b_row2)
+            index_select_58: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_40, 1, b_row3)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_46: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_57, index_select_58);  index_select_57 = index_select_58 = None
+            abs_42: "f16[1, 320]" = torch.ops.aten.abs.default(sub_46);  sub_46 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_47: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_41, abs_42);  abs_41 = abs_42 = None
+            abs_43: "f16[1, 320]" = torch.ops.aten.abs.default(sub_47);  sub_47 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_59: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_40, 1, b_row4)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_48: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_43, index_select_59);  abs_43 = index_select_59 = None
+            abs_44: "f16[1, 320]" = torch.ops.aten.abs.default(sub_48);  sub_48 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_60: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_44, 1, b_left)
+            index_select_61: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_44, 1, b_right);  abs_44 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_49: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_60, index_select_61);  index_select_60 = index_select_61 = None
+            abs_45: "f16[1, 320]" = torch.ops.aten.abs.default(sub_49);  sub_49 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_62: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_45, 1, b_repeat_d);  abs_45 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_50: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_40, index_select_62);  abs_40 = index_select_62 = None
+            abs_46: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_50);  sub_50 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_63: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_46, 1, b_rp);  abs_46 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_64: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_63, 1, b_n1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            sub_51: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(b_one, index_select_64);  index_select_64 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_65: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_63, 1, b_n2)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            mul_5: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(sub_51, index_select_65);  sub_51 = index_select_65 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_52: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(index_select_63, mul_5);  index_select_63 = mul_5 = None
+            abs_47: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_52);  sub_52 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_53: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_47, b_rc5);  abs_47 = b_rc5 = None
+            abs_48: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_53);  sub_53 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_66: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_48, 1, b_row0)
+            index_select_67: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_48, 1, b_row1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_54: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_66, index_select_67);  index_select_66 = index_select_67 = None
+            abs_49: "f16[1, 320]" = torch.ops.aten.abs.default(sub_54);  sub_54 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_68: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_48, 1, b_row2)
+            index_select_69: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_48, 1, b_row3)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_55: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_68, index_select_69);  index_select_68 = index_select_69 = None
+            abs_50: "f16[1, 320]" = torch.ops.aten.abs.default(sub_55);  sub_55 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_56: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_49, abs_50);  abs_49 = abs_50 = None
+            abs_51: "f16[1, 320]" = torch.ops.aten.abs.default(sub_56);  sub_56 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_70: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_48, 1, b_row4)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_57: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_51, index_select_70);  abs_51 = index_select_70 = None
+            abs_52: "f16[1, 320]" = torch.ops.aten.abs.default(sub_57);  sub_57 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_71: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_52, 1, b_left)
+            index_select_72: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_52, 1, b_right);  abs_52 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_58: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_71, index_select_72);  index_select_71 = index_select_72 = None
+            abs_53: "f16[1, 320]" = torch.ops.aten.abs.default(sub_58);  sub_58 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_73: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_53, 1, b_repeat_d);  abs_53 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_59: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_48, index_select_73);  abs_48 = index_select_73 = None
+            abs_54: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_59);  sub_59 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_74: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_54, 1, b_rp);  abs_54 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_75: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_74, 1, b_n1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            sub_60: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(b_one, index_select_75);  index_select_75 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_76: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_74, 1, b_n2)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            mul_6: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(sub_60, index_select_76);  sub_60 = index_select_76 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_61: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(index_select_74, mul_6);  index_select_74 = mul_6 = None
+            abs_55: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_61);  sub_61 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_62: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_55, b_rc6);  abs_55 = b_rc6 = None
+            abs_56: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_62);  sub_62 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_77: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_56, 1, b_row0)
+            index_select_78: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_56, 1, b_row1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_63: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_77, index_select_78);  index_select_77 = index_select_78 = None
+            abs_57: "f16[1, 320]" = torch.ops.aten.abs.default(sub_63);  sub_63 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_79: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_56, 1, b_row2)
+            index_select_80: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_56, 1, b_row3)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_64: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_79, index_select_80);  index_select_79 = index_select_80 = None
+            abs_58: "f16[1, 320]" = torch.ops.aten.abs.default(sub_64);  sub_64 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_65: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_57, abs_58);  abs_57 = abs_58 = None
+            abs_59: "f16[1, 320]" = torch.ops.aten.abs.default(sub_65);  sub_65 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_81: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_56, 1, b_row4)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_66: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_59, index_select_81);  abs_59 = index_select_81 = None
+            abs_60: "f16[1, 320]" = torch.ops.aten.abs.default(sub_66);  sub_66 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_82: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_60, 1, b_left)
+            index_select_83: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_60, 1, b_right);  abs_60 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_67: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_82, index_select_83);  index_select_82 = index_select_83 = None
+            abs_61: "f16[1, 320]" = torch.ops.aten.abs.default(sub_67);  sub_67 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_84: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_61, 1, b_repeat_d);  abs_61 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_68: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_56, index_select_84);  abs_56 = index_select_84 = None
+            abs_62: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_68);  sub_68 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_85: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_62, 1, b_rp);  abs_62 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_86: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_85, 1, b_n1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            sub_69: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(b_one, index_select_86);  index_select_86 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_87: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_85, 1, b_n2)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            mul_7: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(sub_69, index_select_87);  sub_69 = index_select_87 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_70: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(index_select_85, mul_7);  index_select_85 = mul_7 = None
+            abs_63: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_70);  sub_70 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_71: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_63, b_rc7);  abs_63 = b_rc7 = None
+            abs_64: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_71);  sub_71 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_88: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_64, 1, b_row0)
+            index_select_89: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_64, 1, b_row1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_72: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_88, index_select_89);  index_select_88 = index_select_89 = None
+            abs_65: "f16[1, 320]" = torch.ops.aten.abs.default(sub_72);  sub_72 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_90: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_64, 1, b_row2)
+            index_select_91: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_64, 1, b_row3)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_73: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_90, index_select_91);  index_select_90 = index_select_91 = None
+            abs_66: "f16[1, 320]" = torch.ops.aten.abs.default(sub_73);  sub_73 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_74: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_65, abs_66);  abs_65 = abs_66 = None
+            abs_67: "f16[1, 320]" = torch.ops.aten.abs.default(sub_74);  sub_74 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_92: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_64, 1, b_row4)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_75: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_67, index_select_92);  abs_67 = index_select_92 = None
+            abs_68: "f16[1, 320]" = torch.ops.aten.abs.default(sub_75);  sub_75 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_93: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_68, 1, b_left)
+            index_select_94: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_68, 1, b_right);  abs_68 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_76: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_93, index_select_94);  index_select_93 = index_select_94 = None
+            abs_69: "f16[1, 320]" = torch.ops.aten.abs.default(sub_76);  sub_76 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_95: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_69, 1, b_repeat_d);  abs_69 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_77: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_64, index_select_95);  abs_64 = index_select_95 = None
+            abs_70: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_77);  sub_77 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_96: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_70, 1, b_rp);  abs_70 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_97: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_96, 1, b_n1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            sub_78: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(b_one, index_select_97);  index_select_97 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_98: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_96, 1, b_n2)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            mul_8: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(sub_78, index_select_98);  sub_78 = index_select_98 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_79: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(index_select_96, mul_8);  index_select_96 = mul_8 = None
+            abs_71: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_79);  sub_79 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_80: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_71, b_rc8);  abs_71 = b_rc8 = None
+            abs_72: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_80);  sub_80 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_99: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_72, 1, b_row0)
+            index_select_100: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_72, 1, b_row1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_81: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_99, index_select_100);  index_select_99 = index_select_100 = None
+            abs_73: "f16[1, 320]" = torch.ops.aten.abs.default(sub_81);  sub_81 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_101: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_72, 1, b_row2)
+            index_select_102: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_72, 1, b_row3)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_82: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_101, index_select_102);  index_select_101 = index_select_102 = None
+            abs_74: "f16[1, 320]" = torch.ops.aten.abs.default(sub_82);  sub_82 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_83: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_73, abs_74);  abs_73 = abs_74 = None
+            abs_75: "f16[1, 320]" = torch.ops.aten.abs.default(sub_83);  sub_83 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_103: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_72, 1, b_row4)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_84: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_75, index_select_103);  abs_75 = index_select_103 = None
+            abs_76: "f16[1, 320]" = torch.ops.aten.abs.default(sub_84);  sub_84 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_104: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_76, 1, b_left)
+            index_select_105: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_76, 1, b_right);  abs_76 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_85: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_104, index_select_105);  index_select_104 = index_select_105 = None
+            abs_77: "f16[1, 320]" = torch.ops.aten.abs.default(sub_85);  sub_85 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_106: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_77, 1, b_repeat_d);  abs_77 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_86: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_72, index_select_106);  abs_72 = index_select_106 = None
+            abs_78: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_86);  sub_86 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_107: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_78, 1, b_rp);  abs_78 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_108: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_107, 1, b_n1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            sub_87: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(b_one, index_select_108);  index_select_108 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_109: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_107, 1, b_n2)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            mul_9: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(sub_87, index_select_109);  sub_87 = index_select_109 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_88: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(index_select_107, mul_9);  index_select_107 = mul_9 = None
+            abs_79: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_88);  sub_88 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_89: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_79, b_rc9);  abs_79 = b_rc9 = None
+            abs_80: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_89);  sub_89 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_110: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_80, 1, b_row0)
+            index_select_111: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_80, 1, b_row1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_90: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_110, index_select_111);  index_select_110 = index_select_111 = None
+            abs_81: "f16[1, 320]" = torch.ops.aten.abs.default(sub_90);  sub_90 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_112: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_80, 1, b_row2)
+            index_select_113: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_80, 1, b_row3)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_91: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_112, index_select_113);  index_select_112 = index_select_113 = None
+            abs_82: "f16[1, 320]" = torch.ops.aten.abs.default(sub_91);  sub_91 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_92: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_81, abs_82);  abs_81 = abs_82 = None
+            abs_83: "f16[1, 320]" = torch.ops.aten.abs.default(sub_92);  sub_92 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_114: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_80, 1, b_row4)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_93: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_83, index_select_114);  abs_83 = index_select_114 = None
+            abs_84: "f16[1, 320]" = torch.ops.aten.abs.default(sub_93);  sub_93 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_115: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_84, 1, b_left)
+            index_select_116: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_84, 1, b_right);  abs_84 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_94: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_115, index_select_116);  index_select_115 = index_select_116 = None
+            abs_85: "f16[1, 320]" = torch.ops.aten.abs.default(sub_94);  sub_94 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_117: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_85, 1, b_repeat_d);  abs_85 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_95: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_80, index_select_117);  abs_80 = index_select_117 = None
+            abs_86: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_95);  sub_95 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_118: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_86, 1, b_rp);  abs_86 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_119: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_118, 1, b_n1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            sub_96: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(b_one, index_select_119);  index_select_119 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_120: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_118, 1, b_n2)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            mul_10: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(sub_96, index_select_120);  sub_96 = index_select_120 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_97: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(index_select_118, mul_10);  index_select_118 = mul_10 = None
+            abs_87: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_97);  sub_97 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_98: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_87, b_rc10);  abs_87 = b_rc10 = None
+            abs_88: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_98);  sub_98 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_121: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_88, 1, b_row0)
+            index_select_122: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_88, 1, b_row1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_99: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_121, index_select_122);  index_select_121 = index_select_122 = None
+            abs_89: "f16[1, 320]" = torch.ops.aten.abs.default(sub_99);  sub_99 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_123: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_88, 1, b_row2)
+            index_select_124: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_88, 1, b_row3)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_100: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_123, index_select_124);  index_select_123 = index_select_124 = None
+            abs_90: "f16[1, 320]" = torch.ops.aten.abs.default(sub_100);  sub_100 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_101: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_89, abs_90);  abs_89 = abs_90 = None
+            abs_91: "f16[1, 320]" = torch.ops.aten.abs.default(sub_101);  sub_101 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_125: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_88, 1, b_row4)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_102: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_91, index_select_125);  abs_91 = index_select_125 = None
+            abs_92: "f16[1, 320]" = torch.ops.aten.abs.default(sub_102);  sub_102 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_126: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_92, 1, b_left)
+            index_select_127: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_92, 1, b_right);  abs_92 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_103: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_126, index_select_127);  index_select_126 = index_select_127 = None
+            abs_93: "f16[1, 320]" = torch.ops.aten.abs.default(sub_103);  sub_103 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_128: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_93, 1, b_repeat_d);  abs_93 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_104: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_88, index_select_128);  abs_88 = index_select_128 = None
+            abs_94: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_104);  sub_104 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_129: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_94, 1, b_rp);  abs_94 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_130: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_129, 1, b_n1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            sub_105: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(b_one, index_select_130);  index_select_130 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_131: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_129, 1, b_n2)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            mul_11: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(sub_105, index_select_131);  sub_105 = index_select_131 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_106: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(index_select_129, mul_11);  index_select_129 = mul_11 = None
+            abs_95: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_106);  sub_106 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_107: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_95, b_rc11);  abs_95 = b_rc11 = None
+            abs_96: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_107);  sub_107 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_132: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_96, 1, b_row0)
+            index_select_133: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_96, 1, b_row1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_108: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_132, index_select_133);  index_select_132 = index_select_133 = None
+            abs_97: "f16[1, 320]" = torch.ops.aten.abs.default(sub_108);  sub_108 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_134: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_96, 1, b_row2)
+            index_select_135: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_96, 1, b_row3)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_109: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_134, index_select_135);  index_select_134 = index_select_135 = None
+            abs_98: "f16[1, 320]" = torch.ops.aten.abs.default(sub_109);  sub_109 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_110: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_97, abs_98);  abs_97 = abs_98 = None
+            abs_99: "f16[1, 320]" = torch.ops.aten.abs.default(sub_110);  sub_110 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_136: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_96, 1, b_row4)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_111: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_99, index_select_136);  abs_99 = index_select_136 = None
+            abs_100: "f16[1, 320]" = torch.ops.aten.abs.default(sub_111);  sub_111 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_137: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_100, 1, b_left)
+            index_select_138: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_100, 1, b_right);  abs_100 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_112: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_137, index_select_138);  index_select_137 = index_select_138 = None
+            abs_101: "f16[1, 320]" = torch.ops.aten.abs.default(sub_112);  sub_112 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_139: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_101, 1, b_repeat_d);  abs_101 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_113: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_96, index_select_139);  abs_96 = index_select_139 = None
+            abs_102: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_113);  sub_113 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_140: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_102, 1, b_rp);  abs_102 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_141: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_140, 1, b_n1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            sub_114: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(b_one, index_select_141);  index_select_141 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_142: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_140, 1, b_n2)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            mul_12: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(sub_114, index_select_142);  sub_114 = index_select_142 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_115: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(index_select_140, mul_12);  index_select_140 = mul_12 = None
+            abs_103: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_115);  sub_115 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_116: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_103, b_rc12);  abs_103 = b_rc12 = None
+            abs_104: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_116);  sub_116 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_143: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_104, 1, b_row0)
+            index_select_144: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_104, 1, b_row1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_117: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_143, index_select_144);  index_select_143 = index_select_144 = None
+            abs_105: "f16[1, 320]" = torch.ops.aten.abs.default(sub_117);  sub_117 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_145: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_104, 1, b_row2)
+            index_select_146: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_104, 1, b_row3)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_118: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_145, index_select_146);  index_select_145 = index_select_146 = None
+            abs_106: "f16[1, 320]" = torch.ops.aten.abs.default(sub_118);  sub_118 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_119: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_105, abs_106);  abs_105 = abs_106 = None
+            abs_107: "f16[1, 320]" = torch.ops.aten.abs.default(sub_119);  sub_119 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_147: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_104, 1, b_row4)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_120: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_107, index_select_147);  abs_107 = index_select_147 = None
+            abs_108: "f16[1, 320]" = torch.ops.aten.abs.default(sub_120);  sub_120 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_148: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_108, 1, b_left)
+            index_select_149: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_108, 1, b_right);  abs_108 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_121: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_148, index_select_149);  index_select_148 = index_select_149 = None
+            abs_109: "f16[1, 320]" = torch.ops.aten.abs.default(sub_121);  sub_121 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_150: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_109, 1, b_repeat_d);  abs_109 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_122: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_104, index_select_150);  abs_104 = index_select_150 = None
+            abs_110: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_122);  sub_122 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_151: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_110, 1, b_rp);  abs_110 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_152: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_151, 1, b_n1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            sub_123: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(b_one, index_select_152);  index_select_152 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_153: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_151, 1, b_n2)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            mul_13: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(sub_123, index_select_153);  sub_123 = index_select_153 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_124: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(index_select_151, mul_13);  index_select_151 = mul_13 = None
+            abs_111: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_124);  sub_124 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_125: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_111, b_rc13);  abs_111 = b_rc13 = None
+            abs_112: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_125);  sub_125 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_154: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_112, 1, b_row0)
+            index_select_155: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_112, 1, b_row1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_126: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_154, index_select_155);  index_select_154 = index_select_155 = None
+            abs_113: "f16[1, 320]" = torch.ops.aten.abs.default(sub_126);  sub_126 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_156: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_112, 1, b_row2)
+            index_select_157: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_112, 1, b_row3)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_127: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_156, index_select_157);  index_select_156 = index_select_157 = None
+            abs_114: "f16[1, 320]" = torch.ops.aten.abs.default(sub_127);  sub_127 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_128: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_113, abs_114);  abs_113 = abs_114 = None
+            abs_115: "f16[1, 320]" = torch.ops.aten.abs.default(sub_128);  sub_128 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_158: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_112, 1, b_row4)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_129: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_115, index_select_158);  abs_115 = index_select_158 = None
+            abs_116: "f16[1, 320]" = torch.ops.aten.abs.default(sub_129);  sub_129 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_159: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_116, 1, b_left)
+            index_select_160: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_116, 1, b_right);  abs_116 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_130: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_159, index_select_160);  index_select_159 = index_select_160 = None
+            abs_117: "f16[1, 320]" = torch.ops.aten.abs.default(sub_130);  sub_130 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_161: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_117, 1, b_repeat_d);  abs_117 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_131: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_112, index_select_161);  abs_112 = index_select_161 = None
+            abs_118: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_131);  sub_131 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_162: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_118, 1, b_rp);  abs_118 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_163: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_162, 1, b_n1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            sub_132: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(b_one, index_select_163);  index_select_163 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_164: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_162, 1, b_n2)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            mul_14: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(sub_132, index_select_164);  sub_132 = index_select_164 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_133: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(index_select_162, mul_14);  index_select_162 = mul_14 = None
+            abs_119: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_133);  sub_133 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_134: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_119, b_rc14);  abs_119 = b_rc14 = None
+            abs_120: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_134);  sub_134 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_165: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_120, 1, b_row0)
+            index_select_166: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_120, 1, b_row1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_135: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_165, index_select_166);  index_select_165 = index_select_166 = None
+            abs_121: "f16[1, 320]" = torch.ops.aten.abs.default(sub_135);  sub_135 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_167: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_120, 1, b_row2)
+            index_select_168: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_120, 1, b_row3)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_136: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_167, index_select_168);  index_select_167 = index_select_168 = None
+            abs_122: "f16[1, 320]" = torch.ops.aten.abs.default(sub_136);  sub_136 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_137: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_121, abs_122);  abs_121 = abs_122 = None
+            abs_123: "f16[1, 320]" = torch.ops.aten.abs.default(sub_137);  sub_137 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_169: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_120, 1, b_row4)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_138: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_123, index_select_169);  abs_123 = index_select_169 = None
+            abs_124: "f16[1, 320]" = torch.ops.aten.abs.default(sub_138);  sub_138 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_170: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_124, 1, b_left)
+            index_select_171: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_124, 1, b_right);  abs_124 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_139: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_170, index_select_171);  index_select_170 = index_select_171 = None
+            abs_125: "f16[1, 320]" = torch.ops.aten.abs.default(sub_139);  sub_139 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_172: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_125, 1, b_repeat_d);  abs_125 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_140: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_120, index_select_172);  abs_120 = index_select_172 = None
+            abs_126: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_140);  sub_140 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_173: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_126, 1, b_rp);  abs_126 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_174: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_173, 1, b_n1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            sub_141: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(b_one, index_select_174);  index_select_174 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_175: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_173, 1, b_n2)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            mul_15: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(sub_141, index_select_175);  sub_141 = index_select_175 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_142: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(index_select_173, mul_15);  index_select_173 = mul_15 = None
+            abs_127: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_142);  sub_142 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_143: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_127, b_rc15);  abs_127 = b_rc15 = None
+            abs_128: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_143);  sub_143 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_176: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_128, 1, b_row0)
+            index_select_177: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_128, 1, b_row1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_144: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_176, index_select_177);  index_select_176 = index_select_177 = None
+            abs_129: "f16[1, 320]" = torch.ops.aten.abs.default(sub_144);  sub_144 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_178: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_128, 1, b_row2)
+            index_select_179: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_128, 1, b_row3)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_145: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_178, index_select_179);  index_select_178 = index_select_179 = None
+            abs_130: "f16[1, 320]" = torch.ops.aten.abs.default(sub_145);  sub_145 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_146: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_129, abs_130);  abs_129 = abs_130 = None
+            abs_131: "f16[1, 320]" = torch.ops.aten.abs.default(sub_146);  sub_146 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_180: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_128, 1, b_row4)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_147: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_131, index_select_180);  abs_131 = index_select_180 = None
+            abs_132: "f16[1, 320]" = torch.ops.aten.abs.default(sub_147);  sub_147 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_181: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_132, 1, b_left)
+            index_select_182: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_132, 1, b_right);  abs_132 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_148: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_181, index_select_182);  index_select_181 = index_select_182 = None
+            abs_133: "f16[1, 320]" = torch.ops.aten.abs.default(sub_148);  sub_148 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_183: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_133, 1, b_repeat_d);  abs_133 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_149: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_128, index_select_183);  abs_128 = index_select_183 = None
+            abs_134: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_149);  sub_149 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_184: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_134, 1, b_rp);  abs_134 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_185: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_184, 1, b_n1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            sub_150: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(b_one, index_select_185);  index_select_185 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_186: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_184, 1, b_n2)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            mul_16: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(sub_150, index_select_186);  sub_150 = index_select_186 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_151: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(index_select_184, mul_16);  index_select_184 = mul_16 = None
+            abs_135: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_151);  sub_151 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_152: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_135, b_rc16);  abs_135 = b_rc16 = None
+            abs_136: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_152);  sub_152 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_187: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_136, 1, b_row0)
+            index_select_188: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_136, 1, b_row1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_153: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_187, index_select_188);  index_select_187 = index_select_188 = None
+            abs_137: "f16[1, 320]" = torch.ops.aten.abs.default(sub_153);  sub_153 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_189: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_136, 1, b_row2)
+            index_select_190: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_136, 1, b_row3)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_154: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_189, index_select_190);  index_select_189 = index_select_190 = None
+            abs_138: "f16[1, 320]" = torch.ops.aten.abs.default(sub_154);  sub_154 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_155: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_137, abs_138);  abs_137 = abs_138 = None
+            abs_139: "f16[1, 320]" = torch.ops.aten.abs.default(sub_155);  sub_155 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_191: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_136, 1, b_row4)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_156: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_139, index_select_191);  abs_139 = index_select_191 = None
+            abs_140: "f16[1, 320]" = torch.ops.aten.abs.default(sub_156);  sub_156 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_192: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_140, 1, b_left)
+            index_select_193: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_140, 1, b_right);  abs_140 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_157: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_192, index_select_193);  index_select_192 = index_select_193 = None
+            abs_141: "f16[1, 320]" = torch.ops.aten.abs.default(sub_157);  sub_157 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_194: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_141, 1, b_repeat_d);  abs_141 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_158: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_136, index_select_194);  abs_136 = index_select_194 = None
+            abs_142: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_158);  sub_158 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_195: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_142, 1, b_rp);  abs_142 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_196: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_195, 1, b_n1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            sub_159: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(b_one, index_select_196);  index_select_196 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_197: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_195, 1, b_n2)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            mul_17: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(sub_159, index_select_197);  sub_159 = index_select_197 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_160: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(index_select_195, mul_17);  index_select_195 = mul_17 = None
+            abs_143: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_160);  sub_160 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_161: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_143, b_rc17);  abs_143 = b_rc17 = None
+            abs_144: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_161);  sub_161 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_198: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_144, 1, b_row0)
+            index_select_199: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_144, 1, b_row1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_162: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_198, index_select_199);  index_select_198 = index_select_199 = None
+            abs_145: "f16[1, 320]" = torch.ops.aten.abs.default(sub_162);  sub_162 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_200: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_144, 1, b_row2)
+            index_select_201: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_144, 1, b_row3)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_163: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_200, index_select_201);  index_select_200 = index_select_201 = None
+            abs_146: "f16[1, 320]" = torch.ops.aten.abs.default(sub_163);  sub_163 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_164: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_145, abs_146);  abs_145 = abs_146 = None
+            abs_147: "f16[1, 320]" = torch.ops.aten.abs.default(sub_164);  sub_164 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_202: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_144, 1, b_row4)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_165: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_147, index_select_202);  abs_147 = index_select_202 = None
+            abs_148: "f16[1, 320]" = torch.ops.aten.abs.default(sub_165);  sub_165 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_203: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_148, 1, b_left)
+            index_select_204: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_148, 1, b_right);  abs_148 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_166: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_203, index_select_204);  index_select_203 = index_select_204 = None
+            abs_149: "f16[1, 320]" = torch.ops.aten.abs.default(sub_166);  sub_166 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_205: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_149, 1, b_repeat_d);  abs_149 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_167: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_144, index_select_205);  abs_144 = index_select_205 = None
+            abs_150: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_167);  sub_167 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_206: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_150, 1, b_rp);  abs_150 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_207: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_206, 1, b_n1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            sub_168: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(b_one, index_select_207);  index_select_207 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_208: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_206, 1, b_n2)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            mul_18: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(sub_168, index_select_208);  sub_168 = index_select_208 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_169: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(index_select_206, mul_18);  index_select_206 = mul_18 = None
+            abs_151: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_169);  sub_169 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_170: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_151, b_rc18);  abs_151 = b_rc18 = None
+            abs_152: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_170);  sub_170 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_209: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_152, 1, b_row0)
+            index_select_210: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_152, 1, b_row1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_171: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_209, index_select_210);  index_select_209 = index_select_210 = None
+            abs_153: "f16[1, 320]" = torch.ops.aten.abs.default(sub_171);  sub_171 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_211: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_152, 1, b_row2)
+            index_select_212: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_152, 1, b_row3)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_172: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_211, index_select_212);  index_select_211 = index_select_212 = None
+            abs_154: "f16[1, 320]" = torch.ops.aten.abs.default(sub_172);  sub_172 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_173: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_153, abs_154);  abs_153 = abs_154 = None
+            abs_155: "f16[1, 320]" = torch.ops.aten.abs.default(sub_173);  sub_173 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_213: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_152, 1, b_row4)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_174: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_155, index_select_213);  abs_155 = index_select_213 = None
+            abs_156: "f16[1, 320]" = torch.ops.aten.abs.default(sub_174);  sub_174 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_214: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_156, 1, b_left)
+            index_select_215: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_156, 1, b_right);  abs_156 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_175: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_214, index_select_215);  index_select_214 = index_select_215 = None
+            abs_157: "f16[1, 320]" = torch.ops.aten.abs.default(sub_175);  sub_175 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_216: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_157, 1, b_repeat_d);  abs_157 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_176: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_152, index_select_216);  abs_152 = index_select_216 = None
+            abs_158: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_176);  sub_176 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_217: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_158, 1, b_rp);  abs_158 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_218: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_217, 1, b_n1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            sub_177: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(b_one, index_select_218);  index_select_218 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_219: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_217, 1, b_n2)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            mul_19: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(sub_177, index_select_219);  sub_177 = index_select_219 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_178: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(index_select_217, mul_19);  index_select_217 = mul_19 = None
+            abs_159: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_178);  sub_178 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_179: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_159, b_rc19);  abs_159 = b_rc19 = None
+            abs_160: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_179);  sub_179 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_220: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_160, 1, b_row0)
+            index_select_221: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_160, 1, b_row1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_180: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_220, index_select_221);  index_select_220 = index_select_221 = None
+            abs_161: "f16[1, 320]" = torch.ops.aten.abs.default(sub_180);  sub_180 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_222: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_160, 1, b_row2)
+            index_select_223: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_160, 1, b_row3)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_181: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_222, index_select_223);  index_select_222 = index_select_223 = None
+            abs_162: "f16[1, 320]" = torch.ops.aten.abs.default(sub_181);  sub_181 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_182: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_161, abs_162);  abs_161 = abs_162 = None
+            abs_163: "f16[1, 320]" = torch.ops.aten.abs.default(sub_182);  sub_182 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_224: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_160, 1, b_row4)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_183: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_163, index_select_224);  abs_163 = index_select_224 = None
+            abs_164: "f16[1, 320]" = torch.ops.aten.abs.default(sub_183);  sub_183 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_225: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_164, 1, b_left)
+            index_select_226: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_164, 1, b_right);  abs_164 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_184: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_225, index_select_226);  index_select_225 = index_select_226 = None
+            abs_165: "f16[1, 320]" = torch.ops.aten.abs.default(sub_184);  sub_184 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_227: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_165, 1, b_repeat_d);  abs_165 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_185: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_160, index_select_227);  abs_160 = index_select_227 = None
+            abs_166: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_185);  sub_185 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_228: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_166, 1, b_rp);  abs_166 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_229: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_228, 1, b_n1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            sub_186: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(b_one, index_select_229);  index_select_229 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_230: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_228, 1, b_n2)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            mul_20: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(sub_186, index_select_230);  sub_186 = index_select_230 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_187: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(index_select_228, mul_20);  index_select_228 = mul_20 = None
+            abs_167: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_187);  sub_187 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_188: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_167, b_rc20);  abs_167 = b_rc20 = None
+            abs_168: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_188);  sub_188 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_231: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_168, 1, b_row0)
+            index_select_232: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_168, 1, b_row1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_189: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_231, index_select_232);  index_select_231 = index_select_232 = None
+            abs_169: "f16[1, 320]" = torch.ops.aten.abs.default(sub_189);  sub_189 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_233: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_168, 1, b_row2)
+            index_select_234: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_168, 1, b_row3)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_190: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_233, index_select_234);  index_select_233 = index_select_234 = None
+            abs_170: "f16[1, 320]" = torch.ops.aten.abs.default(sub_190);  sub_190 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_191: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_169, abs_170);  abs_169 = abs_170 = None
+            abs_171: "f16[1, 320]" = torch.ops.aten.abs.default(sub_191);  sub_191 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_235: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_168, 1, b_row4)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_192: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_171, index_select_235);  abs_171 = index_select_235 = None
+            abs_172: "f16[1, 320]" = torch.ops.aten.abs.default(sub_192);  sub_192 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_236: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_172, 1, b_left)
+            index_select_237: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_172, 1, b_right);  abs_172 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_193: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_236, index_select_237);  index_select_236 = index_select_237 = None
+            abs_173: "f16[1, 320]" = torch.ops.aten.abs.default(sub_193);  sub_193 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_238: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_173, 1, b_repeat_d);  abs_173 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_194: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_168, index_select_238);  abs_168 = index_select_238 = None
+            abs_174: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_194);  sub_194 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_239: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_174, 1, b_rp);  abs_174 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_240: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_239, 1, b_n1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            sub_195: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(b_one, index_select_240);  index_select_240 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_241: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_239, 1, b_n2)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            mul_21: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(sub_195, index_select_241);  sub_195 = index_select_241 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_196: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(index_select_239, mul_21);  index_select_239 = mul_21 = None
+            abs_175: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_196);  sub_196 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_197: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_175, b_rc21);  abs_175 = b_rc21 = None
+            abs_176: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_197);  sub_197 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_242: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_176, 1, b_row0)
+            index_select_243: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_176, 1, b_row1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_198: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_242, index_select_243);  index_select_242 = index_select_243 = None
+            abs_177: "f16[1, 320]" = torch.ops.aten.abs.default(sub_198);  sub_198 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_244: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_176, 1, b_row2)
+            index_select_245: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_176, 1, b_row3)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_199: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_244, index_select_245);  index_select_244 = index_select_245 = None
+            abs_178: "f16[1, 320]" = torch.ops.aten.abs.default(sub_199);  sub_199 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_200: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_177, abs_178);  abs_177 = abs_178 = None
+            abs_179: "f16[1, 320]" = torch.ops.aten.abs.default(sub_200);  sub_200 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_246: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_176, 1, b_row4)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_201: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_179, index_select_246);  abs_179 = index_select_246 = None
+            abs_180: "f16[1, 320]" = torch.ops.aten.abs.default(sub_201);  sub_201 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_247: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_180, 1, b_left)
+            index_select_248: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_180, 1, b_right);  abs_180 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_202: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_247, index_select_248);  index_select_247 = index_select_248 = None
+            abs_181: "f16[1, 320]" = torch.ops.aten.abs.default(sub_202);  sub_202 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_249: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_181, 1, b_repeat_d);  abs_181 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_203: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_176, index_select_249);  abs_176 = index_select_249 = None
+            abs_182: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_203);  sub_203 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_250: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_182, 1, b_rp);  abs_182 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_251: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_250, 1, b_n1)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            sub_204: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(b_one, index_select_251);  index_select_251 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_252: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_250, 1, b_n2)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            mul_22: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(sub_204, index_select_252);  sub_204 = index_select_252 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_205: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(index_select_250, mul_22);  index_select_250 = mul_22 = None
+            abs_183: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_205);  sub_205 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_206: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_183, b_rc22);  abs_183 = b_rc22 = None
+            abs_184: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_206);  sub_206 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_253: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_184, 1, b_row0);  b_row0 = None
+            index_select_254: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_184, 1, b_row1);  b_row1 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_207: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_253, index_select_254);  index_select_253 = index_select_254 = None
+            abs_185: "f16[1, 320]" = torch.ops.aten.abs.default(sub_207);  sub_207 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_255: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_184, 1, b_row2);  b_row2 = None
+            index_select_256: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_184, 1, b_row3);  b_row3 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_208: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_255, index_select_256);  index_select_255 = index_select_256 = None
+            abs_186: "f16[1, 320]" = torch.ops.aten.abs.default(sub_208);  sub_208 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_209: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_185, abs_186);  abs_185 = abs_186 = None
+            abs_187: "f16[1, 320]" = torch.ops.aten.abs.default(sub_209);  sub_209 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_257: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_184, 1, b_row4);  b_row4 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_210: "f16[1, 320]" = torch.ops.aten.sub.Tensor(abs_187, index_select_257);  abs_187 = index_select_257 = None
+            abs_188: "f16[1, 320]" = torch.ops.aten.abs.default(sub_210);  sub_210 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_258: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_188, 1, b_left);  b_left = None
+            index_select_259: "f16[1, 320]" = torch.ops.aten.index_select.default(abs_188, 1, b_right);  abs_188 = b_right = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_211: "f16[1, 320]" = torch.ops.aten.sub.Tensor(index_select_258, index_select_259);  index_select_258 = index_select_259 = None
+            abs_189: "f16[1, 320]" = torch.ops.aten.abs.default(sub_211);  sub_211 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_260: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_189, 1, b_repeat_d);  abs_189 = b_repeat_d = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_212: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_184, index_select_260);  abs_184 = index_select_260 = None
+            abs_190: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_212);  sub_212 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_261: "f16[1, 1600]" = torch.ops.aten.index_select.default(abs_190, 1, b_rp);  abs_190 = b_rp = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_262: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_261, 1, b_n1);  b_n1 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            sub_213: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(b_one, index_select_262);  b_one = index_select_262 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_263: "f16[1, 1600]" = torch.ops.aten.index_select.default(index_select_261, 1, b_n2);  b_n2 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:92 in chi, code: return xor(b, (self.one - select(b, self.n1)) * select(b, self.n2))
+            mul_23: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(sub_213, index_select_263);  sub_213 = index_select_263 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_214: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(index_select_261, mul_23);  index_select_261 = mul_23 = None
+            abs_191: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_214);  sub_214 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/graph.py:44 in xor, code: return torch.abs(a - b)
+            sub_215: "f16[1, 1600]" = torch.ops.aten.sub.Tensor(abs_191, b_rc23);  abs_191 = b_rc23 = None
+            abs_192: "f16[1, 1600]" = torch.ops.aten.abs.default(sub_215);  sub_215 = None
+            return (abs_192,)
+            
+Graph signature: ExportGraphSignature(input_specs=[InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_row0'), target='row0', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_row1'), target='row1', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_row2'), target='row2', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_row3'), target='row3', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_row4'), target='row4', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_left'), target='left', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_right'), target='right', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_repeat_d'), target='repeat_d', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rp'), target='rp', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_one'), target='one', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_n1'), target='n1', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_n2'), target='n2', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc0'), target='rc0', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc1'), target='rc1', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc2'), target='rc2', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc3'), target='rc3', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc4'), target='rc4', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc5'), target='rc5', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc6'), target='rc6', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc7'), target='rc7', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc8'), target='rc8', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc9'), target='rc9', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc10'), target='rc10', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc11'), target='rc11', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc12'), target='rc12', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc13'), target='rc13', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc14'), target='rc14', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc15'), target='rc15', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc16'), target='rc16', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc17'), target='rc17', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc18'), target='rc18', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc19'), target='rc19', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc20'), target='rc20', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc21'), target='rc21', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc22'), target='rc22', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc23'), target='rc23', persistent=True), InputSpec(kind=<InputKind.USER_INPUT: 1>, arg=TensorArgument(name='x'), target=None, persistent=None)], output_specs=[OutputSpec(kind=<OutputKind.USER_OUTPUT: 1>, arg=TensorArgument(name='abs_192'), target=None)])
+Range constraints: {}

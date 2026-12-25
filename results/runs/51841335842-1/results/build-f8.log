@@ -1,0 +1,19 @@
+Failed to load _MLModelProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLCPUComputeDeviceProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLGPUComputeDeviceProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLNeuralEngineComputeDeviceProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLModelProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLComputePlanProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLModelProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLModelAssetProxy: No module named 'coremltools.libcoremlpython'
+3.12.16 (main, Oct 26 2026, 02:50:49) [GCC 13.3.0] 2.7.0+cpu 9.0 8
+loaded strict export f8 1.8336364230000015
+128 raw full states passed
+sponge domain 6 87 passed
+sponge domain 1 87 passed
+Converting PyTorch Frontend ==> MIL Ops:   0%|          | 0/696 [00:00<?, ? ops/s]Converting PyTorch Frontend ==> MIL Ops:  78%|███████▊  | 541/696 [00:00<00:00, 5409.61 ops/s]Converting PyTorch Frontend ==> MIL Ops: 100%|█████████▉| 695/696 [00:00<00:00, 5396.27 ops/s]
+Running MIL frontend_pytorch pipeline:   0%|          | 0/5 [00:00<?, ? passes/s]Running MIL frontend_pytorch pipeline: 100%|██████████| 5/5 [00:00<00:00, 73.59 passes/s]
+Running MIL default pipeline:   0%|          | 0/95 [00:00<?, ? passes/s]Running MIL default pipeline:   8%|▊         | 8/95 [00:00<00:01, 79.61 passes/s]Running MIL default pipeline:  18%|█▊        | 17/95 [00:00<00:00, 79.77 passes/s]Running MIL default pipeline:  26%|██▋       | 25/95 [00:00<00:00, 72.35 passes/s]Running MIL default pipeline:  35%|███▍      | 33/95 [00:00<00:00, 73.02 passes/s]Running MIL default pipeline:  43%|████▎     | 41/95 [00:00<00:00, 58.94 passes/s]Running MIL default pipeline:  52%|█████▏    | 49/95 [00:00<00:00, 62.97 passes/s]Running MIL default pipeline:  59%|█████▉    | 56/95 [00:00<00:00, 57.52 passes/s]Running MIL default pipeline:  66%|██████▋   | 63/95 [00:01<00:00, 40.67 passes/s]Running MIL default pipeline:  74%|███████▎  | 70/95 [00:01<00:00, 45.33 passes/s]Running MIL default pipeline:  82%|████████▏ | 78/95 [00:01<00:00, 51.67 passes/s]Running MIL default pipeline:  91%|█████████ | 86/95 [00:01<00:00, 56.90 passes/s]Running MIL default pipeline:  98%|█████████▊| 93/95 [00:01<00:00, 52.16 passes/s]Running MIL default pipeline: 100%|██████████| 95/95 [00:01<00:00, 55.57 passes/s]
+Running MIL backend_mlprogram pipeline:   0%|          | 0/12 [00:00<?, ? passes/s]Running MIL backend_mlprogram pipeline:  67%|██████▋   | 8/12 [00:00<00:00, 77.50 passes/s]Running MIL backend_mlprogram pipeline: 100%|██████████| 12/12 [00:00<00:00, 77.35 passes/s]
+Conversion seconds 3.2351952939999933
+Packaged f8 CoreML8 Counter({'const': 826, 'gather': 264, 'sub': 216, 'abs': 192, 'mul': 24})

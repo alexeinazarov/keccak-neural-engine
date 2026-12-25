@@ -9,3 +9,5 @@ than overwriting previous measurements. The build jobs have read-only
 repository permissions. The separate, owner-triggered publisher checks
 the artifact manifest, records the job outcome and commits only the
 validated result directory.
+
+The [research method](../docs/RESEARCH_METHOD.md) defines the evidence and limitations for the additional variant and native characterization gates. Native run evidence includes immutable serialized input identities, hardware inventory, per-policy exactness, operation plans where available, timing samples, bounded trace capture status and a SQLite index. The latest result is a run result, not a claim that physical ANE performance was measured.

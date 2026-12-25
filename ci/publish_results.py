@@ -9,7 +9,7 @@ import re
 import shutil
 from pathlib import Path, PurePosixPath
 
-GATES = {"historical-replay", "linux-cpu", "windows-cpu", "linux-conversion", "macos-runtime"}
+GATES = {"historical-replay", "linux-cpu", "windows-cpu", "linux-conversion", "macos-runtime", "linux-variants", "macos-characterization"}
 
 
 def allowed(path):
@@ -17,8 +17,8 @@ def allowed(path):
     if p.is_absolute() or any(x in (".", "..") or x.startswith(".") for x in p.parts):
         return False
     if len(p.parts) >= 2 and p.parts[0] == "results":
-        return p.suffix in {".log", ".json", ".csv", ".txt"}
-    if len(p.parts) >= 3 and p.parts[0] == "graphs" and p.parts[1] in {"f1", "f8"}:
+        return p.suffix in {".log", ".json", ".csv", ".txt"} or p.as_posix() == "results/native-telemetry.sqlite"
+    if len(p.parts) >= 3 and p.parts[0] == "graphs" and (p.parts[1] in {"f1", "f8"} or re.fullmatch(r"variant-[BSPHRC][18]", p.parts[1])):
         return p.suffix in {".log", ".json", ".csv", ".txt", ".pt2", ".mlmodel", ".bin"}
     return False
 

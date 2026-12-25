@@ -40,3 +40,7 @@ The [research results](results/README.md), beginning with the [25 December 2026 
 ## Research direction
 
 The aim is to characterize execution of exact cryptographic operations on available compute units and establish when offloading is useful, including in combination with other workloads. Accelerator-specific representations, placement, profiling and physical-device measurements are the next experimental stage. Neural Engine execution remains to be verified on Apple hardware.
+
+## Architecture characterization and telemetry
+
+The original binary-tensor graph remains the clean implementation; profiling and alternative representations live in separate experimental modules. See [the research method and telemetry contract](docs/RESEARCH_METHOD.md) for the six exact representation candidates, artifact identity, observed hardware limitations and the evidence required before an accelerator placement or performance claim. The manual `linux-variants` and `macos-characterization` gates commit their source-hash-linked generated files, including raw timings and operation plans where available. Run `bash ci/run_native_probe.sh <new-output-directory>` on an ARM64 Mac after installing the pinned dependencies; the primary outputs include JSON/CSV and a queryable SQLite database.

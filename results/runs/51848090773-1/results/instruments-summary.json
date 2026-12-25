@@ -1,0 +1,1154 @@
+[
+  {
+    "template": "Core ML",
+    "variant": "B",
+    "workload": "B8 ALL, synthetic fixed seed, distinct from untraced timing samples",
+    "record": {
+      "returncode": 0,
+      "diagnostic_categories": []
+    },
+    "trace_present": true,
+    "tables": [
+      {
+        "schema": "coreml-os-signpost",
+        "export": {
+          "returncode": 0,
+          "diagnostic_categories": []
+        },
+        "status": "summarized",
+        "rows": 0,
+        "columns_by_tag": {},
+        "allowlisted_cells_by_tag": {},
+        "retained_safe_rows": [],
+        "retained_row_limit": 4000,
+        "warning": "Tool-defined trace events; rows and numeric fields are not automatically attributed to an operation or physical device."
+      },
+      {
+        "schema": "device-gpu-info",
+        "export": {
+          "returncode": 0,
+          "diagnostic_categories": []
+        },
+        "status": "summarized",
+        "rows": 1,
+        "columns_by_tag": {
+          "event-time": 1,
+          "uint64": 2,
+          "metal-object-label": 2,
+          "size-in-bytes": 1,
+          "boolean": 4,
+          "string": 1
+        },
+        "allowlisted_cells_by_tag": {},
+        "retained_safe_rows": [],
+        "retained_row_limit": 4000,
+        "warning": "Tool-defined trace events; rows and numeric fields are not automatically attributed to an operation or physical device."
+      },
+      {
+        "schema": "gpu-aps-stream",
+        "export": {
+          "returncode": 0,
+          "diagnostic_categories": []
+        },
+        "status": "summarized",
+        "rows": 0,
+        "columns_by_tag": {},
+        "allowlisted_cells_by_tag": {},
+        "retained_safe_rows": [],
+        "retained_row_limit": 4000,
+        "warning": "Tool-defined trace events; rows and numeric fields are not automatically attributed to an operation or physical device."
+      },
+      {
+        "schema": "gpu-counter-info",
+        "export": {
+          "returncode": 0,
+          "diagnostic_categories": []
+        },
+        "status": "summarized",
+        "rows": 0,
+        "columns_by_tag": {},
+        "allowlisted_cells_by_tag": {},
+        "retained_safe_rows": [],
+        "retained_row_limit": 4000,
+        "warning": "Tool-defined trace events; rows and numeric fields are not automatically attributed to an operation or physical device."
+      },
+      {
+        "schema": "gpu-counter-value",
+        "export": {
+          "returncode": 0,
+          "diagnostic_categories": []
+        },
+        "status": "summarized",
+        "rows": 0,
+        "columns_by_tag": {},
+        "allowlisted_cells_by_tag": {},
+        "retained_safe_rows": [],
+        "retained_row_limit": 4000,
+        "warning": "Tool-defined trace events; rows and numeric fields are not automatically attributed to an operation or physical device."
+      },
+      {
+        "schema": "gpu-performance-device-state-intervals",
+        "export": {
+          "returncode": 0,
+          "diagnostic_categories": []
+        },
+        "status": "summarized",
+        "rows": 0,
+        "columns_by_tag": {},
+        "allowlisted_cells_by_tag": {},
+        "retained_safe_rows": [],
+        "retained_row_limit": 4000,
+        "warning": "Tool-defined trace events; rows and numeric fields are not automatically attributed to an operation or physical device."
+      }
+    ],
+    "toc": {
+      "returncode": 0,
+      "diagnostic_categories": []
+    },
+    "available_schemas": [
+      "ane-hw-intervals-internal",
+      "ca-client-buffer-wait-interval",
+      "ca-client-present-request",
+      "ca-client-presented-handler",
+      "coreml-os-signpost",
+      "device-gpu-info",
+      "dyld-library-load",
+      "gpu-aps-stream",
+      "gpu-counter-info",
+      "gpu-counter-value",
+      "gpu-performance-device-state-intervals",
+      "gpu-performance-state-info",
+      "gpu-performance-state-intervals",
+      "gpu-shader-profiler-interval",
+      "gpu-shader-profiler-sample",
+      "graphics-compiler-activity-intervals",
+      "kdebug",
+      "kdebug-strings",
+      "life-cycle-period",
+      "metal-application-command-buffer-submissions",
+      "metal-application-encoders-list",
+      "metal-application-event-interval",
+      "metal-application-intervals",
+      "metal-command-buffer-completed",
+      "metal-command-buffer-error",
+      "metal-command-buffer-frame-assignment",
+      "metal-command-buffer-to-accelerator-id",
+      "metal-driver-event-intervals",
+      "metal-driver-event-per-thread-intervals",
+      "metal-driver-intervals",
+      "metal-gpu-counter-intervals",
+      "metal-gpu-counter-profile",
+      "metal-gpu-execution-points",
+      "metal-gpu-info",
+      "metal-gpu-intervals",
+      "metal-gpu-state-intervals",
+      "metal-gpu-submission-to-command-buffer-id",
+      "metal-io-surface-access",
+      "metal-known-compositor-process",
+      "metal-object-dependency-chain-app",
+      "metal-object-dependency-chain-driver",
+      "metal-object-dependency-chain-gpu",
+      "metal-object-label",
+      "metal-shader-profiler-intervals",
+      "metal-shader-profiler-shader-list",
+      "metal-visual-highlight-chain-app",
+      "metal-visual-highlight-chain-driver",
+      "metal-visual-highlight-chain-gpu",
+      "mps-hw-intervals",
+      "os-signpost",
+      "os-signpost-arg",
+      "process-info",
+      "thread-info",
+      "tick",
+      "time-info",
+      "time-profile",
+      "time-sample",
+      "visual-chain",
+      "visual-connection"
+    ]
+  },
+  {
+    "template": "Metal System Trace",
+    "variant": "B",
+    "workload": "B8 ALL, synthetic fixed seed, distinct from untraced timing samples",
+    "record": {
+      "returncode": 0,
+      "diagnostic_categories": []
+    },
+    "trace_present": true,
+    "tables": [
+      {
+        "schema": "device-gpu-info",
+        "export": {
+          "returncode": 0,
+          "diagnostic_categories": []
+        },
+        "status": "summarized",
+        "rows": 1,
+        "columns_by_tag": {
+          "event-time": 1,
+          "uint64": 2,
+          "metal-object-label": 2,
+          "size-in-bytes": 1,
+          "boolean": 4,
+          "string": 1
+        },
+        "allowlisted_cells_by_tag": {},
+        "retained_safe_rows": [],
+        "retained_row_limit": 4000,
+        "warning": "Tool-defined trace events; rows and numeric fields are not automatically attributed to an operation or physical device."
+      },
+      {
+        "schema": "gpu-aps-stream",
+        "export": {
+          "returncode": 0,
+          "diagnostic_categories": []
+        },
+        "status": "summarized",
+        "rows": 0,
+        "columns_by_tag": {},
+        "allowlisted_cells_by_tag": {},
+        "retained_safe_rows": [],
+        "retained_row_limit": 4000,
+        "warning": "Tool-defined trace events; rows and numeric fields are not automatically attributed to an operation or physical device."
+      },
+      {
+        "schema": "gpu-counter-info",
+        "export": {
+          "returncode": 0,
+          "diagnostic_categories": []
+        },
+        "status": "summarized",
+        "rows": 0,
+        "columns_by_tag": {},
+        "allowlisted_cells_by_tag": {},
+        "retained_safe_rows": [],
+        "retained_row_limit": 4000,
+        "warning": "Tool-defined trace events; rows and numeric fields are not automatically attributed to an operation or physical device."
+      },
+      {
+        "schema": "gpu-counter-value",
+        "export": {
+          "returncode": 0,
+          "diagnostic_categories": []
+        },
+        "status": "summarized",
+        "rows": 0,
+        "columns_by_tag": {},
+        "allowlisted_cells_by_tag": {},
+        "retained_safe_rows": [],
+        "retained_row_limit": 4000,
+        "warning": "Tool-defined trace events; rows and numeric fields are not automatically attributed to an operation or physical device."
+      },
+      {
+        "schema": "gpu-performance-device-state-intervals",
+        "export": {
+          "returncode": 0,
+          "diagnostic_categories": []
+        },
+        "status": "summarized",
+        "rows": 0,
+        "columns_by_tag": {},
+        "allowlisted_cells_by_tag": {},
+        "retained_safe_rows": [],
+        "retained_row_limit": 4000,
+        "warning": "Tool-defined trace events; rows and numeric fields are not automatically attributed to an operation or physical device."
+      },
+      {
+        "schema": "gpu-performance-state-info",
+        "export": {
+          "returncode": 0,
+          "diagnostic_categories": []
+        },
+        "status": "summarized",
+        "rows": 1,
+        "columns_by_tag": {
+          "event-time": 1,
+          "uint64": 1,
+          "boolean": 3,
+          "uint32": 2
+        },
+        "allowlisted_cells_by_tag": {},
+        "retained_safe_rows": [],
+        "retained_row_limit": 4000,
+        "warning": "Tool-defined trace events; rows and numeric fields are not automatically attributed to an operation or physical device."
+      }
+    ],
+    "toc": {
+      "returncode": 0,
+      "diagnostic_categories": []
+    },
+    "available_schemas": [
+      "ca-client-buffer-wait-interval",
+      "ca-client-present-request",
+      "ca-client-presented-handler",
+      "device-display-info",
+      "device-gpu-info",
+      "device-thermal-state-intervals",
+      "display-compositor-events-interval",
+      "display-compositor-interval",
+      "display-events-interval",
+      "display-surface-queue",
+      "display-surface-swap",
+      "display-vsyncs-interval",
+      "displayed-surfaces-interval",
+      "displayed-surfaces-per-second",
+      "dyld-library-load",
+      "gpu-aps-stream",
+      "gpu-counter-info",
+      "gpu-counter-value",
+      "gpu-performance-device-state-intervals",
+      "gpu-performance-state-info",
+      "gpu-performance-state-intervals",
+      "gpu-shader-profiler-interval",
+      "gpu-shader-profiler-sample",
+      "graphics-compiler-activity-intervals",
+      "hang-risks",
+      "kdebug",
+      "kdebug-strings",
+      "life-cycle-period",
+      "metal-application-command-buffer-submissions",
+      "metal-application-encoders-list",
+      "metal-application-event-interval",
+      "metal-application-intervals",
+      "metal-ar-events",
+      "metal-command-buffer-completed",
+      "metal-command-buffer-error",
+      "metal-command-buffer-frame-assignment",
+      "metal-command-buffer-to-accelerator-id",
+      "metal-current-allocated-size",
+      "metal-driver-event-intervals",
+      "metal-driver-event-per-thread-intervals",
+      "metal-driver-intervals",
+      "metal-gpu-counter-intervals",
+      "metal-gpu-counter-profile",
+      "metal-gpu-execution-points",
+      "metal-gpu-info",
+      "metal-gpu-intervals",
+      "metal-gpu-state-intervals",
+      "metal-gpu-submission-to-command-buffer-id",
+      "metal-io-surface-access",
+      "metal-kernel-resource-allocations",
+      "metal-known-compositor-process",
+      "metal-object-dependency-chain-app",
+      "metal-object-dependency-chain-display",
+      "metal-object-dependency-chain-driver",
+      "metal-object-dependency-chain-gpu",
+      "metal-object-label",
+      "metal-residency-set-interval",
+      "metal-residency-set-resource-event",
+      "metal-residency-set-usage-event",
+      "metal-resource-allocations",
+      "metal-shader-profiler-intervals",
+      "metal-shader-profiler-shader-list",
+      "metal-visual-highlight-chain-app",
+      "metal-visual-highlight-chain-display",
+      "metal-visual-highlight-chain-driver",
+      "metal-visual-highlight-chain-gpu",
+      "metal-wired-sysmem-level-interval",
+      "mps-hw-intervals",
+      "os-log",
+      "os-signpost",
+      "os-signpost-arg",
+      "potential-hangs",
+      "process-info",
+      "runloop-events",
+      "thread-info",
+      "tick",
+      "time-info",
+      "time-profile",
+      "time-sample",
+      "visual-chain",
+      "visual-connection"
+    ]
+  },
+  {
+    "template": "CPU Counters",
+    "variant": "B",
+    "workload": "B8 ALL, synthetic fixed seed, distinct from untraced timing samples",
+    "record": {
+      "returncode": 2,
+      "diagnostic_categories": [
+        "recording_failed"
+      ]
+    },
+    "trace_present": true,
+    "tables": []
+  },
+  {
+    "template": "Time Profiler",
+    "variant": "B",
+    "workload": "B8 ALL, synthetic fixed seed, distinct from untraced timing samples",
+    "record": {
+      "returncode": 0,
+      "diagnostic_categories": []
+    },
+    "trace_present": true,
+    "tables": [
+      {
+        "schema": "time-profile",
+        "export": {
+          "returncode": 0,
+          "diagnostic_categories": []
+        },
+        "status": "export_exceeds_12MB_summary_limit",
+        "bytes": 12732144
+      }
+    ],
+    "toc": {
+      "returncode": 0,
+      "diagnostic_categories": []
+    },
+    "available_schemas": [
+      "device-thermal-state-intervals",
+      "dyld-library-load",
+      "gcd-perf-event",
+      "global-poi-layout",
+      "global-roi-layout",
+      "hang-risks",
+      "kdebug",
+      "kdebug-signpost",
+      "kdebug-strings",
+      "life-cycle-period",
+      "os-log",
+      "os-log-arg",
+      "os-signpost",
+      "os-signpost-arg",
+      "potential-hangs",
+      "process-info",
+      "region-of-interest",
+      "roi-metadata",
+      "runloop-events",
+      "thread-info",
+      "tick",
+      "time-profile",
+      "time-sample"
+    ]
+  },
+  {
+    "template": "Core ML",
+    "variant": "R",
+    "workload": "R8 ALL, synthetic fixed seed, distinct from untraced timing samples",
+    "record": {
+      "returncode": 0,
+      "diagnostic_categories": []
+    },
+    "trace_present": true,
+    "tables": [
+      {
+        "schema": "coreml-os-signpost",
+        "export": {
+          "returncode": 0,
+          "diagnostic_categories": []
+        },
+        "status": "summarized",
+        "rows": 0,
+        "columns_by_tag": {},
+        "allowlisted_cells_by_tag": {},
+        "retained_safe_rows": [],
+        "retained_row_limit": 4000,
+        "warning": "Tool-defined trace events; rows and numeric fields are not automatically attributed to an operation or physical device."
+      },
+      {
+        "schema": "device-gpu-info",
+        "export": {
+          "returncode": 0,
+          "diagnostic_categories": []
+        },
+        "status": "summarized",
+        "rows": 1,
+        "columns_by_tag": {
+          "event-time": 1,
+          "uint64": 2,
+          "metal-object-label": 2,
+          "size-in-bytes": 1,
+          "boolean": 4,
+          "string": 1
+        },
+        "allowlisted_cells_by_tag": {},
+        "retained_safe_rows": [],
+        "retained_row_limit": 4000,
+        "warning": "Tool-defined trace events; rows and numeric fields are not automatically attributed to an operation or physical device."
+      },
+      {
+        "schema": "gpu-aps-stream",
+        "export": {
+          "returncode": 0,
+          "diagnostic_categories": []
+        },
+        "status": "summarized",
+        "rows": 0,
+        "columns_by_tag": {},
+        "allowlisted_cells_by_tag": {},
+        "retained_safe_rows": [],
+        "retained_row_limit": 4000,
+        "warning": "Tool-defined trace events; rows and numeric fields are not automatically attributed to an operation or physical device."
+      },
+      {
+        "schema": "gpu-counter-info",
+        "export": {
+          "returncode": 0,
+          "diagnostic_categories": []
+        },
+        "status": "summarized",
+        "rows": 0,
+        "columns_by_tag": {},
+        "allowlisted_cells_by_tag": {},
+        "retained_safe_rows": [],
+        "retained_row_limit": 4000,
+        "warning": "Tool-defined trace events; rows and numeric fields are not automatically attributed to an operation or physical device."
+      },
+      {
+        "schema": "gpu-counter-value",
+        "export": {
+          "returncode": 0,
+          "diagnostic_categories": []
+        },
+        "status": "summarized",
+        "rows": 0,
+        "columns_by_tag": {},
+        "allowlisted_cells_by_tag": {},
+        "retained_safe_rows": [],
+        "retained_row_limit": 4000,
+        "warning": "Tool-defined trace events; rows and numeric fields are not automatically attributed to an operation or physical device."
+      },
+      {
+        "schema": "gpu-performance-device-state-intervals",
+        "export": {
+          "returncode": 0,
+          "diagnostic_categories": []
+        },
+        "status": "summarized",
+        "rows": 0,
+        "columns_by_tag": {},
+        "allowlisted_cells_by_tag": {},
+        "retained_safe_rows": [],
+        "retained_row_limit": 4000,
+        "warning": "Tool-defined trace events; rows and numeric fields are not automatically attributed to an operation or physical device."
+      }
+    ],
+    "toc": {
+      "returncode": 0,
+      "diagnostic_categories": []
+    },
+    "available_schemas": [
+      "ane-hw-intervals-internal",
+      "ca-client-buffer-wait-interval",
+      "ca-client-present-request",
+      "ca-client-presented-handler",
+      "coreml-os-signpost",
+      "device-gpu-info",
+      "dyld-library-load",
+      "gpu-aps-stream",
+      "gpu-counter-info",
+      "gpu-counter-value",
+      "gpu-performance-device-state-intervals",
+      "gpu-performance-state-info",
+      "gpu-performance-state-intervals",
+      "gpu-shader-profiler-interval",
+      "gpu-shader-profiler-sample",
+      "graphics-compiler-activity-intervals",
+      "kdebug",
+      "kdebug-strings",
+      "life-cycle-period",
+      "metal-application-command-buffer-submissions",
+      "metal-application-encoders-list",
+      "metal-application-event-interval",
+      "metal-application-intervals",
+      "metal-command-buffer-completed",
+      "metal-command-buffer-error",
+      "metal-command-buffer-frame-assignment",
+      "metal-command-buffer-to-accelerator-id",
+      "metal-driver-event-intervals",
+      "metal-driver-event-per-thread-intervals",
+      "metal-driver-intervals",
+      "metal-gpu-counter-intervals",
+      "metal-gpu-counter-profile",
+      "metal-gpu-execution-points",
+      "metal-gpu-info",
+      "metal-gpu-intervals",
+      "metal-gpu-state-intervals",
+      "metal-gpu-submission-to-command-buffer-id",
+      "metal-io-surface-access",
+      "metal-known-compositor-process",
+      "metal-object-dependency-chain-app",
+      "metal-object-dependency-chain-driver",
+      "metal-object-dependency-chain-gpu",
+      "metal-object-label",
+      "metal-shader-profiler-intervals",
+      "metal-shader-profiler-shader-list",
+      "metal-visual-highlight-chain-app",
+      "metal-visual-highlight-chain-driver",
+      "metal-visual-highlight-chain-gpu",
+      "mps-hw-intervals",
+      "os-signpost",
+      "os-signpost-arg",
+      "process-info",
+      "thread-info",
+      "tick",
+      "time-info",
+      "time-profile",
+      "time-sample",
+      "visual-chain",
+      "visual-connection"
+    ]
+  },
+  {
+    "template": "Metal System Trace",
+    "variant": "R",
+    "workload": "R8 ALL, synthetic fixed seed, distinct from untraced timing samples",
+    "record": {
+      "returncode": 0,
+      "diagnostic_categories": []
+    },
+    "trace_present": true,
+    "tables": [
+      {
+        "schema": "device-gpu-info",
+        "export": {
+          "returncode": 0,
+          "diagnostic_categories": []
+        },
+        "status": "summarized",
+        "rows": 1,
+        "columns_by_tag": {
+          "event-time": 1,
+          "uint64": 2,
+          "metal-object-label": 2,
+          "size-in-bytes": 1,
+          "boolean": 4,
+          "string": 1
+        },
+        "allowlisted_cells_by_tag": {},
+        "retained_safe_rows": [],
+        "retained_row_limit": 4000,
+        "warning": "Tool-defined trace events; rows and numeric fields are not automatically attributed to an operation or physical device."
+      },
+      {
+        "schema": "gpu-aps-stream",
+        "export": {
+          "returncode": 0,
+          "diagnostic_categories": []
+        },
+        "status": "summarized",
+        "rows": 0,
+        "columns_by_tag": {},
+        "allowlisted_cells_by_tag": {},
+        "retained_safe_rows": [],
+        "retained_row_limit": 4000,
+        "warning": "Tool-defined trace events; rows and numeric fields are not automatically attributed to an operation or physical device."
+      },
+      {
+        "schema": "gpu-counter-info",
+        "export": {
+          "returncode": 0,
+          "diagnostic_categories": []
+        },
+        "status": "summarized",
+        "rows": 0,
+        "columns_by_tag": {},
+        "allowlisted_cells_by_tag": {},
+        "retained_safe_rows": [],
+        "retained_row_limit": 4000,
+        "warning": "Tool-defined trace events; rows and numeric fields are not automatically attributed to an operation or physical device."
+      },
+      {
+        "schema": "gpu-counter-value",
+        "export": {
+          "returncode": 0,
+          "diagnostic_categories": []
+        },
+        "status": "summarized",
+        "rows": 0,
+        "columns_by_tag": {},
+        "allowlisted_cells_by_tag": {},
+        "retained_safe_rows": [],
+        "retained_row_limit": 4000,
+        "warning": "Tool-defined trace events; rows and numeric fields are not automatically attributed to an operation or physical device."
+      },
+      {
+        "schema": "gpu-performance-device-state-intervals",
+        "export": {
+          "returncode": 0,
+          "diagnostic_categories": []
+        },
+        "status": "summarized",
+        "rows": 0,
+        "columns_by_tag": {},
+        "allowlisted_cells_by_tag": {},
+        "retained_safe_rows": [],
+        "retained_row_limit": 4000,
+        "warning": "Tool-defined trace events; rows and numeric fields are not automatically attributed to an operation or physical device."
+      },
+      {
+        "schema": "gpu-performance-state-info",
+        "export": {
+          "returncode": 0,
+          "diagnostic_categories": []
+        },
+        "status": "summarized",
+        "rows": 1,
+        "columns_by_tag": {
+          "event-time": 1,
+          "uint64": 1,
+          "boolean": 3,
+          "uint32": 2
+        },
+        "allowlisted_cells_by_tag": {},
+        "retained_safe_rows": [],
+        "retained_row_limit": 4000,
+        "warning": "Tool-defined trace events; rows and numeric fields are not automatically attributed to an operation or physical device."
+      }
+    ],
+    "toc": {
+      "returncode": 0,
+      "diagnostic_categories": []
+    },
+    "available_schemas": [
+      "ca-client-buffer-wait-interval",
+      "ca-client-present-request",
+      "ca-client-presented-handler",
+      "device-display-info",
+      "device-gpu-info",
+      "device-thermal-state-intervals",
+      "display-compositor-events-interval",
+      "display-compositor-interval",
+      "display-events-interval",
+      "display-surface-queue",
+      "display-surface-swap",
+      "display-vsyncs-interval",
+      "displayed-surfaces-interval",
+      "displayed-surfaces-per-second",
+      "dyld-library-load",
+      "gpu-aps-stream",
+      "gpu-counter-info",
+      "gpu-counter-value",
+      "gpu-performance-device-state-intervals",
+      "gpu-performance-state-info",
+      "gpu-performance-state-intervals",
+      "gpu-shader-profiler-interval",
+      "gpu-shader-profiler-sample",
+      "graphics-compiler-activity-intervals",
+      "hang-risks",
+      "kdebug",
+      "kdebug-strings",
+      "life-cycle-period",
+      "metal-application-command-buffer-submissions",
+      "metal-application-encoders-list",
+      "metal-application-event-interval",
+      "metal-application-intervals",
+      "metal-ar-events",
+      "metal-command-buffer-completed",
+      "metal-command-buffer-error",
+      "metal-command-buffer-frame-assignment",
+      "metal-command-buffer-to-accelerator-id",
+      "metal-current-allocated-size",
+      "metal-driver-event-intervals",
+      "metal-driver-event-per-thread-intervals",
+      "metal-driver-intervals",
+      "metal-gpu-counter-intervals",
+      "metal-gpu-counter-profile",
+      "metal-gpu-execution-points",
+      "metal-gpu-info",
+      "metal-gpu-intervals",
+      "metal-gpu-state-intervals",
+      "metal-gpu-submission-to-command-buffer-id",
+      "metal-io-surface-access",
+      "metal-kernel-resource-allocations",
+      "metal-known-compositor-process",
+      "metal-object-dependency-chain-app",
+      "metal-object-dependency-chain-display",
+      "metal-object-dependency-chain-driver",
+      "metal-object-dependency-chain-gpu",
+      "metal-object-label",
+      "metal-residency-set-interval",
+      "metal-residency-set-resource-event",
+      "metal-residency-set-usage-event",
+      "metal-resource-allocations",
+      "metal-shader-profiler-intervals",
+      "metal-shader-profiler-shader-list",
+      "metal-visual-highlight-chain-app",
+      "metal-visual-highlight-chain-display",
+      "metal-visual-highlight-chain-driver",
+      "metal-visual-highlight-chain-gpu",
+      "metal-wired-sysmem-level-interval",
+      "mps-hw-intervals",
+      "os-log",
+      "os-signpost",
+      "os-signpost-arg",
+      "potential-hangs",
+      "process-info",
+      "runloop-events",
+      "thread-info",
+      "tick",
+      "time-info",
+      "time-profile",
+      "time-sample",
+      "visual-chain",
+      "visual-connection"
+    ]
+  },
+  {
+    "template": "Core ML",
+    "variant": "C",
+    "workload": "C8 ALL, synthetic fixed seed, distinct from untraced timing samples",
+    "record": {
+      "returncode": 0,
+      "diagnostic_categories": []
+    },
+    "trace_present": true,
+    "tables": [
+      {
+        "schema": "coreml-os-signpost",
+        "export": {
+          "returncode": 0,
+          "diagnostic_categories": []
+        },
+        "status": "summarized",
+        "rows": 0,
+        "columns_by_tag": {},
+        "allowlisted_cells_by_tag": {},
+        "retained_safe_rows": [],
+        "retained_row_limit": 4000,
+        "warning": "Tool-defined trace events; rows and numeric fields are not automatically attributed to an operation or physical device."
+      },
+      {
+        "schema": "device-gpu-info",
+        "export": {
+          "returncode": 0,
+          "diagnostic_categories": []
+        },
+        "status": "summarized",
+        "rows": 1,
+        "columns_by_tag": {
+          "event-time": 1,
+          "uint64": 2,
+          "metal-object-label": 2,
+          "size-in-bytes": 1,
+          "boolean": 4,
+          "string": 1
+        },
+        "allowlisted_cells_by_tag": {},
+        "retained_safe_rows": [],
+        "retained_row_limit": 4000,
+        "warning": "Tool-defined trace events; rows and numeric fields are not automatically attributed to an operation or physical device."
+      },
+      {
+        "schema": "gpu-aps-stream",
+        "export": {
+          "returncode": 0,
+          "diagnostic_categories": []
+        },
+        "status": "summarized",
+        "rows": 0,
+        "columns_by_tag": {},
+        "allowlisted_cells_by_tag": {},
+        "retained_safe_rows": [],
+        "retained_row_limit": 4000,
+        "warning": "Tool-defined trace events; rows and numeric fields are not automatically attributed to an operation or physical device."
+      },
+      {
+        "schema": "gpu-counter-info",
+        "export": {
+          "returncode": 0,
+          "diagnostic_categories": []
+        },
+        "status": "summarized",
+        "rows": 0,
+        "columns_by_tag": {},
+        "allowlisted_cells_by_tag": {},
+        "retained_safe_rows": [],
+        "retained_row_limit": 4000,
+        "warning": "Tool-defined trace events; rows and numeric fields are not automatically attributed to an operation or physical device."
+      },
+      {
+        "schema": "gpu-counter-value",
+        "export": {
+          "returncode": 0,
+          "diagnostic_categories": []
+        },
+        "status": "summarized",
+        "rows": 0,
+        "columns_by_tag": {},
+        "allowlisted_cells_by_tag": {},
+        "retained_safe_rows": [],
+        "retained_row_limit": 4000,
+        "warning": "Tool-defined trace events; rows and numeric fields are not automatically attributed to an operation or physical device."
+      },
+      {
+        "schema": "gpu-performance-device-state-intervals",
+        "export": {
+          "returncode": 0,
+          "diagnostic_categories": []
+        },
+        "status": "summarized",
+        "rows": 0,
+        "columns_by_tag": {},
+        "allowlisted_cells_by_tag": {},
+        "retained_safe_rows": [],
+        "retained_row_limit": 4000,
+        "warning": "Tool-defined trace events; rows and numeric fields are not automatically attributed to an operation or physical device."
+      }
+    ],
+    "toc": {
+      "returncode": 0,
+      "diagnostic_categories": []
+    },
+    "available_schemas": [
+      "ane-hw-intervals-internal",
+      "ca-client-buffer-wait-interval",
+      "ca-client-present-request",
+      "ca-client-presented-handler",
+      "coreml-os-signpost",
+      "device-gpu-info",
+      "dyld-library-load",
+      "gpu-aps-stream",
+      "gpu-counter-info",
+      "gpu-counter-value",
+      "gpu-performance-device-state-intervals",
+      "gpu-performance-state-info",
+      "gpu-performance-state-intervals",
+      "gpu-shader-profiler-interval",
+      "gpu-shader-profiler-sample",
+      "graphics-compiler-activity-intervals",
+      "kdebug",
+      "kdebug-strings",
+      "life-cycle-period",
+      "metal-application-command-buffer-submissions",
+      "metal-application-encoders-list",
+      "metal-application-event-interval",
+      "metal-application-intervals",
+      "metal-command-buffer-completed",
+      "metal-command-buffer-error",
+      "metal-command-buffer-frame-assignment",
+      "metal-command-buffer-to-accelerator-id",
+      "metal-driver-event-intervals",
+      "metal-driver-event-per-thread-intervals",
+      "metal-driver-intervals",
+      "metal-gpu-counter-intervals",
+      "metal-gpu-counter-profile",
+      "metal-gpu-execution-points",
+      "metal-gpu-info",
+      "metal-gpu-intervals",
+      "metal-gpu-state-intervals",
+      "metal-gpu-submission-to-command-buffer-id",
+      "metal-io-surface-access",
+      "metal-known-compositor-process",
+      "metal-object-dependency-chain-app",
+      "metal-object-dependency-chain-driver",
+      "metal-object-dependency-chain-gpu",
+      "metal-object-label",
+      "metal-shader-profiler-intervals",
+      "metal-shader-profiler-shader-list",
+      "metal-visual-highlight-chain-app",
+      "metal-visual-highlight-chain-driver",
+      "metal-visual-highlight-chain-gpu",
+      "mps-hw-intervals",
+      "os-signpost",
+      "os-signpost-arg",
+      "process-info",
+      "thread-info",
+      "tick",
+      "time-info",
+      "time-profile",
+      "time-sample",
+      "visual-chain",
+      "visual-connection"
+    ]
+  },
+  {
+    "template": "Metal System Trace",
+    "variant": "C",
+    "workload": "C8 ALL, synthetic fixed seed, distinct from untraced timing samples",
+    "record": {
+      "returncode": 0,
+      "diagnostic_categories": []
+    },
+    "trace_present": true,
+    "tables": [
+      {
+        "schema": "device-gpu-info",
+        "export": {
+          "returncode": 0,
+          "diagnostic_categories": []
+        },
+        "status": "summarized",
+        "rows": 1,
+        "columns_by_tag": {
+          "event-time": 1,
+          "uint64": 2,
+          "metal-object-label": 2,
+          "size-in-bytes": 1,
+          "boolean": 4,
+          "string": 1
+        },
+        "allowlisted_cells_by_tag": {},
+        "retained_safe_rows": [],
+        "retained_row_limit": 4000,
+        "warning": "Tool-defined trace events; rows and numeric fields are not automatically attributed to an operation or physical device."
+      },
+      {
+        "schema": "gpu-aps-stream",
+        "export": {
+          "returncode": 0,
+          "diagnostic_categories": []
+        },
+        "status": "summarized",
+        "rows": 0,
+        "columns_by_tag": {},
+        "allowlisted_cells_by_tag": {},
+        "retained_safe_rows": [],
+        "retained_row_limit": 4000,
+        "warning": "Tool-defined trace events; rows and numeric fields are not automatically attributed to an operation or physical device."
+      },
+      {
+        "schema": "gpu-counter-info",
+        "export": {
+          "returncode": 0,
+          "diagnostic_categories": []
+        },
+        "status": "summarized",
+        "rows": 0,
+        "columns_by_tag": {},
+        "allowlisted_cells_by_tag": {},
+        "retained_safe_rows": [],
+        "retained_row_limit": 4000,
+        "warning": "Tool-defined trace events; rows and numeric fields are not automatically attributed to an operation or physical device."
+      },
+      {
+        "schema": "gpu-counter-value",
+        "export": {
+          "returncode": 0,
+          "diagnostic_categories": []
+        },
+        "status": "summarized",
+        "rows": 0,
+        "columns_by_tag": {},
+        "allowlisted_cells_by_tag": {},
+        "retained_safe_rows": [],
+        "retained_row_limit": 4000,
+        "warning": "Tool-defined trace events; rows and numeric fields are not automatically attributed to an operation or physical device."
+      },
+      {
+        "schema": "gpu-performance-device-state-intervals",
+        "export": {
+          "returncode": 0,
+          "diagnostic_categories": []
+        },
+        "status": "summarized",
+        "rows": 0,
+        "columns_by_tag": {},
+        "allowlisted_cells_by_tag": {},
+        "retained_safe_rows": [],
+        "retained_row_limit": 4000,
+        "warning": "Tool-defined trace events; rows and numeric fields are not automatically attributed to an operation or physical device."
+      },
+      {
+        "schema": "gpu-performance-state-info",
+        "export": {
+          "returncode": 0,
+          "diagnostic_categories": []
+        },
+        "status": "summarized",
+        "rows": 1,
+        "columns_by_tag": {
+          "event-time": 1,
+          "uint64": 1,
+          "boolean": 3,
+          "uint32": 2
+        },
+        "allowlisted_cells_by_tag": {},
+        "retained_safe_rows": [],
+        "retained_row_limit": 4000,
+        "warning": "Tool-defined trace events; rows and numeric fields are not automatically attributed to an operation or physical device."
+      }
+    ],
+    "toc": {
+      "returncode": 0,
+      "diagnostic_categories": []
+    },
+    "available_schemas": [
+      "ca-client-buffer-wait-interval",
+      "ca-client-present-request",
+      "ca-client-presented-handler",
+      "device-display-info",
+      "device-gpu-info",
+      "device-thermal-state-intervals",
+      "display-compositor-events-interval",
+      "display-compositor-interval",
+      "display-events-interval",
+      "display-surface-queue",
+      "display-surface-swap",
+      "display-vsyncs-interval",
+      "displayed-surfaces-interval",
+      "displayed-surfaces-per-second",
+      "dyld-library-load",
+      "gpu-aps-stream",
+      "gpu-counter-info",
+      "gpu-counter-value",
+      "gpu-performance-device-state-intervals",
+      "gpu-performance-state-info",
+      "gpu-performance-state-intervals",
+      "gpu-shader-profiler-interval",
+      "gpu-shader-profiler-sample",
+      "graphics-compiler-activity-intervals",
+      "hang-risks",
+      "kdebug",
+      "kdebug-strings",
+      "life-cycle-period",
+      "metal-application-command-buffer-submissions",
+      "metal-application-encoders-list",
+      "metal-application-event-interval",
+      "metal-application-intervals",
+      "metal-ar-events",
+      "metal-command-buffer-completed",
+      "metal-command-buffer-error",
+      "metal-command-buffer-frame-assignment",
+      "metal-command-buffer-to-accelerator-id",
+      "metal-current-allocated-size",
+      "metal-driver-event-intervals",
+      "metal-driver-event-per-thread-intervals",
+      "metal-driver-intervals",
+      "metal-gpu-counter-intervals",
+      "metal-gpu-counter-profile",
+      "metal-gpu-execution-points",
+      "metal-gpu-info",
+      "metal-gpu-intervals",
+      "metal-gpu-state-intervals",
+      "metal-gpu-submission-to-command-buffer-id",
+      "metal-io-surface-access",
+      "metal-kernel-resource-allocations",
+      "metal-known-compositor-process",
+      "metal-object-dependency-chain-app",
+      "metal-object-dependency-chain-display",
+      "metal-object-dependency-chain-driver",
+      "metal-object-dependency-chain-gpu",
+      "metal-object-label",
+      "metal-residency-set-interval",
+      "metal-residency-set-resource-event",
+      "metal-residency-set-usage-event",
+      "metal-resource-allocations",
+      "metal-shader-profiler-intervals",
+      "metal-shader-profiler-shader-list",
+      "metal-visual-highlight-chain-app",
+      "metal-visual-highlight-chain-display",
+      "metal-visual-highlight-chain-driver",
+      "metal-visual-highlight-chain-gpu",
+      "metal-wired-sysmem-level-interval",
+      "mps-hw-intervals",
+      "os-log",
+      "os-signpost",
+      "os-signpost-arg",
+      "potential-hangs",
+      "process-info",
+      "runloop-events",
+      "thread-info",
+      "tick",
+      "time-info",
+      "time-profile",
+      "time-sample",
+      "visual-chain",
+      "visual-connection"
+    ]
+  }
+]

@@ -1,0 +1,124 @@
+name: SHA-3 evidence gates (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      gate:
+        description: Run exactly one standard hosted runner gate
+        required: true
+        type: choice
+        default: linux-cpu
+        options:
+          - historical-replay
+          - linux-cpu
+          - windows-cpu
+          - linux-conversion
+          - macos-runtime
+permissions:
+  contents: read
+concurrency:
+  group: sha3-research-manual
+  cancel-in-progress: false
+env:
+  OMP_NUM_THREADS: "1"
+  MKL_NUM_THREADS: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  PYTHONHASHSEED: "0"
+  PYTHONOPTIMIZE: ""
+jobs:
+  historical:
+    if: ${{ inputs.gate == 'historical-replay' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Install contemporaneous releases (original environment unknown)
+        run: |
+          python -m pip install --only-binary=:all: --extra-index-url https://download.pytorch.org/whl/cpu torch==2.2.0+cpu numpy==1.26.3 pycryptodome==3.20.0
+          python -m pip check
+          python -m pip freeze
+      - name: Reproduce actual archived Rho failure and NumPy history
+        run: |
+          python ci/replay_rho_failure.py
+          python ci/check_historical.py
+  cpu:
+    if: ${{ inputs.gate == 'linux-cpu' || inputs.gate == 'windows-cpu' }}
+    runs-on: ${{ inputs.gate == 'linux-cpu' && 'ubuntu-24.04' || 'windows-2025' }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install pinned direct dependencies on CPU
+        run: |
+          python -m pip install --only-binary=:all: --extra-index-url https://download.pytorch.org/whl/cpu torch==2.7.0+cpu numpy==2.3.5 pycryptodome==3.23.0
+          python -m pip check
+          python -m pip freeze
+      - name: Exact historical replay
+        run: python ci/check_historical.py
+      - name: Original error and arithmetic correctness
+        working-directory: study
+        run: |
+          python diagnose.py
+          python validate.py
+          python -m unittest -v test_keccak
+  conversion:
+    if: ${{ inputs.gate == 'linux-conversion' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Exact Linux dependency lock
+        working-directory: study
+        run: |
+          python -m pip install --only-binary=:all: --extra-index-url https://download.pytorch.org/whl/cpu -r requirements-linux.lock
+          python -m pip check
+          python -m pip freeze
+      - name: Strict export and Core ML conversion
+        working-directory: study
+        run: |
+          mkdir -p results
+          python -u build.py 1
+          python -u build.py 8
+          python -u audit.py
+  macos:
+    if: ${{ inputs.gate == 'macos-runtime' }}
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+          architecture: arm64
+      - name: Verify native ARM64 environment and dependencies
+        working-directory: study
+        run: |
+          test "$(uname -m)" = arm64
+          python -m pip install --only-binary=:all: -r requirements-mac.lock
+          python -m pip check
+          python -m pip freeze
+      - name: Build and verify native Core ML CPU prediction
+        working-directory: study
+        run: |
+          python -u build.py 1
+          PYTHONPATH=. python -u ../ci/mac_vm_gate.py
+      - name: Available instrumentation (not physical measurement)
+        run: |
+          xcodebuild -version
+          xcrun --find coremlcompiler
+          xcrun xctrace list templates

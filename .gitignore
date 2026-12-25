@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+study/graphs/
+study/results/
+study/logs/
+*.trace
+*.zip
+*.mlpackage/
+*.pt2

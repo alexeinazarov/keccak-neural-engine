@@ -1,0 +1,335 @@
+cpu	Set up job	﻿2026-12-25T19:39:24.5222912Z Current runner version: '2.338.2'
+cpu	Set up job	2026-12-25T19:39:24.5281110Z ##[group]Runner Image Provisioner
+cpu	Set up job	2026-12-25T19:39:24.5303116Z Hosted Compute Agent
+cpu	Set up job	2026-12-25T19:39:24.5304240Z Version: 20261111.635
+cpu	Set up job	2026-12-25T19:39:24.5305520Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+cpu	Set up job	2026-12-25T19:39:24.5306993Z Build Date: 2026-11-11T01:49:01Z
+cpu	Set up job	2026-12-25T19:39:24.5308330Z Worker ID: {9ff1cce4-16f9-4e1a-87fa-91d9025a8527}
+cpu	Set up job	2026-12-25T19:39:24.5309661Z Region: northcentralus
+cpu	Set up job	2026-12-25T19:39:24.5310633Z Cloud: Azure
+cpu	Set up job	2026-12-25T19:39:24.5312004Z ##[endgroup]
+cpu	Set up job	2026-12-25T19:39:24.5315046Z ##[group]Operating System
+cpu	Set up job	2026-12-25T19:39:24.5316155Z Ubuntu
+cpu	Set up job	2026-12-25T19:39:24.5317102Z 24.04.5
+cpu	Set up job	2026-12-25T19:39:24.5317942Z LTS
+cpu	Set up job	2026-12-25T19:39:24.5318767Z ##[endgroup]
+cpu	Set up job	2026-12-25T19:39:24.5319848Z ##[group]Runner Image
+cpu	Set up job	2026-12-25T19:39:24.5320896Z Image: ubuntu-24.04
+cpu	Set up job	2026-12-25T19:39:24.5342246Z Version: 20261129.29.1
+cpu	Set up job	2026-12-25T19:39:24.5344389Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+cpu	Set up job	2026-12-25T19:39:24.5347783Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+cpu	Set up job	2026-12-25T19:39:24.5349648Z ##[endgroup]
+cpu	Set up job	2026-12-25T19:39:24.5352010Z ##[group]GITHUB_TOKEN Permissions
+cpu	Set up job	2026-12-25T19:39:24.5355403Z Contents: read
+cpu	Set up job	2026-12-25T19:39:24.5356629Z Metadata: read
+cpu	Set up job	2026-12-25T19:39:24.5357851Z ##[endgroup]
+cpu	Set up job	2026-12-25T19:39:24.5382185Z Secret source: Actions
+cpu	Set up job	2026-12-25T19:39:24.5383981Z Cache mode: write
+cpu	Set up job	2026-12-25T19:39:24.5386007Z Prepare workflow directory
+cpu	Set up job	2026-12-25T19:39:24.6618992Z Prepare all required actions
+cpu	Set up job	2026-12-25T19:39:24.6854340Z Getting action download info
+cpu	Set up job	2026-12-25T19:39:25.0085340Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+cpu	Set up job	2026-12-25T19:39:25.1487863Z Download action repository 'actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+cpu	Set up job	2026-12-25T19:39:25.3863073Z Complete job name: cpu
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	﻿2026-12-25T19:39:25.4787700Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.4789464Z with:
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.4789986Z   persist-credentials: false
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.4790598Z   repository: alexeinazarov/keccak-neural-engine
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.4794675Z   token: ***
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.4795140Z   ssh-strict: true
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.4795594Z   ssh-user: git
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.4796028Z   clean: true
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.4796491Z   sparse-checkout-cone-mode: true
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.4797024Z   fetch-depth: 1
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.4797478Z   fetch-tags: false
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.4797938Z   show-progress: true
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.4798391Z   lfs: false
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.4798814Z   submodules: false
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.4799275Z   set-safe-directory: true
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.4799789Z   allow-unsafe-pr-checkout: false
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.4800690Z env:
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.4801124Z   OMP_NUM_THREADS: 1
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.4801591Z   MKL_NUM_THREADS: 1
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.4802214Z   OPENBLAS_NUM_THREADS: 1
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.4802753Z   PYTHONHASHSEED: 0
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.4803216Z   PYTHONOPTIMIZE: 
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.4803662Z ##[endgroup]
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.8548993Z Syncing repository: alexeinazarov/keccak-neural-engine
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.8552156Z ##[group]Getting Git version info
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.8554153Z Working directory is '/home/runner/work/keccak-neural-engine/keccak-neural-engine'
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.8557837Z [command]/usr/bin/git version
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.8655804Z git version 2.56.1
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.8662193Z ##[endgroup]
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.8723822Z Temporarily overriding HOME='/home/runner/work/_temp/65631b69-1343-4c6b-ba2d-8b47bb877d77' before making global git config changes
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.8733029Z Adding repository directory to the temporary git global config as a safe directory
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.8755956Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/keccak-neural-engine/keccak-neural-engine
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.8845576Z Deleting the contents of '/home/runner/work/keccak-neural-engine/keccak-neural-engine'
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.8848071Z ##[group]Determining repository object format
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.8849741Z ##[endgroup]
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.8851669Z ##[group]Initializing the repository
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.8853770Z [command]/usr/bin/git init /home/runner/work/keccak-neural-engine/keccak-neural-engine
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.9076580Z hint: Using 'master' as the name for the initial branch. This default branch name
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.9091136Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.9103453Z hint: to use in all of your new repositories, which will suppress this warning,
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.9125929Z hint: call:
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.9142386Z hint:
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.9190317Z hint: 	git config --global init.defaultBranch <name>
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.9226113Z hint:
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.9278752Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.9304904Z hint: 'development'. The just-created branch can be renamed via this command:
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.9307158Z hint:
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.9310438Z hint: 	git branch -m <name>
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.9311277Z hint:
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.9312473Z hint: Disable this message with "git config set advice.defaultBranchName false"
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.9314451Z Initialized empty Git repository in /home/runner/work/keccak-neural-engine/keccak-neural-engine/.git/
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.9317691Z [command]/usr/bin/git remote add origin https://github.com/alexeinazarov/keccak-neural-engine
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.9320455Z ##[endgroup]
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.9321681Z ##[group]Disabling automatic garbage collection
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.9322981Z [command]/usr/bin/git config --local gc.auto 0
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.9325345Z ##[endgroup]
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.9326483Z ##[group]Setting up auth
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.9327312Z Removing SSH command configuration
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.9328527Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.9335595Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.9906174Z Removing HTTP extra header
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.9907894Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:25.9958385Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.0223554Z Removing includeIf entries pointing to credentials config files
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.0227267Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.0283938Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.0553556Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-4674d762-6acf-42e5-a62e-004342889d41.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.0611036Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/keccak-neural-engine/keccak-neural-engine/.git.path /home/runner/work/_temp/git-credentials-4674d762-6acf-42e5-a62e-004342889d41.config
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.0666925Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/keccak-neural-engine/keccak-neural-engine/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-4674d762-6acf-42e5-a62e-004342889d41.config
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.0721196Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-4674d762-6acf-42e5-a62e-004342889d41.config
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.0770021Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-4674d762-6acf-42e5-a62e-004342889d41.config
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.0842315Z ##[endgroup]
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.0843981Z ##[group]Fetching the repository
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.0846441Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +4e59337d5e7b06bcd02febca12c4251557d345d2:refs/remotes/origin/main
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.3573438Z From https://github.com/alexeinazarov/keccak-neural-engine
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.3585907Z  * [new ref]         4e59337d5e7b06bcd02febca12c4251557d345d2 -> origin/main
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.3594686Z [command]/usr/bin/git branch --list --remote origin/main
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.3666743Z   origin/main
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.3702751Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.3736293Z 4e59337d5e7b06bcd02febca12c4251557d345d2
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.3773357Z ##[endgroup]
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.3796719Z ##[group]Determining the checkout info
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.3803911Z ##[endgroup]
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.3805903Z [command]/usr/bin/git sparse-checkout disable
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.3854698Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.3924104Z ##[group]Checking out the ref
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.3926381Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.4016132Z Switched to a new branch 'main'
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.4023271Z branch 'main' set up to track 'origin/main'.
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.4033168Z ##[endgroup]
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.4095888Z [command]/usr/bin/git log -1 --format=%H
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.4138752Z 4e59337d5e7b06bcd02febca12c4251557d345d2
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.4151333Z ##[group]Removing auth
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.4153396Z Removing SSH command configuration
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.4157194Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.4207989Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.4469513Z Removing HTTP extra header
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.4472120Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.4522349Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.4799256Z Removing includeIf entries pointing to credentials config files
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.4802769Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.4837110Z includeif.gitdir:/home/runner/work/keccak-neural-engine/keccak-neural-engine/.git.path
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.4845212Z includeif.gitdir:/home/runner/work/keccak-neural-engine/keccak-neural-engine/.git/worktrees/*.path
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.4847280Z includeif.gitdir:/github/workspace/.git.path
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.4848580Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.4855122Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/keccak-neural-engine/keccak-neural-engine/.git.path
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.4895252Z /home/runner/work/_temp/git-credentials-4674d762-6acf-42e5-a62e-004342889d41.config
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.4909380Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/keccak-neural-engine/keccak-neural-engine/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-4674d762\-6acf\-42e5\-a62e\-004342889d41\.config
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.4963167Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/keccak-neural-engine/keccak-neural-engine/.git/worktrees/*.path
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.5023275Z /home/runner/work/_temp/git-credentials-4674d762-6acf-42e5-a62e-004342889d41.config
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.5038836Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/keccak-neural-engine/keccak-neural-engine/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-4674d762\-6acf\-42e5\-a62e\-004342889d41\.config
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.5087499Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.5130727Z /github/runner_temp/git-credentials-4674d762-6acf-42e5-a62e-004342889d41.config
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.5140337Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-4674d762\-6acf\-42e5\-a62e\-004342889d41\.config
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.5193922Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.5229807Z /github/runner_temp/git-credentials-4674d762-6acf-42e5-a62e-004342889d41.config
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.5244298Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-4674d762\-6acf\-42e5\-a62e\-004342889d41\.config
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.5294428Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.5571099Z Removing credentials config '/home/runner/work/_temp/git-credentials-4674d762-6acf-42e5-a62e-004342889d41.config'
+cpu	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:39:26.5575045Z ##[endgroup]
+cpu	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	﻿2026-12-25T19:39:26.5919702Z ##[group]Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+cpu	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-25T19:39:26.5921024Z with:
+cpu	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-25T19:39:26.5921514Z   python-version: 3.12
+cpu	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-25T19:39:26.5922258Z   check-latest: false
+cpu	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-25T19:39:26.5930733Z   token: ***
+cpu	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-25T19:39:26.5931647Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+cpu	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-25T19:39:26.5933059Z   update-environment: true
+cpu	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-25T19:39:26.5933734Z   allow-prereleases: false
+cpu	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-25T19:39:26.5934389Z   freethreaded: false
+cpu	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-25T19:39:26.5934943Z env:
+cpu	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-25T19:39:26.5935420Z   OMP_NUM_THREADS: 1
+cpu	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-25T19:39:26.5935989Z   MKL_NUM_THREADS: 1
+cpu	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-25T19:39:26.5936570Z   OPENBLAS_NUM_THREADS: 1
+cpu	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-25T19:39:26.5937212Z   PYTHONHASHSEED: 0
+cpu	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-25T19:39:26.5937780Z   PYTHONOPTIMIZE: 
+cpu	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-25T19:39:26.5938316Z ##[endgroup]
+cpu	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-25T19:39:26.7336092Z ##[group]Installed versions
+cpu	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-25T19:39:26.7415348Z Successfully set up CPython (3.12.16)
+cpu	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-25T19:39:26.7417277Z ##[endgroup]
+cpu	Install pinned direct dependencies on CPU	﻿2026-12-25T19:39:26.7728084Z ##[group]Run python -m pip install --only-binary=:all: --extra-index-url https://download.pytorch.org/whl/cpu torch==2.7.0+cpu numpy==2.3.5 pycryptodome==3.23.0
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:26.7734730Z [36;1mpython -m pip install --only-binary=:all: --extra-index-url https://download.pytorch.org/whl/cpu torch==2.7.0+cpu numpy==2.3.5 pycryptodome==3.23.0[0m
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:26.7738529Z [36;1mpython -m pip check[0m
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:26.7739647Z [36;1mpython -m pip freeze[0m
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:26.7886287Z shell: /usr/bin/bash -e {0}
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:26.7887462Z env:
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:26.7888250Z   OMP_NUM_THREADS: 1
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:26.7889149Z   MKL_NUM_THREADS: 1
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:26.7890084Z   OPENBLAS_NUM_THREADS: 1
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:26.7890978Z   PYTHONHASHSEED: 0
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:26.7891541Z   PYTHONOPTIMIZE: 
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:26.7893155Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:26.7895367Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:26.7897624Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:26.7899544Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:26.7901496Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:26.7905576Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:26.7907175Z ##[endgroup]
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:29.9759765Z Looking in indexes: https://pypi.org/simple, https://download.pytorch.org/whl/cpu
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:30.2373162Z Collecting torch==2.7.0+cpu
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:30.3110555Z   Downloading torch-2.7.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (27 kB)
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:30.8119290Z Collecting numpy==2.3.5
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:30.8611226Z   Downloading numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:31.0073545Z Collecting pycryptodome==3.23.0
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:31.0118775Z   Downloading pycryptodome-3.23.0-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (3.4 kB)
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:31.0698837Z Collecting filelock (from torch==2.7.0+cpu)
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:31.0753280Z   Downloading filelock-4.7.0-py3-none-any.whl.metadata (2.3 kB)
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:31.1069895Z Collecting typing-extensions>=4.10.0 (from torch==2.7.0+cpu)
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:31.1104326Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:31.2175674Z Collecting setuptools (from torch==2.7.0+cpu)
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:31.2214981Z   Downloading setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:31.2571238Z Collecting sympy>=1.13.3 (from torch==2.7.0+cpu)
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:31.2603812Z   Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:31.3035731Z Collecting networkx (from torch==2.7.0+cpu)
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:31.3068710Z   Downloading networkx-3.7-py3-none-any.whl.metadata (6.7 kB)
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:31.3351696Z Collecting jinja2 (from torch==2.7.0+cpu)
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:31.3399102Z   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:31.3806713Z Collecting fsspec (from torch==2.7.0+cpu)
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:31.3852827Z   Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:31.4240485Z Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch==2.7.0+cpu)
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:31.4274114Z   Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:31.5027239Z Collecting MarkupSafe>=2.0 (from jinja2->torch==2.7.0+cpu)
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:31.5063210Z   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:31.5314195Z Downloading torch-2.7.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl (175.8 MB)
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:32.9715008Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 175.8/175.8 MB 123.5 MB/s  0:00:01
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:32.9756027Z Downloading numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.6 MB)
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:33.0523922Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.6/16.6 MB 231.5 MB/s  0:00:00
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:33.0558522Z Downloading pycryptodome-3.23.0-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.3 MB)
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:33.0703654Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 194.2 MB/s  0:00:00
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:33.0746175Z Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:33.1023502Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 250.0 MB/s  0:00:00
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:33.1076370Z Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:33.1129550Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 97.9 MB/s  0:00:00
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:33.1163101Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:33.1215460Z Downloading filelock-4.7.0-py3-none-any.whl (250 kB)
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:33.1274641Z Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:33.1353313Z Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:33.1408013Z Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:33.1481041Z Downloading networkx-3.7-py3-none-any.whl (2.1 MB)
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:33.1601563Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 203.3 MB/s  0:00:00
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:33.1639993Z Downloading setuptools-84.2.1-py3-none-any.whl (876 kB)
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:33.1699090Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 876.3/876.3 kB 173.3 MB/s  0:00:00
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:33.8224735Z Installing collected packages: mpmath, typing-extensions, sympy, setuptools, pycryptodome, numpy, networkx, MarkupSafe, fsspec, filelock, jinja2, torch
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:55.6072039Z 
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:55.6091747Z Successfully installed MarkupSafe-3.0.4 filelock-4.7.0 fsspec-2026.9.0 jinja2-3.1.6 mpmath-1.3.0 networkx-3.7 numpy-2.3.5 pycryptodome-3.23.0 setuptools-84.2.1 sympy-1.14.0 torch-2.7.0+cpu typing-extensions-4.16.0
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:55.6102324Z 
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:55.6102997Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:55.6103998Z [notice] To update, run: pip install --upgrade pip
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:55.9788556Z No broken requirements found.
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:56.2200236Z filelock==4.7.0
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:56.2200870Z fsspec==2026.9.0
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:56.2201325Z Jinja2==3.1.6
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:56.2201721Z MarkupSafe==3.0.4
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:56.2202341Z mpmath==1.3.0
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:56.2202741Z networkx==3.7
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:56.2203125Z numpy==2.3.5
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:56.2203548Z pycryptodome==3.23.0
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:56.2203971Z setuptools==84.2.1
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:56.2204410Z sympy==1.14.0
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:56.2204797Z torch==2.7.0+cpu
+cpu	Install pinned direct dependencies on CPU	2026-12-25T19:39:56.2205227Z typing_extensions==4.16.0
+cpu	Exact historical replay	﻿2026-12-25T19:39:56.2506162Z ##[group]Run python ci/check_historical.py
+cpu	Exact historical replay	2026-12-25T19:39:56.2506544Z [36;1mpython ci/check_historical.py[0m
+cpu	Exact historical replay	2026-12-25T19:39:56.2551349Z shell: /usr/bin/bash -e {0}
+cpu	Exact historical replay	2026-12-25T19:39:56.2551599Z env:
+cpu	Exact historical replay	2026-12-25T19:39:56.2551966Z   OMP_NUM_THREADS: 1
+cpu	Exact historical replay	2026-12-25T19:39:56.2552232Z   MKL_NUM_THREADS: 1
+cpu	Exact historical replay	2026-12-25T19:39:56.2552443Z   OPENBLAS_NUM_THREADS: 1
+cpu	Exact historical replay	2026-12-25T19:39:56.2552670Z   PYTHONHASHSEED: 0
+cpu	Exact historical replay	2026-12-25T19:39:56.2552896Z   PYTHONOPTIMIZE: 
+cpu	Exact historical replay	2026-12-25T19:39:56.2553172Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+cpu	Exact historical replay	2026-12-25T19:39:56.2553612Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+cpu	Exact historical replay	2026-12-25T19:39:56.2554037Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+cpu	Exact historical replay	2026-12-25T19:39:56.2554418Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+cpu	Exact historical replay	2026-12-25T19:39:56.2554820Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+cpu	Exact historical replay	2026-12-25T19:39:56.2555202Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+cpu	Exact historical replay	2026-12-25T19:39:56.2555576Z ##[endgroup]
+cpu	Exact historical replay	2026-12-25T19:40:00.0780625Z History: 3 SHA-256 verified; 120 NIST checkpoints; 130 raw states, both variants
+cpu	Exact historical replay	2026-12-25T19:40:00.0788132Z Historical wrapper expected failures preserved; corrected wrapper 87 cases x 2 domains
+cpu	Original error and arithmetic correctness	﻿2026-12-25T19:40:00.3735404Z ##[group]Run python diagnose.py
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:00.3735750Z [36;1mpython diagnose.py[0m
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:00.3736002Z [36;1mpython validate.py[0m
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:00.3736267Z [36;1mpython -m unittest -v test_keccak[0m
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:00.3778996Z shell: /usr/bin/bash -e {0}
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:00.3779241Z env:
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:00.3779438Z   OMP_NUM_THREADS: 1
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:00.3779651Z   MKL_NUM_THREADS: 1
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:00.3779860Z   OPENBLAS_NUM_THREADS: 1
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:00.3780082Z   PYTHONHASHSEED: 0
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:00.3780294Z   PYTHONOPTIMIZE: 
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:00.3780584Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:00.3781029Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:00.3781452Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:00.3782076Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:00.3782478Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:00.3782907Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:00.3783221Z ##[endgroup]
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:01.7229750Z 3.12.16 (main, Oct 26 2026, 02:50:49) [GCC 13.3.0] 2.7.0+cpu
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:01.7243957Z Traceback (most recent call last):
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:01.7254604Z   File "/home/runner/work/keccak-neural-engine/keccak-neural-engine/study/diagnose.py", line 23, in <module>
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:01.7255793Z Scalar-shift positive control passed
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:01.7256660Z     rotated_bytes = torch.roll(lanes, -byte_shifts, dims=2)
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:01.7257986Z                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:01.7258850Z TypeError: roll(): argument 'shifts' (position 2) must be tuple of ints, not Tensor
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:03.8803735Z 1 rows x 24 rounds x 5 steps and reversal exact
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:03.8804545Z 3 rows x 24 rounds x 5 steps and reversal exact
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:03.8805246Z 8 rows x 24 rounds x 5 steps and reversal exact
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:03.8805958Z 32 rows x 24 rounds x 5 steps and reversal exact
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:03.8806560Z 128 raw full states passed
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:04.5559036Z sponge domain 6 87 passed
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:05.2229547Z sponge domain 1 87 passed
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:05.2955172Z rejected theta [801, 778, 812, 765, 830, 806, 816, 789]
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:05.2956168Z rejected rho_pi [834, 814, 804, 798, 788, 763, 810, 797]
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:05.2956835Z rejected chi [790, 849, 787, 805, 803, 808, 826, 778]
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:05.2957544Z rejected iota [1, 1, 1, 1, 1, 1, 1, 1]
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:05.2958170Z invalid 0.5 rejected
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:05.2958742Z batch independence single-row mutation passed
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:06.8620610Z test_default_model (test_keccak.TensorHashTests.test_default_model) ... ok
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:08.2322391Z test_independent_libraries (test_keccak.TensorHashTests.test_independent_libraries) ... ok
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:08.2323993Z test_invalid_input (test_keccak.TensorHashTests.test_invalid_input) ... ok
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:08.2372757Z test_published_empty (test_keccak.TensorHashTests.test_published_empty) ... ok
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:08.2373572Z 
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:08.2376361Z ----------------------------------------------------------------------
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:08.2377401Z Ran 4 tests in 1.391s
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:08.2377802Z 
+cpu	Original error and arithmetic correctness	2026-12-25T19:40:08.2378088Z OK
+cpu	Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	﻿2026-12-25T19:40:08.5080746Z Post job cleanup.
+cpu	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	﻿2026-12-25T19:40:08.6605167Z Post job cleanup.
+cpu	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:40:08.7772544Z [command]/usr/bin/git version
+cpu	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:40:08.7883147Z git version 2.56.1
+cpu	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:40:08.7960295Z Temporarily overriding HOME='/home/runner/work/_temp/ca486055-3e86-4993-8eea-a02986a49e89' before making global git config changes
+cpu	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:40:08.7993095Z Adding repository directory to the temporary git global config as a safe directory
+cpu	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:40:08.8139039Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/keccak-neural-engine/keccak-neural-engine
+cpu	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:40:08.8140659Z Removing SSH command configuration
+cpu	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:40:08.8141268Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+cpu	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:40:08.8143490Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+cpu	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:40:08.9393414Z Removing HTTP extra header
+cpu	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:40:08.9415329Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+cpu	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:40:08.9782748Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+cpu	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:40:08.9977273Z Removing includeIf entries pointing to credentials config files
+cpu	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:40:08.9980480Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+cpu	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:40:08.9982609Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+cpu	Complete job	﻿2026-12-25T19:40:09.0554338Z Cleaning up orphan processes

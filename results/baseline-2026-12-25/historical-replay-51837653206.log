@@ -1,0 +1,294 @@
+historical	Set up job	﻿2026-12-25T19:38:05.0440870Z Current runner version: '2.338.2'
+historical	Set up job	2026-12-25T19:38:05.0476294Z ##[group]Runner Image Provisioner
+historical	Set up job	2026-12-25T19:38:05.0477663Z Hosted Compute Agent
+historical	Set up job	2026-12-25T19:38:05.0478563Z Version: 20261111.635
+historical	Set up job	2026-12-25T19:38:05.0479508Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+historical	Set up job	2026-12-25T19:38:05.0480527Z Build Date: 2026-11-11T01:49:01Z
+historical	Set up job	2026-12-25T19:38:05.0481532Z Worker ID: {ff73afc0-b221-455d-8724-a543f3686a57}
+historical	Set up job	2026-12-25T19:38:05.0482537Z Region: westus3
+historical	Set up job	2026-12-25T19:38:05.0483263Z Cloud: Azure
+historical	Set up job	2026-12-25T19:38:05.0484097Z ##[endgroup]
+historical	Set up job	2026-12-25T19:38:05.0486415Z ##[group]Operating System
+historical	Set up job	2026-12-25T19:38:05.0487445Z Ubuntu
+historical	Set up job	2026-12-25T19:38:05.0488189Z 24.04.5
+historical	Set up job	2026-12-25T19:38:05.0488880Z LTS
+historical	Set up job	2026-12-25T19:38:05.0489679Z ##[endgroup]
+historical	Set up job	2026-12-25T19:38:05.0490429Z ##[group]Runner Image
+historical	Set up job	2026-12-25T19:38:05.0491266Z Image: ubuntu-24.04
+historical	Set up job	2026-12-25T19:38:05.0492064Z Version: 20261129.29.1
+historical	Set up job	2026-12-25T19:38:05.0493545Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+historical	Set up job	2026-12-25T19:38:05.0496274Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+historical	Set up job	2026-12-25T19:38:05.0497652Z ##[endgroup]
+historical	Set up job	2026-12-25T19:38:05.0499158Z ##[group]GITHUB_TOKEN Permissions
+historical	Set up job	2026-12-25T19:38:05.0501918Z Contents: read
+historical	Set up job	2026-12-25T19:38:05.0502735Z Metadata: read
+historical	Set up job	2026-12-25T19:38:05.0503494Z ##[endgroup]
+historical	Set up job	2026-12-25T19:38:05.0506796Z Secret source: Actions
+historical	Set up job	2026-12-25T19:38:05.0508220Z Cache mode: write
+historical	Set up job	2026-12-25T19:38:05.0509363Z Prepare workflow directory
+historical	Set up job	2026-12-25T19:38:05.1119447Z Prepare all required actions
+historical	Set up job	2026-12-25T19:38:05.1227972Z Getting action download info
+historical	Set up job	2026-12-25T19:38:05.6064461Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+historical	Set up job	2026-12-25T19:38:05.7828995Z Download action repository 'actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+historical	Set up job	2026-12-25T19:38:06.0341961Z Complete job name: historical
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	﻿2026-12-25T19:38:06.1078539Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.1079535Z with:
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.1080017Z   persist-credentials: false
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.1080647Z   repository: alexeinazarov/keccak-neural-engine
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.1084593Z   token: ***
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.1085073Z   ssh-strict: true
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.1085549Z   ssh-user: git
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.1086346Z   clean: true
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.1086866Z   sparse-checkout-cone-mode: true
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.1087408Z   fetch-depth: 1
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.1087853Z   fetch-tags: false
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.1088596Z   show-progress: true
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.1089067Z   lfs: false
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.1089554Z   submodules: false
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.1090020Z   set-safe-directory: true
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.1090549Z   allow-unsafe-pr-checkout: false
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.1091300Z env:
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.1091736Z   OMP_NUM_THREADS: 1
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.1092211Z   MKL_NUM_THREADS: 1
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.1092727Z   OPENBLAS_NUM_THREADS: 1
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.1093338Z   PYTHONHASHSEED: 0
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.1093813Z   PYTHONOPTIMIZE: 
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.1094263Z ##[endgroup]
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.3946265Z Syncing repository: alexeinazarov/keccak-neural-engine
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.3951136Z ##[group]Getting Git version info
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.3953265Z Working directory is '/home/runner/work/keccak-neural-engine/keccak-neural-engine'
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.3956047Z [command]/usr/bin/git version
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.4000844Z git version 2.56.1
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.4036054Z ##[endgroup]
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.4058761Z Temporarily overriding HOME='/home/runner/work/_temp/2d7f4a6f-c2ff-4040-ae86-5164e385b609' before making global git config changes
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.4071379Z Adding repository directory to the temporary git global config as a safe directory
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.4078254Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/keccak-neural-engine/keccak-neural-engine
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.4134775Z Deleting the contents of '/home/runner/work/keccak-neural-engine/keccak-neural-engine'
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.4173393Z ##[group]Determining repository object format
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.4176473Z ##[endgroup]
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.4180621Z ##[group]Initializing the repository
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.4182647Z [command]/usr/bin/git init /home/runner/work/keccak-neural-engine/keccak-neural-engine
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.4336916Z hint: Using 'master' as the name for the initial branch. This default branch name
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.4354826Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.4361866Z hint: to use in all of your new repositories, which will suppress this warning,
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.4386962Z hint: call:
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.4413779Z hint:
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.4419535Z hint: 	git config --global init.defaultBranch <name>
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.4421131Z hint:
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.4430392Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.4433999Z hint: 'development'. The just-created branch can be renamed via this command:
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.4435931Z hint:
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.4437009Z hint: 	git branch -m <name>
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.4438146Z hint:
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.4439482Z hint: Disable this message with "git config set advice.defaultBranchName false"
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.4441820Z Initialized empty Git repository in /home/runner/work/keccak-neural-engine/keccak-neural-engine/.git/
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.4445818Z [command]/usr/bin/git remote add origin https://github.com/alexeinazarov/keccak-neural-engine
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.4449661Z ##[endgroup]
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.4451256Z ##[group]Disabling automatic garbage collection
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.4460894Z [command]/usr/bin/git config --local gc.auto 0
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.4503840Z ##[endgroup]
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.4506623Z ##[group]Setting up auth
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.4508170Z Removing SSH command configuration
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.4510038Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.4600339Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.5218388Z Removing HTTP extra header
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.5261245Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.5270301Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.5500061Z Removing includeIf entries pointing to credentials config files
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.5504021Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.5545425Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.5735020Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-3f558ac8-c219-4238-a98e-7de13a4c66fc.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.5774909Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/keccak-neural-engine/keccak-neural-engine/.git.path /home/runner/work/_temp/git-credentials-3f558ac8-c219-4238-a98e-7de13a4c66fc.config
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.5808554Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/keccak-neural-engine/keccak-neural-engine/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-3f558ac8-c219-4238-a98e-7de13a4c66fc.config
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.5842053Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-3f558ac8-c219-4238-a98e-7de13a4c66fc.config
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.5875046Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-3f558ac8-c219-4238-a98e-7de13a4c66fc.config
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.5906703Z ##[endgroup]
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.5908696Z ##[group]Fetching the repository
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:06.5913505Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +4e59337d5e7b06bcd02febca12c4251557d345d2:refs/remotes/origin/main
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.0520695Z From https://github.com/alexeinazarov/keccak-neural-engine
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.0662818Z  * [new ref]         4e59337d5e7b06bcd02febca12c4251557d345d2 -> origin/main
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.0669842Z [command]/usr/bin/git branch --list --remote origin/main
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.0671746Z   origin/main
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.0675203Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.0677538Z 4e59337d5e7b06bcd02febca12c4251557d345d2
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.0681492Z ##[endgroup]
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.0683505Z ##[group]Determining the checkout info
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.0685925Z ##[endgroup]
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.0687210Z [command]/usr/bin/git sparse-checkout disable
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.0717958Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.0767365Z ##[group]Checking out the ref
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.0770527Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.0826406Z Switched to a new branch 'main'
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.0839113Z branch 'main' set up to track 'origin/main'.
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.0846719Z ##[endgroup]
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.0882176Z [command]/usr/bin/git log -1 --format=%H
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.0909403Z 4e59337d5e7b06bcd02febca12c4251557d345d2
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.0920506Z ##[group]Removing auth
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.0923180Z Removing SSH command configuration
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.0926615Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.0960720Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.1160681Z Removing HTTP extra header
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.1170275Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.1198237Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.2260820Z Removing includeIf entries pointing to credentials config files
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.2265211Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.2269613Z includeif.gitdir:/home/runner/work/keccak-neural-engine/keccak-neural-engine/.git.path
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.2274021Z includeif.gitdir:/home/runner/work/keccak-neural-engine/keccak-neural-engine/.git/worktrees/*.path
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.2278012Z includeif.gitdir:/github/workspace/.git.path
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.2280633Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.2287078Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/keccak-neural-engine/keccak-neural-engine/.git.path
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.2290722Z /home/runner/work/_temp/git-credentials-3f558ac8-c219-4238-a98e-7de13a4c66fc.config
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.2308124Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/keccak-neural-engine/keccak-neural-engine/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-3f558ac8\-c219\-4238\-a98e\-7de13a4c66fc\.config
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.2320065Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/keccak-neural-engine/keccak-neural-engine/.git/worktrees/*.path
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.2323837Z /home/runner/work/_temp/git-credentials-3f558ac8-c219-4238-a98e-7de13a4c66fc.config
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.2330522Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/keccak-neural-engine/keccak-neural-engine/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-3f558ac8\-c219\-4238\-a98e\-7de13a4c66fc\.config
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.2337155Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.2339915Z /github/runner_temp/git-credentials-3f558ac8-c219-4238-a98e-7de13a4c66fc.config
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.2347981Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-3f558ac8\-c219\-4238\-a98e\-7de13a4c66fc\.config
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.2354957Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.2358145Z /github/runner_temp/git-credentials-3f558ac8-c219-4238-a98e-7de13a4c66fc.config
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.2363806Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-3f558ac8\-c219\-4238\-a98e\-7de13a4c66fc\.config
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.2370369Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.2375468Z Removing credentials config '/home/runner/work/_temp/git-credentials-3f558ac8-c219-4238-a98e-7de13a4c66fc.config'
+historical	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:07.2379659Z ##[endgroup]
+historical	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	﻿2026-12-25T19:38:07.2677491Z ##[group]Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+historical	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-25T19:38:07.2679183Z with:
+historical	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-25T19:38:07.2680146Z   python-version: 3.12
+historical	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-25T19:38:07.2681258Z   check-latest: false
+historical	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-25T19:38:07.2690614Z   token: ***
+historical	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-25T19:38:07.2692031Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+historical	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-25T19:38:07.2693746Z   update-environment: true
+historical	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-25T19:38:07.2694929Z   allow-prereleases: false
+historical	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-25T19:38:07.2696148Z   freethreaded: false
+historical	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-25T19:38:07.2697199Z env:
+historical	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-25T19:38:07.2698141Z   OMP_NUM_THREADS: 1
+historical	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-25T19:38:07.2699161Z   MKL_NUM_THREADS: 1
+historical	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-25T19:38:07.2700256Z   OPENBLAS_NUM_THREADS: 1
+historical	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-25T19:38:07.2701367Z   PYTHONHASHSEED: 0
+historical	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-25T19:38:07.2702418Z   PYTHONOPTIMIZE: 
+historical	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-25T19:38:07.2703400Z ##[endgroup]
+historical	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-25T19:38:07.3916671Z ##[group]Installed versions
+historical	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-25T19:38:07.3995174Z Successfully set up CPython (3.12.16)
+historical	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-25T19:38:07.3999411Z ##[endgroup]
+historical	Install contemporaneous releases (original environment unknown)	﻿2026-12-25T19:38:07.4382663Z ##[group]Run python -m pip install --only-binary=:all: --extra-index-url https://download.pytorch.org/whl/cpu torch==2.2.0+cpu numpy==1.26.3 pycryptodome==3.20.0
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:07.4400736Z [36;1mpython -m pip install --only-binary=:all: --extra-index-url https://download.pytorch.org/whl/cpu torch==2.2.0+cpu numpy==1.26.3 pycryptodome==3.20.0[0m
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:07.4427348Z [36;1mpython -m pip check[0m
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:07.4428804Z [36;1mpython -m pip freeze[0m
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:07.4526541Z shell: /usr/bin/bash -e {0}
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:07.4528274Z env:
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:07.4529607Z   OMP_NUM_THREADS: 1
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:07.4531043Z   MKL_NUM_THREADS: 1
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:07.4532655Z   OPENBLAS_NUM_THREADS: 1
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:07.4534148Z   PYTHONHASHSEED: 0
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:07.4535517Z   PYTHONOPTIMIZE: 
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:07.4537299Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:07.4539739Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:07.4542297Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:07.4544261Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:07.4548226Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:07.4551755Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:07.4553713Z ##[endgroup]
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:08.7078659Z Looking in indexes: https://pypi.org/simple, https://download.pytorch.org/whl/cpu
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:08.9571076Z Collecting torch==2.2.0+cpu
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:09.0561702Z   Downloading torch-2.2.0%2Bcpu-cp312-cp312-linux_x86_64.whl (186.7 MB)
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:11.5848821Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 186.7/186.7 MB 74.5 MB/s  0:00:02
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:12.1915917Z Collecting numpy==1.26.3
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:12.2851810Z   Downloading numpy-1.26.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:12.4636522Z Collecting pycryptodome==3.20.0
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:12.4742087Z   Downloading pycryptodome-3.20.0-cp35-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (3.4 kB)
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:12.5204978Z Collecting filelock (from torch==2.2.0+cpu)
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:12.5305346Z   Downloading filelock-4.7.0-py3-none-any.whl.metadata (2.3 kB)
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:12.5658157Z Collecting typing-extensions>=4.8.0 (from torch==2.2.0+cpu)
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:12.5754791Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:12.6030215Z Collecting sympy (from torch==2.2.0+cpu)
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:12.6128366Z   Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:12.6485923Z Collecting networkx (from torch==2.2.0+cpu)
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:12.6584785Z   Downloading networkx-3.7-py3-none-any.whl.metadata (6.7 kB)
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:12.6798343Z Collecting jinja2 (from torch==2.2.0+cpu)
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:12.6835355Z   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:12.7154855Z Collecting fsspec (from torch==2.2.0+cpu)
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:12.7253869Z   Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:12.7942722Z Collecting MarkupSafe>=2.0 (from jinja2->torch==2.2.0+cpu)
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:12.8041127Z   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:12.8271910Z Collecting mpmath<1.4,>=1.1.0 (from sympy->torch==2.2.0+cpu)
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:12.8370476Z   Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:12.8518777Z Downloading numpy-1.26.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.0 MB)
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:13.4881848Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.0/18.0 MB 29.1 MB/s  0:00:00
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:13.5003564Z Downloading pycryptodome-3.20.0-cp35-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.1 MB)
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:13.5257998Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 81.5 MB/s  0:00:00
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:13.5360296Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:13.5487100Z Downloading filelock-4.7.0-py3-none-any.whl (250 kB)
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:13.5626728Z Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:13.5694554Z Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:13.5817557Z Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:13.5939903Z Downloading networkx-3.7-py3-none-any.whl (2.1 MB)
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:13.6256793Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 64.7 MB/s  0:00:00
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:13.6356086Z Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:13.7371678Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 61.1 MB/s  0:00:00
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:13.7476046Z Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:13.7534646Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 84.0 MB/s  0:00:00
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:13.9565134Z Installing collected packages: mpmath, typing-extensions, sympy, pycryptodome, numpy, networkx, MarkupSafe, fsspec, filelock, jinja2, torch
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:30.5997502Z 
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:30.6036835Z 
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:30.6038176Z Successfully installed MarkupSafe-3.0.4 filelock-4.7.0 fsspec-2026.9.0 jinja2-3.1.6 mpmath-1.3.0 networkx-3.7 numpy-1.26.3 pycryptodome-3.20.0 sympy-1.14.0 torch-2.2.0+cpu typing-extensions-4.16.0
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:30.6041651Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:30.6051777Z [notice] To update, run: pip install --upgrade pip
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:30.8878632Z No broken requirements found.
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:31.1293526Z filelock==4.7.0
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:31.1294734Z fsspec==2026.9.0
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:31.1295462Z Jinja2==3.1.6
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:31.1296307Z MarkupSafe==3.0.4
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:31.1297055Z mpmath==1.3.0
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:31.1297696Z networkx==3.7
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:31.1298444Z numpy==1.26.3
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:31.1299124Z pycryptodome==3.20.0
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:31.1299894Z sympy==1.14.0
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:31.1300603Z torch==2.2.0+cpu
+historical	Install contemporaneous releases (original environment unknown)	2026-12-25T19:38:31.1301341Z typing_extensions==4.16.0
+historical	Reproduce actual archived Rho failure and NumPy history	﻿2026-12-25T19:38:31.1607990Z ##[group]Run python ci/replay_rho_failure.py
+historical	Reproduce actual archived Rho failure and NumPy history	2026-12-25T19:38:31.1608471Z [36;1mpython ci/replay_rho_failure.py[0m
+historical	Reproduce actual archived Rho failure and NumPy history	2026-12-25T19:38:31.1608934Z [36;1mpython ci/check_historical.py[0m
+historical	Reproduce actual archived Rho failure and NumPy history	2026-12-25T19:38:31.1640034Z shell: /usr/bin/bash -e {0}
+historical	Reproduce actual archived Rho failure and NumPy history	2026-12-25T19:38:31.1640430Z env:
+historical	Reproduce actual archived Rho failure and NumPy history	2026-12-25T19:38:31.1640730Z   OMP_NUM_THREADS: 1
+historical	Reproduce actual archived Rho failure and NumPy history	2026-12-25T19:38:31.1641100Z   MKL_NUM_THREADS: 1
+historical	Reproduce actual archived Rho failure and NumPy history	2026-12-25T19:38:31.1641431Z   OPENBLAS_NUM_THREADS: 1
+historical	Reproduce actual archived Rho failure and NumPy history	2026-12-25T19:38:31.1641744Z   PYTHONHASHSEED: 0
+historical	Reproduce actual archived Rho failure and NumPy history	2026-12-25T19:38:31.1642090Z   PYTHONOPTIMIZE: 
+historical	Reproduce actual archived Rho failure and NumPy history	2026-12-25T19:38:31.1642461Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+historical	Reproduce actual archived Rho failure and NumPy history	2026-12-25T19:38:31.1643045Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+historical	Reproduce actual archived Rho failure and NumPy history	2026-12-25T19:38:31.1643538Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+historical	Reproduce actual archived Rho failure and NumPy history	2026-12-25T19:38:31.1643980Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+historical	Reproduce actual archived Rho failure and NumPy history	2026-12-25T19:38:31.1644484Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+historical	Reproduce actual archived Rho failure and NumPy history	2026-12-25T19:38:31.1644939Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+historical	Reproduce actual archived Rho failure and NumPy history	2026-12-25T19:38:31.1645495Z ##[endgroup]
+historical	Reproduce actual archived Rho failure and NumPy history	2026-12-25T19:38:32.3652698Z Python 3.12.16 (main, Oct 26 2026, 02:50:49) [GCC 13.3.0] PyTorch 2.2.0+cpu
+historical	Reproduce actual archived Rho failure and NumPy history	2026-12-25T19:38:32.3654792Z Archived SHA256 bd33f382503ae5eec5cd5856e48fde2927765cb8c230918fa8f7d3f3bd68df4d
+historical	Reproduce actual archived Rho failure and NumPy history	2026-12-25T19:38:33.3847730Z Traceback (most recent call last):
+historical	Reproduce actual archived Rho failure and NumPy history	2026-12-25T19:38:33.3867877Z   File "/home/runner/work/keccak-neural-engine/keccak-neural-engine/historical/2024-02-05_pytorch_rho_failure_excerpt.py", line 39, in <module>
+historical	Reproduce actual archived Rho failure and NumPy history	2026-12-25T19:38:33.3869913Z     rotated_state_example = rotate_left_pytorch(state_example, rho_shifts)
+historical	Reproduce actual archived Rho failure and NumPy history	2026-12-25T19:38:33.3871476Z                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+historical	Reproduce actual archived Rho failure and NumPy history	2026-12-25T19:38:33.3873370Z   File "/home/runner/work/keccak-neural-engine/keccak-neural-engine/historical/2024-02-05_pytorch_rho_failure_excerpt.py", line 15, in rotate_left_pytorch
+historical	Reproduce actual archived Rho failure and NumPy history	2026-12-25T19:38:33.3875264Z     rotated_bytes = torch.roll(lanes, -byte_shifts, dims=2)
+historical	Reproduce actual archived Rho failure and NumPy history	2026-12-25T19:38:33.3876385Z                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+historical	Reproduce actual archived Rho failure and NumPy history	2026-12-25T19:38:33.3877444Z TypeError: roll(): argument 'shifts' (position 2) must be tuple of ints, not Tensor
+historical	Reproduce actual archived Rho failure and NumPy history	2026-12-25T19:38:33.3878984Z EXPECTED historical exception reproduced from original source; scalar control passed.
+historical	Reproduce actual archived Rho failure and NumPy history	2026-12-25T19:38:35.8463490Z History: 3 SHA-256 verified; 120 NIST checkpoints; 130 raw states, both variants
+historical	Reproduce actual archived Rho failure and NumPy history	2026-12-25T19:38:35.8464898Z Historical wrapper expected failures preserved; corrected wrapper 87 cases x 2 domains
+historical	Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	﻿2026-12-25T19:38:36.1089748Z Post job cleanup.
+historical	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	﻿2026-12-25T19:38:36.3979775Z Post job cleanup.
+historical	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:36.5156803Z [command]/usr/bin/git version
+historical	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:36.5286444Z git version 2.56.1
+historical	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:36.5384857Z Temporarily overriding HOME='/home/runner/work/_temp/11b6d83d-5ac8-462a-b409-a9b3b5a769a7' before making global git config changes
+historical	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:36.5406674Z Adding repository directory to the temporary git global config as a safe directory
+historical	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:36.5417113Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/keccak-neural-engine/keccak-neural-engine
+historical	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:36.5998507Z Removing SSH command configuration
+historical	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:36.6027064Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+historical	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:36.6065512Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+historical	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:36.6451741Z Removing HTTP extra header
+historical	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:36.6453478Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+historical	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:36.6567801Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+historical	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:36.6829301Z Removing includeIf entries pointing to credentials config files
+historical	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:36.6836778Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+historical	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-25T19:38:36.6873240Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+historical	Complete job	﻿2026-12-25T19:38:36.7203480Z Cleaning up orphan processes

@@ -1,2 +1,5 @@
 # Preserve exact historical bytes under Windows Git settings.
 historical/*.py -text
+
+# Preserve exact generated evidence bytes across platforms.
+results/** -text

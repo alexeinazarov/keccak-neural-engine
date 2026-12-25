@@ -33,6 +33,10 @@ python validate.py
 
 The independent test suite covers intermediate round states, both hash domains, boundary and multi-block messages, and deliberate fault rejection. The raw permutation also supports strict PyTorch export and Core ML conversion. GitHub Actions provides manually selected historical replay, Linux, Windows, conversion and macOS runtime checks. The historical replay executes the unchanged 5 February 2024 Rho excerpt against [PyTorch 2.2.0](https://dev-discuss.pytorch.org/t/pytorch-2-2-0-general-availability/1851), a contemporaneous release; the exact original environment is unknown. The reproduced exception is an expected result, checked alongside a successful scalar-shift control.
 
+## Baseline reproduction evidence
+
+The [25 December 2026 results](results/baseline-2026-12-25/README.md) include all three GitHub Actions job logs, a structured results file, SHA-256 checksums and links to the exact jobs. The historical replay and corrected Linux/Windows tests ran on the tagged source commit; the evidence was subsequently committed as ordinary files without changing the historical or implementation source.
+
 ## Research direction
 
 The aim is to characterize execution of exact cryptographic operations on available compute units and establish when offloading is useful, including in combination with other workloads. Accelerator-specific representations, placement, profiling and physical-device measurements are the next experimental stage. Neural Engine execution remains to be verified on Apple hardware.

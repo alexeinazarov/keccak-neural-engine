@@ -1,0 +1,20 @@
+test_allowed_paths (test_research_evidence.EvidenceTests.test_allowed_paths) ... ok
+test_artifact_identity (test_research_evidence.EvidenceTests.test_artifact_identity) ... Failed to load _MLModelProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLCPUComputeDeviceProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLGPUComputeDeviceProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLNeuralEngineComputeDeviceProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLModelProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLComputePlanProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLModelProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLModelAssetProxy: No module named 'coremltools.libcoremlpython'
+ok
+test_db (test_research_evidence.EvidenceTests.test_db) ... ok
+test_prediction_invariant_before_cast (test_research_evidence.EvidenceTests.test_prediction_invariant_before_cast) ... ok
+test_summary (test_research_evidence.EvidenceTests.test_summary) ... ok
+test_trace_summary_does_not_copy_paths_or_credentials (test_research_evidence.EvidenceTests.test_trace_summary_does_not_copy_paths_or_credentials) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.509s
+
+OK
+Created SQLite evidence database: native-telemetry.sqlite

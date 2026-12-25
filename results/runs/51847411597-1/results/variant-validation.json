@@ -1,0 +1,476 @@
+[
+  {
+    "variant": "C",
+    "batch": 1,
+    "raw_states_each": 128,
+    "digest_cases_each_domain": 87,
+    "domains": [
+      6,
+      1
+    ],
+    "eager_export_offline_exact": true,
+    "round_checkpoints_per_input": 24,
+    "batch_independence": true,
+    "static_cost": {
+      "input": "x",
+      "output": "mul_191",
+      "shape": [
+        1,
+        5,
+        5,
+        64
+      ],
+      "dtype": "float16",
+      "ops": 936,
+      "const_ops": 1776,
+      "input_dependent": 936,
+      "types": {
+        "slice_by_index": 360,
+        "mul": 216,
+        "concat": 120,
+        "reshape": 120,
+        "transpose": 48,
+        "conv": 48,
+        "maximum": 24
+      },
+      "constants_B": 293946,
+      "peak_temp_B": 12800,
+      "total_temp_B": 1624960,
+      "logical_io_B": 9048456,
+      "package_B": 1060223
+    },
+    "scope": "offline MIL interpreter and CPU; no device placement claim"
+  },
+  {
+    "variant": "S",
+    "batch": 1,
+    "raw_states_each": 128,
+    "digest_cases_each_domain": 87,
+    "domains": [
+      6,
+      1
+    ],
+    "eager_export_offline_exact": true,
+    "round_checkpoints_per_input": 24,
+    "batch_independence": true,
+    "static_cost": {
+      "input": "x",
+      "output": "mul_191",
+      "shape": [
+        1,
+        1600
+      ],
+      "dtype": "float16",
+      "ops": 504,
+      "const_ops": 849,
+      "input_dependent": 504,
+      "types": {
+        "gather": 264,
+        "mul": 216,
+        "maximum": 24
+      },
+      "constants_B": 90104,
+      "peak_temp_B": 12800,
+      "total_temp_B": 872320,
+      "logical_io_B": 2797944,
+      "package_B": 515153
+    },
+    "scope": "offline MIL interpreter and CPU; no device placement claim"
+  },
+  {
+    "variant": "R",
+    "batch": 1,
+    "raw_states_each": 128,
+    "digest_cases_each_domain": 87,
+    "domains": [
+      6,
+      1
+    ],
+    "eager_export_offline_exact": true,
+    "round_checkpoints_per_input": 24,
+    "batch_independence": true,
+    "static_cost": {
+      "input": "x",
+      "output": "mul_191",
+      "shape": [
+        1,
+        5,
+        5,
+        64
+      ],
+      "dtype": "float16",
+      "ops": 792,
+      "const_ops": 1487,
+      "input_dependent": 792,
+      "types": {
+        "slice_by_index": 360,
+        "mul": 216,
+        "concat": 120,
+        "reshape": 48,
+        "gather": 24,
+        "maximum": 24
+      },
+      "constants_B": 88000,
+      "peak_temp_B": 12800,
+      "total_temp_B": 1164160,
+      "logical_io_B": 3255360,
+      "package_B": 736229
+    },
+    "scope": "offline MIL interpreter and CPU; no device placement claim"
+  },
+  {
+    "variant": "P",
+    "batch": 1,
+    "raw_states_each": 128,
+    "digest_cases_each_domain": 87,
+    "domains": [
+      6,
+      1
+    ],
+    "eager_export_offline_exact": true,
+    "round_checkpoints_per_input": 24,
+    "batch_independence": true,
+    "static_cost": {
+      "input": "x",
+      "output": "mul_191",
+      "shape": [
+        1,
+        5,
+        1,
+        320
+      ],
+      "dtype": "float16",
+      "ops": 576,
+      "const_ops": 867,
+      "input_dependent": 576,
+      "types": {
+        "slice_by_index": 120,
+        "mul": 216,
+        "reshape": 96,
+        "gather": 120,
+        "maximum": 24
+      },
+      "constants_B": 87880,
+      "peak_temp_B": 12800,
+      "total_temp_B": 979840,
+      "logical_io_B": 2863560,
+      "package_B": 509774
+    },
+    "scope": "offline MIL interpreter and CPU; no device placement claim"
+  },
+  {
+    "variant": "B",
+    "batch": 1,
+    "raw_states_each": 128,
+    "digest_cases_each_domain": 87,
+    "domains": [
+      6,
+      1
+    ],
+    "eager_export_offline_exact": true,
+    "round_checkpoints_per_input": 24,
+    "batch_independence": true,
+    "static_cost": {
+      "input": "x",
+      "output": "abs_192",
+      "shape": [
+        1,
+        1600
+      ],
+      "dtype": "float16",
+      "ops": 696,
+      "const_ops": 826,
+      "input_dependent": 696,
+      "types": {
+        "gather": 264,
+        "sub": 216,
+        "abs": 192,
+        "mul": 24
+      },
+      "constants_B": 90058,
+      "peak_temp_B": 12800,
+      "total_temp_B": 1179520,
+      "logical_io_B": 3412344,
+      "package_B": 552281
+    },
+    "scope": "offline MIL interpreter and CPU; no device placement claim"
+  },
+  {
+    "variant": "H",
+    "batch": 1,
+    "raw_states_each": 128,
+    "digest_cases_each_domain": 87,
+    "domains": [
+      6,
+      1
+    ],
+    "eager_export_offline_exact": true,
+    "round_checkpoints_per_input": 24,
+    "batch_independence": true,
+    "static_cost": {
+      "input": "x",
+      "output": "sum_1",
+      "shape": [
+        1,
+        200
+      ],
+      "dtype": "float16",
+      "ops": 591,
+      "const_ops": 880,
+      "input_dependent": 591,
+      "types": {
+        "reshape": 99,
+        "mul": 222,
+        "floor": 2,
+        "sub": 3,
+        "slice_by_index": 120,
+        "gather": 120,
+        "maximum": 24,
+        "reduce_sum": 1
+      },
+      "constants_B": 87969,
+      "peak_temp_B": 12800,
+      "total_temp_B": 1025040,
+      "logical_io_B": 2951649,
+      "package_B": 545027
+    },
+    "scope": "offline MIL interpreter and CPU; no device placement claim"
+  },
+  {
+    "variant": "R",
+    "batch": 8,
+    "raw_states_each": 128,
+    "digest_cases_each_domain": 87,
+    "domains": [
+      6,
+      1
+    ],
+    "eager_export_offline_exact": true,
+    "round_checkpoints_per_input": 24,
+    "batch_independence": true,
+    "static_cost": {
+      "input": "x",
+      "output": "mul_191",
+      "shape": [
+        8,
+        5,
+        5,
+        64
+      ],
+      "dtype": "float16",
+      "ops": 792,
+      "const_ops": 1487,
+      "input_dependent": 792,
+      "types": {
+        "slice_by_index": 360,
+        "mul": 216,
+        "concat": 120,
+        "reshape": 48,
+        "gather": 24,
+        "maximum": 24
+      },
+      "constants_B": 88000,
+      "peak_temp_B": 102400,
+      "total_temp_B": 9313280,
+      "logical_io_B": 24866880,
+      "package_B": 736229
+    },
+    "scope": "offline MIL interpreter and CPU; no device placement claim"
+  },
+  {
+    "variant": "P",
+    "batch": 8,
+    "raw_states_each": 128,
+    "digest_cases_each_domain": 87,
+    "domains": [
+      6,
+      1
+    ],
+    "eager_export_offline_exact": true,
+    "round_checkpoints_per_input": 24,
+    "batch_independence": true,
+    "static_cost": {
+      "input": "x",
+      "output": "mul_191",
+      "shape": [
+        8,
+        5,
+        1,
+        320
+      ],
+      "dtype": "float16",
+      "ops": 576,
+      "const_ops": 867,
+      "input_dependent": 576,
+      "types": {
+        "slice_by_index": 120,
+        "mul": 216,
+        "reshape": 96,
+        "gather": 120,
+        "maximum": 24
+      },
+      "constants_B": 87880,
+      "peak_temp_B": 102400,
+      "total_temp_B": 7838720,
+      "logical_io_B": 20496840,
+      "package_B": 509774
+    },
+    "scope": "offline MIL interpreter and CPU; no device placement claim"
+  },
+  {
+    "variant": "S",
+    "batch": 8,
+    "raw_states_each": 128,
+    "digest_cases_each_domain": 87,
+    "domains": [
+      6,
+      1
+    ],
+    "eager_export_offline_exact": true,
+    "round_checkpoints_per_input": 24,
+    "batch_independence": true,
+    "static_cost": {
+      "input": "x",
+      "output": "mul_191",
+      "shape": [
+        8,
+        1600
+      ],
+      "dtype": "float16",
+      "ops": 504,
+      "const_ops": 849,
+      "input_dependent": 504,
+      "types": {
+        "gather": 264,
+        "mul": 216,
+        "maximum": 24
+      },
+      "constants_B": 90104,
+      "peak_temp_B": 102400,
+      "total_temp_B": 6978560,
+      "logical_io_B": 18925944,
+      "package_B": 515153
+    },
+    "scope": "offline MIL interpreter and CPU; no device placement claim"
+  },
+  {
+    "variant": "B",
+    "batch": 8,
+    "raw_states_each": 128,
+    "digest_cases_each_domain": 87,
+    "domains": [
+      6,
+      1
+    ],
+    "eager_export_offline_exact": true,
+    "round_checkpoints_per_input": 24,
+    "batch_independence": true,
+    "static_cost": {
+      "input": "x",
+      "output": "abs_192",
+      "shape": [
+        8,
+        1600
+      ],
+      "dtype": "float16",
+      "ops": 696,
+      "const_ops": 826,
+      "input_dependent": 696,
+      "types": {
+        "gather": 264,
+        "sub": 216,
+        "abs": 192,
+        "mul": 24
+      },
+      "constants_B": 90058,
+      "peak_temp_B": 102400,
+      "total_temp_B": 9436160,
+      "logical_io_B": 23841144,
+      "package_B": 552281
+    },
+    "scope": "offline MIL interpreter and CPU; no device placement claim"
+  },
+  {
+    "variant": "C",
+    "batch": 8,
+    "raw_states_each": 128,
+    "digest_cases_each_domain": 87,
+    "domains": [
+      6,
+      1
+    ],
+    "eager_export_offline_exact": true,
+    "round_checkpoints_per_input": 24,
+    "batch_independence": true,
+    "static_cost": {
+      "input": "x",
+      "output": "mul_191",
+      "shape": [
+        8,
+        5,
+        5,
+        64
+      ],
+      "dtype": "float16",
+      "ops": 936,
+      "const_ops": 1776,
+      "input_dependent": 936,
+      "types": {
+        "slice_by_index": 360,
+        "mul": 216,
+        "concat": 120,
+        "reshape": 120,
+        "transpose": 48,
+        "conv": 48,
+        "maximum": 24
+      },
+      "constants_B": 293946,
+      "peak_temp_B": 102400,
+      "total_temp_B": 12999680,
+      "logical_io_B": 37111176,
+      "package_B": 1060223
+    },
+    "scope": "offline MIL interpreter and CPU; no device placement claim"
+  },
+  {
+    "variant": "H",
+    "batch": 8,
+    "raw_states_each": 128,
+    "digest_cases_each_domain": 87,
+    "domains": [
+      6,
+      1
+    ],
+    "eager_export_offline_exact": true,
+    "round_checkpoints_per_input": 24,
+    "batch_independence": true,
+    "static_cost": {
+      "input": "x",
+      "output": "sum_1",
+      "shape": [
+        8,
+        200
+      ],
+      "dtype": "float16",
+      "ops": 591,
+      "const_ops": 880,
+      "input_dependent": 591,
+      "types": {
+        "reshape": 99,
+        "mul": 222,
+        "floor": 2,
+        "sub": 3,
+        "slice_by_index": 120,
+        "gather": 120,
+        "maximum": 24,
+        "reduce_sum": 1
+      },
+      "constants_B": 87969,
+      "peak_temp_B": 102400,
+      "total_temp_B": 8200320,
+      "logical_io_B": 21200929,
+      "package_B": 545027
+    },
+    "scope": "offline MIL interpreter and CPU; no device placement claim"
+  }
+]

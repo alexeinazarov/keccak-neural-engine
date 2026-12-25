@@ -20,8 +20,11 @@ def digest(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
-def verified_package(run, batch):
-    prefix = f'graphs/f{batch}/model.mlpackage/'
+def verified_package(run, batch, variant=None):
+    if variant is not None and variant not in 'BSPHRC':
+        raise ValueError('Unknown representation')
+    name = f'f{batch}' if variant is None else f'variant-{variant}{batch}'
+    prefix = f'graphs/{name}/model.mlpackage/'
     package = run / prefix.rstrip('/')
     manifest = json.loads((run / 'results/artifact_sha256.json').read_text())
     expected = {r['path'][len(prefix):]: r for r in manifest if r['path'].startswith(prefix)}

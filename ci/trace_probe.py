@@ -56,15 +56,17 @@ def safe_tree_summary(path):
             'retained_row_limit': 4000, 'warning': 'Tool-defined trace events; rows and numeric fields are not automatically attributed to an operation or physical device.'}
 
 
-def probe(output, trace_dir, templates=TEMPLATES):
+def probe(output, trace_dir, templates=TEMPLATES, variant_run=None):
     output.mkdir(parents=True, exist_ok=True); trace_dir.mkdir(parents=True, exist_ok=True)
     results = []
-    for idx, template in enumerate(templates):
+    cases=[('B',t) for t in templates]
+    if variant_run: cases += [(k,t) for k in ('R','C') for t in ('Core ML','Metal System Trace')]
+    for idx, (variant,template) in enumerate(cases):
         trace = trace_dir / f'{idx}.trace'; toc = trace_dir / f'{idx}-toc.xml'
-        rec = {'template': template, 'workload': 'B8 ALL, synthetic fixed seed, distinct from untraced timing samples'}
+        rec = {'template': template, 'variant':variant,'workload':f'{variant}8 ALL, synthetic fixed seed, distinct from untraced timing samples'}
         rec['record'] = execute(['xcrun', 'xctrace', 'record', '--template', template, '--output', str(trace),
                                  '--time-limit', '15s', '--launch', '--', sys.executable,
-                                 str(Path(__file__).with_name('native_probe.py')), '--trace-workload', '--batch', '8', '--policy', 'ALL', '--seconds', '8'], 45)
+                                 str(Path(__file__).with_name('native_probe.py')), '--trace-workload', '--batch', '8', '--policy', 'ALL', '--seconds', '8','--variant',variant] + (['--variant-run',variant_run] if variant_run else []), 45)
         rec['trace_present'] = trace.exists()
         rec['tables'] = []
         if rec['trace_present'] and rec['record'].get('returncode') == 0:
@@ -94,8 +96,8 @@ def probe(output, trace_dir, templates=TEMPLATES):
 
 
 if __name__ == '__main__':
-    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--local-trace-dir',type=Path);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--local-trace-dir',type=Path);p.add_argument('--variant-run');a=p.parse_args()
     if sys.platform != 'darwin': p.error('Instruments requires macOS')
-    if a.local_trace_dir: probe(a.output,a.local_trace_dir)
+    if a.local_trace_dir: probe(a.output,a.local_trace_dir,variant_run=a.variant_run)
     else:
-        with tempfile.TemporaryDirectory(prefix='keccak-trace-') as t: probe(a.output,Path(t))
+        with tempfile.TemporaryDirectory(prefix='keccak-trace-') as t: probe(a.output,Path(t),variant_run=a.variant_run)

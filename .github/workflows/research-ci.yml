@@ -15,6 +15,11 @@ on:
           - macos-runtime
           - linux-variants
           - macos-characterization
+      variant_run:
+        description: Optional published linux-variants run ID-attempt for native cross-variant evaluation
+        required: false
+        type: string
+        default: ""
 permissions:
   contents: read
 concurrency:
@@ -193,11 +198,13 @@ jobs:
       - name: Immutable B1/B8 package native runtime and bounded telemetry
         if: ${{ inputs.gate == 'macos-characterization' }}
         shell: bash
+        env:
+          VARIANT_RUN: ${{ inputs.variant_run }}
         run: |
           set -o pipefail
           mkdir -p study/results
           PYTHONPATH=ci:study python -m unittest discover -s ci/tests -v 2>&1 | tee study/results/evidence-selftest.log
-          bash ci/run_native_probe.sh study/results
+          bash ci/run_native_probe.sh study/results "$VARIANT_RUN"
       - name: Available instrumentation (not physical measurement)
         if: ${{ always() }}
         run: |

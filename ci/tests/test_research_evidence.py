@@ -8,7 +8,7 @@ from pathlib import Path
 
 from artifact_identity import compare, verified_package, LINUX_RUN
 from host_inventory import inventory
-from native_probe import summary, predict_exact
+from native_probe import summary, predict_exact, predict_variant, decode_native, encoded_input
 from telemetry_db import build
 from trace_probe import safe_tree_summary
 from publish_results import allowed
@@ -35,9 +35,9 @@ class EvidenceTests(unittest.TestCase):
 
     def test_db(self):
         with tempfile.TemporaryDirectory() as td:
-            d=Path(td);(d/'plan-b8-ALL.json').write_text(json.dumps([dict(ordinal=0,operator='gather',outputs=['x'],preferred={'class':'GPU'},supported=[],estimated_relative_weight=0.1)]))
+            d=Path(td);(d/'plan-b8-R-ALL.json').write_text(json.dumps([dict(ordinal=0,operator='gather',outputs=['x'],preferred={'class':'GPU'},supported=[],estimated_relative_weight=0.1)]))
             (d/'host-inventory.json').write_text('{"system":"fixture"}')
-            (d/'native-samples.csv').write_text('batch,policy,trial,order,wall_ns,process_cpu_ns,process_lifetime_peak_rss_bytes\n8,ALL,0,1,1000,500,4096\n')
+            (d/'native-samples.csv').write_text('batch,variant,policy,path,path_order,trial,order,wall_ns,process_cpu_ns,process_lifetime_peak_rss_bytes,process_current_rss_bytes\n8,R,ALL,prepared_predict,0,0,1,1000,500,4096,2048\n')
             build(d)
             with sqlite3.connect(d/'native-telemetry.sqlite') as c:
                 self.assertEqual(c.execute('SELECT wall_ns FROM predictions').fetchone()[0],1000)
@@ -61,6 +61,12 @@ class EvidenceTests(unittest.TestCase):
         self.assertTrue(torch.equal(predict_exact(Fake(0),'in','out',x),x))
         with self.assertRaises(AssertionError):predict_exact(Fake(0.00001),'in','out',x)
         with self.assertRaises(AssertionError):predict_exact(Fake(float('nan')),'in','out',x)
+        class Echo:
+            def predict(self, data):return {'out': data['in'].astype(np.float32)}
+        x[0,0]=1
+        for k in 'BSPHRC':
+            self.assertTrue(torch.equal(predict_variant(Echo(),'in','out',k,x),x))
+        with self.assertRaises(AssertionError): decode_native('H',np.full((1,200),0.5,np.float32),(1,200))
 
     def test_summary(self):
         self.assertIsNone(summary([]));self.assertEqual(summary([4,1,2,3])['median'],2.5)

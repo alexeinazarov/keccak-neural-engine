@@ -1,0 +1,38 @@
+input {
+  name: "x"
+  type {
+    multiArrayType {
+      shape: 1
+      shape: 1600
+      dataType: FLOAT16
+    }
+  }
+}
+output {
+  name: "abs_192"
+  type {
+    multiArrayType {
+      shape: 1
+      shape: 1600
+      dataType: FLOAT16
+    }
+  }
+}
+metadata {
+  userDefined {
+    key: "com.github.apple.coremltools.version"
+    value: "9.0"
+  }
+  userDefined {
+    key: "com.github.apple.coremltools.source"
+    value: "torch==2.7.0"
+  }
+  userDefined {
+    key: "com.github.apple.coremltools.source_dialect"
+    value: "TorchExport::ATEN"
+  }
+  userDefined {
+    key: "com.github.apple.coremltools.conversion_date"
+    value: "2026-12-25"
+  }
+}

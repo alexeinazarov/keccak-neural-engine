@@ -1,0 +1,79 @@
+{
+  "gate": "macos-runtime",
+  "run_id": 51841595248,
+  "run_attempt": 1,
+  "tested_commit": "513ccce3f32929014236d0c8e3c0b864b6226d73",
+  "job_result": "success",
+  "source_url": "https://github.com/alexeinazarov/keccak-neural-engine/commit/513ccce3f32929014236d0c8e3c0b864b6226d73",
+  "run_url": "https://github.com/alexeinazarov/keccak-neural-engine/actions/runs/51841595248",
+  "file_count": 13,
+  "total_bytes": 1958530,
+  "results_path": "results/runs/51841595248-1",
+  "outputs": [
+    {
+      "path": "graphs/f1/aten.txt",
+      "bytes": 150415,
+      "sha256": "aa9e43db801440e5c2d66cf74985ee9026a0539e35aa93f70f020a5522931fb1"
+    },
+    {
+      "path": "graphs/f1/description.txt",
+      "bytes": 642,
+      "sha256": "644b8bf03b6050742d3162e3f4f823932dd8ee6d756cb14b4b56976e1afd029c"
+    },
+    {
+      "path": "graphs/f1/export.txt",
+      "bytes": 150415,
+      "sha256": "aa9e43db801440e5c2d66cf74985ee9026a0539e35aa93f70f020a5522931fb1"
+    },
+    {
+      "path": "graphs/f1/graph.pt2",
+      "bytes": 1011854,
+      "sha256": "ed11dea70c99b54f881f437b2906787762d6e93e9fffefd71ca942ad01f579c2"
+    },
+    {
+      "path": "graphs/f1/mil.txt",
+      "bytes": 89045,
+      "sha256": "462f4e8f943535b5670b434bb674dbfa95feb88b953c686f2a1a7deb04a4996f"
+    },
+    {
+      "path": "graphs/f1/model.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+      "bytes": 223035,
+      "sha256": "37213ffc0c52e88496f0f31dfb2ee0c5d4fbe67722369957cd4767fadfd0abe4"
+    },
+    {
+      "path": "graphs/f1/model.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+      "bytes": 89856,
+      "sha256": "a3125a431ce71d5b5e7e2d0cde573c3ce2bf38f509ec1485010f630746d7928b"
+    },
+    {
+      "path": "graphs/f1/model.mlpackage/Manifest.json",
+      "bytes": 617,
+      "sha256": "fbc4eb3d7c5b89a82fd391fd0994e6d689a9ac8c7127adac8cefb214ddb041cb"
+    },
+    {
+      "path": "graphs/f1/model.mlpackage/executorch_debug_handle_mapping.json",
+      "bytes": 238765,
+      "sha256": "da117e9d3cb19fac5c8632e8c8c8d52d07b380288eff6d0c52d9bdd01d94c736"
+    },
+    {
+      "path": "results/build-f1.log",
+      "bytes": 2383,
+      "sha256": "def8ed50058e39cd53b32f0e2c4fa295ac6b7acf950a7d46d69d49d5747729e9"
+    },
+    {
+      "path": "results/dependencies.txt",
+      "bytes": 353,
+      "sha256": "43e3a9f55dc78657d2d3ad702c69aa0f313bfddc38b0166ab17eec724cb618f3"
+    },
+    {
+      "path": "results/instrumentation-inventory.log",
+      "bytes": 482,
+      "sha256": "24935e89dfee136e0a4982fdfcc1b8ed5bf614d7e4325ef46e83ba16f2005d52"
+    },
+    {
+      "path": "results/macos-runtime.log",
+      "bytes": 668,
+      "sha256": "110e16fd6f20ffcbd1a0d7529cc2849fdeb9d0b9f837b8e054e1267bb439979b"
+    }
+  ]
+}

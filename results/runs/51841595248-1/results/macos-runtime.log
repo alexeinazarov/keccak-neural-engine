@@ -1,0 +1,32 @@
+VM/host platform: macOS-15.8.3-arm64-arm-64bit
+Xcode 16.4
+Build version 16F6
+
+{
+  "all": [
+    {
+      "class": "MLGPUComputeDevice",
+      "cores": null
+    },
+    {
+      "class": "MLCPUComputeDevice",
+      "cores": null
+    }
+  ],
+  "available": [
+    {
+      "class": "MLGPUComputeDevice",
+      "cores": null
+    },
+    {
+      "class": "MLCPUComputeDevice",
+      "cores": null
+    }
+  ]
+}
+128 raw full states passed
+sponge domain 6 87 passed
+sponge domain 1 87 passed
+Native Core ML CPU-only exactness verified
+Preferred CPU-only plan devices (not actual telemetry): {'MLCPUComputeDevice': 696}
+ANE physical execution, energy and hardware counters: NOT TESTED

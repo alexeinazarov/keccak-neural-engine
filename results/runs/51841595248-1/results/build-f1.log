@@ -1,0 +1,11 @@
+3.12.10 (v3.12.10:0cc81280367, Apr  8 2025, 08:46:59) [Clang 13.0.0 (clang-1300.0.29.30)] 2.7.0 9.0 1
+loaded strict export f1 2.091401334000011
+128 raw full states passed
+sponge domain 6 87 passed
+sponge domain 1 87 passed
+Converting PyTorch Frontend ==> MIL Ops:   0%|          | 0/696 [00:00<?, ? ops/s]Converting PyTorch Frontend ==> MIL Ops:  98%|█████████▊| 680/696 [00:00<00:00, 6796.94 ops/s]Converting PyTorch Frontend ==> MIL Ops: 100%|█████████▉| 695/696 [00:00<00:00, 6699.83 ops/s]
+Running MIL frontend_pytorch pipeline:   0%|          | 0/5 [00:00<?, ? passes/s]Running MIL frontend_pytorch pipeline: 100%|██████████| 5/5 [00:00<00:00, 98.45 passes/s]
+Running MIL default pipeline:   0%|          | 0/95 [00:00<?, ? passes/s]Running MIL default pipeline:   9%|▉         | 9/95 [00:00<00:01, 80.77 passes/s]Running MIL default pipeline:  19%|█▉        | 18/95 [00:00<00:00, 82.28 passes/s]Running MIL default pipeline:  28%|██▊       | 27/95 [00:00<00:00, 71.79 passes/s]Running MIL default pipeline:  37%|███▋      | 35/95 [00:00<00:00, 64.33 passes/s]Running MIL default pipeline:  44%|████▍     | 42/95 [00:00<00:00, 65.22 passes/s]Running MIL default pipeline:  52%|█████▏    | 49/95 [00:00<00:00, 64.36 passes/s]Running MIL default pipeline:  59%|█████▉    | 56/95 [00:00<00:00, 50.63 passes/s]Running MIL default pipeline:  65%|██████▌   | 62/95 [00:01<00:00, 48.75 passes/s]Running MIL default pipeline:  74%|███████▎  | 70/95 [00:01<00:00, 55.04 passes/s]Running MIL default pipeline:  84%|████████▍ | 80/95 [00:01<00:00, 65.93 passes/s]Running MIL default pipeline:  93%|█████████▎| 88/95 [00:01<00:00, 68.96 passes/s]Running MIL default pipeline: 100%|██████████| 95/95 [00:01<00:00, 62.53 passes/s]
+Running MIL backend_mlprogram pipeline:   0%|          | 0/12 [00:00<?, ? passes/s]Running MIL backend_mlprogram pipeline:  83%|████████▎ | 10/12 [00:00<00:00, 94.54 passes/s]Running MIL backend_mlprogram pipeline: 100%|██████████| 12/12 [00:00<00:00, 97.68 passes/s]
+Conversion seconds 2.8983532909999923
+Packaged f1 CoreML8 Counter({'const': 826, 'gather': 264, 'sub': 216, 'abs': 192, 'mul': 24})

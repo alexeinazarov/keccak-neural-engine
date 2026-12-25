@@ -1,0 +1,2 @@
+# Preserve exact historical bytes under Windows Git settings.
+historical/*.py -text

@@ -37,6 +37,25 @@ The independent test suite covers intermediate round states, both hash domains, 
 
 The [research results](results/README.md), beginning with the [25 December 2026 baseline](results/baseline-2026-12-25/README.md), include all three GitHub Actions job logs, a structured results file, SHA-256 checksums and links to the exact jobs. The historical replay and corrected Linux/Windows tests ran on the tagged source commit; the evidence was subsequently committed as ordinary files without changing the historical or implementation source. Subsequent owner-triggered CI runs create their own Git-tracked result directory and commit.
 
+## Independent Linux reproduction (25 December 2026 UTC)
+
+Astra, an AI-assisted independent reviewer, reproduced the unmodified [frozen revision `0e5ea248`](https://github.com/alexeinazarov/keccak-neural-engine/tree/0e5ea248bae044f908c6766dff07fa61cade7152) on a hosted AMD EPYC 9V74 guest (9 visible logical CPUs, 10,451,402,752 B guest-reported RAM; host allocation unknown). This was not the owner's physical hardware. All four hash API tests, six evidence tests and twelve variant/batch correctness configurations passed, including strict reloaded PyTorch export and offline serialized Core ML checks. The independent run produced 372 randomized, pre-encoded eager CPU measurements using the existing workflow and locked dependencies.
+
+The [complete dated review and reproduction receipt](results/independent/astra-2026-12-25-0e5ea248/README.md), [raw timings](results/independent/astra-2026-12-25-0e5ea248/local/variant-samples.csv), [hardware inventory](results/independent/astra-2026-12-25-0e5ea248/inventory/guest-during.json), [profiler data](results/independent/astra-2026-12-25-0e5ea248/local/variant-torch-profiler.json) and [52-file SHA-256 manifest](results/independent/astra-2026-12-25-0e5ea248/SHA256SUMS) are retained as ordinary files, separately from [GitHub Linux CI run 51847411597](results/runs/51847411597-1/README.md) and [native macOS VM run 51848090773](results/runs/51848090773-1/README.md).
+
+Median warm, pre-encoded eager CPU latency (ms per 24-round permutation batch; 31 trials per cell):
+
+| Variant | Astra EPYC B1 | CI Xeon B1 | Astra EPYC B8 | CI Xeon B8 |
+|:---:|---:|---:|---:|---:|
+| B | 2.067 | 1.265 | 5.938 | 3.727 |
+| S | 1.544 | 1.038 | 5.695 | 3.430 |
+| P | 1.631 | 0.981 | 4.114 | 2.565 |
+| H | 1.613 | 1.040 | 4.338 | 2.692 |
+| R | 1.659 | 1.274 | 2.758 | 2.035 |
+| C | 7.108 | 3.858 | 20.464 | 5.443 |
+
+R led at B8 on both hosts for this prepared workload. Batch-1 rankings varied, and different convolution kernels were observed. These timings do not establish hardware-instruction counts, digest throughput, physical GPU/ANE placement or a chip-to-chip comparison with native Core ML. The review identifies further measurement work: independent sessions and temporal/order controls, better trace coverage, matched dispatcher routes, and co-execution experiments. The independent evidence is published **before** any benchmark or instrumentation corrections, so later runs can be compared explicitly with this baseline. The new generated model binaries are not included; their recorded digests and audit receipts are retained.
+
 ## Research direction
 
 The aim is to characterize execution of exact cryptographic operations on available compute units and establish when offloading is useful, including in combination with other workloads. Accelerator-specific representations, placement, profiling and physical-device measurements are the next experimental stage. Neural Engine execution remains to be verified on Apple hardware.

@@ -1,0 +1,9 @@
+test_default_model (test_keccak.TensorHashTests.test_default_model) ... ok
+test_independent_libraries (test_keccak.TensorHashTests.test_independent_libraries) ... ok
+test_invalid_input (test_keccak.TensorHashTests.test_invalid_input) ... ok
+test_published_empty (test_keccak.TensorHashTests.test_published_empty) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.466s
+
+OK

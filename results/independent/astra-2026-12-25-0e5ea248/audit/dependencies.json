@@ -1,0 +1,58 @@
+[
+  {
+    "run": "51847411597",
+    "missing": [],
+    "extra": [],
+    "requirements_sha256": "f86653e65b20e501c24f5a326e87abdece33c34e31c8efe3de825d99c8e0c6d5",
+    "freeze_sha256": "f86653e65b20e501c24f5a326e87abdece33c34e31c8efe3de825d99c8e0c6d5",
+    "host": {
+      "host_kind": "GitHub-hosted VM (workflow context)",
+      "logical_cpu_count": 4,
+      "lscpu": {
+        "Architecture:": "x86_64",
+        "CPU(s):": "4",
+        "Core(s) per socket:": "2",
+        "Hypervisor vendor:": "KVM",
+        "L1d cache:": "96 KiB (2 instances)",
+        "L1i cache:": "128 KiB (2 instances)",
+        "L2 cache:": "4 MiB (2 instances)",
+        "L3 cache:": "480 MiB (1 instance)",
+        "Model name:": "Intel(R) Xeon(R) 6975P-C",
+        "Socket(s):": "1",
+        "Thread(s) per core:": "2",
+        "Vendor ID:": "GenuineIntel",
+        "Virtualization type:": "full"
+      },
+      "machine": "x86_64",
+      "memory_total_bytes": 16464273408,
+      "python": "3.12.16",
+      "release": "7.0.0-1018-aws",
+      "runner": {
+        "GITHUB_ACTIONS": "true",
+        "ImageOS": "ubuntu24",
+        "ImageVersion": "20261129.29.1",
+        "RUNNER_ARCH": "X64",
+        "RUNNER_OS": "Linux"
+      },
+      "system": "Linux"
+    }
+  },
+  {
+    "run": "51848090773",
+    "missing": [],
+    "extra": [
+      "certifi==2026.11.20"
+    ],
+    "requirements_sha256": "7265dc9e833d5025ce34284d42669c61299cfe0d2ef76b03bcf2e99761b7601d",
+    "freeze_sha256": "43e3a9f55dc78657d2d3ad702c69aa0f313bfddc38b0166ab17eec724cb618f3",
+    "host": "mac-checks.json"
+  },
+  {
+    "run": "Astra",
+    "missing": [],
+    "extra": [],
+    "requirements_sha256": "f86653e65b20e501c24f5a326e87abdece33c34e31c8efe3de825d99c8e0c6d5",
+    "freeze_sha256": "f86653e65b20e501c24f5a326e87abdece33c34e31c8efe3de825d99c8e0c6d5",
+    "host": "inventory/guest-during.json"
+  }
+]

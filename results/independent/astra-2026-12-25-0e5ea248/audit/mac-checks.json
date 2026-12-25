@@ -1,0 +1,79 @@
+{
+  "macOS": "ProductName:\t\tmacOS\nProductVersion:\t\t15.8.3\nBuildVersion:\t\t24H241",
+  "xcode": "Xcode 16.4\nBuild version 16F6",
+  "machine": "arm64",
+  "python": "3.12.10",
+  "host_fields": {
+    "hw.logicalcpu": "3",
+    "hw.memsize": "7516192768",
+    "hw.model": "VirtualMac2,1",
+    "hw.physicalcpu": "3",
+    "kern.hv_vmm_present": "1",
+    "machdep.cpu.brand_string": "Apple M1 (Virtual)"
+  },
+  "versions": {
+    "coremltools": "9.0",
+    "numpy": "2.3.5",
+    "torch": "2.7.0"
+  },
+  "devices": {
+    "all": [
+      {
+        "class": "MLGPUComputeDevice",
+        "total_core_count": null
+      },
+      {
+        "class": "MLCPUComputeDevice",
+        "total_core_count": null
+      }
+    ],
+    "available": [
+      {
+        "class": "MLGPUComputeDevice",
+        "total_core_count": null
+      },
+      {
+        "class": "MLCPUComputeDevice",
+        "total_core_count": null
+      }
+    ]
+  },
+  "variant_run": "51847411597-1",
+  "failures": [],
+  "samples_per_path": 31,
+  "seed": 20261225,
+  "warmups": 5,
+  "exact_log_blocks": 48,
+  "exact_status": "verified",
+  "exact_receipt": {
+    "batch_reversal_and_single_row_mutation": true,
+    "binary_check_before_cast": true,
+    "domains": [
+      6,
+      1
+    ],
+    "messages_each_domain": 87,
+    "raw_states": 128
+  },
+  "ordered_trial_rows_reproduced": 2976,
+  "sqlite_integrity": "ok",
+  "sqlite_predictions_matched": 2976,
+  "sqlite_embedded_json_matched": 53,
+  "sqlite_plans_matched": 86240,
+  "unknown_constants": 53480,
+  "unknown_nonconstants": 0,
+  "cpu_supported_preferred": 32760,
+  "cpu_weight_rows": 32760,
+  "plan_errors": 0,
+  "trace_captures": 8,
+  "trace_tables": 37,
+  "retained_rows": 0,
+  "power_exit": 1,
+  "wall_scope": "Two paths: prepared_predict is synchronous Core ML predict including Python/bridge dispatch but excludes host encoding and output check. full_wrapper includes exact host encoding, input copy, output invariant and decoding. Scalar oracle/equality comparison excluded from both. Process CPU/RSS are not device utilization or memory traffic. Cross-variant timings are sequential blocks, not paired across different model loads.",
+  "trace_summary_limit_B": 12000000,
+  "max_selected_schemas_per_recording": 6,
+  "sources": [
+    "ci/trace_probe.py",
+    "ci/native_probe.py"
+  ]
+}

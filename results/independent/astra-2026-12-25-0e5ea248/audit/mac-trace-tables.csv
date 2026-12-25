@@ -1,0 +1,38 @@
+template,variant,record_exit,trace_present,schema,export_exit,status,rows,safe_rows,size_if_skipped,tags
+Core ML,B,0,True,coreml-os-signpost,0,summarized,0,0,,{}
+Core ML,B,0,True,device-gpu-info,0,summarized,1,0,,"{""boolean"": 4, ""event-time"": 1, ""metal-object-label"": 2, ""size-in-bytes"": 1, ""string"": 1, ""uint64"": 2}"
+Core ML,B,0,True,gpu-aps-stream,0,summarized,0,0,,{}
+Core ML,B,0,True,gpu-counter-info,0,summarized,0,0,,{}
+Core ML,B,0,True,gpu-counter-value,0,summarized,0,0,,{}
+Core ML,B,0,True,gpu-performance-device-state-intervals,0,summarized,0,0,,{}
+Metal System Trace,B,0,True,device-gpu-info,0,summarized,1,0,,"{""boolean"": 4, ""event-time"": 1, ""metal-object-label"": 2, ""size-in-bytes"": 1, ""string"": 1, ""uint64"": 2}"
+Metal System Trace,B,0,True,gpu-aps-stream,0,summarized,0,0,,{}
+Metal System Trace,B,0,True,gpu-counter-info,0,summarized,0,0,,{}
+Metal System Trace,B,0,True,gpu-counter-value,0,summarized,0,0,,{}
+Metal System Trace,B,0,True,gpu-performance-device-state-intervals,0,summarized,0,0,,{}
+Metal System Trace,B,0,True,gpu-performance-state-info,0,summarized,1,0,,"{""boolean"": 3, ""event-time"": 1, ""uint32"": 2, ""uint64"": 1}"
+Time Profiler,B,0,True,time-profile,0,export_exceeds_12MB_summary_limit,,0,12732144,{}
+Core ML,R,0,True,coreml-os-signpost,0,summarized,0,0,,{}
+Core ML,R,0,True,device-gpu-info,0,summarized,1,0,,"{""boolean"": 4, ""event-time"": 1, ""metal-object-label"": 2, ""size-in-bytes"": 1, ""string"": 1, ""uint64"": 2}"
+Core ML,R,0,True,gpu-aps-stream,0,summarized,0,0,,{}
+Core ML,R,0,True,gpu-counter-info,0,summarized,0,0,,{}
+Core ML,R,0,True,gpu-counter-value,0,summarized,0,0,,{}
+Core ML,R,0,True,gpu-performance-device-state-intervals,0,summarized,0,0,,{}
+Metal System Trace,R,0,True,device-gpu-info,0,summarized,1,0,,"{""boolean"": 4, ""event-time"": 1, ""metal-object-label"": 2, ""size-in-bytes"": 1, ""string"": 1, ""uint64"": 2}"
+Metal System Trace,R,0,True,gpu-aps-stream,0,summarized,0,0,,{}
+Metal System Trace,R,0,True,gpu-counter-info,0,summarized,0,0,,{}
+Metal System Trace,R,0,True,gpu-counter-value,0,summarized,0,0,,{}
+Metal System Trace,R,0,True,gpu-performance-device-state-intervals,0,summarized,0,0,,{}
+Metal System Trace,R,0,True,gpu-performance-state-info,0,summarized,1,0,,"{""boolean"": 3, ""event-time"": 1, ""uint32"": 2, ""uint64"": 1}"
+Core ML,C,0,True,coreml-os-signpost,0,summarized,0,0,,{}
+Core ML,C,0,True,device-gpu-info,0,summarized,1,0,,"{""boolean"": 4, ""event-time"": 1, ""metal-object-label"": 2, ""size-in-bytes"": 1, ""string"": 1, ""uint64"": 2}"
+Core ML,C,0,True,gpu-aps-stream,0,summarized,0,0,,{}
+Core ML,C,0,True,gpu-counter-info,0,summarized,0,0,,{}
+Core ML,C,0,True,gpu-counter-value,0,summarized,0,0,,{}
+Core ML,C,0,True,gpu-performance-device-state-intervals,0,summarized,0,0,,{}
+Metal System Trace,C,0,True,device-gpu-info,0,summarized,1,0,,"{""boolean"": 4, ""event-time"": 1, ""metal-object-label"": 2, ""size-in-bytes"": 1, ""string"": 1, ""uint64"": 2}"
+Metal System Trace,C,0,True,gpu-aps-stream,0,summarized,0,0,,{}
+Metal System Trace,C,0,True,gpu-counter-info,0,summarized,0,0,,{}
+Metal System Trace,C,0,True,gpu-counter-value,0,summarized,0,0,,{}
+Metal System Trace,C,0,True,gpu-performance-device-state-intervals,0,summarized,0,0,,{}
+Metal System Trace,C,0,True,gpu-performance-state-info,0,summarized,1,0,,"{""boolean"": 3, ""event-time"": 1, ""uint32"": 2, ""uint64"": 1}"

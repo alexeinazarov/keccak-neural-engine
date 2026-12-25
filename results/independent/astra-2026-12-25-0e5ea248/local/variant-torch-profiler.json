@@ -1,0 +1,3242 @@
+[
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::narrow",
+    "input_shapes": "[[1, 5, 5, 64], [], [], []]",
+    "count": 936,
+    "self_cpu_time_total_us": 860.9020000001867,
+    "cpu_time_total_us": 2012.702000000132,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::slice",
+    "input_shapes": "[[1, 5, 5, 64], [], [], [], []]",
+    "count": 936,
+    "self_cpu_time_total_us": 862.6059999999238,
+    "cpu_time_total_us": 1151.7999999999454,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::as_strided",
+    "input_shapes": "[[1, 5, 5, 64], [], [], []]",
+    "count": 936,
+    "self_cpu_time_total_us": 289.19400000002156,
+    "cpu_time_total_us": 289.19400000002156,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::mul",
+    "input_shapes": "[[1, 1, 5, 64], [1, 1, 5, 64]]",
+    "count": 360,
+    "self_cpu_time_total_us": 426.87500000004496,
+    "cpu_time_total_us": 426.87500000004496,
+    "self_cpu_memory_usage_bytes": 230400
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "[memory]",
+    "input_shapes": "[]",
+    "count": 1224,
+    "self_cpu_time_total_us": 0.0,
+    "cpu_time_total_us": 0.0,
+    "self_cpu_memory_usage_bytes": -2442240
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::narrow",
+    "input_shapes": "[[1, 1, 5, 64], [], [], []]",
+    "count": 576,
+    "self_cpu_time_total_us": 457.0549999999966,
+    "cpu_time_total_us": 1280.055000000025,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::slice",
+    "input_shapes": "[[1, 1, 5, 64], [], [], [], []]",
+    "count": 576,
+    "self_cpu_time_total_us": 660.1360000000409,
+    "cpu_time_total_us": 823.0000000000284,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::as_strided",
+    "input_shapes": "[[1, 1, 5, 64], [], [], []]",
+    "count": 576,
+    "self_cpu_time_total_us": 162.86399999998758,
+    "cpu_time_total_us": 162.86399999998758,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::cat",
+    "input_shapes": "[[], []]",
+    "count": 432,
+    "self_cpu_time_total_us": 4622.730999999991,
+    "cpu_time_total_us": 5580.23900000002,
+    "self_cpu_memory_usage_bytes": 829440
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::mul",
+    "input_shapes": "[[1, 5, 5, 64], [1, 1, 5, 64]]",
+    "count": 72,
+    "self_cpu_time_total_us": 223.66300000000217,
+    "cpu_time_total_us": 223.66300000000217,
+    "self_cpu_memory_usage_bytes": 230400
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::reshape",
+    "input_shapes": "[[1, 5, 5, 64], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 44.494999999988295,
+    "cpu_time_total_us": 79.10100000001518,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::view",
+    "input_shapes": "[[1, 5, 5, 64], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 34.60600000002688,
+    "cpu_time_total_us": 34.60600000002688,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::transpose",
+    "input_shapes": "[[1, 1600], [], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 93.4990000000235,
+    "cpu_time_total_us": 113.99800000002841,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::as_strided",
+    "input_shapes": "[[1, 1600], [], [], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 20.499000000004912,
+    "cpu_time_total_us": 20.499000000004912,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::reshape",
+    "input_shapes": "[[1600, 1], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 89.05799999998646,
+    "cpu_time_total_us": 114.61100000001062,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::view",
+    "input_shapes": "[[1600, 1], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 25.553000000024156,
+    "cpu_time_total_us": 25.553000000024156,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::conv2d",
+    "input_shapes": "[[1, 1600, 1, 1], [1600, 64, 1, 1], [], [], [], [], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 122.23599999998788,
+    "cpu_time_total_us": 45559.134999999995,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::convolution",
+    "input_shapes": "[[1, 1600, 1, 1], [1600, 64, 1, 1], [], [], [], [], [], [], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 122.27000000000976,
+    "cpu_time_total_us": 45436.899000000005,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::_convolution",
+    "input_shapes": "[[1, 1600, 1, 1], [1600, 64, 1, 1], [], [], [], [], [], [], [], [], [], [], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 6543.374000000056,
+    "cpu_time_total_us": 45314.62899999999,
+    "self_cpu_memory_usage_bytes": -230400
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::_nnpack_available",
+    "input_shapes": "[]",
+    "count": 144,
+    "self_cpu_time_total_us": 19.44599999995978,
+    "cpu_time_total_us": 19.44599999995978,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::narrow",
+    "input_shapes": "[[1, 1600, 1, 1], [], [], []]",
+    "count": 1800,
+    "self_cpu_time_total_us": 2299.530999999903,
+    "cpu_time_total_us": 7175.609999999982,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::slice",
+    "input_shapes": "[[1, 1600, 1, 1], [], [], [], []]",
+    "count": 1800,
+    "self_cpu_time_total_us": 3935.695999999943,
+    "cpu_time_total_us": 4876.07900000008,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::as_strided",
+    "input_shapes": "[[1, 1600, 1, 1], [], [], []]",
+    "count": 1800,
+    "self_cpu_time_total_us": 940.3830000001368,
+    "cpu_time_total_us": 940.3830000001368,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::narrow",
+    "input_shapes": "[[1600, 64, 1, 1], [], [], []]",
+    "count": 1800,
+    "self_cpu_time_total_us": 1821.474999999909,
+    "cpu_time_total_us": 4933.576000000028,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::slice",
+    "input_shapes": "[[1600, 64, 1, 1], [], [], [], []]",
+    "count": 1800,
+    "self_cpu_time_total_us": 2399.512000000311,
+    "cpu_time_total_us": 3112.1010000001197,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::as_strided",
+    "input_shapes": "[[1600, 64, 1, 1], [], [], []]",
+    "count": 1800,
+    "self_cpu_time_total_us": 712.5889999998085,
+    "cpu_time_total_us": 712.5889999998085,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::thnn_conv2d",
+    "input_shapes": "[[1, 64, 1, 1], [64, 64, 1, 1], [], [], [], []]",
+    "count": 1800,
+    "self_cpu_time_total_us": 3958.4709999998895,
+    "cpu_time_total_us": 26062.194999999963,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::_slow_conv2d_forward",
+    "input_shapes": "[[1, 64, 1, 1], [64, 64, 1, 1], [], [], [], []]",
+    "count": 1800,
+    "self_cpu_time_total_us": 16882.894999999946,
+    "cpu_time_total_us": 22103.72400000007,
+    "self_cpu_memory_usage_bytes": 23040
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::empty",
+    "input_shapes": "[[], [], [], [], [], []]",
+    "count": 1872,
+    "self_cpu_time_total_us": 1042.1179999999886,
+    "cpu_time_total_us": 1042.1179999999886,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::as_strided",
+    "input_shapes": "[[64, 64, 1, 1], [], [], []]",
+    "count": 1800,
+    "self_cpu_time_total_us": 851.0820000001695,
+    "cpu_time_total_us": 851.0820000001695,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::as_strided",
+    "input_shapes": "[[1, 64, 1, 1], [], [], []]",
+    "count": 1800,
+    "self_cpu_time_total_us": 648.5959999999503,
+    "cpu_time_total_us": 648.5959999999503,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::detach",
+    "input_shapes": "[[1, 1, 64]]",
+    "count": 1800,
+    "self_cpu_time_total_us": 911.0860000000423,
+    "cpu_time_total_us": 911.0860000000423,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::resize_",
+    "input_shapes": "[[0], [], []]",
+    "count": 1872,
+    "self_cpu_time_total_us": 2171.898000000022,
+    "cpu_time_total_us": 2171.898000000022,
+    "self_cpu_memory_usage_bytes": 424960
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::reshape",
+    "input_shapes": "[[1, 1600, 1, 1], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 56.403999999981465,
+    "cpu_time_total_us": 95.38600000000372,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::view",
+    "input_shapes": "[[1, 1600, 1, 1], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 38.98200000002225,
+    "cpu_time_total_us": 38.98200000002225,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::transpose",
+    "input_shapes": "[[1600, 1], [], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 135.21600000001342,
+    "cpu_time_total_us": 165.27399999999068,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::as_strided",
+    "input_shapes": "[[1600, 1], [], [], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 30.057999999977255,
+    "cpu_time_total_us": 30.057999999977255,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::reshape",
+    "input_shapes": "[[1, 1600], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 28.93200000002173,
+    "cpu_time_total_us": 81.47700000002408,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::view",
+    "input_shapes": "[[1, 1600], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 52.54500000000235,
+    "cpu_time_total_us": 52.54500000000235,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::conv2d",
+    "input_shapes": "[[1, 25, 1, 64], [25, 25, 1, 1], [], [], [], [], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 92.84899999997629,
+    "cpu_time_total_us": 4908.115999999995,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::convolution",
+    "input_shapes": "[[1, 25, 1, 64], [25, 25, 1, 1], [], [], [], [], [], [], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 208.4539999999988,
+    "cpu_time_total_us": 4815.26700000002,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::_convolution",
+    "input_shapes": "[[1, 25, 1, 64], [25, 25, 1, 1], [], [], [], [], [], [], [], [], [], [], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 232.6310000000385,
+    "cpu_time_total_us": 4606.81300000002,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::thnn_conv2d",
+    "input_shapes": "[[1, 25, 1, 64], [25, 25, 1, 1], [], [], [], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 73.79700000001958,
+    "cpu_time_total_us": 4363.962000000004,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::_slow_conv2d_forward",
+    "input_shapes": "[[1, 25, 1, 64], [25, 25, 1, 1], [], [], [], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 3760.580999999999,
+    "cpu_time_total_us": 4290.1649999999845,
+    "self_cpu_memory_usage_bytes": 12800
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::view",
+    "input_shapes": "[[25, 25, 1, 1], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 59.37099999998759,
+    "cpu_time_total_us": 59.37099999998759,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::view",
+    "input_shapes": "[[1, 25, 1, 64], []]",
+    "count": 144,
+    "self_cpu_time_total_us": 53.89399999998841,
+    "cpu_time_total_us": 53.89399999998841,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::detach",
+    "input_shapes": "[[1, 25, 64]]",
+    "count": 72,
+    "self_cpu_time_total_us": 35.986999999984164,
+    "cpu_time_total_us": 35.986999999984164,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::reshape",
+    "input_shapes": "[[1, 25, 1, 64], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 35.65999999995563,
+    "cpu_time_total_us": 59.278999999978396,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::neg",
+    "input_shapes": "[[1, 5, 5, 64]]",
+    "count": 72,
+    "self_cpu_time_total_us": 481.62399999998854,
+    "cpu_time_total_us": 481.62399999998854,
+    "self_cpu_memory_usage_bytes": 230400
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::maximum",
+    "input_shapes": "[[1, 5, 5, 64], [1, 5, 5, 64]]",
+    "count": 72,
+    "self_cpu_time_total_us": 425.6610000000103,
+    "cpu_time_total_us": 425.6610000000103,
+    "self_cpu_memory_usage_bytes": 230400
+  },
+  {
+    "batch": 1,
+    "variant": "C",
+    "operator": "aten::mul",
+    "input_shapes": "[[1, 5, 5, 64], [1, 5, 5, 64]]",
+    "count": 144,
+    "self_cpu_time_total_us": 565.7009999999389,
+    "cpu_time_total_us": 565.7009999999389,
+    "self_cpu_memory_usage_bytes": 460800
+  },
+  {
+    "batch": 1,
+    "variant": "S",
+    "operator": "aten::index_select",
+    "input_shapes": "[[1, 1600], [], [320]]",
+    "count": 360,
+    "self_cpu_time_total_us": 980.3329999999963,
+    "cpu_time_total_us": 1086.6380000000022,
+    "self_cpu_memory_usage_bytes": 230400
+  },
+  {
+    "batch": 1,
+    "variant": "S",
+    "operator": "aten::empty",
+    "input_shapes": "[[], [], [], [], [], []]",
+    "count": 792,
+    "self_cpu_time_total_us": 241.3520000000047,
+    "cpu_time_total_us": 241.3520000000047,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "S",
+    "operator": "aten::mul",
+    "input_shapes": "[[1, 320], [1, 320]]",
+    "count": 360,
+    "self_cpu_time_total_us": 410.5330000000038,
+    "cpu_time_total_us": 410.5330000000038,
+    "self_cpu_memory_usage_bytes": 230400
+  },
+  {
+    "batch": 1,
+    "variant": "S",
+    "operator": "[memory]",
+    "input_shapes": "[]",
+    "count": 1512,
+    "self_cpu_time_total_us": 0.0,
+    "cpu_time_total_us": 0.0,
+    "self_cpu_memory_usage_bytes": -2626560
+  },
+  {
+    "batch": 1,
+    "variant": "S",
+    "operator": "aten::index_select",
+    "input_shapes": "[[1, 320], [], [320]]",
+    "count": 144,
+    "self_cpu_time_total_us": 283.3620000000035,
+    "cpu_time_total_us": 341.9750000000057,
+    "self_cpu_memory_usage_bytes": 92160
+  },
+  {
+    "batch": 1,
+    "variant": "S",
+    "operator": "aten::index_select",
+    "input_shapes": "[[1, 320], [], [1600]]",
+    "count": 72,
+    "self_cpu_time_total_us": 472.9800000000003,
+    "cpu_time_total_us": 491.6880000000004,
+    "self_cpu_memory_usage_bytes": 230400
+  },
+  {
+    "batch": 1,
+    "variant": "S",
+    "operator": "aten::mul",
+    "input_shapes": "[[1, 1600], [1, 1600]]",
+    "count": 216,
+    "self_cpu_time_total_us": 262.1550000000021,
+    "cpu_time_total_us": 262.1550000000021,
+    "self_cpu_memory_usage_bytes": 691200
+  },
+  {
+    "batch": 1,
+    "variant": "S",
+    "operator": "aten::index_select",
+    "input_shapes": "[[1, 1600], [], [1600]]",
+    "count": 216,
+    "self_cpu_time_total_us": 1519.125000000003,
+    "cpu_time_total_us": 1576.8509999999997,
+    "self_cpu_memory_usage_bytes": 691200
+  },
+  {
+    "batch": 1,
+    "variant": "S",
+    "operator": "aten::neg",
+    "input_shapes": "[[1, 1600]]",
+    "count": 72,
+    "self_cpu_time_total_us": 83.67399999999947,
+    "cpu_time_total_us": 83.67399999999947,
+    "self_cpu_memory_usage_bytes": 230400
+  },
+  {
+    "batch": 1,
+    "variant": "S",
+    "operator": "aten::maximum",
+    "input_shapes": "[[1, 1600], [1, 1600]]",
+    "count": 72,
+    "self_cpu_time_total_us": 136.3000000000019,
+    "cpu_time_total_us": 136.3000000000019,
+    "self_cpu_memory_usage_bytes": 230400
+  },
+  {
+    "batch": 1,
+    "variant": "R",
+    "operator": "aten::narrow",
+    "input_shapes": "[[1, 5, 5, 64], [], [], []]",
+    "count": 936,
+    "self_cpu_time_total_us": 711.4519999999775,
+    "cpu_time_total_us": 2389.438999999979,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "R",
+    "operator": "aten::slice",
+    "input_shapes": "[[1, 5, 5, 64], [], [], [], []]",
+    "count": 936,
+    "self_cpu_time_total_us": 1415.1140000000125,
+    "cpu_time_total_us": 1677.9870000000014,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "R",
+    "operator": "aten::as_strided",
+    "input_shapes": "[[1, 5, 5, 64], [], [], []]",
+    "count": 936,
+    "self_cpu_time_total_us": 262.8729999999889,
+    "cpu_time_total_us": 262.8729999999889,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "R",
+    "operator": "aten::mul",
+    "input_shapes": "[[1, 1, 5, 64], [1, 1, 5, 64]]",
+    "count": 360,
+    "self_cpu_time_total_us": 368.2479999999982,
+    "cpu_time_total_us": 368.2479999999982,
+    "self_cpu_memory_usage_bytes": 230400
+  },
+  {
+    "batch": 1,
+    "variant": "R",
+    "operator": "[memory]",
+    "input_shapes": "[]",
+    "count": 1152,
+    "self_cpu_time_total_us": 0.0,
+    "cpu_time_total_us": 0.0,
+    "self_cpu_memory_usage_bytes": -2211840
+  },
+  {
+    "batch": 1,
+    "variant": "R",
+    "operator": "aten::narrow",
+    "input_shapes": "[[1, 1, 5, 64], [], [], []]",
+    "count": 576,
+    "self_cpu_time_total_us": 307.36400000000515,
+    "cpu_time_total_us": 1024.5949999999998,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "R",
+    "operator": "aten::slice",
+    "input_shapes": "[[1, 1, 5, 64], [], [], [], []]",
+    "count": 576,
+    "self_cpu_time_total_us": 524.0280000000262,
+    "cpu_time_total_us": 717.2309999999947,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "R",
+    "operator": "aten::as_strided",
+    "input_shapes": "[[1, 1, 5, 64], [], [], []]",
+    "count": 576,
+    "self_cpu_time_total_us": 193.20299999996854,
+    "cpu_time_total_us": 193.20299999996854,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "R",
+    "operator": "aten::cat",
+    "input_shapes": "[[], []]",
+    "count": 360,
+    "self_cpu_time_total_us": 4435.226000000015,
+    "cpu_time_total_us": 5169.490999999989,
+    "self_cpu_memory_usage_bytes": 599040
+  },
+  {
+    "batch": 1,
+    "variant": "R",
+    "operator": "aten::mul",
+    "input_shapes": "[[1, 5, 5, 64], [1, 1, 5, 64]]",
+    "count": 72,
+    "self_cpu_time_total_us": 186.27700000000345,
+    "cpu_time_total_us": 186.27700000000345,
+    "self_cpu_memory_usage_bytes": 230400
+  },
+  {
+    "batch": 1,
+    "variant": "R",
+    "operator": "aten::reshape",
+    "input_shapes": "[[1, 5, 5, 64], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 33.99399999999241,
+    "cpu_time_total_us": 67.16200000000754,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "R",
+    "operator": "aten::view",
+    "input_shapes": "[[1, 5, 5, 64], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 33.16800000001513,
+    "cpu_time_total_us": 33.16800000001513,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "R",
+    "operator": "aten::index_select",
+    "input_shapes": "[[1, 1600], [], [1600]]",
+    "count": 72,
+    "self_cpu_time_total_us": 498.16900000000027,
+    "cpu_time_total_us": 535.1449999999904,
+    "self_cpu_memory_usage_bytes": 230400
+  },
+  {
+    "batch": 1,
+    "variant": "R",
+    "operator": "aten::empty",
+    "input_shapes": "[[], [], [], [], [], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 36.975999999990165,
+    "cpu_time_total_us": 36.975999999990165,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "R",
+    "operator": "aten::reshape",
+    "input_shapes": "[[1, 1600], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 32.41999999999257,
+    "cpu_time_total_us": 54.19700000000023,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "R",
+    "operator": "aten::view",
+    "input_shapes": "[[1, 1600], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 21.77700000000766,
+    "cpu_time_total_us": 21.77700000000766,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "R",
+    "operator": "aten::neg",
+    "input_shapes": "[[1, 5, 5, 64]]",
+    "count": 72,
+    "self_cpu_time_total_us": 391.54900000000134,
+    "cpu_time_total_us": 391.54900000000134,
+    "self_cpu_memory_usage_bytes": 230400
+  },
+  {
+    "batch": 1,
+    "variant": "R",
+    "operator": "aten::maximum",
+    "input_shapes": "[[1, 5, 5, 64], [1, 5, 5, 64]]",
+    "count": 72,
+    "self_cpu_time_total_us": 983.8860000000021,
+    "cpu_time_total_us": 983.8860000000021,
+    "self_cpu_memory_usage_bytes": 230400
+  },
+  {
+    "batch": 1,
+    "variant": "R",
+    "operator": "aten::mul",
+    "input_shapes": "[[1, 5, 5, 64], [1, 5, 5, 64]]",
+    "count": 144,
+    "self_cpu_time_total_us": 381.60500000001696,
+    "cpu_time_total_us": 381.60500000001696,
+    "self_cpu_memory_usage_bytes": 460800
+  },
+  {
+    "batch": 1,
+    "variant": "P",
+    "operator": "aten::narrow",
+    "input_shapes": "[[1, 5, 1, 320], [], [], []]",
+    "count": 360,
+    "self_cpu_time_total_us": 370.81499999997203,
+    "cpu_time_total_us": 1112.7729999999992,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "P",
+    "operator": "aten::slice",
+    "input_shapes": "[[1, 5, 1, 320], [], [], [], []]",
+    "count": 360,
+    "self_cpu_time_total_us": 599.070000000039,
+    "cpu_time_total_us": 741.9580000000274,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "P",
+    "operator": "aten::as_strided",
+    "input_shapes": "[[1, 5, 1, 320], [], [], []]",
+    "count": 360,
+    "self_cpu_time_total_us": 142.88799999998832,
+    "cpu_time_total_us": 142.88799999998832,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "P",
+    "operator": "aten::mul",
+    "input_shapes": "[[1, 1, 1, 320], [1, 1, 1, 320]]",
+    "count": 288,
+    "self_cpu_time_total_us": 648.5079999999992,
+    "cpu_time_total_us": 648.5079999999992,
+    "self_cpu_memory_usage_bytes": 184320
+  },
+  {
+    "batch": 1,
+    "variant": "P",
+    "operator": "[memory]",
+    "input_shapes": "[]",
+    "count": 1080,
+    "self_cpu_time_total_us": 0.0,
+    "cpu_time_total_us": 0.0,
+    "self_cpu_memory_usage_bytes": -2165760
+  },
+  {
+    "batch": 1,
+    "variant": "P",
+    "operator": "aten::reshape",
+    "input_shapes": "[[1, 1, 1, 320], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 35.91800000000558,
+    "cpu_time_total_us": 124.01000000000658,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "P",
+    "operator": "aten::view",
+    "input_shapes": "[[1, 1, 1, 320], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 88.09200000000101,
+    "cpu_time_total_us": 88.09200000000101,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "P",
+    "operator": "aten::index_select",
+    "input_shapes": "[[1, 320], [], [320]]",
+    "count": 144,
+    "self_cpu_time_total_us": 616.940999999999,
+    "cpu_time_total_us": 678.2810000000031,
+    "self_cpu_memory_usage_bytes": 92160
+  },
+  {
+    "batch": 1,
+    "variant": "P",
+    "operator": "aten::empty",
+    "input_shapes": "[[], [], [], [], [], []]",
+    "count": 360,
+    "self_cpu_time_total_us": 139.51600000001145,
+    "cpu_time_total_us": 139.51600000001145,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "P",
+    "operator": "aten::mul",
+    "input_shapes": "[[1, 320], [1, 320]]",
+    "count": 72,
+    "self_cpu_time_total_us": 94.21799999999678,
+    "cpu_time_total_us": 94.21799999999678,
+    "self_cpu_memory_usage_bytes": 46080
+  },
+  {
+    "batch": 1,
+    "variant": "P",
+    "operator": "aten::reshape",
+    "input_shapes": "[[1, 320], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 47.9059999999954,
+    "cpu_time_total_us": 103.23899999999514,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "P",
+    "operator": "aten::view",
+    "input_shapes": "[[1, 320], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 55.33299999999974,
+    "cpu_time_total_us": 55.33299999999974,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "P",
+    "operator": "aten::mul",
+    "input_shapes": "[[1, 5, 1, 320], [1, 1, 1, 320]]",
+    "count": 72,
+    "self_cpu_time_total_us": 125.98299999999654,
+    "cpu_time_total_us": 125.98299999999654,
+    "self_cpu_memory_usage_bytes": 230400
+  },
+  {
+    "batch": 1,
+    "variant": "P",
+    "operator": "aten::reshape",
+    "input_shapes": "[[1, 5, 1, 320], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 33.655999999993924,
+    "cpu_time_total_us": 76.01299999999765,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "P",
+    "operator": "aten::view",
+    "input_shapes": "[[1, 5, 1, 320], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 42.35700000000372,
+    "cpu_time_total_us": 42.35700000000372,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "P",
+    "operator": "aten::index_select",
+    "input_shapes": "[[1, 1600], [], [1600]]",
+    "count": 216,
+    "self_cpu_time_total_us": 1799.5729999999908,
+    "cpu_time_total_us": 1877.7489999999982,
+    "self_cpu_memory_usage_bytes": 691200
+  },
+  {
+    "batch": 1,
+    "variant": "P",
+    "operator": "aten::neg",
+    "input_shapes": "[[1, 1600]]",
+    "count": 72,
+    "self_cpu_time_total_us": 135.10900000000163,
+    "cpu_time_total_us": 135.10900000000163,
+    "self_cpu_memory_usage_bytes": 230400
+  },
+  {
+    "batch": 1,
+    "variant": "P",
+    "operator": "aten::maximum",
+    "input_shapes": "[[1, 1600], [1, 1600]]",
+    "count": 72,
+    "self_cpu_time_total_us": 176.68999999999892,
+    "cpu_time_total_us": 176.68999999999892,
+    "self_cpu_memory_usage_bytes": 230400
+  },
+  {
+    "batch": 1,
+    "variant": "P",
+    "operator": "aten::mul",
+    "input_shapes": "[[1, 1600], [1, 1600]]",
+    "count": 72,
+    "self_cpu_time_total_us": 373.28599999999574,
+    "cpu_time_total_us": 373.28599999999574,
+    "self_cpu_memory_usage_bytes": 230400
+  },
+  {
+    "batch": 1,
+    "variant": "P",
+    "operator": "aten::reshape",
+    "input_shapes": "[[1, 1600], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 40.25300000000448,
+    "cpu_time_total_us": 74.38400000000411,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "P",
+    "operator": "aten::view",
+    "input_shapes": "[[1, 1600], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 34.13099999999963,
+    "cpu_time_total_us": 34.13099999999963,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "P",
+    "operator": "aten::mul",
+    "input_shapes": "[[1, 5, 1, 320], [1, 5, 1, 320]]",
+    "count": 72,
+    "self_cpu_time_total_us": 327.99699999999825,
+    "cpu_time_total_us": 327.99699999999825,
+    "self_cpu_memory_usage_bytes": 230400
+  },
+  {
+    "batch": 1,
+    "variant": "B",
+    "operator": "aten::index_select",
+    "input_shapes": "[[1, 1600], [], [320]]",
+    "count": 360,
+    "self_cpu_time_total_us": 1043.75599999999,
+    "cpu_time_total_us": 1205.3279999999895,
+    "self_cpu_memory_usage_bytes": 230400
+  },
+  {
+    "batch": 1,
+    "variant": "B",
+    "operator": "aten::empty",
+    "input_shapes": "[[], [], [], [], [], []]",
+    "count": 1368,
+    "self_cpu_time_total_us": 503.2660000000178,
+    "cpu_time_total_us": 503.2660000000178,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "B",
+    "operator": "aten::sub",
+    "input_shapes": "[[1, 320], [1, 320], []]",
+    "count": 360,
+    "self_cpu_time_total_us": 460.113999999991,
+    "cpu_time_total_us": 460.113999999991,
+    "self_cpu_memory_usage_bytes": 230400
+  },
+  {
+    "batch": 1,
+    "variant": "B",
+    "operator": "aten::abs",
+    "input_shapes": "[[1, 320]]",
+    "count": 360,
+    "self_cpu_time_total_us": 322.5239999999885,
+    "cpu_time_total_us": 915.208999999996,
+    "self_cpu_memory_usage_bytes": 12160
+  },
+  {
+    "batch": 1,
+    "variant": "B",
+    "operator": "aten::abs",
+    "input_shapes": "[[1, 320], [0]]",
+    "count": 360,
+    "self_cpu_time_total_us": 505.6639999999941,
+    "cpu_time_total_us": 505.6639999999941,
+    "self_cpu_memory_usage_bytes": 215680
+  },
+  {
+    "batch": 1,
+    "variant": "B",
+    "operator": "[memory]",
+    "input_shapes": "[]",
+    "count": 2091,
+    "self_cpu_time_total_us": 0.0,
+    "cpu_time_total_us": 0.0,
+    "self_cpu_memory_usage_bytes": -3543680
+  },
+  {
+    "batch": 1,
+    "variant": "B",
+    "operator": "aten::index_select",
+    "input_shapes": "[[1, 320], [], [320]]",
+    "count": 144,
+    "self_cpu_time_total_us": 295.6399999999985,
+    "cpu_time_total_us": 328.1450000000001,
+    "self_cpu_memory_usage_bytes": 92160
+  },
+  {
+    "batch": 1,
+    "variant": "B",
+    "operator": "aten::index_select",
+    "input_shapes": "[[1, 320], [], [1600]]",
+    "count": 72,
+    "self_cpu_time_total_us": 510.1199999999967,
+    "cpu_time_total_us": 527.6309999999995,
+    "self_cpu_memory_usage_bytes": 230400
+  },
+  {
+    "batch": 1,
+    "variant": "B",
+    "operator": "aten::sub",
+    "input_shapes": "[[1, 1600], [1, 1600], []]",
+    "count": 216,
+    "self_cpu_time_total_us": 293.98400000001016,
+    "cpu_time_total_us": 293.98400000001016,
+    "self_cpu_memory_usage_bytes": 691200
+  },
+  {
+    "batch": 1,
+    "variant": "B",
+    "operator": "aten::abs",
+    "input_shapes": "[[1, 1600]]",
+    "count": 216,
+    "self_cpu_time_total_us": 178.5239999999991,
+    "cpu_time_total_us": 1096.1440000000034,
+    "self_cpu_memory_usage_bytes": 12800
+  },
+  {
+    "batch": 1,
+    "variant": "B",
+    "operator": "aten::abs",
+    "input_shapes": "[[1, 1600], [0]]",
+    "count": 216,
+    "self_cpu_time_total_us": 769.0640000000027,
+    "cpu_time_total_us": 769.0640000000027,
+    "self_cpu_memory_usage_bytes": 672000
+  },
+  {
+    "batch": 1,
+    "variant": "B",
+    "operator": "aten::index_select",
+    "input_shapes": "[[1, 1600], [], [1600]]",
+    "count": 216,
+    "self_cpu_time_total_us": 1863.457000000004,
+    "cpu_time_total_us": 1919.558000000003,
+    "self_cpu_memory_usage_bytes": 691200
+  },
+  {
+    "batch": 1,
+    "variant": "B",
+    "operator": "aten::sub",
+    "input_shapes": "[[1, 1], [1, 1600], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 178.78500000000793,
+    "cpu_time_total_us": 178.78500000000793,
+    "self_cpu_memory_usage_bytes": 230400
+  },
+  {
+    "batch": 1,
+    "variant": "B",
+    "operator": "aten::mul",
+    "input_shapes": "[[1, 1600], [1, 1600]]",
+    "count": 72,
+    "self_cpu_time_total_us": 118.47800000000291,
+    "cpu_time_total_us": 118.47800000000291,
+    "self_cpu_memory_usage_bytes": 230400
+  },
+  {
+    "batch": 1,
+    "variant": "H",
+    "operator": "aten::reshape",
+    "input_shapes": "[[1, 200], []]",
+    "count": 3,
+    "self_cpu_time_total_us": 5.828000000000401,
+    "cpu_time_total_us": 14.761000000000081,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "H",
+    "operator": "aten::view",
+    "input_shapes": "[[1, 200], []]",
+    "count": 3,
+    "self_cpu_time_total_us": 8.93299999999968,
+    "cpu_time_total_us": 8.93299999999968,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "H",
+    "operator": "aten::mul",
+    "input_shapes": "[[1, 200, 1], [8]]",
+    "count": 3,
+    "self_cpu_time_total_us": 39.84999999999951,
+    "cpu_time_total_us": 39.84999999999951,
+    "self_cpu_memory_usage_bytes": 9600
+  },
+  {
+    "batch": 1,
+    "variant": "H",
+    "operator": "aten::floor",
+    "input_shapes": "[[1, 200, 8]]",
+    "count": 6,
+    "self_cpu_time_total_us": 17.086999999999136,
+    "cpu_time_total_us": 17.086999999999136,
+    "self_cpu_memory_usage_bytes": 19200
+  },
+  {
+    "batch": 1,
+    "variant": "H",
+    "operator": "[memory]",
+    "input_shapes": "[]",
+    "count": 1142,
+    "self_cpu_time_total_us": 0.0,
+    "cpu_time_total_us": 0.0,
+    "self_cpu_memory_usage_bytes": -2272576
+  },
+  {
+    "batch": 1,
+    "variant": "H",
+    "operator": "aten::mul",
+    "input_shapes": "[[1, 200, 8], []]",
+    "count": 12,
+    "self_cpu_time_total_us": 47.66199999999799,
+    "cpu_time_total_us": 104.86800000000102,
+    "self_cpu_memory_usage_bytes": 38376
+  },
+  {
+    "batch": 1,
+    "variant": "H",
+    "operator": "aten::to",
+    "input_shapes": "[[], [], [], [], []]",
+    "count": 18,
+    "self_cpu_time_total_us": 13.207000000001074,
+    "cpu_time_total_us": 92.0870000000038,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "H",
+    "operator": "aten::_to_copy",
+    "input_shapes": "[[], [], [], [], [], [], []]",
+    "count": 18,
+    "self_cpu_time_total_us": 34.449000000003934,
+    "cpu_time_total_us": 78.88000000000272,
+    "self_cpu_memory_usage_bytes": 4
+  },
+  {
+    "batch": 1,
+    "variant": "H",
+    "operator": "aten::empty_strided",
+    "input_shapes": "[[], [], [], [], [], []]",
+    "count": 18,
+    "self_cpu_time_total_us": 21.003999999999223,
+    "cpu_time_total_us": 21.003999999999223,
+    "self_cpu_memory_usage_bytes": 32
+  },
+  {
+    "batch": 1,
+    "variant": "H",
+    "operator": "aten::copy_",
+    "input_shapes": "[[], [], []]",
+    "count": 18,
+    "self_cpu_time_total_us": 23.426999999999566,
+    "cpu_time_total_us": 23.426999999999566,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "H",
+    "operator": "aten::sub",
+    "input_shapes": "[[1, 200, 8], [1, 200, 8], []]",
+    "count": 3,
+    "self_cpu_time_total_us": 9.523999999999148,
+    "cpu_time_total_us": 9.523999999999148,
+    "self_cpu_memory_usage_bytes": 9600
+  },
+  {
+    "batch": 1,
+    "variant": "H",
+    "operator": "aten::rsub",
+    "input_shapes": "[[1, 200, 8], [], []]",
+    "count": 6,
+    "self_cpu_time_total_us": 11.776999999999703,
+    "cpu_time_total_us": 67.50200000000058,
+    "self_cpu_memory_usage_bytes": 30
+  },
+  {
+    "batch": 1,
+    "variant": "H",
+    "operator": "aten::sub",
+    "input_shapes": "[[], [1, 200, 8], []]",
+    "count": 6,
+    "self_cpu_time_total_us": 20.844000000000108,
+    "cpu_time_total_us": 55.725000000000875,
+    "self_cpu_memory_usage_bytes": 19190
+  },
+  {
+    "batch": 1,
+    "variant": "H",
+    "operator": "aten::reshape",
+    "input_shapes": "[[1, 200, 8], []]",
+    "count": 3,
+    "self_cpu_time_total_us": 2.9449999999985152,
+    "cpu_time_total_us": 160.63299999999953,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "H",
+    "operator": "aten::view",
+    "input_shapes": "[[1, 200, 8], []]",
+    "count": 3,
+    "self_cpu_time_total_us": 157.688000000001,
+    "cpu_time_total_us": 157.688000000001,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "H",
+    "operator": "aten::narrow",
+    "input_shapes": "[[1, 5, 1, 320], [], [], []]",
+    "count": 360,
+    "self_cpu_time_total_us": 488.6279999999772,
+    "cpu_time_total_us": 972.6409999999964,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "H",
+    "operator": "aten::slice",
+    "input_shapes": "[[1, 5, 1, 320], [], [], [], []]",
+    "count": 360,
+    "self_cpu_time_total_us": 350.65200000002335,
+    "cpu_time_total_us": 484.01300000001925,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "H",
+    "operator": "aten::as_strided",
+    "input_shapes": "[[1, 5, 1, 320], [], [], []]",
+    "count": 360,
+    "self_cpu_time_total_us": 133.3609999999959,
+    "cpu_time_total_us": 133.3609999999959,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "H",
+    "operator": "aten::mul",
+    "input_shapes": "[[1, 1, 1, 320], [1, 1, 1, 320]]",
+    "count": 288,
+    "self_cpu_time_total_us": 393.7209999999933,
+    "cpu_time_total_us": 393.7209999999933,
+    "self_cpu_memory_usage_bytes": 184320
+  },
+  {
+    "batch": 1,
+    "variant": "H",
+    "operator": "aten::reshape",
+    "input_shapes": "[[1, 1, 1, 320], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 31.33000000000004,
+    "cpu_time_total_us": 60.144999999997594,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "H",
+    "operator": "aten::view",
+    "input_shapes": "[[1, 1, 1, 320], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 28.814999999997553,
+    "cpu_time_total_us": 28.814999999997553,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "H",
+    "operator": "aten::index_select",
+    "input_shapes": "[[1, 320], [], [320]]",
+    "count": 144,
+    "self_cpu_time_total_us": 372.1260000000133,
+    "cpu_time_total_us": 422.7810000000038,
+    "self_cpu_memory_usage_bytes": 92160
+  },
+  {
+    "batch": 1,
+    "variant": "H",
+    "operator": "aten::empty",
+    "input_shapes": "[[], [], [], [], [], []]",
+    "count": 360,
+    "self_cpu_time_total_us": 335.69599999999707,
+    "cpu_time_total_us": 335.69599999999707,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "H",
+    "operator": "aten::mul",
+    "input_shapes": "[[1, 320], [1, 320]]",
+    "count": 72,
+    "self_cpu_time_total_us": 106.45000000000528,
+    "cpu_time_total_us": 106.45000000000528,
+    "self_cpu_memory_usage_bytes": 46080
+  },
+  {
+    "batch": 1,
+    "variant": "H",
+    "operator": "aten::reshape",
+    "input_shapes": "[[1, 320], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 47.33999999999753,
+    "cpu_time_total_us": 103.74899999999866,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "H",
+    "operator": "aten::view",
+    "input_shapes": "[[1, 320], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 56.40900000000113,
+    "cpu_time_total_us": 56.40900000000113,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "H",
+    "operator": "aten::mul",
+    "input_shapes": "[[1, 5, 1, 320], [1, 1, 1, 320]]",
+    "count": 72,
+    "self_cpu_time_total_us": 157.84700000000873,
+    "cpu_time_total_us": 157.84700000000873,
+    "self_cpu_memory_usage_bytes": 230400
+  },
+  {
+    "batch": 1,
+    "variant": "H",
+    "operator": "aten::reshape",
+    "input_shapes": "[[1, 5, 1, 320], []]",
+    "count": 75,
+    "self_cpu_time_total_us": 35.16499999999962,
+    "cpu_time_total_us": 65.00599999999793,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "H",
+    "operator": "aten::view",
+    "input_shapes": "[[1, 5, 1, 320], []]",
+    "count": 75,
+    "self_cpu_time_total_us": 29.840999999998303,
+    "cpu_time_total_us": 29.840999999998303,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "H",
+    "operator": "aten::index_select",
+    "input_shapes": "[[1, 1600], [], [1600]]",
+    "count": 216,
+    "self_cpu_time_total_us": 1680.534999999998,
+    "cpu_time_total_us": 1965.5760000000046,
+    "self_cpu_memory_usage_bytes": 691200
+  },
+  {
+    "batch": 1,
+    "variant": "H",
+    "operator": "aten::neg",
+    "input_shapes": "[[1, 1600]]",
+    "count": 72,
+    "self_cpu_time_total_us": 131.41199999999822,
+    "cpu_time_total_us": 131.41199999999822,
+    "self_cpu_memory_usage_bytes": 230400
+  },
+  {
+    "batch": 1,
+    "variant": "H",
+    "operator": "aten::maximum",
+    "input_shapes": "[[1, 1600], [1, 1600]]",
+    "count": 72,
+    "self_cpu_time_total_us": 116.9149999999978,
+    "cpu_time_total_us": 116.9149999999978,
+    "self_cpu_memory_usage_bytes": 230400
+  },
+  {
+    "batch": 1,
+    "variant": "H",
+    "operator": "aten::mul",
+    "input_shapes": "[[1, 1600], [1, 1600]]",
+    "count": 72,
+    "self_cpu_time_total_us": 114.76800000000321,
+    "cpu_time_total_us": 114.76800000000321,
+    "self_cpu_memory_usage_bytes": 230400
+  },
+  {
+    "batch": 1,
+    "variant": "H",
+    "operator": "aten::reshape",
+    "input_shapes": "[[1, 1600], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 39.37200000000098,
+    "cpu_time_total_us": 73.07600000000241,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "H",
+    "operator": "aten::view",
+    "input_shapes": "[[1, 1600], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 33.70400000000143,
+    "cpu_time_total_us": 33.70400000000143,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "H",
+    "operator": "aten::mul",
+    "input_shapes": "[[1, 5, 1, 320], [1, 5, 1, 320]]",
+    "count": 72,
+    "self_cpu_time_total_us": 162.5330000000032,
+    "cpu_time_total_us": 162.5330000000032,
+    "self_cpu_memory_usage_bytes": 230400
+  },
+  {
+    "batch": 1,
+    "variant": "H",
+    "operator": "aten::mul",
+    "input_shapes": "[[1, 200, 8], [8]]",
+    "count": 3,
+    "self_cpu_time_total_us": 9.173999999999978,
+    "cpu_time_total_us": 9.173999999999978,
+    "self_cpu_memory_usage_bytes": 9600
+  },
+  {
+    "batch": 1,
+    "variant": "H",
+    "operator": "aten::sum",
+    "input_shapes": "[[1, 200, 8], [], [], []]",
+    "count": 3,
+    "self_cpu_time_total_us": 29.4050000000002,
+    "cpu_time_total_us": 36.63499999999931,
+    "self_cpu_memory_usage_bytes": 1200
+  },
+  {
+    "batch": 1,
+    "variant": "H",
+    "operator": "aten::as_strided",
+    "input_shapes": "[[1, 200], [], [], []]",
+    "count": 3,
+    "self_cpu_time_total_us": 2.1829999999981737,
+    "cpu_time_total_us": 2.1829999999981737,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 1,
+    "variant": "H",
+    "operator": "aten::fill_",
+    "input_shapes": "[[1, 200, 1], []]",
+    "count": 3,
+    "self_cpu_time_total_us": 5.047000000000935,
+    "cpu_time_total_us": 5.047000000000935,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "R",
+    "operator": "aten::narrow",
+    "input_shapes": "[[8, 5, 5, 64], [], [], []]",
+    "count": 936,
+    "self_cpu_time_total_us": 577.6170000000188,
+    "cpu_time_total_us": 1860.0630000000015,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "R",
+    "operator": "aten::slice",
+    "input_shapes": "[[8, 5, 5, 64], [], [], [], []]",
+    "count": 936,
+    "self_cpu_time_total_us": 998.60699999996,
+    "cpu_time_total_us": 1282.4459999999826,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "R",
+    "operator": "aten::as_strided",
+    "input_shapes": "[[8, 5, 5, 64], [], [], []]",
+    "count": 936,
+    "self_cpu_time_total_us": 283.8390000000227,
+    "cpu_time_total_us": 283.8390000000227,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "R",
+    "operator": "aten::mul",
+    "input_shapes": "[[8, 1, 5, 64], [8, 1, 5, 64]]",
+    "count": 360,
+    "self_cpu_time_total_us": 609.1449999999976,
+    "cpu_time_total_us": 609.1449999999976,
+    "self_cpu_memory_usage_bytes": 1843200
+  },
+  {
+    "batch": 8,
+    "variant": "R",
+    "operator": "[memory]",
+    "input_shapes": "[]",
+    "count": 1152,
+    "self_cpu_time_total_us": 0.0,
+    "cpu_time_total_us": 0.0,
+    "self_cpu_memory_usage_bytes": -17694720
+  },
+  {
+    "batch": 8,
+    "variant": "R",
+    "operator": "aten::narrow",
+    "input_shapes": "[[8, 1, 5, 64], [], [], []]",
+    "count": 864,
+    "self_cpu_time_total_us": 425.0380000000282,
+    "cpu_time_total_us": 1359.4739999999797,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "R",
+    "operator": "aten::slice",
+    "input_shapes": "[[8, 1, 5, 64], [], [], [], []]",
+    "count": 864,
+    "self_cpu_time_total_us": 701.6019999999554,
+    "cpu_time_total_us": 934.4359999999515,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "R",
+    "operator": "aten::as_strided",
+    "input_shapes": "[[8, 1, 5, 64], [], [], []]",
+    "count": 864,
+    "self_cpu_time_total_us": 232.83399999999614,
+    "cpu_time_total_us": 232.83399999999614,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "R",
+    "operator": "aten::cat",
+    "input_shapes": "[[], []]",
+    "count": 360,
+    "self_cpu_time_total_us": 3479.927000000017,
+    "cpu_time_total_us": 4663.391000000015,
+    "self_cpu_memory_usage_bytes": 4792320
+  },
+  {
+    "batch": 8,
+    "variant": "R",
+    "operator": "aten::mul",
+    "input_shapes": "[[8, 5, 5, 64], [8, 1, 5, 64]]",
+    "count": 72,
+    "self_cpu_time_total_us": 227.89299999999827,
+    "cpu_time_total_us": 227.89299999999827,
+    "self_cpu_memory_usage_bytes": 1843200
+  },
+  {
+    "batch": 8,
+    "variant": "R",
+    "operator": "aten::reshape",
+    "input_shapes": "[[8, 5, 5, 64], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 37.95599999999837,
+    "cpu_time_total_us": 266.13899999999853,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "R",
+    "operator": "aten::view",
+    "input_shapes": "[[8, 5, 5, 64], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 228.18300000000016,
+    "cpu_time_total_us": 228.18300000000016,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "R",
+    "operator": "aten::index_select",
+    "input_shapes": "[[8, 1600], [], [1600]]",
+    "count": 72,
+    "self_cpu_time_total_us": 5659.688000000004,
+    "cpu_time_total_us": 5694.647000000003,
+    "self_cpu_memory_usage_bytes": 1843200
+  },
+  {
+    "batch": 8,
+    "variant": "R",
+    "operator": "aten::empty",
+    "input_shapes": "[[], [], [], [], [], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 34.95899999999915,
+    "cpu_time_total_us": 34.95899999999915,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "R",
+    "operator": "aten::reshape",
+    "input_shapes": "[[8, 1600], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 42.02099999997603,
+    "cpu_time_total_us": 72.59099999998904,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "R",
+    "operator": "aten::view",
+    "input_shapes": "[[8, 1600], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 30.57000000001301,
+    "cpu_time_total_us": 30.57000000001301,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "R",
+    "operator": "aten::neg",
+    "input_shapes": "[[8, 5, 5, 64]]",
+    "count": 72,
+    "self_cpu_time_total_us": 196.21199999999544,
+    "cpu_time_total_us": 196.21199999999544,
+    "self_cpu_memory_usage_bytes": 1843200
+  },
+  {
+    "batch": 8,
+    "variant": "R",
+    "operator": "aten::maximum",
+    "input_shapes": "[[8, 5, 5, 64], [8, 5, 5, 64]]",
+    "count": 72,
+    "self_cpu_time_total_us": 473.6910000000064,
+    "cpu_time_total_us": 473.6910000000064,
+    "self_cpu_memory_usage_bytes": 1843200
+  },
+  {
+    "batch": 8,
+    "variant": "R",
+    "operator": "aten::mul",
+    "input_shapes": "[[8, 5, 5, 64], [8, 5, 5, 64]]",
+    "count": 72,
+    "self_cpu_time_total_us": 208.67199999999502,
+    "cpu_time_total_us": 208.67199999999502,
+    "self_cpu_memory_usage_bytes": 1843200
+  },
+  {
+    "batch": 8,
+    "variant": "R",
+    "operator": "aten::mul",
+    "input_shapes": "[[8, 5, 5, 64], [1, 5, 5, 64]]",
+    "count": 72,
+    "self_cpu_time_total_us": 245.1189999999953,
+    "cpu_time_total_us": 245.1189999999953,
+    "self_cpu_memory_usage_bytes": 1843200
+  },
+  {
+    "batch": 8,
+    "variant": "P",
+    "operator": "aten::narrow",
+    "input_shapes": "[[8, 5, 1, 320], [], [], []]",
+    "count": 360,
+    "self_cpu_time_total_us": 258.1809999999947,
+    "cpu_time_total_us": 792.2579999999871,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "P",
+    "operator": "aten::slice",
+    "input_shapes": "[[8, 5, 1, 320], [], [], [], []]",
+    "count": 360,
+    "self_cpu_time_total_us": 389.1219999999854,
+    "cpu_time_total_us": 534.0769999999924,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "P",
+    "operator": "aten::as_strided",
+    "input_shapes": "[[8, 5, 1, 320], [], [], []]",
+    "count": 360,
+    "self_cpu_time_total_us": 144.95500000000698,
+    "cpu_time_total_us": 144.95500000000698,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "P",
+    "operator": "aten::mul",
+    "input_shapes": "[[8, 1, 1, 320], [8, 1, 1, 320]]",
+    "count": 288,
+    "self_cpu_time_total_us": 458.95099999998894,
+    "cpu_time_total_us": 458.95099999998894,
+    "self_cpu_memory_usage_bytes": 1474560
+  },
+  {
+    "batch": 8,
+    "variant": "P",
+    "operator": "[memory]",
+    "input_shapes": "[]",
+    "count": 1080,
+    "self_cpu_time_total_us": 0.0,
+    "cpu_time_total_us": 0.0,
+    "self_cpu_memory_usage_bytes": -17326080
+  },
+  {
+    "batch": 8,
+    "variant": "P",
+    "operator": "aten::reshape",
+    "input_shapes": "[[8, 1, 1, 320], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 36.97499999998951,
+    "cpu_time_total_us": 66.44900000000268,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "P",
+    "operator": "aten::view",
+    "input_shapes": "[[8, 1, 1, 320], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 29.474000000013177,
+    "cpu_time_total_us": 29.474000000013177,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "P",
+    "operator": "aten::index_select",
+    "input_shapes": "[[8, 320], [], [320]]",
+    "count": 144,
+    "self_cpu_time_total_us": 1496.0540000000155,
+    "cpu_time_total_us": 1560.0250000000126,
+    "self_cpu_memory_usage_bytes": 737280
+  },
+  {
+    "batch": 8,
+    "variant": "P",
+    "operator": "aten::empty",
+    "input_shapes": "[[], [], [], [], [], []]",
+    "count": 360,
+    "self_cpu_time_total_us": 144.3070000000244,
+    "cpu_time_total_us": 144.3070000000244,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "P",
+    "operator": "aten::mul",
+    "input_shapes": "[[8, 320], [8, 320]]",
+    "count": 72,
+    "self_cpu_time_total_us": 112.67499999998887,
+    "cpu_time_total_us": 112.67499999998887,
+    "self_cpu_memory_usage_bytes": 368640
+  },
+  {
+    "batch": 8,
+    "variant": "P",
+    "operator": "aten::reshape",
+    "input_shapes": "[[8, 320], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 52.564000000005706,
+    "cpu_time_total_us": 77.92999999999807,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "P",
+    "operator": "aten::view",
+    "input_shapes": "[[8, 320], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 25.36599999999237,
+    "cpu_time_total_us": 25.36599999999237,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "P",
+    "operator": "aten::mul",
+    "input_shapes": "[[8, 5, 1, 320], [8, 1, 1, 320]]",
+    "count": 72,
+    "self_cpu_time_total_us": 438.805999999994,
+    "cpu_time_total_us": 438.805999999994,
+    "self_cpu_memory_usage_bytes": 1843200
+  },
+  {
+    "batch": 8,
+    "variant": "P",
+    "operator": "aten::reshape",
+    "input_shapes": "[[8, 5, 1, 320], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 53.25999999998862,
+    "cpu_time_total_us": 76.08599999999046,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "P",
+    "operator": "aten::view",
+    "input_shapes": "[[8, 5, 1, 320], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 22.82600000000184,
+    "cpu_time_total_us": 22.82600000000184,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "P",
+    "operator": "aten::index_select",
+    "input_shapes": "[[8, 1600], [], [1600]]",
+    "count": 216,
+    "self_cpu_time_total_us": 9630.183999999965,
+    "cpu_time_total_us": 9710.519999999993,
+    "self_cpu_memory_usage_bytes": 5529600
+  },
+  {
+    "batch": 8,
+    "variant": "P",
+    "operator": "aten::neg",
+    "input_shapes": "[[8, 1600]]",
+    "count": 72,
+    "self_cpu_time_total_us": 812.077999999996,
+    "cpu_time_total_us": 812.077999999996,
+    "self_cpu_memory_usage_bytes": 1843200
+  },
+  {
+    "batch": 8,
+    "variant": "P",
+    "operator": "aten::maximum",
+    "input_shapes": "[[8, 1600], [8, 1600]]",
+    "count": 72,
+    "self_cpu_time_total_us": 1977.117999999984,
+    "cpu_time_total_us": 1977.117999999984,
+    "self_cpu_memory_usage_bytes": 1843200
+  },
+  {
+    "batch": 8,
+    "variant": "P",
+    "operator": "aten::mul",
+    "input_shapes": "[[8, 1600], [8, 1600]]",
+    "count": 72,
+    "self_cpu_time_total_us": 5434.064000000006,
+    "cpu_time_total_us": 5434.064000000006,
+    "self_cpu_memory_usage_bytes": 1843200
+  },
+  {
+    "batch": 8,
+    "variant": "P",
+    "operator": "aten::reshape",
+    "input_shapes": "[[8, 1600], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 46.802000000007524,
+    "cpu_time_total_us": 97.63200000000131,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "P",
+    "operator": "aten::view",
+    "input_shapes": "[[8, 1600], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 50.82999999999379,
+    "cpu_time_total_us": 50.82999999999379,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "P",
+    "operator": "aten::mul",
+    "input_shapes": "[[8, 5, 1, 320], [1, 5, 1, 320]]",
+    "count": 72,
+    "self_cpu_time_total_us": 361.7429999999912,
+    "cpu_time_total_us": 361.7429999999912,
+    "self_cpu_memory_usage_bytes": 1843200
+  },
+  {
+    "batch": 8,
+    "variant": "S",
+    "operator": "aten::index_select",
+    "input_shapes": "[[8, 1600], [], [320]]",
+    "count": 360,
+    "self_cpu_time_total_us": 2964.7119999999954,
+    "cpu_time_total_us": 3143.008999999995,
+    "self_cpu_memory_usage_bytes": 1843200
+  },
+  {
+    "batch": 8,
+    "variant": "S",
+    "operator": "aten::empty",
+    "input_shapes": "[[], [], [], [], [], []]",
+    "count": 792,
+    "self_cpu_time_total_us": 395.24099999999544,
+    "cpu_time_total_us": 395.24099999999544,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "S",
+    "operator": "aten::mul",
+    "input_shapes": "[[8, 320], [8, 320]]",
+    "count": 360,
+    "self_cpu_time_total_us": 514.9100000000162,
+    "cpu_time_total_us": 514.9100000000162,
+    "self_cpu_memory_usage_bytes": 1843200
+  },
+  {
+    "batch": 8,
+    "variant": "S",
+    "operator": "[memory]",
+    "input_shapes": "[]",
+    "count": 1512,
+    "self_cpu_time_total_us": 0.0,
+    "cpu_time_total_us": 0.0,
+    "self_cpu_memory_usage_bytes": -21012480
+  },
+  {
+    "batch": 8,
+    "variant": "S",
+    "operator": "aten::index_select",
+    "input_shapes": "[[8, 320], [], [320]]",
+    "count": 144,
+    "self_cpu_time_total_us": 1029.5349999999933,
+    "cpu_time_total_us": 1100.8399999999929,
+    "self_cpu_memory_usage_bytes": 737280
+  },
+  {
+    "batch": 8,
+    "variant": "S",
+    "operator": "aten::index_select",
+    "input_shapes": "[[8, 320], [], [1600]]",
+    "count": 72,
+    "self_cpu_time_total_us": 2546.3740000000053,
+    "cpu_time_total_us": 2581.6360000000004,
+    "self_cpu_memory_usage_bytes": 1843200
+  },
+  {
+    "batch": 8,
+    "variant": "S",
+    "operator": "aten::mul",
+    "input_shapes": "[[8, 1600], [8, 1600]]",
+    "count": 144,
+    "self_cpu_time_total_us": 505.84199999998947,
+    "cpu_time_total_us": 505.84199999998947,
+    "self_cpu_memory_usage_bytes": 3686400
+  },
+  {
+    "batch": 8,
+    "variant": "S",
+    "operator": "aten::index_select",
+    "input_shapes": "[[8, 1600], [], [1600]]",
+    "count": 216,
+    "self_cpu_time_total_us": 7996.009999999999,
+    "cpu_time_total_us": 8106.387000000001,
+    "self_cpu_memory_usage_bytes": 5529600
+  },
+  {
+    "batch": 8,
+    "variant": "S",
+    "operator": "aten::neg",
+    "input_shapes": "[[8, 1600]]",
+    "count": 72,
+    "self_cpu_time_total_us": 179.5199999999901,
+    "cpu_time_total_us": 179.5199999999901,
+    "self_cpu_memory_usage_bytes": 1843200
+  },
+  {
+    "batch": 8,
+    "variant": "S",
+    "operator": "aten::maximum",
+    "input_shapes": "[[8, 1600], [8, 1600]]",
+    "count": 72,
+    "self_cpu_time_total_us": 245.65999999999724,
+    "cpu_time_total_us": 245.65999999999724,
+    "self_cpu_memory_usage_bytes": 1843200
+  },
+  {
+    "batch": 8,
+    "variant": "S",
+    "operator": "aten::mul",
+    "input_shapes": "[[8, 1600], [1, 1600]]",
+    "count": 72,
+    "self_cpu_time_total_us": 274.20100000000264,
+    "cpu_time_total_us": 274.20100000000264,
+    "self_cpu_memory_usage_bytes": 1843200
+  },
+  {
+    "batch": 8,
+    "variant": "B",
+    "operator": "aten::index_select",
+    "input_shapes": "[[8, 1600], [], [320]]",
+    "count": 360,
+    "self_cpu_time_total_us": 4147.362999999948,
+    "cpu_time_total_us": 5181.720999999978,
+    "self_cpu_memory_usage_bytes": 1843200
+  },
+  {
+    "batch": 8,
+    "variant": "B",
+    "operator": "aten::empty",
+    "input_shapes": "[[], [], [], [], [], []]",
+    "count": 1368,
+    "self_cpu_time_total_us": 1331.5019999999793,
+    "cpu_time_total_us": 1331.5019999999793,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "B",
+    "operator": "aten::sub",
+    "input_shapes": "[[8, 320], [8, 320], []]",
+    "count": 360,
+    "self_cpu_time_total_us": 734.5839999999639,
+    "cpu_time_total_us": 734.5839999999639,
+    "self_cpu_memory_usage_bytes": 1843200
+  },
+  {
+    "batch": 8,
+    "variant": "B",
+    "operator": "aten::abs",
+    "input_shapes": "[[8, 320]]",
+    "count": 360,
+    "self_cpu_time_total_us": 477.0730000000268,
+    "cpu_time_total_us": 1140.0130000000077,
+    "self_cpu_memory_usage_bytes": 15360
+  },
+  {
+    "batch": 8,
+    "variant": "B",
+    "operator": "aten::abs",
+    "input_shapes": "[[8, 320], [0]]",
+    "count": 360,
+    "self_cpu_time_total_us": 573.7659999999826,
+    "cpu_time_total_us": 573.7659999999826,
+    "self_cpu_memory_usage_bytes": 1827840
+  },
+  {
+    "batch": 8,
+    "variant": "B",
+    "operator": "[memory]",
+    "input_shapes": "[]",
+    "count": 2088,
+    "self_cpu_time_total_us": 0.0,
+    "cpu_time_total_us": 0.0,
+    "self_cpu_memory_usage_bytes": -28385280
+  },
+  {
+    "batch": 8,
+    "variant": "B",
+    "operator": "aten::index_select",
+    "input_shapes": "[[8, 320], [], [320]]",
+    "count": 144,
+    "self_cpu_time_total_us": 4443.628999999981,
+    "cpu_time_total_us": 4477.858999999984,
+    "self_cpu_memory_usage_bytes": 737280
+  },
+  {
+    "batch": 8,
+    "variant": "B",
+    "operator": "aten::index_select",
+    "input_shapes": "[[8, 320], [], [1600]]",
+    "count": 72,
+    "self_cpu_time_total_us": 3253.2960000000226,
+    "cpu_time_total_us": 3269.4770000000094,
+    "self_cpu_memory_usage_bytes": 1843200
+  },
+  {
+    "batch": 8,
+    "variant": "B",
+    "operator": "aten::sub",
+    "input_shapes": "[[8, 1600], [8, 1600], []]",
+    "count": 144,
+    "self_cpu_time_total_us": 750.905000000018,
+    "cpu_time_total_us": 750.905000000018,
+    "self_cpu_memory_usage_bytes": 3686400
+  },
+  {
+    "batch": 8,
+    "variant": "B",
+    "operator": "aten::abs",
+    "input_shapes": "[[8, 1600]]",
+    "count": 216,
+    "self_cpu_time_total_us": 293.3450000000332,
+    "cpu_time_total_us": 1287.1460000000243,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "B",
+    "operator": "aten::abs",
+    "input_shapes": "[[8, 1600], [0]]",
+    "count": 216,
+    "self_cpu_time_total_us": 930.3410000000297,
+    "cpu_time_total_us": 930.3410000000297,
+    "self_cpu_memory_usage_bytes": 5529600
+  },
+  {
+    "batch": 8,
+    "variant": "B",
+    "operator": "aten::index_select",
+    "input_shapes": "[[8, 1600], [], [1600]]",
+    "count": 216,
+    "self_cpu_time_total_us": 9452.406999999987,
+    "cpu_time_total_us": 9546.505999999988,
+    "self_cpu_memory_usage_bytes": 5529600
+  },
+  {
+    "batch": 8,
+    "variant": "B",
+    "operator": "aten::sub",
+    "input_shapes": "[[1, 1], [8, 1600], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 255.79599999999425,
+    "cpu_time_total_us": 255.79599999999425,
+    "self_cpu_memory_usage_bytes": 1843200
+  },
+  {
+    "batch": 8,
+    "variant": "B",
+    "operator": "aten::mul",
+    "input_shapes": "[[8, 1600], [8, 1600]]",
+    "count": 72,
+    "self_cpu_time_total_us": 356.46699999998793,
+    "cpu_time_total_us": 356.46699999998793,
+    "self_cpu_memory_usage_bytes": 1843200
+  },
+  {
+    "batch": 8,
+    "variant": "B",
+    "operator": "aten::sub",
+    "input_shapes": "[[8, 1600], [1, 1600], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 382.75500000000625,
+    "cpu_time_total_us": 382.75500000000625,
+    "self_cpu_memory_usage_bytes": 1843200
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::narrow",
+    "input_shapes": "[[8, 5, 5, 64], [], [], []]",
+    "count": 936,
+    "self_cpu_time_total_us": 615.5720000001836,
+    "cpu_time_total_us": 2137.3359999998775,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::slice",
+    "input_shapes": "[[8, 5, 5, 64], [], [], [], []]",
+    "count": 936,
+    "self_cpu_time_total_us": 1118.6049999997251,
+    "cpu_time_total_us": 1521.7639999996936,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::as_strided",
+    "input_shapes": "[[8, 5, 5, 64], [], [], []]",
+    "count": 936,
+    "self_cpu_time_total_us": 403.15899999996856,
+    "cpu_time_total_us": 403.15899999996856,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::mul",
+    "input_shapes": "[[8, 1, 5, 64], [8, 1, 5, 64]]",
+    "count": 360,
+    "self_cpu_time_total_us": 709.7399999999559,
+    "cpu_time_total_us": 709.7399999999559,
+    "self_cpu_memory_usage_bytes": 1843200
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "[memory]",
+    "input_shapes": "[]",
+    "count": 1224,
+    "self_cpu_time_total_us": 0.0,
+    "cpu_time_total_us": 0.0,
+    "self_cpu_memory_usage_bytes": -19537920
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::narrow",
+    "input_shapes": "[[8, 1, 5, 64], [], [], []]",
+    "count": 864,
+    "self_cpu_time_total_us": 568.8530000001654,
+    "cpu_time_total_us": 1731.1509999999805,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::slice",
+    "input_shapes": "[[8, 1, 5, 64], [], [], [], []]",
+    "count": 864,
+    "self_cpu_time_total_us": 715.916999999796,
+    "cpu_time_total_us": 1162.2979999998151,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::as_strided",
+    "input_shapes": "[[8, 1, 5, 64], [], [], []]",
+    "count": 864,
+    "self_cpu_time_total_us": 446.38100000001924,
+    "cpu_time_total_us": 446.38100000001924,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::cat",
+    "input_shapes": "[[], []]",
+    "count": 432,
+    "self_cpu_time_total_us": 2207.0650000000296,
+    "cpu_time_total_us": 3544.9250000000948,
+    "self_cpu_memory_usage_bytes": 6635520
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::mul",
+    "input_shapes": "[[8, 5, 5, 64], [8, 1, 5, 64]]",
+    "count": 72,
+    "self_cpu_time_total_us": 280.044999999999,
+    "cpu_time_total_us": 280.044999999999,
+    "self_cpu_memory_usage_bytes": 1843200
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::reshape",
+    "input_shapes": "[[8, 5, 5, 64], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 50.06900000005811,
+    "cpu_time_total_us": 86.41900000001414,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::view",
+    "input_shapes": "[[8, 5, 5, 64], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 36.349999999956026,
+    "cpu_time_total_us": 36.349999999956026,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::transpose",
+    "input_shapes": "[[8, 1600], [], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 85.0830000000359,
+    "cpu_time_total_us": 111.96199999999442,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::as_strided",
+    "input_shapes": "[[8, 1600], [], [], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 26.878999999958523,
+    "cpu_time_total_us": 26.878999999958523,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::reshape",
+    "input_shapes": "[[1600, 8], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 170.21600000002928,
+    "cpu_time_total_us": 199.96300000001298,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::_reshape_alias",
+    "input_shapes": "[[1600, 8], [], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 29.7469999999837,
+    "cpu_time_total_us": 29.7469999999837,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::conv2d",
+    "input_shapes": "[[1, 1600, 1, 8], [1600, 64, 1, 1], [], [], [], [], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 129.20999999999026,
+    "cpu_time_total_us": 60268.146000000044,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::convolution",
+    "input_shapes": "[[1, 1600, 1, 8], [1600, 64, 1, 1], [], [], [], [], [], [], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 366.6770000000022,
+    "cpu_time_total_us": 60138.93600000005,
+    "self_cpu_memory_usage_bytes": -128000
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::_convolution",
+    "input_shapes": "[[1, 1600, 1, 8], [1600, 64, 1, 1], [], [], [], [], [], [], [], [], [], [], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 4035.1780000001636,
+    "cpu_time_total_us": 59772.25900000005,
+    "self_cpu_memory_usage_bytes": -3558400
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::_nnpack_available",
+    "input_shapes": "[]",
+    "count": 144,
+    "self_cpu_time_total_us": 22.03599999994873,
+    "cpu_time_total_us": 22.03599999994873,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::contiguous",
+    "input_shapes": "[[1, 1600, 1, 8], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 46.42399999998133,
+    "cpu_time_total_us": 804.4899999999913,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::clone",
+    "input_shapes": "[[1, 1600, 1, 8], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 107.88900000002639,
+    "cpu_time_total_us": 758.0660000000099,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::empty_like",
+    "input_shapes": "[[1, 1600, 1, 8], [], [], [], [], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 123.03900000007263,
+    "cpu_time_total_us": 207.61899999998968,
+    "self_cpu_memory_usage_bytes": 51200
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::empty",
+    "input_shapes": "[[], [], [], [], [], []]",
+    "count": 2016,
+    "self_cpu_time_total_us": 1207.9500000001208,
+    "cpu_time_total_us": 1207.9500000001208,
+    "self_cpu_memory_usage_bytes": 3635200
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::copy_",
+    "input_shapes": "[[1, 1600, 1, 8], [1, 1600, 1, 8], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 442.55799999999385,
+    "cpu_time_total_us": 442.55799999999385,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::narrow",
+    "input_shapes": "[[1, 1600, 1, 8], [], [], []]",
+    "count": 1800,
+    "self_cpu_time_total_us": 1291.9270000003494,
+    "cpu_time_total_us": 3973.677000000223,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::slice",
+    "input_shapes": "[[1, 1600, 1, 8], [], [], [], []]",
+    "count": 1800,
+    "self_cpu_time_total_us": 2294.2839999997914,
+    "cpu_time_total_us": 2681.7499999998736,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::as_strided",
+    "input_shapes": "[[1, 1600, 1, 8], [], [], []]",
+    "count": 1800,
+    "self_cpu_time_total_us": 387.4660000000823,
+    "cpu_time_total_us": 387.4660000000823,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::narrow",
+    "input_shapes": "[[1600, 64, 1, 1], [], [], []]",
+    "count": 1800,
+    "self_cpu_time_total_us": 918.2600000000368,
+    "cpu_time_total_us": 3178.580000000055,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::slice",
+    "input_shapes": "[[1600, 64, 1, 1], [], [], [], []]",
+    "count": 1800,
+    "self_cpu_time_total_us": 1696.1760000001061,
+    "cpu_time_total_us": 2260.320000000018,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::as_strided",
+    "input_shapes": "[[1600, 64, 1, 1], [], [], []]",
+    "count": 1800,
+    "self_cpu_time_total_us": 564.143999999912,
+    "cpu_time_total_us": 564.143999999912,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::thnn_conv2d",
+    "input_shapes": "[[1, 64, 1, 8], [64, 64, 1, 1], [], [], [], []]",
+    "count": 1800,
+    "self_cpu_time_total_us": 2071.7379999999357,
+    "cpu_time_total_us": 47296.7679999996,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::_slow_conv2d_forward",
+    "input_shapes": "[[1, 64, 1, 8], [64, 64, 1, 1], [], [], [], []]",
+    "count": 1800,
+    "self_cpu_time_total_us": 41912.36899999976,
+    "cpu_time_total_us": 45225.029999999664,
+    "self_cpu_memory_usage_bytes": 584704
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::view",
+    "input_shapes": "[[64, 64, 1, 1], []]",
+    "count": 1800,
+    "self_cpu_time_total_us": 505.15699999979927,
+    "cpu_time_total_us": 505.15699999979927,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::view",
+    "input_shapes": "[[1, 64, 1, 8], []]",
+    "count": 1800,
+    "self_cpu_time_total_us": 525.8510000001447,
+    "cpu_time_total_us": 525.8510000001447,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::detach",
+    "input_shapes": "[[1, 64, 8]]",
+    "count": 1800,
+    "self_cpu_time_total_us": 372.9420000000248,
+    "cpu_time_total_us": 372.9420000000248,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::resize_",
+    "input_shapes": "[[0], [], []]",
+    "count": 1872,
+    "self_cpu_time_total_us": 980.2799999998003,
+    "cpu_time_total_us": 980.2799999998003,
+    "self_cpu_memory_usage_bytes": 2487296
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::reshape",
+    "input_shapes": "[[1, 1600, 1, 8], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 78.3170000000066,
+    "cpu_time_total_us": 98.00600000001191,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::view",
+    "input_shapes": "[[1, 1600, 1, 8], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 19.689000000005308,
+    "cpu_time_total_us": 19.689000000005308,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::transpose",
+    "input_shapes": "[[1600, 8], [], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 92.25699999998278,
+    "cpu_time_total_us": 125.67499999999609,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::as_strided",
+    "input_shapes": "[[1600, 8], [], [], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 33.41800000001331,
+    "cpu_time_total_us": 33.41800000001331,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::reshape",
+    "input_shapes": "[[8, 1600], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 168.70399999998472,
+    "cpu_time_total_us": 202.7299999999741,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::_reshape_alias",
+    "input_shapes": "[[8, 1600], [], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 34.02599999998938,
+    "cpu_time_total_us": 34.02599999998938,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::conv2d",
+    "input_shapes": "[[8, 25, 1, 64], [25, 25, 1, 1], [], [], [], [], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 109.27499999993734,
+    "cpu_time_total_us": 16885.679999999957,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::convolution",
+    "input_shapes": "[[8, 25, 1, 64], [25, 25, 1, 1], [], [], [], [], [], [], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 123.93000000002894,
+    "cpu_time_total_us": 16776.40500000002,
+    "self_cpu_memory_usage_bytes": -128000
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::_convolution",
+    "input_shapes": "[[8, 25, 1, 64], [25, 25, 1, 1], [], [], [], [], [], [], [], [], [], [], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 302.51200000005974,
+    "cpu_time_total_us": 16652.47499999999,
+    "self_cpu_memory_usage_bytes": -1715200
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::contiguous",
+    "input_shapes": "[[8, 25, 1, 64], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 49.33500000001868,
+    "cpu_time_total_us": 873.9359999999892,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::clone",
+    "input_shapes": "[[8, 25, 1, 64], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 103.83399999994072,
+    "cpu_time_total_us": 824.6009999999706,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::empty_like",
+    "input_shapes": "[[8, 25, 1, 64], [], [], [], [], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 98.34600000003638,
+    "cpu_time_total_us": 209.374000000018,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::copy_",
+    "input_shapes": "[[8, 25, 1, 64], [8, 25, 1, 64], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 511.39300000001185,
+    "cpu_time_total_us": 511.39300000001185,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::thnn_conv2d",
+    "input_shapes": "[[8, 25, 1, 64], [25, 25, 1, 1], [], [], [], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 71.90800000004037,
+    "cpu_time_total_us": 15465.185000000009,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::_slow_conv2d_forward",
+    "input_shapes": "[[8, 25, 1, 64], [25, 25, 1, 1], [], [], [], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 15254.11099999993,
+    "cpu_time_total_us": 15393.276999999967,
+    "self_cpu_memory_usage_bytes": 614400
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::view",
+    "input_shapes": "[[25, 25, 1, 1], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 18.455999999949654,
+    "cpu_time_total_us": 18.455999999949654,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::view",
+    "input_shapes": "[[8, 25, 1, 64], []]",
+    "count": 144,
+    "self_cpu_time_total_us": 47.29700000000139,
+    "cpu_time_total_us": 47.29700000000139,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::detach",
+    "input_shapes": "[[8, 25, 64]]",
+    "count": 72,
+    "self_cpu_time_total_us": 20.568000000007487,
+    "cpu_time_total_us": 20.568000000007487,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::reshape",
+    "input_shapes": "[[8, 25, 1, 64], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 37.00800000003801,
+    "cpu_time_total_us": 68.07400000004282,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::neg",
+    "input_shapes": "[[8, 5, 5, 64]]",
+    "count": 72,
+    "self_cpu_time_total_us": 302.0560000000005,
+    "cpu_time_total_us": 302.0560000000005,
+    "self_cpu_memory_usage_bytes": 1843200
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::maximum",
+    "input_shapes": "[[8, 5, 5, 64], [8, 5, 5, 64]]",
+    "count": 72,
+    "self_cpu_time_total_us": 378.73799999999756,
+    "cpu_time_total_us": 378.73799999999756,
+    "self_cpu_memory_usage_bytes": 1843200
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::mul",
+    "input_shapes": "[[8, 5, 5, 64], [8, 5, 5, 64]]",
+    "count": 72,
+    "self_cpu_time_total_us": 330.2279999999773,
+    "cpu_time_total_us": 330.2279999999773,
+    "self_cpu_memory_usage_bytes": 1843200
+  },
+  {
+    "batch": 8,
+    "variant": "C",
+    "operator": "aten::mul",
+    "input_shapes": "[[8, 5, 5, 64], [1, 5, 5, 64]]",
+    "count": 72,
+    "self_cpu_time_total_us": 288.98300000002473,
+    "cpu_time_total_us": 288.98300000002473,
+    "self_cpu_memory_usage_bytes": 1843200
+  },
+  {
+    "batch": 8,
+    "variant": "H",
+    "operator": "aten::reshape",
+    "input_shapes": "[[8, 200], []]",
+    "count": 3,
+    "self_cpu_time_total_us": 6.511999999999318,
+    "cpu_time_total_us": 15.74499999999847,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "H",
+    "operator": "aten::view",
+    "input_shapes": "[[8, 200], []]",
+    "count": 3,
+    "self_cpu_time_total_us": 9.232999999999151,
+    "cpu_time_total_us": 9.232999999999151,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "H",
+    "operator": "aten::mul",
+    "input_shapes": "[[8, 200, 1], [8]]",
+    "count": 3,
+    "self_cpu_time_total_us": 71.18800000000078,
+    "cpu_time_total_us": 71.18800000000078,
+    "self_cpu_memory_usage_bytes": 76800
+  },
+  {
+    "batch": 8,
+    "variant": "H",
+    "operator": "aten::floor",
+    "input_shapes": "[[8, 200, 8]]",
+    "count": 6,
+    "self_cpu_time_total_us": 31.837999999999795,
+    "cpu_time_total_us": 31.837999999999795,
+    "self_cpu_memory_usage_bytes": 153600
+  },
+  {
+    "batch": 8,
+    "variant": "H",
+    "operator": "[memory]",
+    "input_shapes": "[]",
+    "count": 1141,
+    "self_cpu_time_total_us": 0.0,
+    "cpu_time_total_us": 0.0,
+    "self_cpu_memory_usage_bytes": -18180488
+  },
+  {
+    "batch": 8,
+    "variant": "H",
+    "operator": "aten::mul",
+    "input_shapes": "[[8, 200, 8], []]",
+    "count": 12,
+    "self_cpu_time_total_us": 48.41299999999421,
+    "cpu_time_total_us": 106.4899999999958,
+    "self_cpu_memory_usage_bytes": 307176
+  },
+  {
+    "batch": 8,
+    "variant": "H",
+    "operator": "aten::to",
+    "input_shapes": "[[], [], [], [], []]",
+    "count": 18,
+    "self_cpu_time_total_us": 15.744000000003098,
+    "cpu_time_total_us": 125.21900000000062,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "H",
+    "operator": "aten::_to_copy",
+    "input_shapes": "[[], [], [], [], [], [], []]",
+    "count": 18,
+    "self_cpu_time_total_us": 49.63899999999808,
+    "cpu_time_total_us": 109.47499999999752,
+    "self_cpu_memory_usage_bytes": 6
+  },
+  {
+    "batch": 8,
+    "variant": "H",
+    "operator": "aten::empty_strided",
+    "input_shapes": "[[], [], [], [], [], []]",
+    "count": 18,
+    "self_cpu_time_total_us": 23.41199999999708,
+    "cpu_time_total_us": 23.41199999999708,
+    "self_cpu_memory_usage_bytes": 30
+  },
+  {
+    "batch": 8,
+    "variant": "H",
+    "operator": "aten::copy_",
+    "input_shapes": "[[], [], []]",
+    "count": 18,
+    "self_cpu_time_total_us": 36.424000000002366,
+    "cpu_time_total_us": 36.424000000002366,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "H",
+    "operator": "aten::sub",
+    "input_shapes": "[[8, 200, 8], [8, 200, 8], []]",
+    "count": 3,
+    "self_cpu_time_total_us": 14.772999999999683,
+    "cpu_time_total_us": 14.772999999999683,
+    "self_cpu_memory_usage_bytes": 76800
+  },
+  {
+    "batch": 8,
+    "variant": "H",
+    "operator": "aten::rsub",
+    "input_shapes": "[[8, 200, 8], [], []]",
+    "count": 6,
+    "self_cpu_time_total_us": 77.2539999999974,
+    "cpu_time_total_us": 263.5649999999988,
+    "self_cpu_memory_usage_bytes": 16
+  },
+  {
+    "batch": 8,
+    "variant": "H",
+    "operator": "aten::sub",
+    "input_shapes": "[[], [8, 200, 8], []]",
+    "count": 6,
+    "self_cpu_time_total_us": 119.16900000000237,
+    "cpu_time_total_us": 186.3110000000014,
+    "self_cpu_memory_usage_bytes": 153588
+  },
+  {
+    "batch": 8,
+    "variant": "H",
+    "operator": "aten::reshape",
+    "input_shapes": "[[8, 200, 8], []]",
+    "count": 3,
+    "self_cpu_time_total_us": 2.0620000000009213,
+    "cpu_time_total_us": 3.745000000000232,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "H",
+    "operator": "aten::view",
+    "input_shapes": "[[8, 200, 8], []]",
+    "count": 3,
+    "self_cpu_time_total_us": 1.6829999999993106,
+    "cpu_time_total_us": 1.6829999999993106,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "H",
+    "operator": "aten::narrow",
+    "input_shapes": "[[8, 5, 1, 320], [], [], []]",
+    "count": 360,
+    "self_cpu_time_total_us": 320.73699999997837,
+    "cpu_time_total_us": 788.1619999999939,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "H",
+    "operator": "aten::slice",
+    "input_shapes": "[[8, 5, 1, 320], [], [], [], []]",
+    "count": 360,
+    "self_cpu_time_total_us": 348.5470000000346,
+    "cpu_time_total_us": 467.42500000001553,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "H",
+    "operator": "aten::as_strided",
+    "input_shapes": "[[8, 5, 1, 320], [], [], []]",
+    "count": 360,
+    "self_cpu_time_total_us": 118.87799999998094,
+    "cpu_time_total_us": 118.87799999998094,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "H",
+    "operator": "aten::mul",
+    "input_shapes": "[[8, 1, 1, 320], [8, 1, 1, 320]]",
+    "count": 288,
+    "self_cpu_time_total_us": 418.3719999999913,
+    "cpu_time_total_us": 418.3719999999913,
+    "self_cpu_memory_usage_bytes": 1474560
+  },
+  {
+    "batch": 8,
+    "variant": "H",
+    "operator": "aten::reshape",
+    "input_shapes": "[[8, 1, 1, 320], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 36.08699999998498,
+    "cpu_time_total_us": 58.5119999999946,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "H",
+    "operator": "aten::view",
+    "input_shapes": "[[8, 1, 1, 320], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 22.425000000009618,
+    "cpu_time_total_us": 22.425000000009618,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "H",
+    "operator": "aten::index_select",
+    "input_shapes": "[[8, 320], [], [320]]",
+    "count": 144,
+    "self_cpu_time_total_us": 1285.0670000000136,
+    "cpu_time_total_us": 1330.9350000000036,
+    "self_cpu_memory_usage_bytes": 737280
+  },
+  {
+    "batch": 8,
+    "variant": "H",
+    "operator": "aten::empty",
+    "input_shapes": "[[], [], [], [], [], []]",
+    "count": 360,
+    "self_cpu_time_total_us": 110.26899999997329,
+    "cpu_time_total_us": 110.26899999997329,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "H",
+    "operator": "aten::mul",
+    "input_shapes": "[[8, 320], [8, 320]]",
+    "count": 72,
+    "self_cpu_time_total_us": 114.0939999999913,
+    "cpu_time_total_us": 114.0939999999913,
+    "self_cpu_memory_usage_bytes": 368640
+  },
+  {
+    "batch": 8,
+    "variant": "H",
+    "operator": "aten::reshape",
+    "input_shapes": "[[8, 320], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 37.91100000000688,
+    "cpu_time_total_us": 59.81100000000822,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "H",
+    "operator": "aten::view",
+    "input_shapes": "[[8, 320], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 21.90000000000134,
+    "cpu_time_total_us": 21.90000000000134,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "H",
+    "operator": "aten::mul",
+    "input_shapes": "[[8, 5, 1, 320], [8, 1, 1, 320]]",
+    "count": 72,
+    "self_cpu_time_total_us": 250.8140000000136,
+    "cpu_time_total_us": 250.8140000000136,
+    "self_cpu_memory_usage_bytes": 1843200
+  },
+  {
+    "batch": 8,
+    "variant": "H",
+    "operator": "aten::reshape",
+    "input_shapes": "[[8, 5, 1, 320], []]",
+    "count": 75,
+    "self_cpu_time_total_us": 32.93700000000763,
+    "cpu_time_total_us": 52.85899999999742,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "H",
+    "operator": "aten::view",
+    "input_shapes": "[[8, 5, 1, 320], []]",
+    "count": 75,
+    "self_cpu_time_total_us": 19.921999999989794,
+    "cpu_time_total_us": 19.921999999989794,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "H",
+    "operator": "aten::index_select",
+    "input_shapes": "[[8, 1600], [], [1600]]",
+    "count": 216,
+    "self_cpu_time_total_us": 9662.528000000042,
+    "cpu_time_total_us": 9726.929000000026,
+    "self_cpu_memory_usage_bytes": 5529600
+  },
+  {
+    "batch": 8,
+    "variant": "H",
+    "operator": "aten::neg",
+    "input_shapes": "[[8, 1600]]",
+    "count": 72,
+    "self_cpu_time_total_us": 272.38300000000515,
+    "cpu_time_total_us": 272.38300000000515,
+    "self_cpu_memory_usage_bytes": 1843200
+  },
+  {
+    "batch": 8,
+    "variant": "H",
+    "operator": "aten::maximum",
+    "input_shapes": "[[8, 1600], [8, 1600]]",
+    "count": 72,
+    "self_cpu_time_total_us": 239.31600000000572,
+    "cpu_time_total_us": 239.31600000000572,
+    "self_cpu_memory_usage_bytes": 1843200
+  },
+  {
+    "batch": 8,
+    "variant": "H",
+    "operator": "aten::mul",
+    "input_shapes": "[[8, 1600], [8, 1600]]",
+    "count": 72,
+    "self_cpu_time_total_us": 207.23400000000697,
+    "cpu_time_total_us": 207.23400000000697,
+    "self_cpu_memory_usage_bytes": 1843200
+  },
+  {
+    "batch": 8,
+    "variant": "H",
+    "operator": "aten::reshape",
+    "input_shapes": "[[8, 1600], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 39.776999999995724,
+    "cpu_time_total_us": 176.11200000000076,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "H",
+    "operator": "aten::view",
+    "input_shapes": "[[8, 1600], []]",
+    "count": 72,
+    "self_cpu_time_total_us": 136.33500000000504,
+    "cpu_time_total_us": 136.33500000000504,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "H",
+    "operator": "aten::mul",
+    "input_shapes": "[[8, 5, 1, 320], [1, 5, 1, 320]]",
+    "count": 72,
+    "self_cpu_time_total_us": 307.4680000000036,
+    "cpu_time_total_us": 307.4680000000036,
+    "self_cpu_memory_usage_bytes": 1843200
+  },
+  {
+    "batch": 8,
+    "variant": "H",
+    "operator": "aten::mul",
+    "input_shapes": "[[8, 200, 8], [8]]",
+    "count": 3,
+    "self_cpu_time_total_us": 46.16000000000167,
+    "cpu_time_total_us": 46.16000000000167,
+    "self_cpu_memory_usage_bytes": 76800
+  },
+  {
+    "batch": 8,
+    "variant": "H",
+    "operator": "aten::sum",
+    "input_shapes": "[[8, 200, 8], [], [], []]",
+    "count": 3,
+    "self_cpu_time_total_us": 79.57999999999993,
+    "cpu_time_total_us": 90.52599999999984,
+    "self_cpu_memory_usage_bytes": 9600
+  },
+  {
+    "batch": 8,
+    "variant": "H",
+    "operator": "aten::as_strided",
+    "input_shapes": "[[8, 200], [], [], []]",
+    "count": 3,
+    "self_cpu_time_total_us": 1.9529999999995198,
+    "cpu_time_total_us": 1.9529999999995198,
+    "self_cpu_memory_usage_bytes": 0
+  },
+  {
+    "batch": 8,
+    "variant": "H",
+    "operator": "aten::fill_",
+    "input_shapes": "[[8, 200, 1], []]",
+    "count": 3,
+    "self_cpu_time_total_us": 8.993000000000393,
+    "cpu_time_total_us": 8.993000000000393,
+    "self_cpu_memory_usage_bytes": 0
+  }
+]

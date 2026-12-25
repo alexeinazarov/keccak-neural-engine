@@ -1,0 +1,206 @@
+[
+  {
+    "variant": "H",
+    "batch": 1,
+    "block_index": 0,
+    "source_run": "51847411597-1",
+    "verified_package_hashes": {
+      "Manifest.json": "59398d03816c1d739bd4be0b4d96aa512f7b4f61ab575dceaea855644d6d03be",
+      "executorch_debug_handle_mapping.json": "529581249e45f602bf10e3dd7c1853dfa009790afd52ac210aaa1931452f0ffb",
+      "Data/com.apple.CoreML/model.mlmodel": "742efbbfdf193b60da91b4d0b85e5b21d1586701808da7e988423ab84acc0477",
+      "Data/com.apple.CoreML/weights/weight.bin": "d8ba6a0ca1fce594752c289fef8660ae7079802c6390567f0dfa4da9d6b16a3d"
+    },
+    "compiled_manifest_entries": 4,
+    "compiled_manifest_size_bytes": 313357,
+    "compiled_receipt_only": true,
+    "compile_wall_ns": 186203041,
+    "compile_process_cpu_ns": 160915000
+  },
+  {
+    "variant": "B",
+    "batch": 1,
+    "block_index": 1,
+    "source_run": "51841335842-1",
+    "verified_package_hashes": {
+      "Manifest.json": "55b8b668a04f36d1fda474bfc529fbf2c110adf35b5c6bda9431b2d506cbdddb",
+      "executorch_debug_handle_mapping.json": "da117e9d3cb19fac5c8632e8c8c8d52d07b380288eff6d0c52d9bdd01d94c736",
+      "Data/com.apple.CoreML/model.mlmodel": "7a5f7a9a7cbc9424ee7de1a38cf9a725c8c4ab5a785f4b852ce1165a55cb93cc",
+      "Data/com.apple.CoreML/weights/weight.bin": "a3125a431ce71d5b5e7e2d0cde573c3ce2bf38f509ec1485010f630746d7928b"
+    },
+    "compiled_manifest_entries": 4,
+    "compiled_manifest_size_bytes": 307979,
+    "compiled_receipt_only": true,
+    "compile_wall_ns": 147023709,
+    "compile_process_cpu_ns": 146944000
+  },
+  {
+    "variant": "P",
+    "batch": 1,
+    "block_index": 2,
+    "source_run": "51847411597-1",
+    "verified_package_hashes": {
+      "Manifest.json": "a2182a27e6d397d344fc7a460cd1c6c4b2523b9611484168ecdd599226edf929",
+      "executorch_debug_handle_mapping.json": "f7049dc8de31ee1130cb4846c76b67b4e72fabcdb417a65980f6a8b2fa1b7a18",
+      "Data/com.apple.CoreML/model.mlmodel": "a7a594238c4148a014cdb91bbc59fd13f79e0fb4ad43f82eb82f93579997cf74",
+      "Data/com.apple.CoreML/weights/weight.bin": "ae4878eac8ba2ad878f4b9ef7c241cf564bee1c80718c4923e5707a2e661e237"
+    },
+    "compiled_manifest_entries": 4,
+    "compiled_manifest_size_bytes": 288872,
+    "compiled_receipt_only": true,
+    "compile_wall_ns": 166375167,
+    "compile_process_cpu_ns": 165267000
+  },
+  {
+    "variant": "R",
+    "batch": 1,
+    "block_index": 3,
+    "source_run": "51847411597-1",
+    "verified_package_hashes": {
+      "Manifest.json": "afbf115c572d8008b68437cc48413c5e301b27bc3d77990b25c73985a474059e",
+      "executorch_debug_handle_mapping.json": "6c53da4a22908d4e11de2901b7b70b3cf5b5b933de0a651f29fec93643d46710",
+      "Data/com.apple.CoreML/model.mlmodel": "129237fbf226d9546e95b6fae1a5df88b80937fe5879934f56a925bcc75bbd52",
+      "Data/com.apple.CoreML/weights/weight.bin": "5c164b55833240221fb87b01dca9206c0edf60ab305baf7f3c26ae01ef48beed"
+    },
+    "compiled_manifest_entries": 4,
+    "compiled_manifest_size_bytes": 397531,
+    "compiled_receipt_only": true,
+    "compile_wall_ns": 209864958,
+    "compile_process_cpu_ns": 207757000
+  },
+  {
+    "variant": "S",
+    "batch": 1,
+    "block_index": 4,
+    "source_run": "51847411597-1",
+    "verified_package_hashes": {
+      "Manifest.json": "11e2b3273456096d9e48eec0b9f46e9d511e8b88799786e6431d96fe307cbdc0",
+      "executorch_debug_handle_mapping.json": "9e192bba9cd14add6524632b1f8f5e55ae0542db73c64cb32700b7d29a44a599",
+      "Data/com.apple.CoreML/model.mlmodel": "427a87addbb67677805b18ec2831e30041bd2b5874470fcc70829786917f7bde",
+      "Data/com.apple.CoreML/weights/weight.bin": "929af37a9bca67cfa1bcbdf094548ecda4dd8f1f4b0aae44ad23dce386b0b298"
+    },
+    "compiled_manifest_entries": 4,
+    "compiled_manifest_size_bytes": 294136,
+    "compiled_receipt_only": true,
+    "compile_wall_ns": 137093584,
+    "compile_process_cpu_ns": 136902000
+  },
+  {
+    "variant": "C",
+    "batch": 1,
+    "block_index": 5,
+    "source_run": "51847411597-1",
+    "verified_package_hashes": {
+      "Manifest.json": "8b51b351a4abb1b410d04218e6b2e59f4fa46893d2afd35d667ca2b599ba77c3",
+      "executorch_debug_handle_mapping.json": "b4c4ae5ccc025e1916471b54e27f352c09e8198baf9500408e73649d1c1ad2a7",
+      "Data/com.apple.CoreML/model.mlmodel": "91ed46bc59f57ee444d61d7228e676454e0a76837ee98c9e9b05576f4df48ed6",
+      "Data/com.apple.CoreML/weights/weight.bin": "08ed8179d578b120b96246c34b3090d535bbe73dcffc1f744a5defff29167aad"
+    },
+    "compiled_manifest_entries": 4,
+    "compiled_manifest_size_bytes": 658261,
+    "compiled_receipt_only": true,
+    "compile_wall_ns": 256461041,
+    "compile_process_cpu_ns": 256229000
+  },
+  {
+    "variant": "C",
+    "batch": 8,
+    "block_index": 6,
+    "source_run": "51847411597-1",
+    "verified_package_hashes": {
+      "Manifest.json": "ba1eebd68f2aafef8f1c687580530230d10c59a1d57a368bf0df34947692dacd",
+      "executorch_debug_handle_mapping.json": "b4c4ae5ccc025e1916471b54e27f352c09e8198baf9500408e73649d1c1ad2a7",
+      "Data/com.apple.CoreML/model.mlmodel": "6724dc761c300abd5a137416b400ae881043eb003fc2385a9a28404b7c7b6939",
+      "Data/com.apple.CoreML/weights/weight.bin": "08ed8179d578b120b96246c34b3090d535bbe73dcffc1f744a5defff29167aad"
+    },
+    "compiled_manifest_entries": 4,
+    "compiled_manifest_size_bytes": 658261,
+    "compiled_receipt_only": true,
+    "compile_wall_ns": 310585000,
+    "compile_process_cpu_ns": 306239000
+  },
+  {
+    "variant": "B",
+    "batch": 8,
+    "block_index": 7,
+    "source_run": "51841335842-1",
+    "verified_package_hashes": {
+      "Manifest.json": "f4f938d716e32abeb284c9447c118db0f60196fa83833158d73443575188a54a",
+      "executorch_debug_handle_mapping.json": "da117e9d3cb19fac5c8632e8c8c8d52d07b380288eff6d0c52d9bdd01d94c736",
+      "Data/com.apple.CoreML/model.mlmodel": "729a3fbc7130a752ac30b0bef5ceb85204430de9465eebace993b2e2ac006e0e",
+      "Data/com.apple.CoreML/weights/weight.bin": "a3125a431ce71d5b5e7e2d0cde573c3ce2bf38f509ec1485010f630746d7928b"
+    },
+    "compiled_manifest_entries": 4,
+    "compiled_manifest_size_bytes": 307979,
+    "compiled_receipt_only": true,
+    "compile_wall_ns": 157752125,
+    "compile_process_cpu_ns": 155780000
+  },
+  {
+    "variant": "P",
+    "batch": 8,
+    "block_index": 8,
+    "source_run": "51847411597-1",
+    "verified_package_hashes": {
+      "Manifest.json": "bdf1ceb1e69c75fbb1afa0cfd357171393b258c40d93c1185eb5449a5c25e537",
+      "executorch_debug_handle_mapping.json": "f7049dc8de31ee1130cb4846c76b67b4e72fabcdb417a65980f6a8b2fa1b7a18",
+      "Data/com.apple.CoreML/model.mlmodel": "3edb1e2eb328aa893d869bb32a818f707e049b493ee8c9aef19e16d3aeac7f80",
+      "Data/com.apple.CoreML/weights/weight.bin": "ae4878eac8ba2ad878f4b9ef7c241cf564bee1c80718c4923e5707a2e661e237"
+    },
+    "compiled_manifest_entries": 4,
+    "compiled_manifest_size_bytes": 288872,
+    "compiled_receipt_only": true,
+    "compile_wall_ns": 222638750,
+    "compile_process_cpu_ns": 222045000
+  },
+  {
+    "variant": "H",
+    "batch": 8,
+    "block_index": 9,
+    "source_run": "51847411597-1",
+    "verified_package_hashes": {
+      "Manifest.json": "0f07592097f6189d8a34fad71992f30f725a41251a2d998f1ea65bd13b74bfab",
+      "executorch_debug_handle_mapping.json": "529581249e45f602bf10e3dd7c1853dfa009790afd52ac210aaa1931452f0ffb",
+      "Data/com.apple.CoreML/model.mlmodel": "2ac39ef10258d9c3ea56195fa2cac9c7a1651fd5314afab8dd142a99adf485a9",
+      "Data/com.apple.CoreML/weights/weight.bin": "d8ba6a0ca1fce594752c289fef8660ae7079802c6390567f0dfa4da9d6b16a3d"
+    },
+    "compiled_manifest_entries": 4,
+    "compiled_manifest_size_bytes": 313357,
+    "compiled_receipt_only": true,
+    "compile_wall_ns": 219247291,
+    "compile_process_cpu_ns": 188614000
+  },
+  {
+    "variant": "S",
+    "batch": 8,
+    "block_index": 10,
+    "source_run": "51847411597-1",
+    "verified_package_hashes": {
+      "Manifest.json": "cb9dc8a8ad7028b691e1b56945e58b8147916ebb7854647bc07f54f5a75c4c3f",
+      "executorch_debug_handle_mapping.json": "9e192bba9cd14add6524632b1f8f5e55ae0542db73c64cb32700b7d29a44a599",
+      "Data/com.apple.CoreML/model.mlmodel": "0b7ccdb74b356efc4217921ea63c4cbffdf418de9482ea9d32dd04be8c36c426",
+      "Data/com.apple.CoreML/weights/weight.bin": "929af37a9bca67cfa1bcbdf094548ecda4dd8f1f4b0aae44ad23dce386b0b298"
+    },
+    "compiled_manifest_entries": 4,
+    "compiled_manifest_size_bytes": 294136,
+    "compiled_receipt_only": true,
+    "compile_wall_ns": 168197333,
+    "compile_process_cpu_ns": 167816000
+  },
+  {
+    "variant": "R",
+    "batch": 8,
+    "block_index": 11,
+    "source_run": "51847411597-1",
+    "verified_package_hashes": {
+      "Manifest.json": "68dc313d285aad4d4aeed1c665ab3c041e740a681a378f1c6c84642576c95024",
+      "executorch_debug_handle_mapping.json": "6c53da4a22908d4e11de2901b7b70b3cf5b5b933de0a651f29fec93643d46710",
+      "Data/com.apple.CoreML/model.mlmodel": "926f9abadd41d113daccb49592feecf3607460f3c10d745cdd9119b7577ae187",
+      "Data/com.apple.CoreML/weights/weight.bin": "5c164b55833240221fb87b01dca9206c0edf60ab305baf7f3c26ae01ef48beed"
+    },
+    "compiled_manifest_entries": 4,
+    "compiled_manifest_size_bytes": 397531,
+    "compiled_receipt_only": true,
+    "compile_wall_ns": 223275625,
+    "compile_process_cpu_ns": 223092000
+  }
+]

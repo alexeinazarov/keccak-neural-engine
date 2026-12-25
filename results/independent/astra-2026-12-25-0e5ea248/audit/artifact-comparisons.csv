@@ -1,0 +1,16 @@
+first,second,variant,batch,mlmodel,weights,debug,manifest,manifest_ignoring_generated_item_ids,protobuf_deterministic,source_tag,build_tag,protobuf_deterministic_tag_normalized,pt2,aten,mil
+Astra,51847411597,B,1,False,True,True,False,True,False,True,True,False,False,False,True
+51841335842,51847411597,B,1,True,True,True,False,True,True,True,True,True,False,True,False
+51841595248,51841335842,B,1,False,True,True,False,True,False,False,False,True,False,False,True
+Astra,51847411597,S,1,False,True,True,False,True,False,True,True,False,False,False,True
+Astra,51847411597,P,1,False,True,True,False,True,False,True,True,False,False,False,True
+Astra,51847411597,H,1,False,True,True,False,True,False,True,True,False,False,False,True
+Astra,51847411597,R,1,False,True,True,False,True,False,True,True,False,False,False,True
+Astra,51847411597,C,1,False,True,True,False,True,False,True,True,False,False,False,True
+Astra,51847411597,B,8,False,True,True,False,True,False,True,True,False,False,False,True
+51841335842,51847411597,B,8,True,True,True,False,True,True,True,True,True,False,True,False
+Astra,51847411597,S,8,False,True,True,False,True,False,True,True,False,False,False,True
+Astra,51847411597,P,8,False,True,True,False,True,False,True,True,False,False,False,True
+Astra,51847411597,H,8,False,True,True,False,True,False,True,True,False,False,False,True
+Astra,51847411597,R,8,False,True,True,False,True,False,True,True,False,False,False,True
+Astra,51847411597,C,8,False,True,True,False,True,False,True,True,False,False,False,True

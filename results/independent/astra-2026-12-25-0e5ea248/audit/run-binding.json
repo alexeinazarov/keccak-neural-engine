@@ -1,0 +1,260 @@
+[
+  {
+    "run": "51847411597-1",
+    "gate": "linux-variants",
+    "archive": {
+      "commit": "d568e31ca08a7f443cdfb162bcef426180947e23",
+      "verified_tree": "9ee87916fb078b1732c89fd4e6730a8aac88999d",
+      "archive_sha256": "6535f0de8afd3a5b1010ef689379eaa8b9d522ac01b84058174770848306f53a",
+      "files": 93,
+      "archive_crc": "pass"
+    },
+    "actions": {
+      "id": 51847411597,
+      "run_attempt": 1,
+      "event": "workflow_dispatch",
+      "head_sha": "d568e31ca08a7f443cdfb162bcef426180947e23",
+      "path": ".github/workflows/research-ci.yml",
+      "conclusion": "success",
+      "run_started_at": "2026-12-25T21:01:21Z",
+      "updated_at": "2026-12-25T21:04:52Z"
+    },
+    "jobs": [
+      {
+        "job": "variants",
+        "conclusion": "success",
+        "head_sha": "d568e31ca08a7f443cdfb162bcef426180947e23",
+        "steps": [
+          {
+            "name": "Set up job",
+            "result": "success"
+          },
+          {
+            "name": "Run actions/checkout",
+            "result": "success"
+          },
+          {
+            "name": "Run actions/setup-python",
+            "result": "success"
+          },
+          {
+            "name": "Exact Linux dependency lock",
+            "result": "success"
+          },
+          {
+            "name": "Build and validate six representations, B1 and B8",
+            "result": "success"
+          },
+          {
+            "name": "Hash generated evidence",
+            "result": "success"
+          },
+          {
+            "name": "Transfer generated evidence",
+            "result": "success"
+          },
+          {
+            "name": "Post Run actions/setup-python",
+            "result": "success"
+          },
+          {
+            "name": "Post Run actions/checkout",
+            "result": "success"
+          },
+          {
+            "name": "Complete job",
+            "result": "success"
+          }
+        ]
+      },
+      {
+        "job": "publish-evidence",
+        "conclusion": "success",
+        "head_sha": "d568e31ca08a7f443cdfb162bcef426180947e23",
+        "steps": [
+          {
+            "name": "Set up job",
+            "result": "success"
+          },
+          {
+            "name": "Run actions/checkout",
+            "result": "success"
+          },
+          {
+            "name": "Run actions/setup-python",
+            "result": "success"
+          },
+          {
+            "name": "Download read-only build output",
+            "result": "success"
+          },
+          {
+            "name": "Validate, copy and commit ordinary result files",
+            "result": "success"
+          },
+          {
+            "name": "Post Run actions/setup-python",
+            "result": "success"
+          },
+          {
+            "name": "Post Run actions/checkout",
+            "result": "success"
+          },
+          {
+            "name": "Complete job",
+            "result": "success"
+          }
+        ]
+      }
+    ],
+    "source_and_attempt_match": true,
+    "linux_variant_job_text_sha256": "ad4aab26ce152e7070735e08759b7b61392c2d8496e69df41dfa0c58aa280722",
+    "linux_variant_job_identical": true,
+    "files_in_both_manifests": 91,
+    "verified_bytes": 23498154,
+    "unlisted": [
+      "README.md",
+      "run.json",
+      "results/artifact_sha256.json"
+    ],
+    "changed_relative_to_frozen": [
+      ".github/workflows/research-ci.yml",
+      "ci/artifact_identity.py",
+      "ci/native_probe.py",
+      "ci/run_native_probe.sh",
+      "ci/telemetry_db.py",
+      "ci/tests/test_research_evidence.py",
+      "ci/trace_probe.py"
+    ],
+    "mac_source_contains_all_linux_run_files_unchanged": true
+  },
+  {
+    "run": "51848090773-1",
+    "gate": "macos-characterization",
+    "archive": {
+      "commit": "0c5ba5c0089e4cb664c66144ed27d6157782e60c",
+      "verified_tree": "bc4257c6eb085c7a93fdbc4c02bbca215bf7fd59",
+      "archive_sha256": "d5235fa4d0c691e4779717d1f27d612fb99324acc23292c874e1bc9a81f0150e",
+      "files": 187,
+      "archive_crc": "pass"
+    },
+    "actions": {
+      "id": 51848090773,
+      "run_attempt": 1,
+      "event": "workflow_dispatch",
+      "head_sha": "0c5ba5c0089e4cb664c66144ed27d6157782e60c",
+      "path": ".github/workflows/research-ci.yml",
+      "conclusion": "success",
+      "run_started_at": "2026-12-25T21:07:05Z",
+      "updated_at": "2026-12-25T21:15:18Z"
+    },
+    "jobs": [
+      {
+        "job": "macos",
+        "conclusion": "success",
+        "head_sha": "0c5ba5c0089e4cb664c66144ed27d6157782e60c",
+        "steps": [
+          {
+            "name": "Set up job",
+            "result": "success"
+          },
+          {
+            "name": "Run actions/checkout",
+            "result": "success"
+          },
+          {
+            "name": "Run actions/setup-python",
+            "result": "success"
+          },
+          {
+            "name": "Verify native ARM64 environment and dependencies",
+            "result": "success"
+          },
+          {
+            "name": "Build and verify native Core ML CPU prediction",
+            "result": "skipped"
+          },
+          {
+            "name": "Immutable B1/B8 package native runtime and bounded telemetry",
+            "result": "success"
+          },
+          {
+            "name": "Available instrumentation (not physical measurement)",
+            "result": "success"
+          },
+          {
+            "name": "Hash generated evidence",
+            "result": "success"
+          },
+          {
+            "name": "Upload native macOS runtime evidence",
+            "result": "success"
+          },
+          {
+            "name": "Post Run actions/setup-python",
+            "result": "success"
+          },
+          {
+            "name": "Post Run actions/checkout",
+            "result": "success"
+          },
+          {
+            "name": "Complete job",
+            "result": "success"
+          }
+        ]
+      },
+      {
+        "job": "publish-evidence",
+        "conclusion": "success",
+        "head_sha": "0c5ba5c0089e4cb664c66144ed27d6157782e60c",
+        "steps": [
+          {
+            "name": "Set up job",
+            "result": "success"
+          },
+          {
+            "name": "Run actions/checkout",
+            "result": "success"
+          },
+          {
+            "name": "Run actions/setup-python",
+            "result": "success"
+          },
+          {
+            "name": "Download read-only build output",
+            "result": "success"
+          },
+          {
+            "name": "Validate, copy and commit ordinary result files",
+            "result": "success"
+          },
+          {
+            "name": "Post Run actions/setup-python",
+            "result": "success"
+          },
+          {
+            "name": "Post Run actions/checkout",
+            "result": "success"
+          },
+          {
+            "name": "Complete job",
+            "result": "success"
+          }
+        ]
+      }
+    ],
+    "source_and_attempt_match": true,
+    "linux_variant_job_text_sha256": "ad4aab26ce152e7070735e08759b7b61392c2d8496e69df41dfa0c58aa280722",
+    "linux_variant_job_identical": true,
+    "files_in_both_manifests": 60,
+    "verified_bytes": 57040643,
+    "unlisted": [
+      "README.md",
+      "run.json",
+      "results/artifact_sha256.json"
+    ],
+    "changed_relative_to_frozen": [],
+    "mac_source_contains_all_linux_run_files_unchanged": true
+  }
+]

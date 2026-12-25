@@ -1,0 +1,33 @@
+{
+  "all": {
+    "n": 1488,
+    "negative": 344,
+    "zero": 1,
+    "median_ns": 175041.5
+  },
+  "wrapper_first": {
+    "n": 740,
+    "negative": 141,
+    "zero": 0,
+    "median_ns": 217917.0
+  },
+  "wrapper_second": {
+    "n": 748,
+    "negative": 203,
+    "zero": 1,
+    "median_ns": 93938.0
+  },
+  "cells": 48,
+  "min_first": 10,
+  "max_first": 23,
+  "larger_first_median_cells": 36,
+  "triggered": 8,
+  "successful_record_exit": 7,
+  "summarized_tables": 36,
+  "empty_tables": 27,
+  "nonempty_summarized_tables": 9,
+  "nonempty_schemas": {
+    "device-gpu-info": 6,
+    "gpu-performance-state-info": 3
+  }
+}

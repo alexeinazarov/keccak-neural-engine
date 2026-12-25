@@ -1,0 +1,401 @@
+{
+  "frozen": "0e5ea248bae044f908c6766dff07fa61cade7152",
+  "definitions": {
+    "ci/variant_study.py": {
+      "sha256": "fa0e51f5a69bf4e988e4c1370e21c0e5d7326b26906c117c4696fa7d85f5ee85",
+      "lines_inclusive": {
+        "encode": [
+          28,
+          33
+        ],
+        "decode": [
+          36,
+          46
+        ],
+        "wrap": [
+          49,
+          50
+        ],
+        "validate": [
+          53,
+          58
+        ],
+        "build": [
+          61,
+          83
+        ],
+        "run": [
+          86,
+          114
+        ]
+      }
+    },
+    "ci/native_probe.py": {
+      "sha256": "5f0c5d0d08a01ca1536582aba8f45f0d05bd2819ad7efc7a970f40c3e7577568",
+      "lines_inclusive": {
+        "error_info": [
+          28,
+          32
+        ],
+        "write_json": [
+          35,
+          36
+        ],
+        "summary": [
+          39,
+          43
+        ],
+        "device_info": [
+          46,
+          49
+        ],
+        "plan_records": [
+          52,
+          70
+        ],
+        "verified_variant_run": [
+          73,
+          80
+        ],
+        "encoded_input": [
+          83,
+          85
+        ],
+        "decode_native": [
+          88,
+          100
+        ],
+        "predict_variant": [
+          103,
+          106
+        ],
+        "predict_exact": [
+          109,
+          115
+        ],
+        "time_call": [
+          118,
+          121
+        ],
+        "peak_rss_bytes": [
+          124,
+          126
+        ],
+        "package_compile": [
+          129,
+          134
+        ],
+        "compiled_manifest": [
+          137,
+          139
+        ],
+        "load": [
+          142,
+          144
+        ],
+        "exact_checks": [
+          147,
+          163
+        ],
+        "run": [
+          166,
+          274
+        ],
+        "trace_workload": [
+          277,
+          297
+        ]
+      }
+    },
+    "ci/trace_probe.py": {
+      "sha256": "51c46c8d75fcc49e45e60129299fcaffc4b577d7e760384a0faf39f62515ec40",
+      "lines_inclusive": {
+        "execute": [
+          21,
+          32
+        ],
+        "safe_tree_summary": [
+          35,
+          56
+        ],
+        "probe": [
+          59,
+          95
+        ]
+      }
+    },
+    "ci/artifact_identity.py": {
+      "sha256": "df5c2251f51d4d97db44491471de87861c18bf3ff816b722291f3cdd16166711",
+      "lines_inclusive": {
+        "digest": [
+          19,
+          20
+        ],
+        "verified_package": [
+          23,
+          38
+        ],
+        "model_payload": [
+          41,
+          42
+        ],
+        "normalize_model": [
+          45,
+          66
+        ],
+        "logical_package_manifest": [
+          69,
+          74
+        ],
+        "compare": [
+          77,
+          104
+        ]
+      }
+    },
+    "study/architecture_milcheck.py": {
+      "sha256": "a396a5d74cf918ce5e0896ba24079d0e956b336d9d3dff079a888db86bc8cf19",
+      "lines_inclusive": {
+        "shape_and_type": [
+          14,
+          18
+        ],
+        "readval": [
+          21,
+          39
+        ],
+        "eval_op": [
+          42,
+          95
+        ],
+        "Saved": [
+          98,
+          188
+        ],
+        "Saved.__init__": [
+          99,
+          171
+        ],
+        "Saved.__call__": [
+          173,
+          188
+        ]
+      }
+    },
+    "study/architecture_variants.py": {
+      "sha256": "ae06adbfa0836440a9474d7f1b4b941aa61e9db0403d00ede68b76471fb2175b",
+      "lines_inclusive": {
+        "shape": [
+          10,
+          11
+        ],
+        "cyclic": [
+          14,
+          15
+        ],
+        "parity": [
+          18,
+          20
+        ],
+        "arithmetic": [
+          23,
+          24
+        ],
+        "Perm": [
+          27,
+          109
+        ],
+        "Perm.__init__": [
+          28,
+          56
+        ],
+        "Perm.grouped": [
+          58,
+          62
+        ],
+        "Perm.step": [
+          64,
+          92
+        ],
+        "Perm.start": [
+          94,
+          98
+        ],
+        "Perm.finish": [
+          100,
+          103
+        ],
+        "Perm.forward": [
+          105,
+          109
+        ]
+      }
+    },
+    "study/validate.py": {
+      "sha256": "762b40b58079487038e0ad821082c40d410b30c0b7bb640dccaee0ca902dba14",
+      "lines_inclusive": {
+        "states": [
+          13,
+          19
+        ],
+        "stage_check": [
+          22,
+          38
+        ],
+        "hash_batch": [
+          41,
+          54
+        ],
+        "verify_sponge": [
+          57,
+          65
+        ],
+        "verify_raw": [
+          68,
+          74
+        ],
+        "negative": [
+          77,
+          105
+        ],
+        "test_model": [
+          108,
+          118
+        ]
+      }
+    },
+    "study/oracle.py": {
+      "sha256": "1dd472a951f02b1107f89512887c90c7a3e16ea0bffde643a996d781733a9122",
+      "lines_inclusive": {
+        "lfsr_constants": [
+          12,
+          19
+        ],
+        "permutation": [
+          22,
+          48
+        ],
+        "blocks": [
+          51,
+          56
+        ],
+        "absorb": [
+          59,
+          61
+        ],
+        "sponge": [
+          64,
+          68
+        ],
+        "expected": [
+          71,
+          75
+        ],
+        "cases": [
+          78,
+          87
+        ]
+      }
+    },
+    "study/test_keccak.py": {
+      "sha256": "c40127b675a29dbe54d92263c0a7b7cea61f58d944d9c1097f54a70acdd7a9bc",
+      "lines_inclusive": {
+        "TensorHashTests": [
+          14,
+          40
+        ],
+        "TensorHashTests.setUpClass": [
+          16,
+          18
+        ],
+        "TensorHashTests.test_published_empty": [
+          20,
+          24
+        ],
+        "TensorHashTests.test_independent_libraries": [
+          26,
+          31
+        ],
+        "TensorHashTests.test_default_model": [
+          33,
+          34
+        ],
+        "TensorHashTests.test_invalid_input": [
+          36,
+          40
+        ]
+      }
+    },
+    "study/probes.py": {
+      "sha256": "3962b74e2b6947e87b18c46a0873d328d874b7e533449b544fc55b197f6090e0",
+      "lines_inclusive": {
+        "rotations": [
+          13,
+          19
+        ],
+        "rotate": [
+          22,
+          23
+        ],
+        "rho_oracle": [
+          26,
+          29
+        ],
+        "corpus": [
+          32,
+          44
+        ],
+        "pack": [
+          47,
+          50
+        ],
+        "unpack": [
+          53,
+          63
+        ],
+        "eq": [
+          66,
+          67
+        ]
+      }
+    },
+    "study/keccak.py": {
+      "sha256": "9641d34d6918e87242b3a30eb4ad811c21b1cc010271f40cc23005ae7bb895d1",
+      "lines_inclusive": {
+        "_pad": [
+          18,
+          24
+        ],
+        "_pack": [
+          27,
+          32
+        ],
+        "_digest": [
+          35,
+          38
+        ],
+        "digest": [
+          42,
+          53
+        ],
+        "sha3_256": [
+          56,
+          57
+        ],
+        "keccak_256": [
+          60,
+          61
+        ]
+      }
+    },
+    ".github/workflows/research-ci.yml": {
+      "sha256": "593bc8eec7481221e055f6785293506aa866b89dacc831de7af4e5342517c1e3",
+      "lines_inclusive": {
+        "variants_through_hash": [
+          232,
+          262
+        ]
+      }
+    }
+  }
+}

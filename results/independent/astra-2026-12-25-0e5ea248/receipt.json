@@ -1,0 +1,46 @@
+{
+  "utc_start": "2026-12-25T23:19:21.497397+00:00",
+  "utc_end": "2026-12-25T23:24:26.055917+00:00",
+  "attribution": "Astra, AI-assisted independent Linux reproduction on a hosted guest. No owner hardware.",
+  "revision": "0e5ea248bae044f908c6766dff07fa61cade7152",
+  "tree": "097e620d0ad8a4c8a1335a89910090f83528ea7e",
+  "clean_checkout_pre_and_post": true,
+  "all_tracked_files_unchanged": true,
+  "materialized_files": 250,
+  "gates_exit": {
+    "python -m pip install --only-binary=:all: --extra-index-url https://download.pytorch.org/whl/cpu -r requirements-linux.lock": 0,
+    "python -m pip check": 0,
+    "python -m pip --version": 0,
+    "python -m pip freeze": 0,
+    "python ci/host_inventory.py --output study/results/host-inventory.json": 0,
+    "python -m unittest -v test_keccak": 0,
+    "python validate.py": 0,
+    "PYTHONPATH=ci:study python -m unittest discover -s ci/tests -v": 0,
+    "PYTHONPATH=study python -u ci/variant_study.py --output study/results --graphs study/graphs": 0,
+    "python ci/hash_artifacts.py": 0
+  },
+  "hash_api_tests": 4,
+  "evidence_tests": 6,
+  "baseline_validation_exit": 0,
+  "cells": 12,
+  "orders_reproduced": true,
+  "paths": [
+    "CPU eager",
+    "strict export after save/load",
+    "serialized offline MIL"
+  ],
+  "raw_states_each": 128,
+  "messages_each_domain_each": 87,
+  "domains": [
+    6,
+    1
+  ],
+  "warmup_each": 3,
+  "repeats_each": 31,
+  "measured_samples": 372,
+  "profiler_rows": 324,
+  "fresh_manifest_files_checked": 91,
+  "unchanged_mlprogram_payloads": 12,
+  "frozen_commit_executed": true,
+  "physical_apple_execution_observed": false
+}

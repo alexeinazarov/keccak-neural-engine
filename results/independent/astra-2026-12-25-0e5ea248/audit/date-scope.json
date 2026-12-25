@@ -1,0 +1,7 @@
+{
+  "observed_utc": "2026-12-25T23:25:34.643129+00:00",
+  "observed_executor_local": "2026-12-26T07:25:34.643155+08:00",
+  "field": "com.github.apple.coremltools.conversion_date",
+  "method": "Compared all deterministic bytes twice, first intact, then with only the local conversion_date set in memory to the published value. No graph fields touched. Source path comparison separately replaced just one study-root path prefix in ATen comments and export JSON. Raw digests retained.",
+  "ct9_source_location": "coremltools/converters/_converters_entry.py lines 1184–1185, date.today()"
+}

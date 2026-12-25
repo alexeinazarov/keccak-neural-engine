@@ -1,6 +1,7 @@
 # Reproducible research results
 
 - [Baseline reproduction, 25 December 2026](baseline-2026-12-25/README.md)
+- [Astra independent Linux reproduction, 25 December 2026 UTC (frozen `0e5ea248`)](independent/astra-2026-12-25-0e5ea248/README.md)
 - [Latest run summary](latest.md) and [machine-readable snapshot](latest.json), refreshed on each execution.
 - Subsequent manual CI runs are committed beneath `runs/<run-id>-<attempt>/`.
 

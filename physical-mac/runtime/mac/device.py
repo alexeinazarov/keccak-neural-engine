@@ -72,7 +72,7 @@ def exact(label,call):
         assert torch.equal(f(x),expected)
     return dict(raw=raw,domains=domains,mutations=b,reversal_nontrivial=b>1,events=events)
 def host(ct):
-    keys=('hw.model','machdep.cpu.brand_string','hw.memsize','hw.logicalcpu','hw.physicalcpu','hw.ncpu','hw.cachelinesize','hw.pagesize','hw.nperflevels','hw.optional.neon','hw.optional.arm.FEAT_SHA3','hw.optional.arm.FEAT_SHA256','hw.l1dcachesize','hw.l1icachesize','hw.l2cachesize','hw.l3cachesize','hw.perflevel0.physicalcpu','hw.perflevel1.physicalcpu','hw.perflevel0.logicalcpu','hw.perflevel1.logicalcpu','kern.hv_vmm_present')
+    keys=('hw.model','machdep.cpu.brand_string','hw.cpufamily','hw.cputype','hw.cpusubtype','hw.byteorder','hw.memsize','hw.logicalcpu','hw.physicalcpu','hw.ncpu','hw.cachelinesize','hw.pagesize','hw.nperflevels','hw.optional.neon','hw.optional.arm.FEAT_SHA3','hw.optional.arm.FEAT_SHA256','hw.l1dcachesize','hw.l1icachesize','hw.l2cachesize','hw.l3cachesize','hw.perflevel0.physicalcpu','hw.perflevel1.physicalcpu','hw.perflevel0.logicalcpu','hw.perflevel1.logicalcpu','kern.hv_vmm_present')
     vals={k:cmd('sysctl','-n',k) for k in keys}
     levels=vals.get('hw.nperflevels')
     if levels and levels.isdigit():
@@ -94,8 +94,20 @@ def host(ct):
     vals['hardware_inventory']=inventory
     vals.update(os=cmd('sw_vers','-productVersion'),build=cmd('sw_vers','-buildVersion'),sdk=cmd('xcrun','--sdk','macosx','--show-sdk-version'),xcode=cmd('xcodebuild','-version'),swift=cmd('xcrun','swiftc','--version'),compiler=sha(cmd('xcrun','--find','coremlcompiler')),ct=ct.__version__,machine=platform.machine())
     from coremltools.models.compute_device import MLComputeDevice
-    vals['all']=[type(x).__name__ for x in MLComputeDevice.get_all_compute_devices()]
-    vals['available']=[type(x).__name__ for x in ct.models.MLModel.get_available_compute_devices()]
+    all_devices=MLComputeDevice.get_all_compute_devices();available=ct.models.MLModel.get_available_compute_devices()
+    vals['all']=[type(x).__name__ for x in all_devices]
+    vals['available']=[type(x).__name__ for x in available]
+    def device_details(devices):
+        rows=[]
+        for x in devices:
+            kind=type(x).__name__;row={'class':kind}
+            if kind=='MLNeuralEngineComputeDevice':
+                try:row['total_core_count']=int(x.total_core_count)
+                except Exception:row['total_core_count']=None
+            rows.append(row)
+        return rows
+    vals['all_device_details']=device_details(all_devices)
+    vals['available_device_details']=device_details(available)
     return vals
 def plan(model,mode):
     from coremltools.models.compute_plan import MLComputePlan

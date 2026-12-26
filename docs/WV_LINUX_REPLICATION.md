@@ -48,7 +48,7 @@ For each of 12 configurations, take its four independent process medians and cal
 
 ## Hosted macOS allocation (not a code test)
 
-[Experimental macOS run 51937663366](https://github.com/alexeinazarov/keccak-neural-engine/actions/runs/51937663366), attempt 1, same unchanged computational source; tested revision `14c651bf642d820a257e9b6e539d127dd28e4ff7` contains only the preceding Linux publication after `28f08d2`. GitHub reported terminal workflow failure, experiment job 160580822111 cancelled after exactly 15 minutes (10:55:59–11:10:59 UTC), empty runner name and no execution steps; publisher 160585974125 skipped. Check-run annotations: “The job was not acquired by Runner of type hosted even after multiple attempts” and “Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.” No dependency installation, test, compilation, timing or result file occurred. The publisher's skip guard avoided the earlier unrelated missing-artifact cascade. The owner-authorized retry of the same run/source, [attempt 2](https://github.com/alexeinazarov/keccak-neural-engine/actions/runs/51937663366/attempts/2), also failed to acquire a runner (job 160586474366, 11:12:25–11:27:26 UTC, 15m01s, empty runner and steps). The same failure and capacity notice were recorded, and publisher 160591590153 was skipped. No hardware allocation or implementation execution occurred in either attempt. The next acquisition attempt uses the standard `macos-26` ARM64 label after a cooldown; it is a separate OS configuration, not a paired OS experiment or a guarantee of available capacity. Queue length is not algorithm latency or macOS/ANE performance.
+[Experimental macOS run 51937663366](https://github.com/alexeinazarov/keccak-neural-engine/actions/runs/51937663366), attempt 1, same unchanged computational source; tested revision `14c651bf642d820a257e9b6e539d127dd28e4ff7` contains only the preceding Linux publication after `28f08d2`. GitHub reported terminal workflow failure, experiment job 160580822111 cancelled after exactly 15 minutes (10:55:59–11:10:59 UTC), empty runner name and no execution steps; publisher 160585974125 skipped. Check-run annotations: “The job was not acquired by Runner of type hosted even after multiple attempts” and “Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.” No dependency installation, test, compilation, timing or result file occurred. The publisher's skip guard avoided the earlier unrelated missing-artifact cascade. The owner-authorized retry of the same run/source, [attempt 2](https://github.com/alexeinazarov/keccak-neural-engine/actions/runs/51937663366/attempts/2), also failed to acquire a runner (job 160586474366, 11:12:25–11:27:26 UTC, 15m01s, empty runner and steps). The same failure and capacity notice were recorded, and publisher 160591590153 was skipped. No hardware allocation or implementation execution occurred in either attempt. A `macos-26` standard runner choice was prepared, but the owner manually restarted the original `macos-15` job and acquired a runner on attempt 3. No redundant operating-system comparison is necessary. Queue length is not algorithm latency or macOS/ANE performance.
 
 Automated read-only cross-check (standard library only, no Torch or Core ML runtime needed):
 
@@ -89,4 +89,35 @@ Reproduce the read-only evidence comparison:
 
 ```sh
 python docs/compare_experimental_receipts.py results/independent/astra-2026-12-26-61100c6-core results/runs/51941232784-1
+```
+
+## Matched macOS VM replication (26 December 2026 UTC)
+
+[Attempt 3, 51937663366-3](../results/runs/51937663366-3/README.md) tested the same old frozen revision `14c651bf642d820a257e9b6e539d127dd28e4ff7` after the owner restarted the original workflow. Job 160598501934 from 11:47:52 to 11:59:16 UTC succeeded in 11m24s. The subsequent publisher 160602260239 validated the artifact and committed it locally but was rejected non-fast-forward because newer evidence and a runner-selector commit were already on main. The unchanged unexpired artifact 17910424003 was downloaded through GitHub CLI, and 64/64 file sizes and SHA-256 digests (5,124,943 B) independently checked both on disk and in Git's staged object bytes before publication at `0063282a58bca40288b39f33ce6d7ab4f81cc2cc`. No historical workflow status was rewritten; no source or generated payload was normalized in the repository.
+
+Host: Apple M1 (Virtual), VirtualMac2,1, 3 guest cores (3 logical), 7,516,192,768 B (7 GiB), macOS 15.8.3 build 24H241, Darwin 24.6.0, Xcode 16.4 build 16F6, image macos15 20261215.0602.1, Python 3.12.10, Torch 2.7.0 (Mac wheel), Core ML Tools 9.0, NumPy 2.3.5. CPU affinity control unavailable on macOS, one intra-op thread retained. No display device reported; the experiment runs eager CPU, strict export and offline MIL, not native ANE. The source-digest list equals both Linux runs byte-for-byte; 15/15 infrastructure tests passed.
+
+All 576 trial non-timing keys agree with the Astra run and both CI Linux receipts, and all five candidate case-hash CSVs agree. For all six models the weights, debug mappings, operation list and normalized package manifests are identical. Static-cost records differ only in package_B by 8 B. The protobuf is 8 B smaller in each Mac package. The independent wire comparison traverses protobuf length-delimited fields and changes exactly two version literals from `torch==2.7.0+cpu` and `2.7.0+cpu` to their Mac equivalents, adjusting enclosing length fields in memory; the resulting bytes exactly match each original Mac `.mlmodel`. No other field differs. Original package IDs and hashes remain unchanged, and the verifier reports raw and normalized identity separately.
+
+| Batch | Core | Mac VM median, ms | Session range / median |
+|---:|:---|---:|---:|
+| 1 | C | 3.042 | 57.81% |
+| 1 | P | 1.037 | 33.65% |
+| 1 | R | 1.171 | 47.06% |
+| 1 | W | 9.640 | 47.85% |
+| 8 | C | 11.275 | 21.93% |
+| 8 | R | 1.925 | 27.33% |
+| 8 | V | 19.643 | 24.64% |
+| 8 | W | 96.037 | 25.76% |
+| 32 | C | 44.701 | 27.81% |
+| 32 | R | 5.588 | 29.84% |
+| 32 | V | 118.930 | 39.18% |
+| 32 | W | 941.157 | 34.25% |
+
+The relative between-session ranges (21.93–57.81%) exceed most Linux repeat values, including the first Mac process's elevated times. Guest CPU/wall median is 0.99915, session medians 0.99749–0.99958; ordinary non-executing time visible to guest clocks is not sufficient to explain the large variation. This does not distinguish VM scheduling/clock accounting, cache/frequency or other physical causes. There is no controlled CPU/OS comparison. All within-batch rankings agree, P/R are fastest while W is slowest; V32 is substantially lower on this Mac guest (118.930 ms) than both CI Linux guests (215.882 and 198.148 ms) but still slower than C32 (44.701 ms) or R32 (5.588 ms).
+
+The single profiled process reports W8 97.85% and W32 99.18% combined slow convolution self-time, V8 77.23%, V32 93.12%, C8 64.72%; R8 indexing 33.89%, R32 indexing 56.57%. These are operator self-time proportions, not physical hardware counter readings. All comparison commands exited 0 (19.40, 19.83, 16.95, 19.51 s). Unlike Linux, no missing native Core ML proxy warnings appeared. The allocator warning recurred at 11:58:52.605838000 UTC; no traceback or correctness error.
+
+```sh
+python docs/compare_experimental_receipts.py results/independent/astra-2026-12-26-61100c6-core results/runs/51937663366-3
 ```

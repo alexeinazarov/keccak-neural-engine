@@ -17,6 +17,14 @@ def tree(p):
 def digest(d): return hashlib.sha256(''.join(f'{v}  {k}\n' for k,v in sorted(d.items())).encode()).hexdigest()
 
 def checked_copy(artifact, target, manifest, relative):
+    prefix=artifact.relative_to(relative).as_posix()+'/'
+    needed={name for name in manifest if name.startswith(prefix)}
+    if artifact.is_symlink() or not needed:raise ValueError('Bad artifact root or empty manifest')
+    found=set()
+    for f in artifact.rglob('*'):
+        if f.is_symlink() or not (f.is_file() or f.is_dir()):raise ValueError('Unsafe source member')
+        if f.is_file():found.add(f.relative_to(relative).as_posix())
+    if found!=needed:raise ValueError('Artifact inventory mismatch')
     for f in artifact.rglob('*'):
         if f.is_file():
             name=f.relative_to(relative).as_posix()
@@ -29,6 +37,14 @@ def build(out,source_commit):
     if subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip()!=source_commit:raise ValueError('Source commit mismatch')
     if subprocess.check_output(['git','-C',str(ROOT),'status','--porcelain','--untracked-files=normal'],text=True).strip():raise ValueError('Build requires clean source checkout')
     if platform.system()!='Darwin' or platform.machine()!='arm64':raise RuntimeError('Native arm64 macOS build host required')
+    # Ignore rules are not a build input policy. Refuse ignored extras in copied trees.
+    extra=subprocess.check_output(['git','-C',str(ROOT),'ls-files','-o','-i','--exclude-standard','-z','--','study','physical-mac/runtime/mac'])
+    for name in os.fsdecode(extra).split('\0'):
+        if not name:continue
+        rel=Path(name)
+        if '__pycache__' in rel.parts or rel.suffix=='.pyc':continue
+        if rel.parts[0]=='study' and set(rel.parts[1:-1])&{'graphs','results','logs','.venv'}:continue
+        raise ValueError('Ignored file would enter kit. Build from a fresh checkout')
     sys.path[:0]=[str(EXP), str(ROOT/'study'), str(ROOT/'ci'),str(ROOT/'physical-mac/runtime/mac')]
     import torch
     from export_models import structure

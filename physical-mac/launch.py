@@ -44,7 +44,7 @@ def main():
     if not DEVICE_TAG.fullmatch(a.device_tag) or a.device_tag=='unlabeled':raise ValueError('Use a generated mac-<12 hex digits> tag')
     provenance=hardware_provenance(json.loads(a.hardware_provenance.read_text()) if a.hardware_provenance else {})
     out=a.out.expanduser().resolve();archive=Path(str(out)+".zip")
-    assert not out.exists() and not archive.exists() and not out.is_relative_to(ROOT)
+    if out.exists() or archive.exists() or out.is_relative_to(ROOT):raise ValueError('Use a new output outside the kit')
     template=a.trace_template.expanduser().resolve() if a.trace_template else None
     if template and not template.is_file():raise ValueError('Template not a readable file')
     out.mkdir(parents=True);os.chmod(out,0o700)
@@ -52,10 +52,13 @@ def main():
     shutil.copyfile(ROOT/'BUILD.json',out/'BUILD.json')
     venv=a.venv.expanduser().resolve() if a.venv else out/'venv';python=venv/'bin/python'
     results=[];run={'schema':1,'run_id':uuid.uuid4().hex,'device_tag':a.device_tag,'hardware_provenance':provenance,'profile':a.profile,'seed':a.seed,'trace_scope':a.trace_scope,'start':datetime.datetime.now(datetime.timezone.utc).isoformat(),'source_commit':json.loads((ROOT/'BUILD.json').read_text())['source_commit'],'cells':results,'placement':'NOT DEMONSTRATED','raw_trace_sharing':'Local private files excluded from default archive; independent attribution required.'}
+    cells=[]
     try:
         if not a.venv:
             rc=invoke([sys.executable,'-m','venv',str(venv)],out/'venv.log',env);assert rc==0,'virtual environment failed'
             rc=invoke([str(python),'-m','pip','install','--only-binary=:all:','-r',str(ROOT/'study/requirements-mac.lock')],out/'dependencies.log',env);assert rc==0,'dependency installation failed'
+        rc=invoke([str(python),'-I','-c','import sys,platform; sys.exit(0 if sys.version_info[:2]==(3,12) and platform.machine()=="arm64" else 2)'],out/'runtime-check.log',env)
+        if rc:raise RuntimeError('Native arm64 Python 3.12 required in environment')
         rc=invoke([str(python),'-m','pip','check'],out/'dependency-check.log',env);assert rc==0,'dependency check failed'
         cells=[('Control','CPU_AND_NE'),('Control','CPU_ONLY')]
         if a.profile=='smoke':cells=[('Control','CPU_ONLY'),('W8','CPU_ONLY')]
@@ -93,6 +96,10 @@ def main():
         run['end']=datetime.datetime.now(datetime.timezone.utc).isoformat();(out/'run.json').write_text(json.dumps(run,indent=2)+'\n')
         summary={'placement':'NOT DEMONSTRATED','cells':[{'label':r['label'],'policy':r['policy'],'passed':all(r.get(k)==0 for k in ('compile_and_exact_exit','prediction_exit','report_exit'))} for r in results]}
         (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
-        n=safe_archive(out,archive);print(f'Return {archive} ({n} evidence files). Private local traces remain in {out}.')
-    return 0 if results and all(r['passed'] for r in summary['cells']) else 2
+        n=safe_archive(out,archive);print(f'Private review required before sharing {archive} ({n} files). Keep {out} private.')
+    complete='error' not in run and results and len(results)==len(cells)
+    controls=all(r.get('cpu_exit')==r.get('gpu_exit')==0 for r in results if r['label']=='Control')
+    if any(v!=0 for r in results for v in r.get('diagnostics',{}).values()):
+        print('Incomplete diagnostics. Retain private files for review. No placement verdict.',file=sys.stderr)
+    return 0 if complete and controls and all(r['passed'] for r in summary['cells']) else 2
 if __name__=='__main__':sys.exit(main())

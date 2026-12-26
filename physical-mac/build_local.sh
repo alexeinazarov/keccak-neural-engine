@@ -6,7 +6,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 [[ "$#" == 1 ]] || { echo 'Usage: bash physical-mac/build_local.sh /absolute/path/to/new-kit'; exit 2; }
 [[ "$(uname -s)" == Darwin && "$(uname -m)" == arm64 && "$(id -u)" != 0 ]] || { echo 'Use a non-root session on a native Apple Silicon Mac'; exit 2; }
 PYTHON=${KECCAK_PYTHON:-python3.12}
-"$PYTHON" -c 'import sys; assert sys.version_info[:2]==(3,12)' || { echo 'Install trusted native arm64 Python 3.12'; exit 2; }
+"$PYTHON" -I -c 'import platform,sys; sys.exit(0 if sys.version_info[:2]==(3,12) and platform.machine()=="arm64" else 2)' || { echo 'Install trusted native arm64 Python 3.12'; exit 2; }
 OUT="$("$PYTHON" -c 'from pathlib import Path; import sys; print(Path(sys.argv[1]).expanduser().resolve())' "$1")"
 case "$OUT/" in "$ROOT/"*) echo 'Choose an output path outside the source checkout';exit 2;; esac
 [[ ! -e "$OUT" && ! -e "$OUT.env" ]] || { echo 'Choose a new output directory';exit 2; }

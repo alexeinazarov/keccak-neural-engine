@@ -1,5 +1,5 @@
 """Shared, standard-library result archive rules; no arbitrary extraction."""
-import hashlib,json,re,stat,zipfile
+import hashlib,json,re,stat,zipfile,math
 from pathlib import PurePosixPath
 
 ROOT_FILES={'BUILD.json','run.json','summary.json'}
@@ -43,7 +43,15 @@ def no_private_fields(v):
 
 
 def decode_public(data):
-    value=json.loads(data)
+    def unique(pairs):
+        values=dict(pairs)
+        require(len(values)==len(pairs),'Duplicate JSON key')
+        return values
+    def finite(token):
+        x=float(token)
+        require(math.isfinite(x),'Non-finite JSON number')
+        return x
+    value=json.loads(data.decode('utf-8'),object_pairs_hook=unique,parse_float=finite,parse_constant=finite)
     no_private_fields(value)
     return value
 
@@ -53,7 +61,8 @@ def read_archive(archive,max_total=128*1024**2):
         names=z.namelist();require(len(names)==len(set(names)) and 'SHA256SUMS' in names,'Duplicate or missing manifest')
         require(len(names)<=500,'Unexpected archive membership count')
         for inf in z.infolist():
-            require(not inf.is_dir() and not stat.S_ISLNK(inf.external_attr>>16),'Directory/link in receipt')
+            require(inf.filename==inf.orig_filename and not inf.is_dir() and stat.S_IFMT(inf.external_attr>>16) in (0,stat.S_IFREG),'Unsafe receipt member')
+            require(not (inf.flag_bits&1) and inf.compress_type in (zipfile.ZIP_STORED,zipfile.ZIP_DEFLATED),'Unsupported compression or encryption')
             require(inf.file_size<=40_000_000,'Receipt member exceeds Git file budget')
         require(sum(x.file_size for x in z.infolist())<=max_total,'Receipt exceeds total budget')
         manifest={};raw=z.read('SHA256SUMS')

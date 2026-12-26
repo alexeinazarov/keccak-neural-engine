@@ -47,6 +47,7 @@ def report(run):
     print(scope['label'],scope['plain'],scope['placement'])
 def evidence(run,sub,key,mode):
     folder=run/sub;t=read(folder/'index.json')
+    need(t.get('mode')==mode and t.get('requested')==32,'recorder identity')
     need(t['binding']==key and t['binary']==sha(run/'probe') and t['record']['exit']==0 and t['valid_record'] and t.get('status')=='enumerated','trace missing/failed')
     p=folder/'traced.json';need(t['workload_receipt']==sha(p),'receipt mismatch')
     calls=check_calls(run,p,key,32,True,mode)
@@ -56,28 +57,33 @@ def evidence(run,sub,key,mode):
         f=folder/tab['file'];need(filedigest(f)==tab['sha256'],'trace table digest');xml[tab['file']]=tab['rows']
     need(xml,'no rows')
     return t,xml,calls
-def coverage(nops,calls,ranges,xml,device):
+class ObservedTargetFallback(Exception):pass
+
+def coverage(nops,calls,ranges,xml,device,*,target=False):
     """Check normalized independent event annotations. Only traced calls are in scope."""
     need(nops>0 and calls,'empty coverage')
     expected=set(range(nops));seen=[set() for _ in calls]
     origin={}
     for e in ranges:
-        if e['device'] in ('CPU','GPU') and device=='ANE':raise ArithmeticError('observed computational '+e['device'])
-    for e in ranges:
         i=int(e['iteration']);need(0<=i<len(calls),'call')
         for role in ['execution','signpost']:
             need(origin.setdefault((role,e[role]),i)==i,'event claimed for two calls')
-        need(e['device']==device,'unknown placement')
+        mixed=e['device'] in ('CPU','GPU') and device=='ANE'
         lo=int(e['first_op']);hi=int(e['last_op'])
         need(0<=lo<=hi<nops and seen[i].isdisjoint(range(lo,hi+1)),'ambiguous map')
+        roles=set()
         for field in ('signpost','execution','mapping'):
             file,row=e[field].rsplit('#',1)
-            need(file in xml and 1<=int(row)<=xml[file],'unverifiable event locator')
+            need(file in xml and str(int(row))==row and 1<=int(row)<=xml[file],'unverifiable event locator')
+            roles.add(e[field])
+        need(len(roles)==3,'distinct evidence locators required by this protocol')
         start,end=int(e['start_ns']),int(e['end_ns'])
         need(calls[i]['start_ns']<=start<end<=calls[i]['end_ns'],'unmatched execution time')
+        if mixed and target:raise ObservedTargetFallback('reviewed target computation on '+e['device'])
+        need(e['device']==device,'unknown or mismatched placement')
         seen[i].update(range(lo,hi+1))
     need(all(s==expected for s in seen),'partial call or operation coverage')
-def manual(run,sub,key,mode,device,nops):
+def manual(run,sub,key,mode,device,nops,*,target=False):
     tr,xml,calls=evidence(run,sub,key,mode)
     path=run/sub
     q=read(path/'review.json')
@@ -85,23 +91,30 @@ def manual(run,sub,key,mode,device,nops):
     need(q.get('method') and q.get('clock_alignment') and q.get('auditor_role'),'review must explain evidence')
     need(q.get('raw_trace')==tree(path/'activity.trace')[0],'raw trace changed')
     with (path/'intervals.csv').open() as f:raw=list(csv.DictReader(f))
-    if device=='ANE' and q.get('independent_review') is True:
-        if any(e['device'] in ('CPU','GPU') for e in raw):
-            raise ArithmeticError('independently reported computational fallback in '+sub)
-    need(all(q.get(k) is True for k in ('independent_review','physical_mac_confirmed','complete_computational_coverage','same_process_and_clock','no_event_loss','controls_identifiable','no_unresolved_partitions')),'review incomplete')
-    coverage(nops,calls,raw,xml,device)
+    need(all(q.get(k) is True for k in ('independent_review','physical_mac_confirmed','same_process_and_clock','controls_identifiable')),'review incomplete')
     need(tr.get('template_sha256'),'need an explicit combined template file')
+    coverage(nops,calls,raw,xml,device,target=target)
+    need(all(q.get(k) is True for k in ('complete_computational_coverage','no_event_loss','no_unresolved_partitions')),'review incomplete')
     return tr['template_sha256']
 def strict(run,control):
     v,k=binding(run)
-    identity=lambda z:{k:v for k,v in z['host'].items() if k!='probe'}
     need(v['label']!='Control' and v['policy'] in ['CPU_AND_NE','ALL'],'policy')
     h=v['host']
     need(h['machine']=='arm64' and 'Virtual' not in str(h) and h['kern.hv_vmm_present']!='1' and 'MLNeuralEngineComputeDevice' in h['available'],'physical device unestablished')
     need(all(h[f] for f in ('os','build','sdk','compiler','xcode','hw.model','machdep.cpu.brand_string')),'unidentified host')
-    t=manual(run,'Combined',k,'predict','ANE',v['program']['ops'])
+    need(run.resolve().parent==control.resolve().parent,'different sessions')
+    session=read(run.parent/'run.json')
+    build=read(run.parent/'BUILD.json')
+    need(session['source_commit']==build['source_commit'] and session['run_id'],'source or session')
+    need(build==read(Path(__file__).resolve().parents[1]/'BUILD.json'),'wrong review kit')
+    def in_session(folder,b):
+        need(b['host']['probe']==build['binary_sha256'] and b['package_sha256']==build['packages'][b['label']],'session build')
+        need(any(z['directory']==folder.name and z['label']==b['label'] and z['policy']==b['policy'] for z in session['cells']),'session cell')
+    in_session(run,v)
+    t=manual(run,'Combined',k,'predict','ANE',v['program']['ops'],target=True)
     a,j=binding(control)
-    need(a['label']=='Control' and identity(v)==identity(a) and a['policy']=='CPU_AND_NE','control binding')
+    in_session(control,a)
+    need(a['label']=='Control' and v['host']==a['host'] and a['policy']=='CPU_AND_NE','control binding')
     need(t==manual(control,'Combined',j,'predict','ANE',a['program']['ops']),'ANE control mismatch')
     for name in ['CPU','GPU']:
         need(t==manual(control,name+'Combined',j,name.lower(),name,1),'control template mismatch')
@@ -112,7 +125,7 @@ if __name__=='__main__':
     if len(sys.argv)==2:report(run)
     elif sys.argv[2]=='strict':
         try:res=strict(run,Path(sys.argv[3]));code=0
-        except ArithmeticError as e:res=dict(result='FAIL',reason=str(e));code=3
+        except ObservedTargetFallback as e:res=dict(result='FAIL',reason=str(e));code=3
         except Exception as e:res=dict(result='NOT DEMONSTRATED',reason=str(e));code=2
         print(res)
         if run.is_dir():dump(run/'strict.json',res)

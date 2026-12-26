@@ -40,17 +40,17 @@ Choose either a locally built kit (preferred for auditability) or the checksum-i
 
 ```sh
 bash "$HOME/keccak-kit-01/run.sh" --out "$HOME/keccak-run-01" \
-    --venv "$HOME/keccak-kit-01.env" --device-tag mac-0123456789ab
+    --venv "$HOME/keccak-kit-01.env"
 bash "$HOME/keccak-kit-01/run.sh" --out "$HOME/keccak-run-02" \
-    --venv "$HOME/keccak-kit-01.env" --device-tag mac-0123456789ab --seed 20261227
+    --venv "$HOME/keccak-kit-01.env" --seed 20261227
 ```
 
 A different Mac automatically generates a different tag; if you copy a local configuration to another machine, generate a fresh random tag or use `--device-tag` with a different random twelve-hex-digit value. Keep the same tag for repeated measurements of one device, and a different predeclared seed for intended independent process repetitions. The tool does not generate tags from a hardware fingerprint or inspect an account identifier.
 
-4. Review the produced ZIP. Import it from your clone with the standard-library verifier; it checks every manifest digest, safe path, source identity, model/CLI/host bindings and exact timing-vector receipts before writing ordinary files. It does **not** make a network request or commit/push for you.
+4. Keep incoming ZIPs private. Stage in a disposable local clone with the independently authenticated matching kit. Matching hashes do not authenticate the submitter or prove device execution. Check every field and the complete schedule before considering publication. Import it from your clone with the standard-library verifier; it checks every manifest digest, safe path, source identity, model/CLI/host bindings and exact timing-vector receipts before writing ordinary files. It does **not** make a network request or commit/push for you.
 
 ```sh
-python3 physical-mac/import_result.py "$HOME/keccak-run-01.zip" --repo .
+python3 physical-mac/import_result.py "$HOME/keccak-run-01.zip" --repo . --trusted-kit "$HOME/keccak-kit-01"
 # Use the exact path printed by the importer, then review and publish deliberately:
 git add results/physical/<source-commit>/<device-tag>/<run-id>
 git commit -m "Record physical Mac research run"

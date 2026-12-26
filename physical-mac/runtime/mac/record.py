@@ -66,7 +66,7 @@ def record(run,mode,template,key):
     d=run/key;d.mkdir()
     target=run/'probe'
     trace=d/'activity.trace';calls=d/'traced.json'
-    r=dict(mode=mode,template='custom (hash recorded)' if Path(template).is_file() else template,requested=32,binding=sha(run/'binding.json'),binary=sha(target))
+    r=dict(mode=mode,template=template if template in ('Core ML','Metal System Trace','Time Profiler') else 'custom',requested=32,binding=sha(run/'binding.json'),binary=sha(target))
     if Path(template).is_file():r['template_sha256']=filedigest(Path(template))
     r['record']=invoke(['xcrun','xctrace','record','--template',template,'--output',str(trace),'--time-limit','60s','--launch','--',str(target),mode,str(run),str(calls),'trace','32'],d/'record.log',100)
     r['trace_present']=trace.exists();r['workload_receipt']=sha(calls) if calls.exists() else None

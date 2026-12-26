@@ -32,7 +32,7 @@ def reset_host():
 def cmd(*args):
     try:p=sp.run(args,capture_output=True,text=True,timeout=30)
     except (OSError,sp.TimeoutExpired):return None
-    return p.stdout.strip() if p.returncode==0 else None
+    return (p.stdout.strip() or None) if p.returncode==0 else None
 def vectors(label,out):
     dst=out/'vectors';dst.mkdir(exist_ok=False)
     specs=[]
@@ -88,7 +88,7 @@ def host(ct):
             j=json.loads(raw);safe_hw=('chip_type','machine_model','number_processors','physical_memory','processor_name','processor_speed','cores')
             safe_gpu=('sppci_model','sppci_cores','sppci_vendor','sppci_bus','spdisplays_metal','spdisplays_vram','spdisplays_vram_shared')
             for source,fields,dest in [('SPHardwareDataType',safe_hw,'hardware'),('SPDisplaysDataType',safe_gpu,'gpu')]:
-                for item in j.get(source,[]):inventory[dest].append({k:item[k] for k in fields if k in item and isinstance(item[k],(str,int,float))})
+                for item in j.get(source,[]):inventory[dest].append({k:item[k] if isinstance(item.get(k),(str,int,float)) and item[k]!='' else None for k in fields})
             inventory['status']='allowlisted'
         except (ValueError,TypeError):inventory['status']='parse_failed'
     vals['hardware_inventory']=inventory
@@ -125,6 +125,8 @@ def plan(model,mode):
         a.append(x)
     return a
 def crosswalk(ops,orig):
+    # Preserve exact raw equality. A namespaced match is only a separate diagnostic.
+    import re
     # Names can disappear under fusion. Never convert these hints into execution evidence.
     ref={}
     for o in ops:
@@ -135,6 +137,7 @@ def crosswalk(ops,orig):
         result.append(dict(nonconstant=i,op=op['op'],output=op['output'],
              plan_ordinals=[o['ordinal'] for o in hits],
              preferred=[o.get('preferred') for o in hits],
+             unique_ios_base_type_equal=len(hits)==1 and re.sub(r'^ios[0-9]+\.', '', hits[0]['op'])==op['op'],
              name_unique_type_equal=len(hits)==1 and hits[0]['op']==op['op']))
     return result
 def main(label,policy,where):

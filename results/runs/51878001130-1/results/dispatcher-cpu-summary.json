@@ -1,0 +1,235 @@
+{
+  "scope": "CPU-only single-server dispatcher control; no GPU/ANE, no energy or concurrent ML measurements; single process, no automatic route choice; offered schedules matched, achieved work may differ",
+  "seed": 20261226,
+  "message_lengths": [
+    0,
+    3,
+    64,
+    135,
+    136,
+    137,
+    271,
+    272
+  ],
+  "batches_per_case": 32,
+  "case_order": [
+    [
+      100,
+      "C",
+      "bounded_async"
+    ],
+    [
+      100,
+      "R",
+      "serial"
+    ],
+    [
+      100,
+      "R",
+      "bounded_async"
+    ],
+    [
+      100,
+      "hashlib",
+      "bounded_async"
+    ],
+    [
+      20,
+      "hashlib",
+      "serial"
+    ],
+    [
+      20,
+      "C",
+      "bounded_async"
+    ],
+    [
+      100,
+      "hashlib",
+      "serial"
+    ],
+    [
+      20,
+      "C",
+      "serial"
+    ],
+    [
+      20,
+      "R",
+      "bounded_async"
+    ],
+    [
+      100,
+      "C",
+      "serial"
+    ],
+    [
+      20,
+      "hashlib",
+      "bounded_async"
+    ],
+    [
+      20,
+      "R",
+      "serial"
+    ]
+  ],
+  "summaries": [
+    {
+      "case": 0,
+      "route": "C",
+      "mode": "bounded_async",
+      "offered_batches_per_s": 100,
+      "offered_batches": 32,
+      "completed_batches": 22,
+      "rejected_batches": 10,
+      "verified_hashes": 176,
+      "observed_hashes_per_s": 450.65108660708347,
+      "response_median_ns": 80318617.0,
+      "response_p95_ns": 87283374
+    },
+    {
+      "case": 1,
+      "route": "R",
+      "mode": "serial",
+      "offered_batches_per_s": 100,
+      "offered_batches": 32,
+      "completed_batches": 32,
+      "rejected_batches": 0,
+      "verified_hashes": 256,
+      "observed_hashes_per_s": 805.5701094872363,
+      "response_median_ns": 7786816.5,
+      "response_p95_ns": 8083540
+    },
+    {
+      "case": 2,
+      "route": "R",
+      "mode": "bounded_async",
+      "offered_batches_per_s": 100,
+      "offered_batches": 32,
+      "completed_batches": 32,
+      "rejected_batches": 0,
+      "verified_hashes": 256,
+      "observed_hashes_per_s": 805.4454277608188,
+      "response_median_ns": 7866748.0,
+      "response_p95_ns": 8453349
+    },
+    {
+      "case": 3,
+      "route": "hashlib",
+      "mode": "bounded_async",
+      "offered_batches_per_s": 100,
+      "offered_batches": 32,
+      "completed_batches": 32,
+      "rejected_batches": 0,
+      "verified_hashes": 256,
+      "observed_hashes_per_s": 824.9039986554322,
+      "response_median_ns": 293016.5,
+      "response_p95_ns": 399125
+    },
+    {
+      "case": 4,
+      "route": "hashlib",
+      "mode": "serial",
+      "offered_batches_per_s": 20,
+      "offered_batches": 32,
+      "completed_batches": 32,
+      "rejected_batches": 0,
+      "verified_hashes": 256,
+      "observed_hashes_per_s": 165.13989266724934,
+      "response_median_ns": 161126.0,
+      "response_p95_ns": 223829
+    },
+    {
+      "case": 5,
+      "route": "C",
+      "mode": "bounded_async",
+      "offered_batches_per_s": 20,
+      "offered_batches": 32,
+      "completed_batches": 32,
+      "rejected_batches": 0,
+      "verified_hashes": 256,
+      "observed_hashes_per_s": 163.17791103044638,
+      "response_median_ns": 18787366.0,
+      "response_p95_ns": 19123577
+    },
+    {
+      "case": 6,
+      "route": "hashlib",
+      "mode": "serial",
+      "offered_batches_per_s": 100,
+      "offered_batches": 32,
+      "completed_batches": 32,
+      "rejected_batches": 0,
+      "verified_hashes": 256,
+      "observed_hashes_per_s": 825.4938264492936,
+      "response_median_ns": 128458.0,
+      "response_p95_ns": 213202
+    },
+    {
+      "case": 7,
+      "route": "C",
+      "mode": "serial",
+      "offered_batches_per_s": 20,
+      "offered_batches": 32,
+      "completed_batches": 32,
+      "rejected_batches": 0,
+      "verified_hashes": 256,
+      "observed_hashes_per_s": 163.19642463765024,
+      "response_median_ns": 18681786.5,
+      "response_p95_ns": 19065922
+    },
+    {
+      "case": 8,
+      "route": "R",
+      "mode": "bounded_async",
+      "offered_batches_per_s": 20,
+      "offered_batches": 32,
+      "completed_batches": 32,
+      "rejected_batches": 0,
+      "verified_hashes": 256,
+      "observed_hashes_per_s": 164.2483222752466,
+      "response_median_ns": 8635964.5,
+      "response_p95_ns": 8936441
+    },
+    {
+      "case": 9,
+      "route": "C",
+      "mode": "serial",
+      "offered_batches_per_s": 100,
+      "offered_batches": 32,
+      "completed_batches": 32,
+      "rejected_batches": 0,
+      "verified_hashes": 256,
+      "observed_hashes_per_s": 449.4459223646496,
+      "response_median_ns": 140639135.0,
+      "response_p95_ns": 251820156
+    },
+    {
+      "case": 10,
+      "route": "hashlib",
+      "mode": "bounded_async",
+      "offered_batches_per_s": 20,
+      "offered_batches": 32,
+      "completed_batches": 32,
+      "rejected_batches": 0,
+      "verified_hashes": 256,
+      "observed_hashes_per_s": 165.13024083012954,
+      "response_median_ns": 300336.5,
+      "response_p95_ns": 512964
+    },
+    {
+      "case": 11,
+      "route": "R",
+      "mode": "serial",
+      "offered_batches_per_s": 20,
+      "offered_batches": 32,
+      "completed_batches": 32,
+      "rejected_batches": 0,
+      "verified_hashes": 256,
+      "observed_hashes_per_s": 164.27676128472933,
+      "response_median_ns": 8459059.0,
+      "response_p95_ns": 8601271
+    }
+  ]
+}

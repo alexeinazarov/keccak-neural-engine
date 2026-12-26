@@ -1,0 +1,164 @@
+Failed to load _MLModelProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLCPUComputeDeviceProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLGPUComputeDeviceProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLNeuralEngineComputeDeviceProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLModelProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLComputePlanProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLModelProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLModelAssetProxy: No module named 'coremltools.libcoremlpython'
+128 raw full states passed
+sponge domain 6 87 passed
+sponge domain 1 87 passed
+128 raw full states passed
+sponge domain 6 87 passed
+sponge domain 1 87 passed
+Converting PyTorch Frontend ==> MIL Ops:   0%|          | 0/936 [00:00<?, ? ops/s]Converting PyTorch Frontend ==> MIL Ops:  14%|█▎        | 128/936 [00:00<00:01, 712.19 ops/s]Converting PyTorch Frontend ==> MIL Ops:  41%|████      | 386/936 [00:00<00:00, 1538.52 ops/s]Converting PyTorch Frontend ==> MIL Ops:  69%|██████▉   | 650/936 [00:00<00:00, 1964.96 ops/s]Converting PyTorch Frontend ==> MIL Ops:  97%|█████████▋| 910/936 [00:00<00:00, 2190.93 ops/s]Converting PyTorch Frontend ==> MIL Ops: 100%|█████████▉| 935/936 [00:00<00:00, 1908.36 ops/s]
+Running MIL frontend_pytorch pipeline:   0%|          | 0/5 [00:00<?, ? passes/s]Running MIL frontend_pytorch pipeline: 100%|██████████| 5/5 [00:00<00:00, 43.54 passes/s]Running MIL frontend_pytorch pipeline: 100%|██████████| 5/5 [00:00<00:00, 43.47 passes/s]
+Running MIL default pipeline:   0%|          | 0/95 [00:00<?, ? passes/s]Running MIL default pipeline:   5%|▌         | 5/95 [00:00<00:01, 45.30 passes/s]Running MIL default pipeline:  12%|█▏        | 11/95 [00:00<00:01, 48.76 passes/s]Running MIL default pipeline:  18%|█▊        | 17/95 [00:00<00:01, 49.54 passes/s]Running MIL default pipeline:  23%|██▎       | 22/95 [00:00<00:01, 49.31 passes/s]Running MIL default pipeline:  28%|██▊       | 27/95 [00:00<00:01, 47.19 passes/s]Running MIL default pipeline:  35%|███▍      | 33/95 [00:00<00:01, 49.40 passes/s]Running MIL default pipeline:  40%|████      | 38/95 [00:00<00:01, 34.96 passes/s]Running MIL default pipeline:  45%|████▌     | 43/95 [00:01<00:01, 35.72 passes/s]Running MIL default pipeline:  51%|█████     | 48/95 [00:01<00:01, 37.47 passes/s]Running MIL default pipeline:  56%|█████▌    | 53/95 [00:01<00:01, 40.35 passes/s]Running MIL default pipeline:  61%|██████    | 58/95 [00:01<00:01, 31.21 passes/s]Running MIL default pipeline:  65%|██████▌   | 62/95 [00:01<00:01, 32.62 passes/s]Running MIL default pipeline:  71%|███████   | 67/95 [00:01<00:00, 35.99 passes/s]Running MIL default pipeline:  76%|███████▌  | 72/95 [00:01<00:00, 38.79 passes/s]Running MIL default pipeline:  81%|████████  | 77/95 [00:01<00:00, 40.95 passes/s]Running MIL default pipeline:  86%|████████▋ | 82/95 [00:02<00:00, 42.52 passes/s]Running MIL default pipeline:  92%|█████████▏| 87/95 [00:02<00:00, 43.88 passes/s]Running MIL default pipeline:  97%|█████████▋| 92/95 [00:02<00:00, 32.93 passes/s]Running MIL default pipeline: 100%|██████████| 95/95 [00:02<00:00, 38.20 passes/s]
+Running MIL backend_mlprogram pipeline:   0%|          | 0/12 [00:00<?, ? passes/s]Running MIL backend_mlprogram pipeline:  42%|████▏     | 5/12 [00:00<00:00, 49.16 passes/s]Running MIL backend_mlprogram pipeline:  83%|████████▎ | 10/12 [00:00<00:00, 46.39 passes/s]Running MIL backend_mlprogram pipeline: 100%|██████████| 12/12 [00:00<00:00, 48.18 passes/s]
+128 raw full states passed
+sponge domain 6 87 passed
+sponge domain 1 87 passed
+128 raw full states passed
+sponge domain 6 87 passed
+sponge domain 1 87 passed
+128 raw full states passed
+sponge domain 6 87 passed
+sponge domain 1 87 passed
+Converting PyTorch Frontend ==> MIL Ops:   0%|          | 0/504 [00:00<?, ? ops/s]Converting PyTorch Frontend ==> MIL Ops:  85%|████████▍ | 426/504 [00:00<00:00, 2019.49 ops/s]Converting PyTorch Frontend ==> MIL Ops: 100%|█████████▉| 503/504 [00:00<00:00, 2214.68 ops/s]
+Running MIL frontend_pytorch pipeline:   0%|          | 0/5 [00:00<?, ? passes/s]Running MIL frontend_pytorch pipeline: 100%|██████████| 5/5 [00:00<00:00, 94.22 passes/s]
+Running MIL default pipeline:   0%|          | 0/95 [00:00<?, ? passes/s]Running MIL default pipeline:  12%|█▏        | 11/95 [00:00<00:00, 101.18 passes/s]Running MIL default pipeline:  23%|██▎       | 22/95 [00:00<00:00, 100.97 passes/s]Running MIL default pipeline:  35%|███▍      | 33/95 [00:00<00:00, 98.46 passes/s] Running MIL default pipeline:  45%|████▌     | 43/95 [00:00<00:00, 79.87 passes/s]Running MIL default pipeline:  56%|█████▌    | 53/95 [00:00<00:00, 83.53 passes/s]Running MIL default pipeline:  65%|██████▌   | 62/95 [00:00<00:00, 61.84 passes/s]Running MIL default pipeline:  74%|███████▎  | 70/95 [00:00<00:00, 63.97 passes/s]Running MIL default pipeline:  84%|████████▍ | 80/95 [00:01<00:00, 71.41 passes/s]Running MIL default pipeline:  95%|█████████▍| 90/95 [00:01<00:00, 76.87 passes/s]Running MIL default pipeline: 100%|██████████| 95/95 [00:01<00:00, 74.24 passes/s]
+Running MIL backend_mlprogram pipeline:   0%|          | 0/12 [00:00<?, ? passes/s]Running MIL backend_mlprogram pipeline:  83%|████████▎ | 10/12 [00:00<00:00, 92.07 passes/s]Running MIL backend_mlprogram pipeline: 100%|██████████| 12/12 [00:00<00:00, 94.57 passes/s]
+128 raw full states passed
+sponge domain 6 87 passed
+sponge domain 1 87 passed
+128 raw full states passed
+sponge domain 6 87 passed
+sponge domain 1 87 passed
+128 raw full states passed
+sponge domain 6 87 passed
+sponge domain 1 87 passed
+Converting PyTorch Frontend ==> MIL Ops:   0%|          | 0/792 [00:00<?, ? ops/s]Converting PyTorch Frontend ==> MIL Ops:  34%|███▎      | 266/792 [00:00<00:00, 2655.03 ops/s]Converting PyTorch Frontend ==> MIL Ops:  68%|██████▊   | 539/792 [00:00<00:00, 2690.40 ops/s]Converting PyTorch Frontend ==> MIL Ops: 100%|█████████▉| 791/792 [00:00<00:00, 2697.97 ops/s]
+Running MIL frontend_pytorch pipeline:   0%|          | 0/5 [00:00<?, ? passes/s]Running MIL frontend_pytorch pipeline: 100%|██████████| 5/5 [00:00<00:00, 52.20 passes/s]
+Running MIL default pipeline:   0%|          | 0/95 [00:00<?, ? passes/s]Running MIL default pipeline:   6%|▋         | 6/95 [00:00<00:01, 55.42 passes/s]Running MIL default pipeline:  14%|█▎        | 13/95 [00:00<00:01, 59.11 passes/s]Running MIL default pipeline:  20%|██        | 19/95 [00:00<00:01, 57.77 passes/s]Running MIL default pipeline:  26%|██▋       | 25/95 [00:00<00:01, 54.81 passes/s]Running MIL default pipeline:  33%|███▎      | 31/95 [00:00<00:01, 56.27 passes/s]Running MIL default pipeline:  39%|███▉      | 37/95 [00:00<00:01, 41.84 passes/s]Running MIL default pipeline:  44%|████▍     | 42/95 [00:00<00:01, 42.84 passes/s]Running MIL default pipeline:  51%|█████     | 48/95 [00:00<00:01, 45.31 passes/s]Running MIL default pipeline:  57%|█████▋    | 54/95 [00:01<00:00, 48.75 passes/s]Running MIL default pipeline:  63%|██████▎   | 60/95 [00:01<00:00, 36.62 passes/s]Running MIL default pipeline:  69%|██████▉   | 66/95 [00:01<00:00, 40.76 passes/s]Running MIL default pipeline:  76%|███████▌  | 72/95 [00:01<00:00, 44.41 passes/s]Running MIL default pipeline:  82%|████████▏ | 78/95 [00:01<00:00, 47.46 passes/s]Running MIL default pipeline:  88%|████████▊ | 84/95 [00:01<00:00, 49.10 passes/s]Running MIL default pipeline:  95%|█████████▍| 90/95 [00:01<00:00, 50.41 passes/s]Running MIL default pipeline: 100%|██████████| 95/95 [00:02<00:00, 44.82 passes/s]
+Running MIL backend_mlprogram pipeline:   0%|          | 0/12 [00:00<?, ? passes/s]Running MIL backend_mlprogram pipeline:  50%|█████     | 6/12 [00:00<00:00, 57.87 passes/s]Running MIL backend_mlprogram pipeline: 100%|██████████| 12/12 [00:00<00:00, 56.10 passes/s]Running MIL backend_mlprogram pipeline: 100%|██████████| 12/12 [00:00<00:00, 56.31 passes/s]
+128 raw full states passed
+sponge domain 6 87 passed
+sponge domain 1 87 passed
+128 raw full states passed
+sponge domain 6 87 passed
+sponge domain 1 87 passed
+128 raw full states passed
+sponge domain 6 87 passed
+sponge domain 1 87 passed
+Converting PyTorch Frontend ==> MIL Ops:   0%|          | 0/576 [00:00<?, ? ops/s]Converting PyTorch Frontend ==> MIL Ops:  59%|█████▉    | 340/576 [00:00<00:00, 3394.02 ops/s]Converting PyTorch Frontend ==> MIL Ops: 100%|█████████▉| 575/576 [00:00<00:00, 3420.67 ops/s]
+Running MIL frontend_pytorch pipeline:   0%|          | 0/5 [00:00<?, ? passes/s]Running MIL frontend_pytorch pipeline: 100%|██████████| 5/5 [00:00<00:00, 76.57 passes/s]
+Running MIL default pipeline:   0%|          | 0/95 [00:00<?, ? passes/s]Running MIL default pipeline:   9%|▉         | 9/95 [00:00<00:01, 83.02 passes/s]Running MIL default pipeline:  20%|██        | 19/95 [00:00<00:00, 87.40 passes/s]Running MIL default pipeline:  29%|██▉       | 28/95 [00:00<00:00, 84.13 passes/s]Running MIL default pipeline:  39%|███▉      | 37/95 [00:00<00:00, 69.47 passes/s]Running MIL default pipeline:  47%|████▋     | 45/95 [00:00<00:00, 70.91 passes/s]Running MIL default pipeline:  56%|█████▌    | 53/95 [00:00<00:00, 73.44 passes/s]Running MIL default pipeline:  64%|██████▍   | 61/95 [00:00<00:00, 57.06 passes/s]Running MIL default pipeline:  73%|███████▎  | 69/95 [00:01<00:00, 61.53 passes/s]Running MIL default pipeline:  82%|████████▏ | 78/95 [00:01<00:00, 68.15 passes/s]Running MIL default pipeline:  92%|█████████▏| 87/95 [00:01<00:00, 72.68 passes/s]Running MIL default pipeline: 100%|██████████| 95/95 [00:01<00:00, 62.88 passes/s]Running MIL default pipeline: 100%|██████████| 95/95 [00:01<00:00, 67.83 passes/s]
+Running MIL backend_mlprogram pipeline:   0%|          | 0/12 [00:00<?, ? passes/s]Running MIL backend_mlprogram pipeline:  75%|███████▌  | 9/12 [00:00<00:00, 86.92 passes/s]Running MIL backend_mlprogram pipeline: 100%|██████████| 12/12 [00:00<00:00, 88.53 passes/s]
+128 raw full states passed
+sponge domain 6 87 passed
+sponge domain 1 87 passed
+128 raw full states passed
+sponge domain 6 87 passed
+sponge domain 1 87 passed
+128 raw full states passed
+sponge domain 6 87 passed
+sponge domain 1 87 passed
+Converting PyTorch Frontend ==> MIL Ops:   0%|          | 0/696 [00:00<?, ? ops/s]Converting PyTorch Frontend ==> MIL Ops:  88%|████████▊ | 615/696 [00:00<00:00, 6147.03 ops/s]Converting PyTorch Frontend ==> MIL Ops: 100%|█████████▉| 695/696 [00:00<00:00, 6151.95 ops/s]
+Running MIL frontend_pytorch pipeline:   0%|          | 0/5 [00:00<?, ? passes/s]Running MIL frontend_pytorch pipeline: 100%|██████████| 5/5 [00:00<00:00, 81.11 passes/s]
+Running MIL default pipeline:   0%|          | 0/95 [00:00<?, ? passes/s]Running MIL default pipeline:   9%|▉         | 9/95 [00:00<00:00, 87.25 passes/s]Running MIL default pipeline:  19%|█▉        | 18/95 [00:00<00:00, 87.99 passes/s]Running MIL default pipeline:  28%|██▊       | 27/95 [00:00<00:00, 83.09 passes/s]Running MIL default pipeline:  38%|███▊      | 36/95 [00:00<00:00, 71.14 passes/s]Running MIL default pipeline:  46%|████▋     | 44/95 [00:00<00:00, 71.14 passes/s]Running MIL default pipeline:  55%|█████▍    | 52/95 [00:00<00:00, 73.16 passes/s]Running MIL default pipeline:  63%|██████▎   | 60/95 [00:00<00:00, 53.14 passes/s]Running MIL default pipeline:  71%|███████   | 67/95 [00:01<00:00, 55.03 passes/s]Running MIL default pipeline:  80%|████████  | 76/95 [00:01<00:00, 61.63 passes/s]Running MIL default pipeline:  88%|████████▊ | 84/95 [00:01<00:00, 65.85 passes/s]Running MIL default pipeline:  97%|█████████▋| 92/95 [00:01<00:00, 61.03 passes/s]Running MIL default pipeline: 100%|██████████| 95/95 [00:01<00:00, 64.84 passes/s]
+Running MIL backend_mlprogram pipeline:   0%|          | 0/12 [00:00<?, ? passes/s]Running MIL backend_mlprogram pipeline:  75%|███████▌  | 9/12 [00:00<00:00, 80.47 passes/s]Running MIL backend_mlprogram pipeline: 100%|██████████| 12/12 [00:00<00:00, 81.95 passes/s]
+128 raw full states passed
+sponge domain 6 87 passed
+sponge domain 1 87 passed
+128 raw full states passed
+sponge domain 6 87 passed
+sponge domain 1 87 passed
+128 raw full states passed
+sponge domain 6 87 passed
+sponge domain 1 87 passed
+Converting PyTorch Frontend ==> MIL Ops:   0%|          | 0/591 [00:00<?, ? ops/s]Converting PyTorch Frontend ==> MIL Ops:  57%|█████▋    | 336/591 [00:00<00:00, 3351.45 ops/s]Converting PyTorch Frontend ==> MIL Ops: 100%|█████████▉| 590/591 [00:00<00:00, 3362.03 ops/s]
+Running MIL frontend_pytorch pipeline:   0%|          | 0/5 [00:00<?, ? passes/s]Running MIL frontend_pytorch pipeline: 100%|██████████| 5/5 [00:00<00:00, 73.00 passes/s]
+Running MIL default pipeline:   0%|          | 0/95 [00:00<?, ? passes/s]Running MIL default pipeline:   8%|▊         | 8/95 [00:00<00:01, 78.32 passes/s]Running MIL default pipeline:  18%|█▊        | 17/95 [00:00<00:00, 83.50 passes/s]Running MIL default pipeline:  27%|██▋       | 26/95 [00:00<00:00, 80.63 passes/s]Running MIL default pipeline:  37%|███▋      | 35/95 [00:00<00:00, 66.88 passes/s]Running MIL default pipeline:  44%|████▍     | 42/95 [00:00<00:00, 67.54 passes/s]Running MIL default pipeline:  53%|█████▎    | 50/95 [00:00<00:00, 70.93 passes/s]Running MIL default pipeline:  61%|██████    | 58/95 [00:00<00:00, 60.45 passes/s]Running MIL default pipeline:  68%|██████▊   | 65/95 [00:01<00:01, 26.63 passes/s]Running MIL default pipeline:  76%|███████▌  | 72/95 [00:01<00:00, 32.43 passes/s]Running MIL default pipeline:  85%|████████▌ | 81/95 [00:01<00:00, 40.99 passes/s]Running MIL default pipeline:  94%|█████████▎| 89/95 [00:01<00:00, 47.90 passes/s]Running MIL default pipeline: 100%|██████████| 95/95 [00:01<00:00, 48.38 passes/s]
+Running MIL backend_mlprogram pipeline:   0%|          | 0/12 [00:00<?, ? passes/s]Running MIL backend_mlprogram pipeline:  75%|███████▌  | 9/12 [00:00<00:00, 80.45 passes/s]Running MIL backend_mlprogram pipeline: 100%|██████████| 12/12 [00:00<00:00, 82.17 passes/s]
+128 raw full states passed
+sponge domain 6 87 passed
+sponge domain 1 87 passed
+128 raw full states passed
+sponge domain 6 87 passed
+sponge domain 1 87 passed
+128 raw full states passed
+sponge domain 6 87 passed
+sponge domain 1 87 passed
+Converting PyTorch Frontend ==> MIL Ops:   0%|          | 0/792 [00:00<?, ? ops/s]Converting PyTorch Frontend ==> MIL Ops:   2%|▏         | 17/792 [00:00<00:08, 92.58 ops/s]Converting PyTorch Frontend ==> MIL Ops:  36%|███▌      | 287/792 [00:00<00:00, 1232.49 ops/s]Converting PyTorch Frontend ==> MIL Ops:  70%|███████   | 557/792 [00:00<00:00, 1796.20 ops/s]Converting PyTorch Frontend ==> MIL Ops: 100%|█████████▉| 791/792 [00:00<00:00, 1681.41 ops/s]
+Running MIL frontend_pytorch pipeline:   0%|          | 0/5 [00:00<?, ? passes/s]Running MIL frontend_pytorch pipeline: 100%|██████████| 5/5 [00:00<00:00, 51.84 passes/s]
+Running MIL default pipeline:   0%|          | 0/95 [00:00<?, ? passes/s]Running MIL default pipeline:   6%|▋         | 6/95 [00:00<00:01, 55.85 passes/s]Running MIL default pipeline:  14%|█▎        | 13/95 [00:00<00:01, 59.25 passes/s]Running MIL default pipeline:  20%|██        | 19/95 [00:00<00:01, 58.19 passes/s]Running MIL default pipeline:  26%|██▋       | 25/95 [00:00<00:01, 55.12 passes/s]Running MIL default pipeline:  34%|███▎      | 32/95 [00:00<00:01, 57.69 passes/s]Running MIL default pipeline:  40%|████      | 38/95 [00:00<00:01, 42.56 passes/s]Running MIL default pipeline:  45%|████▌     | 43/95 [00:00<00:01, 43.07 passes/s]Running MIL default pipeline:  51%|█████     | 48/95 [00:00<00:01, 44.72 passes/s]Running MIL default pipeline:  57%|█████▋    | 54/95 [00:01<00:00, 48.20 passes/s]Running MIL default pipeline:  63%|██████▎   | 60/95 [00:01<00:00, 36.24 passes/s]Running MIL default pipeline:  69%|██████▉   | 66/95 [00:01<00:00, 40.48 passes/s]Running MIL default pipeline:  76%|███████▌  | 72/95 [00:01<00:00, 44.07 passes/s]Running MIL default pipeline:  82%|████████▏ | 78/95 [00:01<00:00, 47.09 passes/s]Running MIL default pipeline:  88%|████████▊ | 84/95 [00:01<00:00, 48.86 passes/s]Running MIL default pipeline:  95%|█████████▍| 90/95 [00:01<00:00, 50.30 passes/s]Running MIL default pipeline: 100%|██████████| 95/95 [00:02<00:00, 44.85 passes/s]
+Running MIL backend_mlprogram pipeline:   0%|          | 0/12 [00:00<?, ? passes/s]Running MIL backend_mlprogram pipeline:  50%|█████     | 6/12 [00:00<00:00, 57.19 passes/s]Running MIL backend_mlprogram pipeline: 100%|██████████| 12/12 [00:00<00:00, 55.86 passes/s]Running MIL backend_mlprogram pipeline: 100%|██████████| 12/12 [00:00<00:00, 56.00 passes/s]
+128 raw full states passed
+sponge domain 6 87 passed
+sponge domain 1 87 passed
+128 raw full states passed
+sponge domain 6 87 passed
+sponge domain 1 87 passed
+128 raw full states passed
+sponge domain 6 87 passed
+sponge domain 1 87 passed
+Converting PyTorch Frontend ==> MIL Ops:   0%|          | 0/576 [00:00<?, ? ops/s]Converting PyTorch Frontend ==> MIL Ops:  59%|█████▊    | 338/576 [00:00<00:00, 3369.65 ops/s]Converting PyTorch Frontend ==> MIL Ops: 100%|█████████▉| 575/576 [00:00<00:00, 3406.90 ops/s]
+Running MIL frontend_pytorch pipeline:   0%|          | 0/5 [00:00<?, ? passes/s]Running MIL frontend_pytorch pipeline: 100%|██████████| 5/5 [00:00<00:00, 76.88 passes/s]
+Running MIL default pipeline:   0%|          | 0/95 [00:00<?, ? passes/s]Running MIL default pipeline:   9%|▉         | 9/95 [00:00<00:01, 82.36 passes/s]Running MIL default pipeline:  19%|█▉        | 18/95 [00:00<00:00, 86.67 passes/s]Running MIL default pipeline:  28%|██▊       | 27/95 [00:00<00:00, 83.03 passes/s]Running MIL default pipeline:  38%|███▊      | 36/95 [00:00<00:00, 68.55 passes/s]Running MIL default pipeline:  46%|████▋     | 44/95 [00:00<00:00, 70.15 passes/s]Running MIL default pipeline:  55%|█████▍    | 52/95 [00:00<00:00, 72.96 passes/s]Running MIL default pipeline:  63%|██████▎   | 60/95 [00:01<00:00, 39.96 passes/s]Running MIL default pipeline:  72%|███████▏  | 68/95 [00:01<00:00, 46.84 passes/s]Running MIL default pipeline:  81%|████████  | 77/95 [00:01<00:00, 54.98 passes/s]Running MIL default pipeline:  91%|█████████ | 86/95 [00:01<00:00, 62.37 passes/s]Running MIL default pipeline:  99%|█████████▉| 94/95 [00:01<00:00, 57.00 passes/s]Running MIL default pipeline: 100%|██████████| 95/95 [00:01<00:00, 59.57 passes/s]
+Running MIL backend_mlprogram pipeline:   0%|          | 0/12 [00:00<?, ? passes/s]Running MIL backend_mlprogram pipeline:  75%|███████▌  | 9/12 [00:00<00:00, 86.22 passes/s]Running MIL backend_mlprogram pipeline: 100%|██████████| 12/12 [00:00<00:00, 87.89 passes/s]
+128 raw full states passed
+sponge domain 6 87 passed
+sponge domain 1 87 passed
+128 raw full states passed
+sponge domain 6 87 passed
+sponge domain 1 87 passed
+128 raw full states passed
+sponge domain 6 87 passed
+sponge domain 1 87 passed
+Converting PyTorch Frontend ==> MIL Ops:   0%|          | 0/504 [00:00<?, ? ops/s]Converting PyTorch Frontend ==> MIL Ops:  95%|█████████▌| 481/504 [00:00<00:00, 4806.14 ops/s]Converting PyTorch Frontend ==> MIL Ops: 100%|█████████▉| 503/504 [00:00<00:00, 4799.50 ops/s]
+Running MIL frontend_pytorch pipeline:   0%|          | 0/5 [00:00<?, ? passes/s]Running MIL frontend_pytorch pipeline: 100%|██████████| 5/5 [00:00<00:00, 90.67 passes/s]
+Running MIL default pipeline:   0%|          | 0/95 [00:00<?, ? passes/s]Running MIL default pipeline:  11%|█         | 10/95 [00:00<00:00, 94.47 passes/s]Running MIL default pipeline:  21%|██        | 20/95 [00:00<00:00, 95.73 passes/s]Running MIL default pipeline:  32%|███▏      | 30/95 [00:00<00:00, 92.77 passes/s]Running MIL default pipeline:  42%|████▏     | 40/95 [00:00<00:00, 76.18 passes/s]Running MIL default pipeline:  52%|█████▏    | 49/95 [00:00<00:00, 79.90 passes/s]Running MIL default pipeline:  61%|██████    | 58/95 [00:00<00:00, 73.18 passes/s]Running MIL default pipeline:  69%|██████▉   | 66/95 [00:00<00:00, 59.63 passes/s]Running MIL default pipeline:  79%|███████▉  | 75/95 [00:01<00:00, 65.40 passes/s]Running MIL default pipeline:  88%|████████▊ | 84/95 [00:01<00:00, 70.62 passes/s]Running MIL default pipeline:  97%|█████████▋| 92/95 [00:01<00:00, 66.78 passes/s]Running MIL default pipeline: 100%|██████████| 95/95 [00:01<00:00, 71.69 passes/s]
+Running MIL backend_mlprogram pipeline:   0%|          | 0/12 [00:00<?, ? passes/s]Running MIL backend_mlprogram pipeline:  83%|████████▎ | 10/12 [00:00<00:00, 90.23 passes/s]Running MIL backend_mlprogram pipeline: 100%|██████████| 12/12 [00:00<00:00, 92.41 passes/s]
+128 raw full states passed
+sponge domain 6 87 passed
+sponge domain 1 87 passed
+128 raw full states passed
+sponge domain 6 87 passed
+sponge domain 1 87 passed
+128 raw full states passed
+sponge domain 6 87 passed
+sponge domain 1 87 passed
+Converting PyTorch Frontend ==> MIL Ops:   0%|          | 0/696 [00:00<?, ? ops/s]Converting PyTorch Frontend ==> MIL Ops:  86%|████████▋ | 602/696 [00:00<00:00, 6005.34 ops/s]Converting PyTorch Frontend ==> MIL Ops: 100%|█████████▉| 695/696 [00:00<00:00, 6022.27 ops/s]
+Running MIL frontend_pytorch pipeline:   0%|          | 0/5 [00:00<?, ? passes/s]Running MIL frontend_pytorch pipeline: 100%|██████████| 5/5 [00:00<00:00, 80.00 passes/s]
+Running MIL default pipeline:   0%|          | 0/95 [00:00<?, ? passes/s]Running MIL default pipeline:   9%|▉         | 9/95 [00:00<00:01, 85.68 passes/s]Running MIL default pipeline:  19%|█▉        | 18/95 [00:00<00:00, 86.17 passes/s]Running MIL default pipeline:  28%|██▊       | 27/95 [00:00<00:00, 81.57 passes/s]Running MIL default pipeline:  38%|███▊      | 36/95 [00:00<00:00, 69.95 passes/s]Running MIL default pipeline:  46%|████▋     | 44/95 [00:00<00:00, 69.83 passes/s]Running MIL default pipeline:  55%|█████▍    | 52/95 [00:00<00:00, 71.71 passes/s]Running MIL default pipeline:  63%|██████▎   | 60/95 [00:00<00:00, 52.22 passes/s]Running MIL default pipeline:  71%|███████   | 67/95 [00:01<00:00, 54.23 passes/s]Running MIL default pipeline:  80%|████████  | 76/95 [00:01<00:00, 60.90 passes/s]Running MIL default pipeline:  88%|████████▊ | 84/95 [00:01<00:00, 65.18 passes/s]Running MIL default pipeline:  97%|█████████▋| 92/95 [00:01<00:00, 60.27 passes/s]Running MIL default pipeline: 100%|██████████| 95/95 [00:01<00:00, 63.92 passes/s]
+Running MIL backend_mlprogram pipeline:   0%|          | 0/12 [00:00<?, ? passes/s]Running MIL backend_mlprogram pipeline:  75%|███████▌  | 9/12 [00:00<00:00, 80.19 passes/s]Running MIL backend_mlprogram pipeline: 100%|██████████| 12/12 [00:00<00:00, 81.67 passes/s]
+128 raw full states passed
+sponge domain 6 87 passed
+sponge domain 1 87 passed
+128 raw full states passed
+sponge domain 6 87 passed
+sponge domain 1 87 passed
+128 raw full states passed
+sponge domain 6 87 passed
+sponge domain 1 87 passed
+Converting PyTorch Frontend ==> MIL Ops:   0%|          | 0/936 [00:00<?, ? ops/s]Converting PyTorch Frontend ==> MIL Ops:  27%|██▋       | 250/936 [00:00<00:00, 2491.65 ops/s]Converting PyTorch Frontend ==> MIL Ops:  54%|█████▎    | 502/936 [00:00<00:00, 2505.60 ops/s]Converting PyTorch Frontend ==> MIL Ops:  80%|████████  | 753/936 [00:00<00:00, 1234.04 ops/s]Converting PyTorch Frontend ==> MIL Ops: 100%|█████████▉| 935/936 [00:00<00:00, 1561.34 ops/s]
+Running MIL frontend_pytorch pipeline:   0%|          | 0/5 [00:00<?, ? passes/s]Running MIL frontend_pytorch pipeline:  80%|████████  | 4/5 [00:00<00:00, 39.91 passes/s]Running MIL frontend_pytorch pipeline: 100%|██████████| 5/5 [00:00<00:00, 41.07 passes/s]
+Running MIL default pipeline:   0%|          | 0/95 [00:00<?, ? passes/s]Running MIL default pipeline:   5%|▌         | 5/95 [00:00<00:02, 42.91 passes/s]Running MIL default pipeline:  11%|█         | 10/95 [00:00<00:01, 45.82 passes/s]Running MIL default pipeline:  17%|█▋        | 16/95 [00:00<00:01, 48.10 passes/s]Running MIL default pipeline:  22%|██▏       | 21/95 [00:00<00:01, 46.30 passes/s]Running MIL default pipeline:  27%|██▋       | 26/95 [00:00<00:01, 44.45 passes/s]Running MIL default pipeline:  33%|███▎      | 31/95 [00:00<00:01, 45.72 passes/s]Running MIL default pipeline:  38%|███▊      | 36/95 [00:00<00:01, 32.89 passes/s]Running MIL default pipeline:  42%|████▏     | 40/95 [00:01<00:01, 33.25 passes/s]Running MIL default pipeline:  47%|████▋     | 45/95 [00:01<00:01, 36.87 passes/s]Running MIL default pipeline:  53%|█████▎    | 50/95 [00:01<00:01, 38.02 passes/s]Running MIL default pipeline:  58%|█████▊    | 55/95 [00:01<00:00, 40.31 passes/s]Running MIL default pipeline:  63%|██████▎   | 60/95 [00:01<00:01, 28.88 passes/s]Running MIL default pipeline:  68%|██████▊   | 65/95 [00:01<00:00, 32.61 passes/s]Running MIL default pipeline:  74%|███████▎  | 70/95 [00:01<00:00, 35.54 passes/s]Running MIL default pipeline:  79%|███████▉  | 75/95 [00:01<00:00, 38.36 passes/s]Running MIL default pipeline:  84%|████████▍ | 80/95 [00:02<00:00, 39.74 passes/s]Running MIL default pipeline:  89%|████████▉ | 85/95 [00:02<00:00, 41.00 passes/s]Running MIL default pipeline:  95%|█████████▍| 90/95 [00:02<00:00, 41.60 passes/s]Running MIL default pipeline: 100%|██████████| 95/95 [00:02<00:00, 29.75 passes/s]Running MIL default pipeline: 100%|██████████| 95/95 [00:02<00:00, 36.46 passes/s]
+Running MIL backend_mlprogram pipeline:   0%|          | 0/12 [00:00<?, ? passes/s]Running MIL backend_mlprogram pipeline:  42%|████▏     | 5/12 [00:00<00:00, 45.99 passes/s]Running MIL backend_mlprogram pipeline:  83%|████████▎ | 10/12 [00:00<00:00, 43.52 passes/s]Running MIL backend_mlprogram pipeline: 100%|██████████| 12/12 [00:00<00:00, 45.17 passes/s]
+128 raw full states passed
+sponge domain 6 87 passed
+sponge domain 1 87 passed
+128 raw full states passed
+sponge domain 6 87 passed
+sponge domain 1 87 passed
+128 raw full states passed
+sponge domain 6 87 passed
+sponge domain 1 87 passed
+Converting PyTorch Frontend ==> MIL Ops:   0%|          | 0/591 [00:00<?, ? ops/s]Converting PyTorch Frontend ==> MIL Ops:  55%|█████▌    | 327/591 [00:00<00:00, 3262.46 ops/s]Converting PyTorch Frontend ==> MIL Ops: 100%|█████████▉| 590/591 [00:00<00:00, 3322.95 ops/s]
+Running MIL frontend_pytorch pipeline:   0%|          | 0/5 [00:00<?, ? passes/s]Running MIL frontend_pytorch pipeline: 100%|██████████| 5/5 [00:00<00:00, 71.96 passes/s]
+Running MIL default pipeline:   0%|          | 0/95 [00:00<?, ? passes/s]Running MIL default pipeline:   8%|▊         | 8/95 [00:00<00:01, 76.59 passes/s]Running MIL default pipeline:  18%|█▊        | 17/95 [00:00<00:00, 81.97 passes/s]Running MIL default pipeline:  27%|██▋       | 26/95 [00:00<00:00, 78.93 passes/s]Running MIL default pipeline:  36%|███▌      | 34/95 [00:00<00:00, 64.54 passes/s]Running MIL default pipeline:  43%|████▎     | 41/95 [00:00<00:00, 65.90 passes/s]Running MIL default pipeline:  52%|█████▏    | 49/95 [00:00<00:00, 69.41 passes/s]Running MIL default pipeline:  60%|██████    | 57/95 [00:00<00:00, 59.18 passes/s]Running MIL default pipeline:  67%|██████▋   | 64/95 [00:01<00:01, 21.79 passes/s]Running MIL default pipeline:  73%|███████▎  | 69/95 [00:01<00:01, 23.72 passes/s]Running MIL default pipeline:  81%|████████  | 77/95 [00:01<00:00, 31.17 passes/s]Running MIL default pipeline:  89%|████████▉ | 85/95 [00:02<00:00, 38.93 passes/s]Running MIL default pipeline:  97%|█████████▋| 92/95 [00:02<00:00, 40.12 passes/s]Running MIL default pipeline: 100%|██████████| 95/95 [00:02<00:00, 42.20 passes/s]
+Running MIL backend_mlprogram pipeline:   0%|          | 0/12 [00:00<?, ? passes/s]Running MIL backend_mlprogram pipeline:  67%|██████▋   | 8/12 [00:00<00:00, 78.25 passes/s]Running MIL backend_mlprogram pipeline: 100%|██████████| 12/12 [00:00<00:00, 79.02 passes/s]
+128 raw full states passed
+sponge domain 6 87 passed
+sponge domain 1 87 passed

@@ -1,0 +1,1062 @@
+ExportedProgram:
+    class GraphModule(torch.nn.Module):
+        def forward(self, b_left: "i32[320]", b_right: "i32[320]", b_rp: "i32[1600]", b_pn1: "i32[1600]", b_pn2: "i32[1600]", b_rc0: "f16[1, 5, 1, 320]", b_rc1: "f16[1, 5, 1, 320]", b_rc2: "f16[1, 5, 1, 320]", b_rc3: "f16[1, 5, 1, 320]", b_rc4: "f16[1, 5, 1, 320]", b_rc5: "f16[1, 5, 1, 320]", b_rc6: "f16[1, 5, 1, 320]", b_rc7: "f16[1, 5, 1, 320]", b_rc8: "f16[1, 5, 1, 320]", b_rc9: "f16[1, 5, 1, 320]", b_rc10: "f16[1, 5, 1, 320]", b_rc11: "f16[1, 5, 1, 320]", b_rc12: "f16[1, 5, 1, 320]", b_rc13: "f16[1, 5, 1, 320]", b_rc14: "f16[1, 5, 1, 320]", b_rc15: "f16[1, 5, 1, 320]", b_rc16: "f16[1, 5, 1, 320]", b_rc17: "f16[1, 5, 1, 320]", b_rc18: "f16[1, 5, 1, 320]", b_rc19: "f16[1, 5, 1, 320]", b_rc20: "f16[1, 5, 1, 320]", b_rc21: "f16[1, 5, 1, 320]", b_rc22: "f16[1, 5, 1, 320]", b_rc23: "f16[1, 5, 1, 320]", x: "f16[1, 5, 1, 320]"):
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:19 in parity, code: w = [torch.narrow(a, 1, j, 1) for j in range(5)]
+            slice_1: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(x, 1, 0, 1)
+            slice_2: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(x, 1, 1, 2)
+            slice_3: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(x, 1, 2, 3)
+            slice_4: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(x, 1, 3, 4)
+            slice_5: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(x, 1, 4, 5)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:20 in parity, code: return ((w[0] * w[1]) * (w[2] * w[3])) * w[4]
+            mul: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_1, slice_2);  slice_1 = slice_2 = None
+            mul_1: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_3, slice_4);  slice_3 = slice_4 = None
+            mul_2: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul, mul_1);  mul = mul_1 = None
+            mul_3: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_2, slice_5);  mul_2 = slice_5 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:77 in step, code: c = parity(a).reshape(self.b, 320)
+            view: "f16[1, 320]" = torch.ops.aten.view.default(mul_3, [1, 320]);  mul_3 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select: "f16[1, 320]" = torch.ops.aten.index_select.default(view, 1, b_left)
+            index_select_1: "f16[1, 320]" = torch.ops.aten.index_select.default(view, 1, b_right);  view = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:78 in step, code: d = select(c, self.left) * select(c, self.right)
+            mul_4: "f16[1, 320]" = torch.ops.aten.mul.Tensor(index_select, index_select_1);  index_select = index_select_1 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:79 in step, code: t = (a * d.reshape(self.b, 1, 1, 320)).reshape(self.b, 1600)
+            view_1: "f16[1, 1, 1, 320]" = torch.ops.aten.view.default(mul_4, [1, 1, 1, 320]);  mul_4 = None
+            mul_5: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(x, view_1);  x = view_1 = None
+            view_2: "f16[1, 1600]" = torch.ops.aten.view.default(mul_5, [1, 1600]);  mul_5 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_2: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_2, 1, b_rp)
+            index_select_3: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_2, 1, b_pn1)
+            index_select_4: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_2, 1, b_pn2);  view_2 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:24 in arithmetic, code: return b * torch.maximum(-b1, b2)
+            neg: "f16[1, 1600]" = torch.ops.aten.neg.default(index_select_3);  index_select_3 = None
+            maximum: "f16[1, 1600]" = torch.ops.aten.maximum.default(neg, index_select_4);  neg = index_select_4 = None
+            mul_6: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(index_select_2, maximum);  index_select_2 = maximum = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:80 in step, code: h = arithmetic(select(t, self.rp), select(t, self.pn1), select(t, self.pn2)).reshape(
+            view_3: "f16[1, 5, 1, 320]" = torch.ops.aten.view.default(mul_6, [1, 5, 1, 320]);  mul_6 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:92 in step, code: return h * getattr(self, "rc" + str(i))
+            mul_7: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(view_3, b_rc0);  view_3 = b_rc0 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:19 in parity, code: w = [torch.narrow(a, 1, j, 1) for j in range(5)]
+            slice_6: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_7, 1, 0, 1)
+            slice_7: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_7, 1, 1, 2)
+            slice_8: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_7, 1, 2, 3)
+            slice_9: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_7, 1, 3, 4)
+            slice_10: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_7, 1, 4, 5)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:20 in parity, code: return ((w[0] * w[1]) * (w[2] * w[3])) * w[4]
+            mul_8: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_6, slice_7);  slice_6 = slice_7 = None
+            mul_9: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_8, slice_9);  slice_8 = slice_9 = None
+            mul_10: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_8, mul_9);  mul_8 = mul_9 = None
+            mul_11: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_10, slice_10);  mul_10 = slice_10 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:77 in step, code: c = parity(a).reshape(self.b, 320)
+            view_4: "f16[1, 320]" = torch.ops.aten.view.default(mul_11, [1, 320]);  mul_11 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_5: "f16[1, 320]" = torch.ops.aten.index_select.default(view_4, 1, b_left)
+            index_select_6: "f16[1, 320]" = torch.ops.aten.index_select.default(view_4, 1, b_right);  view_4 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:78 in step, code: d = select(c, self.left) * select(c, self.right)
+            mul_12: "f16[1, 320]" = torch.ops.aten.mul.Tensor(index_select_5, index_select_6);  index_select_5 = index_select_6 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:79 in step, code: t = (a * d.reshape(self.b, 1, 1, 320)).reshape(self.b, 1600)
+            view_5: "f16[1, 1, 1, 320]" = torch.ops.aten.view.default(mul_12, [1, 1, 1, 320]);  mul_12 = None
+            mul_13: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(mul_7, view_5);  mul_7 = view_5 = None
+            view_6: "f16[1, 1600]" = torch.ops.aten.view.default(mul_13, [1, 1600]);  mul_13 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_7: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_6, 1, b_rp)
+            index_select_8: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_6, 1, b_pn1)
+            index_select_9: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_6, 1, b_pn2);  view_6 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:24 in arithmetic, code: return b * torch.maximum(-b1, b2)
+            neg_1: "f16[1, 1600]" = torch.ops.aten.neg.default(index_select_8);  index_select_8 = None
+            maximum_1: "f16[1, 1600]" = torch.ops.aten.maximum.default(neg_1, index_select_9);  neg_1 = index_select_9 = None
+            mul_14: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(index_select_7, maximum_1);  index_select_7 = maximum_1 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:80 in step, code: h = arithmetic(select(t, self.rp), select(t, self.pn1), select(t, self.pn2)).reshape(
+            view_7: "f16[1, 5, 1, 320]" = torch.ops.aten.view.default(mul_14, [1, 5, 1, 320]);  mul_14 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:92 in step, code: return h * getattr(self, "rc" + str(i))
+            mul_15: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(view_7, b_rc1);  view_7 = b_rc1 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:19 in parity, code: w = [torch.narrow(a, 1, j, 1) for j in range(5)]
+            slice_11: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_15, 1, 0, 1)
+            slice_12: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_15, 1, 1, 2)
+            slice_13: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_15, 1, 2, 3)
+            slice_14: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_15, 1, 3, 4)
+            slice_15: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_15, 1, 4, 5)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:20 in parity, code: return ((w[0] * w[1]) * (w[2] * w[3])) * w[4]
+            mul_16: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_11, slice_12);  slice_11 = slice_12 = None
+            mul_17: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_13, slice_14);  slice_13 = slice_14 = None
+            mul_18: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_16, mul_17);  mul_16 = mul_17 = None
+            mul_19: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_18, slice_15);  mul_18 = slice_15 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:77 in step, code: c = parity(a).reshape(self.b, 320)
+            view_8: "f16[1, 320]" = torch.ops.aten.view.default(mul_19, [1, 320]);  mul_19 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_10: "f16[1, 320]" = torch.ops.aten.index_select.default(view_8, 1, b_left)
+            index_select_11: "f16[1, 320]" = torch.ops.aten.index_select.default(view_8, 1, b_right);  view_8 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:78 in step, code: d = select(c, self.left) * select(c, self.right)
+            mul_20: "f16[1, 320]" = torch.ops.aten.mul.Tensor(index_select_10, index_select_11);  index_select_10 = index_select_11 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:79 in step, code: t = (a * d.reshape(self.b, 1, 1, 320)).reshape(self.b, 1600)
+            view_9: "f16[1, 1, 1, 320]" = torch.ops.aten.view.default(mul_20, [1, 1, 1, 320]);  mul_20 = None
+            mul_21: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(mul_15, view_9);  mul_15 = view_9 = None
+            view_10: "f16[1, 1600]" = torch.ops.aten.view.default(mul_21, [1, 1600]);  mul_21 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_12: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_10, 1, b_rp)
+            index_select_13: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_10, 1, b_pn1)
+            index_select_14: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_10, 1, b_pn2);  view_10 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:24 in arithmetic, code: return b * torch.maximum(-b1, b2)
+            neg_2: "f16[1, 1600]" = torch.ops.aten.neg.default(index_select_13);  index_select_13 = None
+            maximum_2: "f16[1, 1600]" = torch.ops.aten.maximum.default(neg_2, index_select_14);  neg_2 = index_select_14 = None
+            mul_22: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(index_select_12, maximum_2);  index_select_12 = maximum_2 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:80 in step, code: h = arithmetic(select(t, self.rp), select(t, self.pn1), select(t, self.pn2)).reshape(
+            view_11: "f16[1, 5, 1, 320]" = torch.ops.aten.view.default(mul_22, [1, 5, 1, 320]);  mul_22 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:92 in step, code: return h * getattr(self, "rc" + str(i))
+            mul_23: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(view_11, b_rc2);  view_11 = b_rc2 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:19 in parity, code: w = [torch.narrow(a, 1, j, 1) for j in range(5)]
+            slice_16: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_23, 1, 0, 1)
+            slice_17: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_23, 1, 1, 2)
+            slice_18: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_23, 1, 2, 3)
+            slice_19: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_23, 1, 3, 4)
+            slice_20: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_23, 1, 4, 5)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:20 in parity, code: return ((w[0] * w[1]) * (w[2] * w[3])) * w[4]
+            mul_24: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_16, slice_17);  slice_16 = slice_17 = None
+            mul_25: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_18, slice_19);  slice_18 = slice_19 = None
+            mul_26: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_24, mul_25);  mul_24 = mul_25 = None
+            mul_27: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_26, slice_20);  mul_26 = slice_20 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:77 in step, code: c = parity(a).reshape(self.b, 320)
+            view_12: "f16[1, 320]" = torch.ops.aten.view.default(mul_27, [1, 320]);  mul_27 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_15: "f16[1, 320]" = torch.ops.aten.index_select.default(view_12, 1, b_left)
+            index_select_16: "f16[1, 320]" = torch.ops.aten.index_select.default(view_12, 1, b_right);  view_12 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:78 in step, code: d = select(c, self.left) * select(c, self.right)
+            mul_28: "f16[1, 320]" = torch.ops.aten.mul.Tensor(index_select_15, index_select_16);  index_select_15 = index_select_16 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:79 in step, code: t = (a * d.reshape(self.b, 1, 1, 320)).reshape(self.b, 1600)
+            view_13: "f16[1, 1, 1, 320]" = torch.ops.aten.view.default(mul_28, [1, 1, 1, 320]);  mul_28 = None
+            mul_29: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(mul_23, view_13);  mul_23 = view_13 = None
+            view_14: "f16[1, 1600]" = torch.ops.aten.view.default(mul_29, [1, 1600]);  mul_29 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_17: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_14, 1, b_rp)
+            index_select_18: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_14, 1, b_pn1)
+            index_select_19: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_14, 1, b_pn2);  view_14 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:24 in arithmetic, code: return b * torch.maximum(-b1, b2)
+            neg_3: "f16[1, 1600]" = torch.ops.aten.neg.default(index_select_18);  index_select_18 = None
+            maximum_3: "f16[1, 1600]" = torch.ops.aten.maximum.default(neg_3, index_select_19);  neg_3 = index_select_19 = None
+            mul_30: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(index_select_17, maximum_3);  index_select_17 = maximum_3 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:80 in step, code: h = arithmetic(select(t, self.rp), select(t, self.pn1), select(t, self.pn2)).reshape(
+            view_15: "f16[1, 5, 1, 320]" = torch.ops.aten.view.default(mul_30, [1, 5, 1, 320]);  mul_30 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:92 in step, code: return h * getattr(self, "rc" + str(i))
+            mul_31: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(view_15, b_rc3);  view_15 = b_rc3 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:19 in parity, code: w = [torch.narrow(a, 1, j, 1) for j in range(5)]
+            slice_21: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_31, 1, 0, 1)
+            slice_22: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_31, 1, 1, 2)
+            slice_23: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_31, 1, 2, 3)
+            slice_24: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_31, 1, 3, 4)
+            slice_25: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_31, 1, 4, 5)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:20 in parity, code: return ((w[0] * w[1]) * (w[2] * w[3])) * w[4]
+            mul_32: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_21, slice_22);  slice_21 = slice_22 = None
+            mul_33: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_23, slice_24);  slice_23 = slice_24 = None
+            mul_34: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_32, mul_33);  mul_32 = mul_33 = None
+            mul_35: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_34, slice_25);  mul_34 = slice_25 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:77 in step, code: c = parity(a).reshape(self.b, 320)
+            view_16: "f16[1, 320]" = torch.ops.aten.view.default(mul_35, [1, 320]);  mul_35 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_20: "f16[1, 320]" = torch.ops.aten.index_select.default(view_16, 1, b_left)
+            index_select_21: "f16[1, 320]" = torch.ops.aten.index_select.default(view_16, 1, b_right);  view_16 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:78 in step, code: d = select(c, self.left) * select(c, self.right)
+            mul_36: "f16[1, 320]" = torch.ops.aten.mul.Tensor(index_select_20, index_select_21);  index_select_20 = index_select_21 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:79 in step, code: t = (a * d.reshape(self.b, 1, 1, 320)).reshape(self.b, 1600)
+            view_17: "f16[1, 1, 1, 320]" = torch.ops.aten.view.default(mul_36, [1, 1, 1, 320]);  mul_36 = None
+            mul_37: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(mul_31, view_17);  mul_31 = view_17 = None
+            view_18: "f16[1, 1600]" = torch.ops.aten.view.default(mul_37, [1, 1600]);  mul_37 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_22: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_18, 1, b_rp)
+            index_select_23: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_18, 1, b_pn1)
+            index_select_24: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_18, 1, b_pn2);  view_18 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:24 in arithmetic, code: return b * torch.maximum(-b1, b2)
+            neg_4: "f16[1, 1600]" = torch.ops.aten.neg.default(index_select_23);  index_select_23 = None
+            maximum_4: "f16[1, 1600]" = torch.ops.aten.maximum.default(neg_4, index_select_24);  neg_4 = index_select_24 = None
+            mul_38: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(index_select_22, maximum_4);  index_select_22 = maximum_4 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:80 in step, code: h = arithmetic(select(t, self.rp), select(t, self.pn1), select(t, self.pn2)).reshape(
+            view_19: "f16[1, 5, 1, 320]" = torch.ops.aten.view.default(mul_38, [1, 5, 1, 320]);  mul_38 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:92 in step, code: return h * getattr(self, "rc" + str(i))
+            mul_39: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(view_19, b_rc4);  view_19 = b_rc4 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:19 in parity, code: w = [torch.narrow(a, 1, j, 1) for j in range(5)]
+            slice_26: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_39, 1, 0, 1)
+            slice_27: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_39, 1, 1, 2)
+            slice_28: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_39, 1, 2, 3)
+            slice_29: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_39, 1, 3, 4)
+            slice_30: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_39, 1, 4, 5)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:20 in parity, code: return ((w[0] * w[1]) * (w[2] * w[3])) * w[4]
+            mul_40: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_26, slice_27);  slice_26 = slice_27 = None
+            mul_41: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_28, slice_29);  slice_28 = slice_29 = None
+            mul_42: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_40, mul_41);  mul_40 = mul_41 = None
+            mul_43: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_42, slice_30);  mul_42 = slice_30 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:77 in step, code: c = parity(a).reshape(self.b, 320)
+            view_20: "f16[1, 320]" = torch.ops.aten.view.default(mul_43, [1, 320]);  mul_43 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_25: "f16[1, 320]" = torch.ops.aten.index_select.default(view_20, 1, b_left)
+            index_select_26: "f16[1, 320]" = torch.ops.aten.index_select.default(view_20, 1, b_right);  view_20 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:78 in step, code: d = select(c, self.left) * select(c, self.right)
+            mul_44: "f16[1, 320]" = torch.ops.aten.mul.Tensor(index_select_25, index_select_26);  index_select_25 = index_select_26 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:79 in step, code: t = (a * d.reshape(self.b, 1, 1, 320)).reshape(self.b, 1600)
+            view_21: "f16[1, 1, 1, 320]" = torch.ops.aten.view.default(mul_44, [1, 1, 1, 320]);  mul_44 = None
+            mul_45: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(mul_39, view_21);  mul_39 = view_21 = None
+            view_22: "f16[1, 1600]" = torch.ops.aten.view.default(mul_45, [1, 1600]);  mul_45 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_27: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_22, 1, b_rp)
+            index_select_28: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_22, 1, b_pn1)
+            index_select_29: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_22, 1, b_pn2);  view_22 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:24 in arithmetic, code: return b * torch.maximum(-b1, b2)
+            neg_5: "f16[1, 1600]" = torch.ops.aten.neg.default(index_select_28);  index_select_28 = None
+            maximum_5: "f16[1, 1600]" = torch.ops.aten.maximum.default(neg_5, index_select_29);  neg_5 = index_select_29 = None
+            mul_46: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(index_select_27, maximum_5);  index_select_27 = maximum_5 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:80 in step, code: h = arithmetic(select(t, self.rp), select(t, self.pn1), select(t, self.pn2)).reshape(
+            view_23: "f16[1, 5, 1, 320]" = torch.ops.aten.view.default(mul_46, [1, 5, 1, 320]);  mul_46 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:92 in step, code: return h * getattr(self, "rc" + str(i))
+            mul_47: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(view_23, b_rc5);  view_23 = b_rc5 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:19 in parity, code: w = [torch.narrow(a, 1, j, 1) for j in range(5)]
+            slice_31: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_47, 1, 0, 1)
+            slice_32: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_47, 1, 1, 2)
+            slice_33: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_47, 1, 2, 3)
+            slice_34: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_47, 1, 3, 4)
+            slice_35: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_47, 1, 4, 5)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:20 in parity, code: return ((w[0] * w[1]) * (w[2] * w[3])) * w[4]
+            mul_48: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_31, slice_32);  slice_31 = slice_32 = None
+            mul_49: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_33, slice_34);  slice_33 = slice_34 = None
+            mul_50: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_48, mul_49);  mul_48 = mul_49 = None
+            mul_51: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_50, slice_35);  mul_50 = slice_35 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:77 in step, code: c = parity(a).reshape(self.b, 320)
+            view_24: "f16[1, 320]" = torch.ops.aten.view.default(mul_51, [1, 320]);  mul_51 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_30: "f16[1, 320]" = torch.ops.aten.index_select.default(view_24, 1, b_left)
+            index_select_31: "f16[1, 320]" = torch.ops.aten.index_select.default(view_24, 1, b_right);  view_24 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:78 in step, code: d = select(c, self.left) * select(c, self.right)
+            mul_52: "f16[1, 320]" = torch.ops.aten.mul.Tensor(index_select_30, index_select_31);  index_select_30 = index_select_31 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:79 in step, code: t = (a * d.reshape(self.b, 1, 1, 320)).reshape(self.b, 1600)
+            view_25: "f16[1, 1, 1, 320]" = torch.ops.aten.view.default(mul_52, [1, 1, 1, 320]);  mul_52 = None
+            mul_53: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(mul_47, view_25);  mul_47 = view_25 = None
+            view_26: "f16[1, 1600]" = torch.ops.aten.view.default(mul_53, [1, 1600]);  mul_53 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_32: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_26, 1, b_rp)
+            index_select_33: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_26, 1, b_pn1)
+            index_select_34: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_26, 1, b_pn2);  view_26 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:24 in arithmetic, code: return b * torch.maximum(-b1, b2)
+            neg_6: "f16[1, 1600]" = torch.ops.aten.neg.default(index_select_33);  index_select_33 = None
+            maximum_6: "f16[1, 1600]" = torch.ops.aten.maximum.default(neg_6, index_select_34);  neg_6 = index_select_34 = None
+            mul_54: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(index_select_32, maximum_6);  index_select_32 = maximum_6 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:80 in step, code: h = arithmetic(select(t, self.rp), select(t, self.pn1), select(t, self.pn2)).reshape(
+            view_27: "f16[1, 5, 1, 320]" = torch.ops.aten.view.default(mul_54, [1, 5, 1, 320]);  mul_54 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:92 in step, code: return h * getattr(self, "rc" + str(i))
+            mul_55: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(view_27, b_rc6);  view_27 = b_rc6 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:19 in parity, code: w = [torch.narrow(a, 1, j, 1) for j in range(5)]
+            slice_36: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_55, 1, 0, 1)
+            slice_37: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_55, 1, 1, 2)
+            slice_38: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_55, 1, 2, 3)
+            slice_39: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_55, 1, 3, 4)
+            slice_40: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_55, 1, 4, 5)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:20 in parity, code: return ((w[0] * w[1]) * (w[2] * w[3])) * w[4]
+            mul_56: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_36, slice_37);  slice_36 = slice_37 = None
+            mul_57: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_38, slice_39);  slice_38 = slice_39 = None
+            mul_58: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_56, mul_57);  mul_56 = mul_57 = None
+            mul_59: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_58, slice_40);  mul_58 = slice_40 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:77 in step, code: c = parity(a).reshape(self.b, 320)
+            view_28: "f16[1, 320]" = torch.ops.aten.view.default(mul_59, [1, 320]);  mul_59 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_35: "f16[1, 320]" = torch.ops.aten.index_select.default(view_28, 1, b_left)
+            index_select_36: "f16[1, 320]" = torch.ops.aten.index_select.default(view_28, 1, b_right);  view_28 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:78 in step, code: d = select(c, self.left) * select(c, self.right)
+            mul_60: "f16[1, 320]" = torch.ops.aten.mul.Tensor(index_select_35, index_select_36);  index_select_35 = index_select_36 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:79 in step, code: t = (a * d.reshape(self.b, 1, 1, 320)).reshape(self.b, 1600)
+            view_29: "f16[1, 1, 1, 320]" = torch.ops.aten.view.default(mul_60, [1, 1, 1, 320]);  mul_60 = None
+            mul_61: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(mul_55, view_29);  mul_55 = view_29 = None
+            view_30: "f16[1, 1600]" = torch.ops.aten.view.default(mul_61, [1, 1600]);  mul_61 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_37: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_30, 1, b_rp)
+            index_select_38: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_30, 1, b_pn1)
+            index_select_39: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_30, 1, b_pn2);  view_30 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:24 in arithmetic, code: return b * torch.maximum(-b1, b2)
+            neg_7: "f16[1, 1600]" = torch.ops.aten.neg.default(index_select_38);  index_select_38 = None
+            maximum_7: "f16[1, 1600]" = torch.ops.aten.maximum.default(neg_7, index_select_39);  neg_7 = index_select_39 = None
+            mul_62: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(index_select_37, maximum_7);  index_select_37 = maximum_7 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:80 in step, code: h = arithmetic(select(t, self.rp), select(t, self.pn1), select(t, self.pn2)).reshape(
+            view_31: "f16[1, 5, 1, 320]" = torch.ops.aten.view.default(mul_62, [1, 5, 1, 320]);  mul_62 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:92 in step, code: return h * getattr(self, "rc" + str(i))
+            mul_63: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(view_31, b_rc7);  view_31 = b_rc7 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:19 in parity, code: w = [torch.narrow(a, 1, j, 1) for j in range(5)]
+            slice_41: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_63, 1, 0, 1)
+            slice_42: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_63, 1, 1, 2)
+            slice_43: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_63, 1, 2, 3)
+            slice_44: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_63, 1, 3, 4)
+            slice_45: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_63, 1, 4, 5)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:20 in parity, code: return ((w[0] * w[1]) * (w[2] * w[3])) * w[4]
+            mul_64: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_41, slice_42);  slice_41 = slice_42 = None
+            mul_65: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_43, slice_44);  slice_43 = slice_44 = None
+            mul_66: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_64, mul_65);  mul_64 = mul_65 = None
+            mul_67: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_66, slice_45);  mul_66 = slice_45 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:77 in step, code: c = parity(a).reshape(self.b, 320)
+            view_32: "f16[1, 320]" = torch.ops.aten.view.default(mul_67, [1, 320]);  mul_67 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_40: "f16[1, 320]" = torch.ops.aten.index_select.default(view_32, 1, b_left)
+            index_select_41: "f16[1, 320]" = torch.ops.aten.index_select.default(view_32, 1, b_right);  view_32 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:78 in step, code: d = select(c, self.left) * select(c, self.right)
+            mul_68: "f16[1, 320]" = torch.ops.aten.mul.Tensor(index_select_40, index_select_41);  index_select_40 = index_select_41 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:79 in step, code: t = (a * d.reshape(self.b, 1, 1, 320)).reshape(self.b, 1600)
+            view_33: "f16[1, 1, 1, 320]" = torch.ops.aten.view.default(mul_68, [1, 1, 1, 320]);  mul_68 = None
+            mul_69: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(mul_63, view_33);  mul_63 = view_33 = None
+            view_34: "f16[1, 1600]" = torch.ops.aten.view.default(mul_69, [1, 1600]);  mul_69 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_42: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_34, 1, b_rp)
+            index_select_43: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_34, 1, b_pn1)
+            index_select_44: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_34, 1, b_pn2);  view_34 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:24 in arithmetic, code: return b * torch.maximum(-b1, b2)
+            neg_8: "f16[1, 1600]" = torch.ops.aten.neg.default(index_select_43);  index_select_43 = None
+            maximum_8: "f16[1, 1600]" = torch.ops.aten.maximum.default(neg_8, index_select_44);  neg_8 = index_select_44 = None
+            mul_70: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(index_select_42, maximum_8);  index_select_42 = maximum_8 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:80 in step, code: h = arithmetic(select(t, self.rp), select(t, self.pn1), select(t, self.pn2)).reshape(
+            view_35: "f16[1, 5, 1, 320]" = torch.ops.aten.view.default(mul_70, [1, 5, 1, 320]);  mul_70 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:92 in step, code: return h * getattr(self, "rc" + str(i))
+            mul_71: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(view_35, b_rc8);  view_35 = b_rc8 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:19 in parity, code: w = [torch.narrow(a, 1, j, 1) for j in range(5)]
+            slice_46: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_71, 1, 0, 1)
+            slice_47: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_71, 1, 1, 2)
+            slice_48: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_71, 1, 2, 3)
+            slice_49: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_71, 1, 3, 4)
+            slice_50: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_71, 1, 4, 5)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:20 in parity, code: return ((w[0] * w[1]) * (w[2] * w[3])) * w[4]
+            mul_72: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_46, slice_47);  slice_46 = slice_47 = None
+            mul_73: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_48, slice_49);  slice_48 = slice_49 = None
+            mul_74: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_72, mul_73);  mul_72 = mul_73 = None
+            mul_75: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_74, slice_50);  mul_74 = slice_50 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:77 in step, code: c = parity(a).reshape(self.b, 320)
+            view_36: "f16[1, 320]" = torch.ops.aten.view.default(mul_75, [1, 320]);  mul_75 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_45: "f16[1, 320]" = torch.ops.aten.index_select.default(view_36, 1, b_left)
+            index_select_46: "f16[1, 320]" = torch.ops.aten.index_select.default(view_36, 1, b_right);  view_36 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:78 in step, code: d = select(c, self.left) * select(c, self.right)
+            mul_76: "f16[1, 320]" = torch.ops.aten.mul.Tensor(index_select_45, index_select_46);  index_select_45 = index_select_46 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:79 in step, code: t = (a * d.reshape(self.b, 1, 1, 320)).reshape(self.b, 1600)
+            view_37: "f16[1, 1, 1, 320]" = torch.ops.aten.view.default(mul_76, [1, 1, 1, 320]);  mul_76 = None
+            mul_77: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(mul_71, view_37);  mul_71 = view_37 = None
+            view_38: "f16[1, 1600]" = torch.ops.aten.view.default(mul_77, [1, 1600]);  mul_77 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_47: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_38, 1, b_rp)
+            index_select_48: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_38, 1, b_pn1)
+            index_select_49: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_38, 1, b_pn2);  view_38 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:24 in arithmetic, code: return b * torch.maximum(-b1, b2)
+            neg_9: "f16[1, 1600]" = torch.ops.aten.neg.default(index_select_48);  index_select_48 = None
+            maximum_9: "f16[1, 1600]" = torch.ops.aten.maximum.default(neg_9, index_select_49);  neg_9 = index_select_49 = None
+            mul_78: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(index_select_47, maximum_9);  index_select_47 = maximum_9 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:80 in step, code: h = arithmetic(select(t, self.rp), select(t, self.pn1), select(t, self.pn2)).reshape(
+            view_39: "f16[1, 5, 1, 320]" = torch.ops.aten.view.default(mul_78, [1, 5, 1, 320]);  mul_78 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:92 in step, code: return h * getattr(self, "rc" + str(i))
+            mul_79: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(view_39, b_rc9);  view_39 = b_rc9 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:19 in parity, code: w = [torch.narrow(a, 1, j, 1) for j in range(5)]
+            slice_51: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_79, 1, 0, 1)
+            slice_52: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_79, 1, 1, 2)
+            slice_53: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_79, 1, 2, 3)
+            slice_54: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_79, 1, 3, 4)
+            slice_55: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_79, 1, 4, 5)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:20 in parity, code: return ((w[0] * w[1]) * (w[2] * w[3])) * w[4]
+            mul_80: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_51, slice_52);  slice_51 = slice_52 = None
+            mul_81: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_53, slice_54);  slice_53 = slice_54 = None
+            mul_82: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_80, mul_81);  mul_80 = mul_81 = None
+            mul_83: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_82, slice_55);  mul_82 = slice_55 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:77 in step, code: c = parity(a).reshape(self.b, 320)
+            view_40: "f16[1, 320]" = torch.ops.aten.view.default(mul_83, [1, 320]);  mul_83 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_50: "f16[1, 320]" = torch.ops.aten.index_select.default(view_40, 1, b_left)
+            index_select_51: "f16[1, 320]" = torch.ops.aten.index_select.default(view_40, 1, b_right);  view_40 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:78 in step, code: d = select(c, self.left) * select(c, self.right)
+            mul_84: "f16[1, 320]" = torch.ops.aten.mul.Tensor(index_select_50, index_select_51);  index_select_50 = index_select_51 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:79 in step, code: t = (a * d.reshape(self.b, 1, 1, 320)).reshape(self.b, 1600)
+            view_41: "f16[1, 1, 1, 320]" = torch.ops.aten.view.default(mul_84, [1, 1, 1, 320]);  mul_84 = None
+            mul_85: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(mul_79, view_41);  mul_79 = view_41 = None
+            view_42: "f16[1, 1600]" = torch.ops.aten.view.default(mul_85, [1, 1600]);  mul_85 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_52: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_42, 1, b_rp)
+            index_select_53: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_42, 1, b_pn1)
+            index_select_54: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_42, 1, b_pn2);  view_42 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:24 in arithmetic, code: return b * torch.maximum(-b1, b2)
+            neg_10: "f16[1, 1600]" = torch.ops.aten.neg.default(index_select_53);  index_select_53 = None
+            maximum_10: "f16[1, 1600]" = torch.ops.aten.maximum.default(neg_10, index_select_54);  neg_10 = index_select_54 = None
+            mul_86: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(index_select_52, maximum_10);  index_select_52 = maximum_10 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:80 in step, code: h = arithmetic(select(t, self.rp), select(t, self.pn1), select(t, self.pn2)).reshape(
+            view_43: "f16[1, 5, 1, 320]" = torch.ops.aten.view.default(mul_86, [1, 5, 1, 320]);  mul_86 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:92 in step, code: return h * getattr(self, "rc" + str(i))
+            mul_87: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(view_43, b_rc10);  view_43 = b_rc10 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:19 in parity, code: w = [torch.narrow(a, 1, j, 1) for j in range(5)]
+            slice_56: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_87, 1, 0, 1)
+            slice_57: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_87, 1, 1, 2)
+            slice_58: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_87, 1, 2, 3)
+            slice_59: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_87, 1, 3, 4)
+            slice_60: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_87, 1, 4, 5)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:20 in parity, code: return ((w[0] * w[1]) * (w[2] * w[3])) * w[4]
+            mul_88: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_56, slice_57);  slice_56 = slice_57 = None
+            mul_89: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_58, slice_59);  slice_58 = slice_59 = None
+            mul_90: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_88, mul_89);  mul_88 = mul_89 = None
+            mul_91: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_90, slice_60);  mul_90 = slice_60 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:77 in step, code: c = parity(a).reshape(self.b, 320)
+            view_44: "f16[1, 320]" = torch.ops.aten.view.default(mul_91, [1, 320]);  mul_91 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_55: "f16[1, 320]" = torch.ops.aten.index_select.default(view_44, 1, b_left)
+            index_select_56: "f16[1, 320]" = torch.ops.aten.index_select.default(view_44, 1, b_right);  view_44 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:78 in step, code: d = select(c, self.left) * select(c, self.right)
+            mul_92: "f16[1, 320]" = torch.ops.aten.mul.Tensor(index_select_55, index_select_56);  index_select_55 = index_select_56 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:79 in step, code: t = (a * d.reshape(self.b, 1, 1, 320)).reshape(self.b, 1600)
+            view_45: "f16[1, 1, 1, 320]" = torch.ops.aten.view.default(mul_92, [1, 1, 1, 320]);  mul_92 = None
+            mul_93: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(mul_87, view_45);  mul_87 = view_45 = None
+            view_46: "f16[1, 1600]" = torch.ops.aten.view.default(mul_93, [1, 1600]);  mul_93 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_57: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_46, 1, b_rp)
+            index_select_58: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_46, 1, b_pn1)
+            index_select_59: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_46, 1, b_pn2);  view_46 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:24 in arithmetic, code: return b * torch.maximum(-b1, b2)
+            neg_11: "f16[1, 1600]" = torch.ops.aten.neg.default(index_select_58);  index_select_58 = None
+            maximum_11: "f16[1, 1600]" = torch.ops.aten.maximum.default(neg_11, index_select_59);  neg_11 = index_select_59 = None
+            mul_94: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(index_select_57, maximum_11);  index_select_57 = maximum_11 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:80 in step, code: h = arithmetic(select(t, self.rp), select(t, self.pn1), select(t, self.pn2)).reshape(
+            view_47: "f16[1, 5, 1, 320]" = torch.ops.aten.view.default(mul_94, [1, 5, 1, 320]);  mul_94 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:92 in step, code: return h * getattr(self, "rc" + str(i))
+            mul_95: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(view_47, b_rc11);  view_47 = b_rc11 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:19 in parity, code: w = [torch.narrow(a, 1, j, 1) for j in range(5)]
+            slice_61: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_95, 1, 0, 1)
+            slice_62: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_95, 1, 1, 2)
+            slice_63: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_95, 1, 2, 3)
+            slice_64: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_95, 1, 3, 4)
+            slice_65: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_95, 1, 4, 5)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:20 in parity, code: return ((w[0] * w[1]) * (w[2] * w[3])) * w[4]
+            mul_96: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_61, slice_62);  slice_61 = slice_62 = None
+            mul_97: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_63, slice_64);  slice_63 = slice_64 = None
+            mul_98: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_96, mul_97);  mul_96 = mul_97 = None
+            mul_99: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_98, slice_65);  mul_98 = slice_65 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:77 in step, code: c = parity(a).reshape(self.b, 320)
+            view_48: "f16[1, 320]" = torch.ops.aten.view.default(mul_99, [1, 320]);  mul_99 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_60: "f16[1, 320]" = torch.ops.aten.index_select.default(view_48, 1, b_left)
+            index_select_61: "f16[1, 320]" = torch.ops.aten.index_select.default(view_48, 1, b_right);  view_48 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:78 in step, code: d = select(c, self.left) * select(c, self.right)
+            mul_100: "f16[1, 320]" = torch.ops.aten.mul.Tensor(index_select_60, index_select_61);  index_select_60 = index_select_61 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:79 in step, code: t = (a * d.reshape(self.b, 1, 1, 320)).reshape(self.b, 1600)
+            view_49: "f16[1, 1, 1, 320]" = torch.ops.aten.view.default(mul_100, [1, 1, 1, 320]);  mul_100 = None
+            mul_101: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(mul_95, view_49);  mul_95 = view_49 = None
+            view_50: "f16[1, 1600]" = torch.ops.aten.view.default(mul_101, [1, 1600]);  mul_101 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_62: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_50, 1, b_rp)
+            index_select_63: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_50, 1, b_pn1)
+            index_select_64: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_50, 1, b_pn2);  view_50 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:24 in arithmetic, code: return b * torch.maximum(-b1, b2)
+            neg_12: "f16[1, 1600]" = torch.ops.aten.neg.default(index_select_63);  index_select_63 = None
+            maximum_12: "f16[1, 1600]" = torch.ops.aten.maximum.default(neg_12, index_select_64);  neg_12 = index_select_64 = None
+            mul_102: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(index_select_62, maximum_12);  index_select_62 = maximum_12 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:80 in step, code: h = arithmetic(select(t, self.rp), select(t, self.pn1), select(t, self.pn2)).reshape(
+            view_51: "f16[1, 5, 1, 320]" = torch.ops.aten.view.default(mul_102, [1, 5, 1, 320]);  mul_102 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:92 in step, code: return h * getattr(self, "rc" + str(i))
+            mul_103: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(view_51, b_rc12);  view_51 = b_rc12 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:19 in parity, code: w = [torch.narrow(a, 1, j, 1) for j in range(5)]
+            slice_66: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_103, 1, 0, 1)
+            slice_67: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_103, 1, 1, 2)
+            slice_68: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_103, 1, 2, 3)
+            slice_69: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_103, 1, 3, 4)
+            slice_70: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_103, 1, 4, 5)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:20 in parity, code: return ((w[0] * w[1]) * (w[2] * w[3])) * w[4]
+            mul_104: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_66, slice_67);  slice_66 = slice_67 = None
+            mul_105: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_68, slice_69);  slice_68 = slice_69 = None
+            mul_106: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_104, mul_105);  mul_104 = mul_105 = None
+            mul_107: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_106, slice_70);  mul_106 = slice_70 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:77 in step, code: c = parity(a).reshape(self.b, 320)
+            view_52: "f16[1, 320]" = torch.ops.aten.view.default(mul_107, [1, 320]);  mul_107 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_65: "f16[1, 320]" = torch.ops.aten.index_select.default(view_52, 1, b_left)
+            index_select_66: "f16[1, 320]" = torch.ops.aten.index_select.default(view_52, 1, b_right);  view_52 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:78 in step, code: d = select(c, self.left) * select(c, self.right)
+            mul_108: "f16[1, 320]" = torch.ops.aten.mul.Tensor(index_select_65, index_select_66);  index_select_65 = index_select_66 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:79 in step, code: t = (a * d.reshape(self.b, 1, 1, 320)).reshape(self.b, 1600)
+            view_53: "f16[1, 1, 1, 320]" = torch.ops.aten.view.default(mul_108, [1, 1, 1, 320]);  mul_108 = None
+            mul_109: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(mul_103, view_53);  mul_103 = view_53 = None
+            view_54: "f16[1, 1600]" = torch.ops.aten.view.default(mul_109, [1, 1600]);  mul_109 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_67: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_54, 1, b_rp)
+            index_select_68: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_54, 1, b_pn1)
+            index_select_69: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_54, 1, b_pn2);  view_54 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:24 in arithmetic, code: return b * torch.maximum(-b1, b2)
+            neg_13: "f16[1, 1600]" = torch.ops.aten.neg.default(index_select_68);  index_select_68 = None
+            maximum_13: "f16[1, 1600]" = torch.ops.aten.maximum.default(neg_13, index_select_69);  neg_13 = index_select_69 = None
+            mul_110: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(index_select_67, maximum_13);  index_select_67 = maximum_13 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:80 in step, code: h = arithmetic(select(t, self.rp), select(t, self.pn1), select(t, self.pn2)).reshape(
+            view_55: "f16[1, 5, 1, 320]" = torch.ops.aten.view.default(mul_110, [1, 5, 1, 320]);  mul_110 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:92 in step, code: return h * getattr(self, "rc" + str(i))
+            mul_111: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(view_55, b_rc13);  view_55 = b_rc13 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:19 in parity, code: w = [torch.narrow(a, 1, j, 1) for j in range(5)]
+            slice_71: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_111, 1, 0, 1)
+            slice_72: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_111, 1, 1, 2)
+            slice_73: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_111, 1, 2, 3)
+            slice_74: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_111, 1, 3, 4)
+            slice_75: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_111, 1, 4, 5)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:20 in parity, code: return ((w[0] * w[1]) * (w[2] * w[3])) * w[4]
+            mul_112: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_71, slice_72);  slice_71 = slice_72 = None
+            mul_113: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_73, slice_74);  slice_73 = slice_74 = None
+            mul_114: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_112, mul_113);  mul_112 = mul_113 = None
+            mul_115: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_114, slice_75);  mul_114 = slice_75 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:77 in step, code: c = parity(a).reshape(self.b, 320)
+            view_56: "f16[1, 320]" = torch.ops.aten.view.default(mul_115, [1, 320]);  mul_115 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_70: "f16[1, 320]" = torch.ops.aten.index_select.default(view_56, 1, b_left)
+            index_select_71: "f16[1, 320]" = torch.ops.aten.index_select.default(view_56, 1, b_right);  view_56 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:78 in step, code: d = select(c, self.left) * select(c, self.right)
+            mul_116: "f16[1, 320]" = torch.ops.aten.mul.Tensor(index_select_70, index_select_71);  index_select_70 = index_select_71 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:79 in step, code: t = (a * d.reshape(self.b, 1, 1, 320)).reshape(self.b, 1600)
+            view_57: "f16[1, 1, 1, 320]" = torch.ops.aten.view.default(mul_116, [1, 1, 1, 320]);  mul_116 = None
+            mul_117: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(mul_111, view_57);  mul_111 = view_57 = None
+            view_58: "f16[1, 1600]" = torch.ops.aten.view.default(mul_117, [1, 1600]);  mul_117 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_72: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_58, 1, b_rp)
+            index_select_73: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_58, 1, b_pn1)
+            index_select_74: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_58, 1, b_pn2);  view_58 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:24 in arithmetic, code: return b * torch.maximum(-b1, b2)
+            neg_14: "f16[1, 1600]" = torch.ops.aten.neg.default(index_select_73);  index_select_73 = None
+            maximum_14: "f16[1, 1600]" = torch.ops.aten.maximum.default(neg_14, index_select_74);  neg_14 = index_select_74 = None
+            mul_118: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(index_select_72, maximum_14);  index_select_72 = maximum_14 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:80 in step, code: h = arithmetic(select(t, self.rp), select(t, self.pn1), select(t, self.pn2)).reshape(
+            view_59: "f16[1, 5, 1, 320]" = torch.ops.aten.view.default(mul_118, [1, 5, 1, 320]);  mul_118 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:92 in step, code: return h * getattr(self, "rc" + str(i))
+            mul_119: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(view_59, b_rc14);  view_59 = b_rc14 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:19 in parity, code: w = [torch.narrow(a, 1, j, 1) for j in range(5)]
+            slice_76: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_119, 1, 0, 1)
+            slice_77: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_119, 1, 1, 2)
+            slice_78: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_119, 1, 2, 3)
+            slice_79: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_119, 1, 3, 4)
+            slice_80: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_119, 1, 4, 5)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:20 in parity, code: return ((w[0] * w[1]) * (w[2] * w[3])) * w[4]
+            mul_120: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_76, slice_77);  slice_76 = slice_77 = None
+            mul_121: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_78, slice_79);  slice_78 = slice_79 = None
+            mul_122: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_120, mul_121);  mul_120 = mul_121 = None
+            mul_123: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_122, slice_80);  mul_122 = slice_80 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:77 in step, code: c = parity(a).reshape(self.b, 320)
+            view_60: "f16[1, 320]" = torch.ops.aten.view.default(mul_123, [1, 320]);  mul_123 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_75: "f16[1, 320]" = torch.ops.aten.index_select.default(view_60, 1, b_left)
+            index_select_76: "f16[1, 320]" = torch.ops.aten.index_select.default(view_60, 1, b_right);  view_60 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:78 in step, code: d = select(c, self.left) * select(c, self.right)
+            mul_124: "f16[1, 320]" = torch.ops.aten.mul.Tensor(index_select_75, index_select_76);  index_select_75 = index_select_76 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:79 in step, code: t = (a * d.reshape(self.b, 1, 1, 320)).reshape(self.b, 1600)
+            view_61: "f16[1, 1, 1, 320]" = torch.ops.aten.view.default(mul_124, [1, 1, 1, 320]);  mul_124 = None
+            mul_125: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(mul_119, view_61);  mul_119 = view_61 = None
+            view_62: "f16[1, 1600]" = torch.ops.aten.view.default(mul_125, [1, 1600]);  mul_125 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_77: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_62, 1, b_rp)
+            index_select_78: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_62, 1, b_pn1)
+            index_select_79: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_62, 1, b_pn2);  view_62 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:24 in arithmetic, code: return b * torch.maximum(-b1, b2)
+            neg_15: "f16[1, 1600]" = torch.ops.aten.neg.default(index_select_78);  index_select_78 = None
+            maximum_15: "f16[1, 1600]" = torch.ops.aten.maximum.default(neg_15, index_select_79);  neg_15 = index_select_79 = None
+            mul_126: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(index_select_77, maximum_15);  index_select_77 = maximum_15 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:80 in step, code: h = arithmetic(select(t, self.rp), select(t, self.pn1), select(t, self.pn2)).reshape(
+            view_63: "f16[1, 5, 1, 320]" = torch.ops.aten.view.default(mul_126, [1, 5, 1, 320]);  mul_126 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:92 in step, code: return h * getattr(self, "rc" + str(i))
+            mul_127: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(view_63, b_rc15);  view_63 = b_rc15 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:19 in parity, code: w = [torch.narrow(a, 1, j, 1) for j in range(5)]
+            slice_81: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_127, 1, 0, 1)
+            slice_82: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_127, 1, 1, 2)
+            slice_83: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_127, 1, 2, 3)
+            slice_84: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_127, 1, 3, 4)
+            slice_85: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_127, 1, 4, 5)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:20 in parity, code: return ((w[0] * w[1]) * (w[2] * w[3])) * w[4]
+            mul_128: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_81, slice_82);  slice_81 = slice_82 = None
+            mul_129: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_83, slice_84);  slice_83 = slice_84 = None
+            mul_130: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_128, mul_129);  mul_128 = mul_129 = None
+            mul_131: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_130, slice_85);  mul_130 = slice_85 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:77 in step, code: c = parity(a).reshape(self.b, 320)
+            view_64: "f16[1, 320]" = torch.ops.aten.view.default(mul_131, [1, 320]);  mul_131 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_80: "f16[1, 320]" = torch.ops.aten.index_select.default(view_64, 1, b_left)
+            index_select_81: "f16[1, 320]" = torch.ops.aten.index_select.default(view_64, 1, b_right);  view_64 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:78 in step, code: d = select(c, self.left) * select(c, self.right)
+            mul_132: "f16[1, 320]" = torch.ops.aten.mul.Tensor(index_select_80, index_select_81);  index_select_80 = index_select_81 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:79 in step, code: t = (a * d.reshape(self.b, 1, 1, 320)).reshape(self.b, 1600)
+            view_65: "f16[1, 1, 1, 320]" = torch.ops.aten.view.default(mul_132, [1, 1, 1, 320]);  mul_132 = None
+            mul_133: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(mul_127, view_65);  mul_127 = view_65 = None
+            view_66: "f16[1, 1600]" = torch.ops.aten.view.default(mul_133, [1, 1600]);  mul_133 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_82: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_66, 1, b_rp)
+            index_select_83: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_66, 1, b_pn1)
+            index_select_84: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_66, 1, b_pn2);  view_66 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:24 in arithmetic, code: return b * torch.maximum(-b1, b2)
+            neg_16: "f16[1, 1600]" = torch.ops.aten.neg.default(index_select_83);  index_select_83 = None
+            maximum_16: "f16[1, 1600]" = torch.ops.aten.maximum.default(neg_16, index_select_84);  neg_16 = index_select_84 = None
+            mul_134: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(index_select_82, maximum_16);  index_select_82 = maximum_16 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:80 in step, code: h = arithmetic(select(t, self.rp), select(t, self.pn1), select(t, self.pn2)).reshape(
+            view_67: "f16[1, 5, 1, 320]" = torch.ops.aten.view.default(mul_134, [1, 5, 1, 320]);  mul_134 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:92 in step, code: return h * getattr(self, "rc" + str(i))
+            mul_135: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(view_67, b_rc16);  view_67 = b_rc16 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:19 in parity, code: w = [torch.narrow(a, 1, j, 1) for j in range(5)]
+            slice_86: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_135, 1, 0, 1)
+            slice_87: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_135, 1, 1, 2)
+            slice_88: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_135, 1, 2, 3)
+            slice_89: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_135, 1, 3, 4)
+            slice_90: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_135, 1, 4, 5)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:20 in parity, code: return ((w[0] * w[1]) * (w[2] * w[3])) * w[4]
+            mul_136: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_86, slice_87);  slice_86 = slice_87 = None
+            mul_137: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_88, slice_89);  slice_88 = slice_89 = None
+            mul_138: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_136, mul_137);  mul_136 = mul_137 = None
+            mul_139: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_138, slice_90);  mul_138 = slice_90 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:77 in step, code: c = parity(a).reshape(self.b, 320)
+            view_68: "f16[1, 320]" = torch.ops.aten.view.default(mul_139, [1, 320]);  mul_139 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_85: "f16[1, 320]" = torch.ops.aten.index_select.default(view_68, 1, b_left)
+            index_select_86: "f16[1, 320]" = torch.ops.aten.index_select.default(view_68, 1, b_right);  view_68 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:78 in step, code: d = select(c, self.left) * select(c, self.right)
+            mul_140: "f16[1, 320]" = torch.ops.aten.mul.Tensor(index_select_85, index_select_86);  index_select_85 = index_select_86 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:79 in step, code: t = (a * d.reshape(self.b, 1, 1, 320)).reshape(self.b, 1600)
+            view_69: "f16[1, 1, 1, 320]" = torch.ops.aten.view.default(mul_140, [1, 1, 1, 320]);  mul_140 = None
+            mul_141: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(mul_135, view_69);  mul_135 = view_69 = None
+            view_70: "f16[1, 1600]" = torch.ops.aten.view.default(mul_141, [1, 1600]);  mul_141 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_87: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_70, 1, b_rp)
+            index_select_88: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_70, 1, b_pn1)
+            index_select_89: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_70, 1, b_pn2);  view_70 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:24 in arithmetic, code: return b * torch.maximum(-b1, b2)
+            neg_17: "f16[1, 1600]" = torch.ops.aten.neg.default(index_select_88);  index_select_88 = None
+            maximum_17: "f16[1, 1600]" = torch.ops.aten.maximum.default(neg_17, index_select_89);  neg_17 = index_select_89 = None
+            mul_142: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(index_select_87, maximum_17);  index_select_87 = maximum_17 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:80 in step, code: h = arithmetic(select(t, self.rp), select(t, self.pn1), select(t, self.pn2)).reshape(
+            view_71: "f16[1, 5, 1, 320]" = torch.ops.aten.view.default(mul_142, [1, 5, 1, 320]);  mul_142 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:92 in step, code: return h * getattr(self, "rc" + str(i))
+            mul_143: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(view_71, b_rc17);  view_71 = b_rc17 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:19 in parity, code: w = [torch.narrow(a, 1, j, 1) for j in range(5)]
+            slice_91: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_143, 1, 0, 1)
+            slice_92: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_143, 1, 1, 2)
+            slice_93: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_143, 1, 2, 3)
+            slice_94: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_143, 1, 3, 4)
+            slice_95: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_143, 1, 4, 5)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:20 in parity, code: return ((w[0] * w[1]) * (w[2] * w[3])) * w[4]
+            mul_144: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_91, slice_92);  slice_91 = slice_92 = None
+            mul_145: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_93, slice_94);  slice_93 = slice_94 = None
+            mul_146: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_144, mul_145);  mul_144 = mul_145 = None
+            mul_147: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_146, slice_95);  mul_146 = slice_95 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:77 in step, code: c = parity(a).reshape(self.b, 320)
+            view_72: "f16[1, 320]" = torch.ops.aten.view.default(mul_147, [1, 320]);  mul_147 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_90: "f16[1, 320]" = torch.ops.aten.index_select.default(view_72, 1, b_left)
+            index_select_91: "f16[1, 320]" = torch.ops.aten.index_select.default(view_72, 1, b_right);  view_72 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:78 in step, code: d = select(c, self.left) * select(c, self.right)
+            mul_148: "f16[1, 320]" = torch.ops.aten.mul.Tensor(index_select_90, index_select_91);  index_select_90 = index_select_91 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:79 in step, code: t = (a * d.reshape(self.b, 1, 1, 320)).reshape(self.b, 1600)
+            view_73: "f16[1, 1, 1, 320]" = torch.ops.aten.view.default(mul_148, [1, 1, 1, 320]);  mul_148 = None
+            mul_149: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(mul_143, view_73);  mul_143 = view_73 = None
+            view_74: "f16[1, 1600]" = torch.ops.aten.view.default(mul_149, [1, 1600]);  mul_149 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_92: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_74, 1, b_rp)
+            index_select_93: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_74, 1, b_pn1)
+            index_select_94: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_74, 1, b_pn2);  view_74 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:24 in arithmetic, code: return b * torch.maximum(-b1, b2)
+            neg_18: "f16[1, 1600]" = torch.ops.aten.neg.default(index_select_93);  index_select_93 = None
+            maximum_18: "f16[1, 1600]" = torch.ops.aten.maximum.default(neg_18, index_select_94);  neg_18 = index_select_94 = None
+            mul_150: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(index_select_92, maximum_18);  index_select_92 = maximum_18 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:80 in step, code: h = arithmetic(select(t, self.rp), select(t, self.pn1), select(t, self.pn2)).reshape(
+            view_75: "f16[1, 5, 1, 320]" = torch.ops.aten.view.default(mul_150, [1, 5, 1, 320]);  mul_150 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:92 in step, code: return h * getattr(self, "rc" + str(i))
+            mul_151: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(view_75, b_rc18);  view_75 = b_rc18 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:19 in parity, code: w = [torch.narrow(a, 1, j, 1) for j in range(5)]
+            slice_96: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_151, 1, 0, 1)
+            slice_97: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_151, 1, 1, 2)
+            slice_98: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_151, 1, 2, 3)
+            slice_99: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_151, 1, 3, 4)
+            slice_100: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_151, 1, 4, 5)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:20 in parity, code: return ((w[0] * w[1]) * (w[2] * w[3])) * w[4]
+            mul_152: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_96, slice_97);  slice_96 = slice_97 = None
+            mul_153: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_98, slice_99);  slice_98 = slice_99 = None
+            mul_154: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_152, mul_153);  mul_152 = mul_153 = None
+            mul_155: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_154, slice_100);  mul_154 = slice_100 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:77 in step, code: c = parity(a).reshape(self.b, 320)
+            view_76: "f16[1, 320]" = torch.ops.aten.view.default(mul_155, [1, 320]);  mul_155 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_95: "f16[1, 320]" = torch.ops.aten.index_select.default(view_76, 1, b_left)
+            index_select_96: "f16[1, 320]" = torch.ops.aten.index_select.default(view_76, 1, b_right);  view_76 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:78 in step, code: d = select(c, self.left) * select(c, self.right)
+            mul_156: "f16[1, 320]" = torch.ops.aten.mul.Tensor(index_select_95, index_select_96);  index_select_95 = index_select_96 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:79 in step, code: t = (a * d.reshape(self.b, 1, 1, 320)).reshape(self.b, 1600)
+            view_77: "f16[1, 1, 1, 320]" = torch.ops.aten.view.default(mul_156, [1, 1, 1, 320]);  mul_156 = None
+            mul_157: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(mul_151, view_77);  mul_151 = view_77 = None
+            view_78: "f16[1, 1600]" = torch.ops.aten.view.default(mul_157, [1, 1600]);  mul_157 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_97: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_78, 1, b_rp)
+            index_select_98: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_78, 1, b_pn1)
+            index_select_99: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_78, 1, b_pn2);  view_78 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:24 in arithmetic, code: return b * torch.maximum(-b1, b2)
+            neg_19: "f16[1, 1600]" = torch.ops.aten.neg.default(index_select_98);  index_select_98 = None
+            maximum_19: "f16[1, 1600]" = torch.ops.aten.maximum.default(neg_19, index_select_99);  neg_19 = index_select_99 = None
+            mul_158: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(index_select_97, maximum_19);  index_select_97 = maximum_19 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:80 in step, code: h = arithmetic(select(t, self.rp), select(t, self.pn1), select(t, self.pn2)).reshape(
+            view_79: "f16[1, 5, 1, 320]" = torch.ops.aten.view.default(mul_158, [1, 5, 1, 320]);  mul_158 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:92 in step, code: return h * getattr(self, "rc" + str(i))
+            mul_159: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(view_79, b_rc19);  view_79 = b_rc19 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:19 in parity, code: w = [torch.narrow(a, 1, j, 1) for j in range(5)]
+            slice_101: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_159, 1, 0, 1)
+            slice_102: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_159, 1, 1, 2)
+            slice_103: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_159, 1, 2, 3)
+            slice_104: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_159, 1, 3, 4)
+            slice_105: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_159, 1, 4, 5)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:20 in parity, code: return ((w[0] * w[1]) * (w[2] * w[3])) * w[4]
+            mul_160: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_101, slice_102);  slice_101 = slice_102 = None
+            mul_161: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_103, slice_104);  slice_103 = slice_104 = None
+            mul_162: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_160, mul_161);  mul_160 = mul_161 = None
+            mul_163: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_162, slice_105);  mul_162 = slice_105 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:77 in step, code: c = parity(a).reshape(self.b, 320)
+            view_80: "f16[1, 320]" = torch.ops.aten.view.default(mul_163, [1, 320]);  mul_163 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_100: "f16[1, 320]" = torch.ops.aten.index_select.default(view_80, 1, b_left)
+            index_select_101: "f16[1, 320]" = torch.ops.aten.index_select.default(view_80, 1, b_right);  view_80 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:78 in step, code: d = select(c, self.left) * select(c, self.right)
+            mul_164: "f16[1, 320]" = torch.ops.aten.mul.Tensor(index_select_100, index_select_101);  index_select_100 = index_select_101 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:79 in step, code: t = (a * d.reshape(self.b, 1, 1, 320)).reshape(self.b, 1600)
+            view_81: "f16[1, 1, 1, 320]" = torch.ops.aten.view.default(mul_164, [1, 1, 1, 320]);  mul_164 = None
+            mul_165: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(mul_159, view_81);  mul_159 = view_81 = None
+            view_82: "f16[1, 1600]" = torch.ops.aten.view.default(mul_165, [1, 1600]);  mul_165 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_102: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_82, 1, b_rp)
+            index_select_103: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_82, 1, b_pn1)
+            index_select_104: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_82, 1, b_pn2);  view_82 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:24 in arithmetic, code: return b * torch.maximum(-b1, b2)
+            neg_20: "f16[1, 1600]" = torch.ops.aten.neg.default(index_select_103);  index_select_103 = None
+            maximum_20: "f16[1, 1600]" = torch.ops.aten.maximum.default(neg_20, index_select_104);  neg_20 = index_select_104 = None
+            mul_166: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(index_select_102, maximum_20);  index_select_102 = maximum_20 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:80 in step, code: h = arithmetic(select(t, self.rp), select(t, self.pn1), select(t, self.pn2)).reshape(
+            view_83: "f16[1, 5, 1, 320]" = torch.ops.aten.view.default(mul_166, [1, 5, 1, 320]);  mul_166 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:92 in step, code: return h * getattr(self, "rc" + str(i))
+            mul_167: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(view_83, b_rc20);  view_83 = b_rc20 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:19 in parity, code: w = [torch.narrow(a, 1, j, 1) for j in range(5)]
+            slice_106: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_167, 1, 0, 1)
+            slice_107: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_167, 1, 1, 2)
+            slice_108: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_167, 1, 2, 3)
+            slice_109: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_167, 1, 3, 4)
+            slice_110: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_167, 1, 4, 5)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:20 in parity, code: return ((w[0] * w[1]) * (w[2] * w[3])) * w[4]
+            mul_168: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_106, slice_107);  slice_106 = slice_107 = None
+            mul_169: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_108, slice_109);  slice_108 = slice_109 = None
+            mul_170: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_168, mul_169);  mul_168 = mul_169 = None
+            mul_171: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_170, slice_110);  mul_170 = slice_110 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:77 in step, code: c = parity(a).reshape(self.b, 320)
+            view_84: "f16[1, 320]" = torch.ops.aten.view.default(mul_171, [1, 320]);  mul_171 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_105: "f16[1, 320]" = torch.ops.aten.index_select.default(view_84, 1, b_left)
+            index_select_106: "f16[1, 320]" = torch.ops.aten.index_select.default(view_84, 1, b_right);  view_84 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:78 in step, code: d = select(c, self.left) * select(c, self.right)
+            mul_172: "f16[1, 320]" = torch.ops.aten.mul.Tensor(index_select_105, index_select_106);  index_select_105 = index_select_106 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:79 in step, code: t = (a * d.reshape(self.b, 1, 1, 320)).reshape(self.b, 1600)
+            view_85: "f16[1, 1, 1, 320]" = torch.ops.aten.view.default(mul_172, [1, 1, 1, 320]);  mul_172 = None
+            mul_173: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(mul_167, view_85);  mul_167 = view_85 = None
+            view_86: "f16[1, 1600]" = torch.ops.aten.view.default(mul_173, [1, 1600]);  mul_173 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_107: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_86, 1, b_rp)
+            index_select_108: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_86, 1, b_pn1)
+            index_select_109: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_86, 1, b_pn2);  view_86 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:24 in arithmetic, code: return b * torch.maximum(-b1, b2)
+            neg_21: "f16[1, 1600]" = torch.ops.aten.neg.default(index_select_108);  index_select_108 = None
+            maximum_21: "f16[1, 1600]" = torch.ops.aten.maximum.default(neg_21, index_select_109);  neg_21 = index_select_109 = None
+            mul_174: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(index_select_107, maximum_21);  index_select_107 = maximum_21 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:80 in step, code: h = arithmetic(select(t, self.rp), select(t, self.pn1), select(t, self.pn2)).reshape(
+            view_87: "f16[1, 5, 1, 320]" = torch.ops.aten.view.default(mul_174, [1, 5, 1, 320]);  mul_174 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:92 in step, code: return h * getattr(self, "rc" + str(i))
+            mul_175: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(view_87, b_rc21);  view_87 = b_rc21 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:19 in parity, code: w = [torch.narrow(a, 1, j, 1) for j in range(5)]
+            slice_111: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_175, 1, 0, 1)
+            slice_112: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_175, 1, 1, 2)
+            slice_113: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_175, 1, 2, 3)
+            slice_114: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_175, 1, 3, 4)
+            slice_115: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_175, 1, 4, 5)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:20 in parity, code: return ((w[0] * w[1]) * (w[2] * w[3])) * w[4]
+            mul_176: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_111, slice_112);  slice_111 = slice_112 = None
+            mul_177: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_113, slice_114);  slice_113 = slice_114 = None
+            mul_178: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_176, mul_177);  mul_176 = mul_177 = None
+            mul_179: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_178, slice_115);  mul_178 = slice_115 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:77 in step, code: c = parity(a).reshape(self.b, 320)
+            view_88: "f16[1, 320]" = torch.ops.aten.view.default(mul_179, [1, 320]);  mul_179 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_110: "f16[1, 320]" = torch.ops.aten.index_select.default(view_88, 1, b_left)
+            index_select_111: "f16[1, 320]" = torch.ops.aten.index_select.default(view_88, 1, b_right);  view_88 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:78 in step, code: d = select(c, self.left) * select(c, self.right)
+            mul_180: "f16[1, 320]" = torch.ops.aten.mul.Tensor(index_select_110, index_select_111);  index_select_110 = index_select_111 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:79 in step, code: t = (a * d.reshape(self.b, 1, 1, 320)).reshape(self.b, 1600)
+            view_89: "f16[1, 1, 1, 320]" = torch.ops.aten.view.default(mul_180, [1, 1, 1, 320]);  mul_180 = None
+            mul_181: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(mul_175, view_89);  mul_175 = view_89 = None
+            view_90: "f16[1, 1600]" = torch.ops.aten.view.default(mul_181, [1, 1600]);  mul_181 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_112: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_90, 1, b_rp)
+            index_select_113: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_90, 1, b_pn1)
+            index_select_114: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_90, 1, b_pn2);  view_90 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:24 in arithmetic, code: return b * torch.maximum(-b1, b2)
+            neg_22: "f16[1, 1600]" = torch.ops.aten.neg.default(index_select_113);  index_select_113 = None
+            maximum_22: "f16[1, 1600]" = torch.ops.aten.maximum.default(neg_22, index_select_114);  neg_22 = index_select_114 = None
+            mul_182: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(index_select_112, maximum_22);  index_select_112 = maximum_22 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:80 in step, code: h = arithmetic(select(t, self.rp), select(t, self.pn1), select(t, self.pn2)).reshape(
+            view_91: "f16[1, 5, 1, 320]" = torch.ops.aten.view.default(mul_182, [1, 5, 1, 320]);  mul_182 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:92 in step, code: return h * getattr(self, "rc" + str(i))
+            mul_183: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(view_91, b_rc22);  view_91 = b_rc22 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:19 in parity, code: w = [torch.narrow(a, 1, j, 1) for j in range(5)]
+            slice_116: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_183, 1, 0, 1)
+            slice_117: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_183, 1, 1, 2)
+            slice_118: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_183, 1, 2, 3)
+            slice_119: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_183, 1, 3, 4)
+            slice_120: "f16[1, 1, 1, 320]" = torch.ops.aten.slice.Tensor(mul_183, 1, 4, 5)
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:20 in parity, code: return ((w[0] * w[1]) * (w[2] * w[3])) * w[4]
+            mul_184: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_116, slice_117);  slice_116 = slice_117 = None
+            mul_185: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(slice_118, slice_119);  slice_118 = slice_119 = None
+            mul_186: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_184, mul_185);  mul_184 = mul_185 = None
+            mul_187: "f16[1, 1, 1, 320]" = torch.ops.aten.mul.Tensor(mul_186, slice_120);  mul_186 = slice_120 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:77 in step, code: c = parity(a).reshape(self.b, 320)
+            view_92: "f16[1, 320]" = torch.ops.aten.view.default(mul_187, [1, 320]);  mul_187 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_115: "f16[1, 320]" = torch.ops.aten.index_select.default(view_92, 1, b_left);  b_left = None
+            index_select_116: "f16[1, 320]" = torch.ops.aten.index_select.default(view_92, 1, b_right);  view_92 = b_right = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:78 in step, code: d = select(c, self.left) * select(c, self.right)
+            mul_188: "f16[1, 320]" = torch.ops.aten.mul.Tensor(index_select_115, index_select_116);  index_select_115 = index_select_116 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:79 in step, code: t = (a * d.reshape(self.b, 1, 1, 320)).reshape(self.b, 1600)
+            view_93: "f16[1, 1, 1, 320]" = torch.ops.aten.view.default(mul_188, [1, 1, 1, 320]);  mul_188 = None
+            mul_189: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(mul_183, view_93);  mul_183 = view_93 = None
+            view_94: "f16[1, 1600]" = torch.ops.aten.view.default(mul_189, [1, 1600]);  mul_189 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/rho.py:18 in select, code: return torch.index_select(a, 1, idx)
+            index_select_117: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_94, 1, b_rp);  b_rp = None
+            index_select_118: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_94, 1, b_pn1);  b_pn1 = None
+            index_select_119: "f16[1, 1600]" = torch.ops.aten.index_select.default(view_94, 1, b_pn2);  view_94 = b_pn2 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:24 in arithmetic, code: return b * torch.maximum(-b1, b2)
+            neg_23: "f16[1, 1600]" = torch.ops.aten.neg.default(index_select_118);  index_select_118 = None
+            maximum_23: "f16[1, 1600]" = torch.ops.aten.maximum.default(neg_23, index_select_119);  neg_23 = index_select_119 = None
+            mul_190: "f16[1, 1600]" = torch.ops.aten.mul.Tensor(index_select_117, maximum_23);  index_select_117 = maximum_23 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:80 in step, code: h = arithmetic(select(t, self.rp), select(t, self.pn1), select(t, self.pn2)).reshape(
+            view_95: "f16[1, 5, 1, 320]" = torch.ops.aten.view.default(mul_190, [1, 5, 1, 320]);  mul_190 = None
+            
+             # File: /home/runner/work/keccak-neural-engine/keccak-neural-engine/study/architecture_variants.py:92 in step, code: return h * getattr(self, "rc" + str(i))
+            mul_191: "f16[1, 5, 1, 320]" = torch.ops.aten.mul.Tensor(view_95, b_rc23);  view_95 = b_rc23 = None
+            return (mul_191,)
+            
+Graph signature: ExportGraphSignature(input_specs=[InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_left'), target='left', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_right'), target='right', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rp'), target='rp', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_pn1'), target='pn1', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_pn2'), target='pn2', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc0'), target='rc0', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc1'), target='rc1', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc2'), target='rc2', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc3'), target='rc3', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc4'), target='rc4', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc5'), target='rc5', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc6'), target='rc6', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc7'), target='rc7', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc8'), target='rc8', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc9'), target='rc9', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc10'), target='rc10', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc11'), target='rc11', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc12'), target='rc12', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc13'), target='rc13', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc14'), target='rc14', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc15'), target='rc15', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc16'), target='rc16', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc17'), target='rc17', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc18'), target='rc18', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc19'), target='rc19', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc20'), target='rc20', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc21'), target='rc21', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc22'), target='rc22', persistent=True), InputSpec(kind=<InputKind.BUFFER: 3>, arg=TensorArgument(name='b_rc23'), target='rc23', persistent=True), InputSpec(kind=<InputKind.USER_INPUT: 1>, arg=TensorArgument(name='x'), target=None, persistent=None)], output_specs=[OutputSpec(kind=<OutputKind.USER_OUTPUT: 1>, arg=TensorArgument(name='mul_191'), target=None)])
+Range constraints: {}

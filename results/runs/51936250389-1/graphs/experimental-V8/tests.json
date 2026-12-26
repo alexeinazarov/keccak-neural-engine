@@ -1,0 +1,128 @@
+{
+  "label": "V8",
+  "package_sha256": "c2ca075cd05ecb3139ce00a11b1765b8446bda07ec76431eb9ac98f82672f61f",
+  "start": "2026-12-26T10:51:08.705247+00:00",
+  "torch_export_sha256": "0596848a7b6357d36f07de797a86088200c9eceaf8ba8350b5dfcdc9f9f891d3",
+  "nist_sha256": "151d92fc705aca0546a17fa1712a46e9221eba5ddcf459a787737ca3dfdab3a5",
+  "oracle_nist_matches": 120,
+  "eager_step_rows": 8,
+  "steps_per_round": [
+    "theta",
+    "rho_pi",
+    "chi",
+    "iota",
+    "rho"
+  ],
+  "offline_chi_iota_checkpoints": [
+    "mul",
+    "mul_1",
+    "mul_2",
+    "mul_3",
+    "mul_4",
+    "mul_5",
+    "mul_6",
+    "mul_7",
+    "mul_8",
+    "mul_9",
+    "mul_10",
+    "mul_11",
+    "mul_12",
+    "mul_13",
+    "mul_14",
+    "mul_15",
+    "mul_16",
+    "mul_17",
+    "mul_18",
+    "mul_19",
+    "mul_20",
+    "mul_21",
+    "mul_22",
+    "mul_23",
+    "mul_24",
+    "mul_25",
+    "mul_26",
+    "mul_27",
+    "mul_28",
+    "mul_29",
+    "mul_30",
+    "mul_31",
+    "mul_32",
+    "mul_33",
+    "mul_34",
+    "mul_35",
+    "mul_36",
+    "mul_37",
+    "mul_38",
+    "mul_39",
+    "mul_40",
+    "mul_41",
+    "mul_42",
+    "mul_43",
+    "mul_44",
+    "mul_45",
+    "mul_46",
+    "mul_47"
+  ],
+  "receipts": {
+    "eager": {
+      "raw": 128,
+      "domains": {
+        "6": {
+          "messages": 87,
+          "filler_messages": 1
+        },
+        "1": {
+          "messages": 87,
+          "filler_messages": 1
+        }
+      },
+      "mutated_rows_verified": 8,
+      "reversal_nontrivial": true,
+      "calls": 207
+    },
+    "reloaded_strict": {
+      "raw": 128,
+      "domains": {
+        "6": {
+          "messages": 87,
+          "filler_messages": 1
+        },
+        "1": {
+          "messages": 87,
+          "filler_messages": 1
+        }
+      },
+      "mutated_rows_verified": 8,
+      "reversal_nontrivial": true,
+      "calls": 207
+    },
+    "serialized_mil": {
+      "raw": 128,
+      "domains": {
+        "6": {
+          "messages": 87,
+          "filler_messages": 1
+        },
+        "1": {
+          "messages": 87,
+          "filler_messages": 1
+        }
+      },
+      "mutated_rows_verified": 8,
+      "reversal_nontrivial": true,
+      "calls": 207
+    }
+  },
+  "exact": true,
+  "eager_basis": 1600,
+  "basis_output_sha256": "6c4ee9156a3ea2d89634415e047340f0df5141acb662c5fd62ba29da54149260",
+  "detected": [
+    "theta",
+    "rho",
+    "direct",
+    "diff",
+    "sign23",
+    "fractional"
+  ],
+  "end": "2026-12-26T10:51:32.067629+00:00"
+}

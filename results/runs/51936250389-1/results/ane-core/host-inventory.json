@@ -1,0 +1,31 @@
+{
+  "host_kind": "GitHub-hosted VM (workflow context)",
+  "logical_cpu_count": 4,
+  "lscpu": {
+    "Architecture:": "x86_64",
+    "CPU(s):": "4",
+    "Core(s) per socket:": "2",
+    "Hypervisor vendor:": "Microsoft",
+    "L1d cache:": "96 KiB (2 instances)",
+    "L1i cache:": "64 KiB (2 instances)",
+    "L2 cache:": "2 MiB (2 instances)",
+    "L3 cache:": "32 MiB (1 instance)",
+    "Model name:": "AMD EPYC 9V45 96-Core Processor",
+    "Socket(s):": "1",
+    "Thread(s) per core:": "2",
+    "Vendor ID:": "AuthenticAMD",
+    "Virtualization type:": "full"
+  },
+  "machine": "x86_64",
+  "memory_total_bytes": 16760320000,
+  "python": "3.12.16",
+  "release": "7.0.0-1020-azure",
+  "runner": {
+    "GITHUB_ACTIONS": "true",
+    "ImageOS": "ubuntu24",
+    "ImageVersion": "20261129.29.1",
+    "RUNNER_ARCH": "X64",
+    "RUNNER_OS": "Linux"
+  },
+  "system": "Linux"
+}

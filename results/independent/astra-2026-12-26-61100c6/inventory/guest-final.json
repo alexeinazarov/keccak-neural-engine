@@ -1,0 +1,224 @@
+{
+  "UTC": "2026-12-26T04:11:58.353119+00:00",
+  "os": "Debian GNU/Linux 13 (trixie)",
+  "kernel": "6.18.64",
+  "arch": "x86_64",
+  "machine_byteorder": "little",
+  "libc": [
+    "glibc",
+    "2.41"
+  ],
+  "python": "3.12.16",
+  "logical_online": 9,
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "guest_topology": [
+    {
+      "processor": "0",
+      "physical id": "0",
+      "core id": "0",
+      "siblings": "9",
+      "cpu cores": "9"
+    },
+    {
+      "processor": "1",
+      "physical id": "0",
+      "core id": "1",
+      "siblings": "9",
+      "cpu cores": "9"
+    },
+    {
+      "processor": "2",
+      "physical id": "0",
+      "core id": "2",
+      "siblings": "9",
+      "cpu cores": "9"
+    },
+    {
+      "processor": "3",
+      "physical id": "0",
+      "core id": "3",
+      "siblings": "9",
+      "cpu cores": "9"
+    },
+    {
+      "processor": "4",
+      "physical id": "0",
+      "core id": "4",
+      "siblings": "9",
+      "cpu cores": "9"
+    },
+    {
+      "processor": "5",
+      "physical id": "0",
+      "core id": "5",
+      "siblings": "9",
+      "cpu cores": "9"
+    },
+    {
+      "processor": "6",
+      "physical id": "0",
+      "core id": "6",
+      "siblings": "9",
+      "cpu cores": "9"
+    },
+    {
+      "processor": "7",
+      "physical id": "0",
+      "core id": "7",
+      "siblings": "9",
+      "cpu cores": "9"
+    },
+    {
+      "processor": "8",
+      "physical id": "0",
+      "core id": "8",
+      "siblings": "9",
+      "cpu cores": "9"
+    }
+  ],
+  "physical_core_pairs_visible": 9,
+  "model": [
+    "AMD EPYC 9V74 80-Core Processor"
+  ],
+  "hypervisor_flag": true,
+  "isa_flags": [
+    "sse4_2",
+    "avx",
+    "avx2",
+    "avx512f",
+    "avx512_bf16",
+    "f16c"
+  ],
+  "guest_memory_bytes": {
+    "MemTotal": 10451402752,
+    "MemFree": 9190137856,
+    "MemAvailable": 9698557952,
+    "SwapTotal": 0,
+    "SwapFree": 0
+  },
+  "rlimits_bytes_soft_hard": {
+    "AS": [
+      -1,
+      -1
+    ],
+    "DATA": [
+      -1,
+      -1
+    ],
+    "RSS": [
+      -1,
+      -1
+    ],
+    "MEMLOCK": [
+      8388608,
+      8388608
+    ]
+  },
+  "rlimit_infinity": -1,
+  "root_cgroup_is_unified": true,
+  "limits": {
+    "memory.max": {
+      "unavailable": "ENOENT"
+    },
+    "memory.high": {
+      "unavailable": "ENOENT"
+    },
+    "memory.current": {
+      "unavailable": "ENOENT"
+    },
+    "memory/memory.limit_in_bytes": {
+      "unavailable": "ENOENT"
+    },
+    "cpu.max": {
+      "unavailable": "ENOENT"
+    },
+    "cpuset.cpus.effective": {
+      "unavailable": "ENOENT"
+    }
+  },
+  "perf_event_paranoid": "2",
+  "pmu_availability": {
+    "cycles": {
+      "opened": false,
+      "errno": 2,
+      "description": "ENOENT"
+    },
+    "instructions": {
+      "opened": false,
+      "errno": 2,
+      "description": "ENOENT"
+    },
+    "cache_references": {
+      "opened": false,
+      "errno": 2,
+      "description": "ENOENT"
+    },
+    "cache_misses": {
+      "opened": false,
+      "errno": 2,
+      "description": "ENOENT"
+    }
+  },
+  "pmu_method": "perf_event_open on own thread with disabled, exclude_kernel and exclude_hv. No counter values measured.",
+  "tools": [
+    {
+      "command": "git --version",
+      "exit": 0,
+      "stdout": "git version 2.56.1",
+      "stderr": ""
+    },
+    {
+      "command": "lscpu -J",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "lscpu: failed to determine number of CPUs: /sys/devices/system/cpu/possible: No such file or directory"
+    },
+    {
+      "command": "systemd-detect-virt",
+      "exit": 0,
+      "stdout": "container-other",
+      "stderr": ""
+    },
+    {
+      "command": "systemd-detect-virt --vm",
+      "exit": 0,
+      "stdout": "kvm",
+      "stderr": ""
+    },
+    {
+      "command": "perf --version",
+      "unavailable": "ENOENT"
+    },
+    {
+      "command": "gcc -dumpfullversion",
+      "exit": 0,
+      "stdout": "14.2.0",
+      "stderr": ""
+    },
+    {
+      "command": "openssl version",
+      "exit": 0,
+      "stdout": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+      "stderr": ""
+    },
+    {
+      "command": "python -V",
+      "exit": 0,
+      "stdout": "Python 3.12.16",
+      "stderr": ""
+    }
+  ],
+  "unknown": [
+    "Host CPU allocation, oversubscription, physical RAM, throttle, hypervisor scheduler, thermal state, power and energy"
+  ]
+}

@@ -56,6 +56,23 @@ Median warm, pre-encoded eager CPU latency (ms per 24-round permutation batch; 3
 
 R led at B8 on both hosts for this prepared workload. Batch-1 rankings varied, and different convolution kernels were observed. These timings do not establish hardware-instruction counts, digest throughput, physical GPU/ANE placement or a chip-to-chip comparison with native Core ML. The review identifies further measurement work: independent sessions and temporal/order controls, better trace coverage, matched dispatcher routes, and co-execution experiments. The independent evidence is published **before** any benchmark or instrumentation corrections, so later runs can be compared explicitly with this baseline. The new generated model binaries are not included; their recorded digests and audit receipts are retained.
 
+## Independent Linux replication (26 December 2026 UTC)
+
+Astra independently reproduced the corrected measurement revision [`61100c6`](https://github.com/alexeinazarov/keccak-neural-engine/tree/61100c69e71ebc8183a352b94091de1c9d78f8b6) on a hosted AMD EPYC 9V74 guest (9 visible logical CPUs, 10,451,402,752 B guest RAM, Debian 13, Linux 6.18.64, Python 3.12.16, Torch 2.7.0+cpu). This is an AI-assisted reproduction, not the owner's physical machine. All 12 variant/batch correctness configurations and 2,880/2,880 session calls passed; 342/384 dispatcher batches completed exactly and 42 were explicitly rejected because the queue was full. The 372 ordinary timings use the same 31-trial protocol as the earlier runs.
+
+| Variant | Astra EPYC B1 | CI EPYC B1 | CI Xeon B1 | Astra EPYC B8 | CI EPYC B8 | CI Xeon B8 |
+|:---:|---:|---:|---:|---:|---:|---:|
+| B | 2.023 | 1.673 | 1.363 | 7.398 | 6.050 | 3.884 |
+| S | 1.555 | 1.384 | 1.149 | 6.731 | 5.674 | 3.523 |
+| P | 1.422 | 1.235 | 1.045 | 4.845 | 4.056 | 2.608 |
+| H | 1.521 | 1.307 | 1.119 | 4.968 | 4.190 | 2.745 |
+| R | 1.554 | 1.507 | 1.272 | 3.350 | 2.658 | 2.083 |
+| C | 5.659 | 4.439 | 3.754 | 25.260 | 18.044 | 5.503 |
+
+Median warm pre-encoded eager CPU latency, ms per 24-round permutation batch; not digest throughput or native accelerator latency. CI EPYC: [51868244695-1](results/runs/51868244695-1/README.md), source `8ac9cac`. CI Xeon: [51878001130-1](results/runs/51878001130-1/README.md), source `79ad87c`, computational and benchmark source identical to `61100c6`. The two independent hosts and virtualization environments differ; the timings are not controlled hardware comparisons. Each of the 2,880 input/output hash pairs agrees with both published CI runs. The production permutation was unchanged.
+
+[Complete dated baseline receipt](results/independent/astra-2026-12-26-61100c6/README.md), [raw legacy timings](results/independent/astra-2026-12-26-61100c6/local/variant-samples.csv), [session timings and digests](results/independent/astra-2026-12-26-61100c6/local/benchmark-sessions.csv), [hardware inventory](results/independent/astra-2026-12-26-61100c6/inventory/guest-complete.json) and [checksums](results/independent/astra-2026-12-26-61100c6/SHA256SUMS). The [separate Dot verification receipt](results/independent/astra-2026-12-26-61100c6-dot-audit.md) records independent reconciliation of raw rows and frozen source identity. The corrected [Mac VM run](results/runs/51875876369-1/README.md) verified native Core ML correctness and telemetry on an Apple M1 Virtual guest; no ANE was exposed. Physical ANE-exclusive execution remains unverified.
+
 ## Research direction
 
 The aim is to characterize execution of exact cryptographic operations on available compute units and establish when offloading is useful, including in combination with other workloads. Accelerator-specific representations, placement, profiling and physical-device measurements are the next experimental stage. Neural Engine execution remains to be verified on Apple hardware.

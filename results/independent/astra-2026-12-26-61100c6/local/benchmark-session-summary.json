@@ -1,0 +1,3379 @@
+{
+  "scope": "per-session descriptive distributions and paired differences; no treating within-session calls as independent sessions or chip-to-chip attribution",
+  "metadata": [
+    {
+      "session": 0,
+      "seed": 20261225,
+      "batch_order": [
+        1,
+        8
+      ],
+      "regime_order": [
+        "fixed",
+        "varying"
+      ],
+      "affinity_available": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "affinity_actual": [
+        0
+      ],
+      "affinity_error": null,
+      "cpu_frequency_start_reported": {
+        "current_mhz": 2596.142,
+        "min_mhz": 0.0,
+        "max_mhz": 0.0
+      },
+      "warmup_calls_per_variant_regime": 10,
+      "scope": "independent process; pre-encoded eager permutation only; check and output digest after clock. CPU frequency is reported by guest, not physical hardware measurement.",
+      "utc_start_ns": 1798258330866933801,
+      "cpu_frequency_end_reported": {
+        "current_mhz": 2596.142,
+        "min_mhz": 0.0,
+        "max_mhz": 0.0
+      },
+      "utc_end_ns": 1798258337697582669,
+      "rows": 720
+    },
+    {
+      "session": 1,
+      "seed": 20262234,
+      "batch_order": [
+        8,
+        1
+      ],
+      "regime_order": [
+        "fixed",
+        "varying"
+      ],
+      "affinity_available": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "affinity_actual": [
+        0
+      ],
+      "affinity_error": null,
+      "cpu_frequency_start_reported": {
+        "current_mhz": 2596.142,
+        "min_mhz": 0.0,
+        "max_mhz": 0.0
+      },
+      "warmup_calls_per_variant_regime": 10,
+      "scope": "independent process; pre-encoded eager permutation only; check and output digest after clock. CPU frequency is reported by guest, not physical hardware measurement.",
+      "utc_start_ns": 1798258341335438893,
+      "cpu_frequency_end_reported": {
+        "current_mhz": 2596.142,
+        "min_mhz": 0.0,
+        "max_mhz": 0.0
+      },
+      "utc_end_ns": 1798258348081353589,
+      "rows": 720
+    },
+    {
+      "session": 2,
+      "seed": 20263243,
+      "batch_order": [
+        1,
+        8
+      ],
+      "regime_order": [
+        "varying",
+        "fixed"
+      ],
+      "affinity_available": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "affinity_actual": [
+        0
+      ],
+      "affinity_error": null,
+      "cpu_frequency_start_reported": {
+        "current_mhz": 2596.142,
+        "min_mhz": 0.0,
+        "max_mhz": 0.0
+      },
+      "warmup_calls_per_variant_regime": 10,
+      "scope": "independent process; pre-encoded eager permutation only; check and output digest after clock. CPU frequency is reported by guest, not physical hardware measurement.",
+      "utc_start_ns": 1798258352127526382,
+      "cpu_frequency_end_reported": {
+        "current_mhz": 2596.142,
+        "min_mhz": 0.0,
+        "max_mhz": 0.0
+      },
+      "utc_end_ns": 1798258358382021451,
+      "rows": 720
+    },
+    {
+      "session": 3,
+      "seed": 20264252,
+      "batch_order": [
+        8,
+        1
+      ],
+      "regime_order": [
+        "varying",
+        "fixed"
+      ],
+      "affinity_available": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "affinity_actual": [
+        0
+      ],
+      "affinity_error": null,
+      "cpu_frequency_start_reported": {
+        "current_mhz": 2596.142,
+        "min_mhz": 0.0,
+        "max_mhz": 0.0
+      },
+      "warmup_calls_per_variant_regime": 10,
+      "scope": "independent process; pre-encoded eager permutation only; check and output digest after clock. CPU frequency is reported by guest, not physical hardware measurement.",
+      "utc_start_ns": 1798258362080474634,
+      "cpu_frequency_end_reported": {
+        "current_mhz": 2596.142,
+        "min_mhz": 0.0,
+        "max_mhz": 0.0
+      },
+      "utc_end_ns": 1798258368020763377,
+      "rows": 720
+    }
+  ],
+  "distributions": [
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "B",
+      "n": 30,
+      "median_ns": 1935083.0,
+      "q1_ns": 1871248.5,
+      "q3_ns": 2190996.0,
+      "min_ns": 1518550,
+      "max_ns": 3676453
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "C",
+      "n": 30,
+      "median_ns": 6017573.0,
+      "q1_ns": 5486232.5,
+      "q3_ns": 7072155.5,
+      "min_ns": 4618524,
+      "max_ns": 10206029
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "H",
+      "n": 30,
+      "median_ns": 1516982.5,
+      "q1_ns": 1348440.25,
+      "q3_ns": 1929483.75,
+      "min_ns": 1247441,
+      "max_ns": 3786769
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "P",
+      "n": 30,
+      "median_ns": 1358603.5,
+      "q1_ns": 1249218.0,
+      "q3_ns": 1602445.75,
+      "min_ns": 1181782,
+      "max_ns": 3316430
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "R",
+      "n": 30,
+      "median_ns": 1768121.0,
+      "q1_ns": 1493264.25,
+      "q3_ns": 2024740.0,
+      "min_ns": 1333110,
+      "max_ns": 3243140
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "S",
+      "n": 30,
+      "median_ns": 1511214.0,
+      "q1_ns": 1408120.75,
+      "q3_ns": 1717777.0,
+      "min_ns": 1316485,
+      "max_ns": 2543585
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "B",
+      "n": 30,
+      "median_ns": 1836780.5,
+      "q1_ns": 1735715.5,
+      "q3_ns": 2421122.25,
+      "min_ns": 1591892,
+      "max_ns": 5452136
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "C",
+      "n": 30,
+      "median_ns": 5790183.5,
+      "q1_ns": 5072944.75,
+      "q3_ns": 7802043.25,
+      "min_ns": 4469022,
+      "max_ns": 9422436
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "H",
+      "n": 30,
+      "median_ns": 1616868.5,
+      "q1_ns": 1435919.25,
+      "q3_ns": 2212433.0,
+      "min_ns": 1273982,
+      "max_ns": 4546184
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "P",
+      "n": 30,
+      "median_ns": 1429000.5,
+      "q1_ns": 1225265.75,
+      "q3_ns": 1648349.0,
+      "min_ns": 1147171,
+      "max_ns": 3150113
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "R",
+      "n": 30,
+      "median_ns": 1597495.0,
+      "q1_ns": 1458173.25,
+      "q3_ns": 2122897.25,
+      "min_ns": 1328864,
+      "max_ns": 3950005
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "S",
+      "n": 30,
+      "median_ns": 1419025.5,
+      "q1_ns": 1371368.5,
+      "q3_ns": 1804071.25,
+      "min_ns": 1289395,
+      "max_ns": 3438885
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "B",
+      "n": 30,
+      "median_ns": 7490345.5,
+      "q1_ns": 6451464.0,
+      "q3_ns": 8796484.5,
+      "min_ns": 5222109,
+      "max_ns": 12032464
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "C",
+      "n": 30,
+      "median_ns": 28057977.5,
+      "q1_ns": 26409633.75,
+      "q3_ns": 32320763.75,
+      "min_ns": 19551869,
+      "max_ns": 46057295
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "H",
+      "n": 30,
+      "median_ns": 6349630.0,
+      "q1_ns": 5651752.25,
+      "q3_ns": 7172821.5,
+      "min_ns": 4297704,
+      "max_ns": 45191398
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "P",
+      "n": 30,
+      "median_ns": 5586065.5,
+      "q1_ns": 4756534.0,
+      "q3_ns": 7418919.75,
+      "min_ns": 3886133,
+      "max_ns": 10596257
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "R",
+      "n": 30,
+      "median_ns": 3772191.5,
+      "q1_ns": 3283489.0,
+      "q3_ns": 4765044.25,
+      "min_ns": 2596628,
+      "max_ns": 7816524
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "S",
+      "n": 30,
+      "median_ns": 7410670.5,
+      "q1_ns": 6522638.5,
+      "q3_ns": 9523146.0,
+      "min_ns": 4884530,
+      "max_ns": 13367688
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "B",
+      "n": 30,
+      "median_ns": 7110137.5,
+      "q1_ns": 6505738.25,
+      "q3_ns": 7564748.25,
+      "min_ns": 5355800,
+      "max_ns": 10786635
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "C",
+      "n": 30,
+      "median_ns": 23367746.5,
+      "q1_ns": 22263082.25,
+      "q3_ns": 25928489.25,
+      "min_ns": 21201528,
+      "max_ns": 42047595
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "H",
+      "n": 30,
+      "median_ns": 5401569.5,
+      "q1_ns": 4843965.5,
+      "q3_ns": 5919080.5,
+      "min_ns": 4282731,
+      "max_ns": 7296899
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "P",
+      "n": 30,
+      "median_ns": 5116745.0,
+      "q1_ns": 4684477.5,
+      "q3_ns": 6016167.25,
+      "min_ns": 4223583,
+      "max_ns": 8509899
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "R",
+      "n": 30,
+      "median_ns": 3524507.5,
+      "q1_ns": 2938380.0,
+      "q3_ns": 3839417.75,
+      "min_ns": 2646703,
+      "max_ns": 7888802
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "S",
+      "n": 30,
+      "median_ns": 6311597.5,
+      "q1_ns": 5652042.75,
+      "q3_ns": 6906114.75,
+      "min_ns": 4921435,
+      "max_ns": 11616427
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "B",
+      "n": 30,
+      "median_ns": 1720826.5,
+      "q1_ns": 1617197.75,
+      "q3_ns": 2004504.25,
+      "min_ns": 1552181,
+      "max_ns": 10759253
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "C",
+      "n": 30,
+      "median_ns": 5191732.5,
+      "q1_ns": 4974159.0,
+      "q3_ns": 6716996.25,
+      "min_ns": 4661683,
+      "max_ns": 14099301
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "H",
+      "n": 30,
+      "median_ns": 1450659.5,
+      "q1_ns": 1337680.5,
+      "q3_ns": 1574034.75,
+      "min_ns": 1267523,
+      "max_ns": 4975427
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "P",
+      "n": 30,
+      "median_ns": 1308309.0,
+      "q1_ns": 1238606.25,
+      "q3_ns": 1385462.75,
+      "min_ns": 1193020,
+      "max_ns": 5513058
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "R",
+      "n": 30,
+      "median_ns": 1637471.0,
+      "q1_ns": 1484262.25,
+      "q3_ns": 1703174.0,
+      "min_ns": 1420363,
+      "max_ns": 10135241
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "S",
+      "n": 30,
+      "median_ns": 1401003.0,
+      "q1_ns": 1307230.0,
+      "q3_ns": 1542008.75,
+      "min_ns": 1240191,
+      "max_ns": 9075072
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "B",
+      "n": 30,
+      "median_ns": 1840707.0,
+      "q1_ns": 1745638.25,
+      "q3_ns": 2032497.0,
+      "min_ns": 1557490,
+      "max_ns": 4029590
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "C",
+      "n": 30,
+      "median_ns": 5800646.5,
+      "q1_ns": 5615584.25,
+      "q3_ns": 6193877.25,
+      "min_ns": 4761864,
+      "max_ns": 11372277
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "H",
+      "n": 30,
+      "median_ns": 1650886.0,
+      "q1_ns": 1494017.0,
+      "q3_ns": 1960047.0,
+      "min_ns": 1297117,
+      "max_ns": 13185183
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "P",
+      "n": 30,
+      "median_ns": 1469231.5,
+      "q1_ns": 1365788.25,
+      "q3_ns": 1574197.5,
+      "min_ns": 1216556,
+      "max_ns": 3326114
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "R",
+      "n": 30,
+      "median_ns": 1734111.5,
+      "q1_ns": 1612077.25,
+      "q3_ns": 1871491.0,
+      "min_ns": 1448665,
+      "max_ns": 3583928
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "S",
+      "n": 30,
+      "median_ns": 1477358.5,
+      "q1_ns": 1401136.0,
+      "q3_ns": 1636566.75,
+      "min_ns": 1263196,
+      "max_ns": 2042973
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "B",
+      "n": 30,
+      "median_ns": 6949540.0,
+      "q1_ns": 6380616.25,
+      "q3_ns": 7751801.75,
+      "min_ns": 5315439,
+      "max_ns": 11129841
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "C",
+      "n": 30,
+      "median_ns": 23661828.5,
+      "q1_ns": 22018874.5,
+      "q3_ns": 27796887.0,
+      "min_ns": 19376314,
+      "max_ns": 54605715
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "H",
+      "n": 30,
+      "median_ns": 5211722.5,
+      "q1_ns": 4682957.5,
+      "q3_ns": 5993719.5,
+      "min_ns": 4254849,
+      "max_ns": 11859072
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "P",
+      "n": 30,
+      "median_ns": 5159103.5,
+      "q1_ns": 4461356.0,
+      "q3_ns": 5841097.0,
+      "min_ns": 4051112,
+      "max_ns": 28141577
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "R",
+      "n": 30,
+      "median_ns": 3190177.5,
+      "q1_ns": 2914121.25,
+      "q3_ns": 3982648.5,
+      "min_ns": 2709277,
+      "max_ns": 24310928
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "S",
+      "n": 30,
+      "median_ns": 6294611.5,
+      "q1_ns": 5480398.0,
+      "q3_ns": 7665792.5,
+      "min_ns": 5005371,
+      "max_ns": 28234608
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "B",
+      "n": 30,
+      "median_ns": 7024142.0,
+      "q1_ns": 6183994.25,
+      "q3_ns": 8961124.75,
+      "min_ns": 5228138,
+      "max_ns": 24661075
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "C",
+      "n": 30,
+      "median_ns": 27812095.5,
+      "q1_ns": 23148379.25,
+      "q3_ns": 30384745.0,
+      "min_ns": 19727894,
+      "max_ns": 50442672
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "H",
+      "n": 30,
+      "median_ns": 5472036.5,
+      "q1_ns": 4979415.25,
+      "q3_ns": 7116233.25,
+      "min_ns": 4397464,
+      "max_ns": 10865052
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "P",
+      "n": 30,
+      "median_ns": 5169544.0,
+      "q1_ns": 4728501.5,
+      "q3_ns": 6723884.25,
+      "min_ns": 4111383,
+      "max_ns": 10907416
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "R",
+      "n": 30,
+      "median_ns": 3277500.0,
+      "q1_ns": 2950256.5,
+      "q3_ns": 4021620.0,
+      "min_ns": 2575937,
+      "max_ns": 7128449
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "S",
+      "n": 30,
+      "median_ns": 6108721.5,
+      "q1_ns": 5328869.5,
+      "q3_ns": 6901770.5,
+      "min_ns": 4937529,
+      "max_ns": 10878181
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "B",
+      "n": 30,
+      "median_ns": 2073258.0,
+      "q1_ns": 1945327.75,
+      "q3_ns": 2407472.0,
+      "min_ns": 1562908,
+      "max_ns": 3463736
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "C",
+      "n": 30,
+      "median_ns": 5996266.5,
+      "q1_ns": 5474719.25,
+      "q3_ns": 7233487.75,
+      "min_ns": 4581762,
+      "max_ns": 10652816
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "H",
+      "n": 30,
+      "median_ns": 1647015.0,
+      "q1_ns": 1522675.25,
+      "q3_ns": 2074222.25,
+      "min_ns": 1253291,
+      "max_ns": 2878724
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "P",
+      "n": 30,
+      "median_ns": 1545446.5,
+      "q1_ns": 1415562.5,
+      "q3_ns": 1707346.25,
+      "min_ns": 1234903,
+      "max_ns": 2785423
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "R",
+      "n": 30,
+      "median_ns": 1808002.5,
+      "q1_ns": 1624483.75,
+      "q3_ns": 2009303.75,
+      "min_ns": 1361515,
+      "max_ns": 4781864
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "S",
+      "n": 30,
+      "median_ns": 1666709.5,
+      "q1_ns": 1544051.5,
+      "q3_ns": 2082409.5,
+      "min_ns": 1310026,
+      "max_ns": 3434271
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "B",
+      "n": 30,
+      "median_ns": 2675361.5,
+      "q1_ns": 2156606.5,
+      "q3_ns": 3036929.5,
+      "min_ns": 1816992,
+      "max_ns": 5501049
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "C",
+      "n": 30,
+      "median_ns": 8171933.5,
+      "q1_ns": 6910400.75,
+      "q3_ns": 9406228.75,
+      "min_ns": 5450933,
+      "max_ns": 14079883
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "H",
+      "n": 30,
+      "median_ns": 2059151.0,
+      "q1_ns": 1790073.25,
+      "q3_ns": 2531624.75,
+      "min_ns": 1527565,
+      "max_ns": 4994746
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "P",
+      "n": 30,
+      "median_ns": 1746240.0,
+      "q1_ns": 1623278.5,
+      "q3_ns": 2076453.0,
+      "min_ns": 1363788,
+      "max_ns": 3068258
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "R",
+      "n": 30,
+      "median_ns": 2196223.0,
+      "q1_ns": 1799392.25,
+      "q3_ns": 2466764.5,
+      "min_ns": 1380042,
+      "max_ns": 5838098
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "S",
+      "n": 30,
+      "median_ns": 1993993.5,
+      "q1_ns": 1783869.25,
+      "q3_ns": 2346106.5,
+      "min_ns": 1382626,
+      "max_ns": 3889779
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "B",
+      "n": 30,
+      "median_ns": 6413421.0,
+      "q1_ns": 6065176.0,
+      "q3_ns": 6811658.5,
+      "min_ns": 5307147,
+      "max_ns": 7942052
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "C",
+      "n": 30,
+      "median_ns": 23067387.0,
+      "q1_ns": 21953244.0,
+      "q3_ns": 25848235.0,
+      "min_ns": 20771990,
+      "max_ns": 27720042
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "H",
+      "n": 30,
+      "median_ns": 5055036.5,
+      "q1_ns": 4858475.75,
+      "q3_ns": 5311801.75,
+      "min_ns": 4562103,
+      "max_ns": 6859069
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "P",
+      "n": 30,
+      "median_ns": 4692459.0,
+      "q1_ns": 4425476.5,
+      "q3_ns": 5313429.25,
+      "min_ns": 4012604,
+      "max_ns": 6236049
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "R",
+      "n": 30,
+      "median_ns": 3043532.0,
+      "q1_ns": 2923092.5,
+      "q3_ns": 3448565.75,
+      "min_ns": 2634605,
+      "max_ns": 4742014
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "S",
+      "n": 30,
+      "median_ns": 6031350.0,
+      "q1_ns": 5580675.0,
+      "q3_ns": 6851537.75,
+      "min_ns": 5186856,
+      "max_ns": 7784515
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "B",
+      "n": 30,
+      "median_ns": 6220420.0,
+      "q1_ns": 5817206.5,
+      "q3_ns": 6480655.25,
+      "min_ns": 5493568,
+      "max_ns": 7716913
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "C",
+      "n": 30,
+      "median_ns": 22445008.5,
+      "q1_ns": 21129413.75,
+      "q3_ns": 24222269.75,
+      "min_ns": 20269712,
+      "max_ns": 42123443
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "H",
+      "n": 30,
+      "median_ns": 4927764.5,
+      "q1_ns": 4652695.0,
+      "q3_ns": 5170409.0,
+      "min_ns": 4120597,
+      "max_ns": 6596091
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "P",
+      "n": 30,
+      "median_ns": 4790216.5,
+      "q1_ns": 4439981.5,
+      "q3_ns": 5223365.75,
+      "min_ns": 3920184,
+      "max_ns": 7152380
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "R",
+      "n": 30,
+      "median_ns": 2921597.5,
+      "q1_ns": 2798990.25,
+      "q3_ns": 3129145.5,
+      "min_ns": 2574584,
+      "max_ns": 6450722
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "S",
+      "n": 30,
+      "median_ns": 5833215.5,
+      "q1_ns": 5502724.5,
+      "q3_ns": 6392119.0,
+      "min_ns": 4923479,
+      "max_ns": 9168573
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "B",
+      "n": 30,
+      "median_ns": 1903751.5,
+      "q1_ns": 1797682.25,
+      "q3_ns": 2176100.75,
+      "min_ns": 1559002,
+      "max_ns": 2565350
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "C",
+      "n": 30,
+      "median_ns": 5589243.0,
+      "q1_ns": 5129055.5,
+      "q3_ns": 6176307.75,
+      "min_ns": 4710037,
+      "max_ns": 7503881
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "H",
+      "n": 30,
+      "median_ns": 1521831.0,
+      "q1_ns": 1402633.75,
+      "q3_ns": 1572410.25,
+      "min_ns": 1192269,
+      "max_ns": 3331166
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "P",
+      "n": 30,
+      "median_ns": 1419706.5,
+      "q1_ns": 1225716.25,
+      "q3_ns": 1581516.0,
+      "min_ns": 1143726,
+      "max_ns": 3763959
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "R",
+      "n": 30,
+      "median_ns": 1708057.5,
+      "q1_ns": 1559035.0,
+      "q3_ns": 1994889.75,
+      "min_ns": 1334494,
+      "max_ns": 3660022
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "S",
+      "n": 30,
+      "median_ns": 1521991.0,
+      "q1_ns": 1380595.75,
+      "q3_ns": 1899778.75,
+      "min_ns": 1245720,
+      "max_ns": 2623919
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "B",
+      "n": 30,
+      "median_ns": 1954134.0,
+      "q1_ns": 1793240.75,
+      "q3_ns": 2154367.5,
+      "min_ns": 1580214,
+      "max_ns": 3171956
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "C",
+      "n": 30,
+      "median_ns": 5601030.5,
+      "q1_ns": 5108397.0,
+      "q3_ns": 6252193.25,
+      "min_ns": 4563525,
+      "max_ns": 8540896
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "H",
+      "n": 30,
+      "median_ns": 1446237.0,
+      "q1_ns": 1355654.75,
+      "q3_ns": 1642864.5,
+      "min_ns": 1229065,
+      "max_ns": 3879083
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "P",
+      "n": 30,
+      "median_ns": 1450819.0,
+      "q1_ns": 1365770.25,
+      "q3_ns": 1575997.25,
+      "min_ns": 1146149,
+      "max_ns": 3749917
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "R",
+      "n": 30,
+      "median_ns": 1619653.5,
+      "q1_ns": 1512224.0,
+      "q3_ns": 1786793.5,
+      "min_ns": 1336506,
+      "max_ns": 3638519
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "S",
+      "n": 30,
+      "median_ns": 1552237.5,
+      "q1_ns": 1411354.0,
+      "q3_ns": 1642397.25,
+      "min_ns": 1366061,
+      "max_ns": 2705512
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "B",
+      "n": 30,
+      "median_ns": 6628184.5,
+      "q1_ns": 6081795.25,
+      "q3_ns": 7056530.75,
+      "min_ns": 5309110,
+      "max_ns": 8864633
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "C",
+      "n": 30,
+      "median_ns": 22226863.5,
+      "q1_ns": 21056173.0,
+      "q3_ns": 23498824.75,
+      "min_ns": 20252695,
+      "max_ns": 26970990
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "H",
+      "n": 30,
+      "median_ns": 4964780.5,
+      "q1_ns": 4353796.5,
+      "q3_ns": 5364000.25,
+      "min_ns": 4016210,
+      "max_ns": 11992894
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "P",
+      "n": 30,
+      "median_ns": 4584767.0,
+      "q1_ns": 4344249.25,
+      "q3_ns": 4918202.5,
+      "min_ns": 3880935,
+      "max_ns": 8374545
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "R",
+      "n": 30,
+      "median_ns": 3090056.5,
+      "q1_ns": 2749815.5,
+      "q3_ns": 3403527.25,
+      "min_ns": 2465149,
+      "max_ns": 4793151
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "S",
+      "n": 30,
+      "median_ns": 5723896.0,
+      "q1_ns": 5416842.0,
+      "q3_ns": 6183732.0,
+      "min_ns": 5049949,
+      "max_ns": 10204827
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "B",
+      "n": 30,
+      "median_ns": 6135751.5,
+      "q1_ns": 5894556.0,
+      "q3_ns": 6986445.5,
+      "min_ns": 5266336,
+      "max_ns": 8808090
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "C",
+      "n": 30,
+      "median_ns": 23687402.5,
+      "q1_ns": 22538113.5,
+      "q3_ns": 26021674.25,
+      "min_ns": 20962056,
+      "max_ns": 34921125
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "H",
+      "n": 30,
+      "median_ns": 5084035.0,
+      "q1_ns": 4755565.0,
+      "q3_ns": 5416785.0,
+      "min_ns": 4281239,
+      "max_ns": 6417241
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "P",
+      "n": 30,
+      "median_ns": 5149774.5,
+      "q1_ns": 4452324.75,
+      "q3_ns": 5765305.25,
+      "min_ns": 4027347,
+      "max_ns": 9665222
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "R",
+      "n": 30,
+      "median_ns": 3118895.5,
+      "q1_ns": 2855964.0,
+      "q3_ns": 3195416.0,
+      "min_ns": 2496607,
+      "max_ns": 4275890
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "S",
+      "n": 30,
+      "median_ns": 5937783.0,
+      "q1_ns": 5332064.75,
+      "q3_ns": 7167887.0,
+      "min_ns": 4948305,
+      "max_ns": 9218688
+    }
+  ],
+  "paired": [
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "fixed",
+      "variant_minus_B": "C",
+      "faster_than_B": 0,
+      "n": 30,
+      "median_ns": 3923454.5,
+      "q1_ns": 3167691.5,
+      "q3_ns": 5180647.5,
+      "min_ns": 2650676,
+      "max_ns": 6529576
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "fixed",
+      "variant_minus_B": "H",
+      "faster_than_B": 21,
+      "n": 30,
+      "median_ns": -365781.5,
+      "q1_ns": -712425.0,
+      "q3_ns": 52769.5,
+      "min_ns": -2191234,
+      "max_ns": 1874466
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "fixed",
+      "variant_minus_B": "P",
+      "faster_than_B": 26,
+      "n": 30,
+      "median_ns": -643726.0,
+      "q1_ns": -786518.75,
+      "q3_ns": -325488.5,
+      "min_ns": -2425867,
+      "max_ns": 1395573
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "fixed",
+      "variant_minus_B": "R",
+      "faster_than_B": 21,
+      "n": 30,
+      "median_ns": -249482.0,
+      "q1_ns": -516051.75,
+      "q3_ns": 96991.75,
+      "min_ns": -2138505,
+      "max_ns": 1205608
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "fixed",
+      "variant_minus_B": "S",
+      "faster_than_B": 27,
+      "n": 30,
+      "median_ns": -435046.5,
+      "q1_ns": -596026.25,
+      "q3_ns": -212355.75,
+      "min_ns": -1979586,
+      "max_ns": 571082
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "varying",
+      "variant_minus_B": "C",
+      "faster_than_B": 0,
+      "n": 30,
+      "median_ns": 3817324.0,
+      "q1_ns": 3193183.25,
+      "q3_ns": 4288402.5,
+      "min_ns": 2093608,
+      "max_ns": 7442662
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "varying",
+      "variant_minus_B": "H",
+      "faster_than_B": 21,
+      "n": 30,
+      "median_ns": -262857.5,
+      "q1_ns": -631260.5,
+      "q3_ns": 161297.25,
+      "min_ns": -4111414,
+      "max_ns": 1648446
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "varying",
+      "variant_minus_B": "P",
+      "faster_than_B": 28,
+      "n": 30,
+      "median_ns": -546850.0,
+      "q1_ns": -932852.25,
+      "q3_ns": -358025.5,
+      "min_ns": -2560002,
+      "max_ns": 1033559
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "varying",
+      "variant_minus_B": "R",
+      "faster_than_B": 23,
+      "n": 30,
+      "median_ns": -254379.0,
+      "q1_ns": -345969.5,
+      "q3_ns": -55526.75,
+      "min_ns": -3076091,
+      "max_ns": 2132164
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "varying",
+      "variant_minus_B": "S",
+      "faster_than_B": 26,
+      "n": 30,
+      "median_ns": -353698.5,
+      "q1_ns": -876722.0,
+      "q3_ns": -237223.0,
+      "min_ns": -4162741,
+      "max_ns": 1630278
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "fixed",
+      "variant_minus_B": "C",
+      "faster_than_B": 0,
+      "n": 30,
+      "median_ns": 21136849.5,
+      "q1_ns": 18265175.5,
+      "q3_ns": 23602252.5,
+      "min_ns": 11311237,
+      "max_ns": 35662912
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "fixed",
+      "variant_minus_B": "H",
+      "faster_than_B": 24,
+      "n": 30,
+      "median_ns": -1577966.0,
+      "q1_ns": -2337036.75,
+      "q3_ns": -683133.0,
+      "min_ns": -4632439,
+      "max_ns": 39453270
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "fixed",
+      "variant_minus_B": "P",
+      "faster_than_B": 23,
+      "n": 30,
+      "median_ns": -1940937.5,
+      "q1_ns": -3168933.5,
+      "q3_ns": -329313.25,
+      "min_ns": -7310729,
+      "max_ns": 3298727
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "fixed",
+      "variant_minus_B": "R",
+      "faster_than_B": 28,
+      "n": 30,
+      "median_ns": -3836453.0,
+      "q1_ns": -5018772.5,
+      "q3_ns": -2313393.25,
+      "min_ns": -8336297,
+      "max_ns": 470962
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "fixed",
+      "variant_minus_B": "S",
+      "faster_than_B": 20,
+      "n": 30,
+      "median_ns": -795965.0,
+      "q1_ns": -1232992.25,
+      "q3_ns": 1228766.25,
+      "min_ns": -3545139,
+      "max_ns": 6070158
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "varying",
+      "variant_minus_B": "C",
+      "faster_than_B": 0,
+      "n": 30,
+      "median_ns": 15974777.5,
+      "q1_ns": 14826809.5,
+      "q3_ns": 19586778.0,
+      "min_ns": 13531506,
+      "max_ns": 34491876
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "varying",
+      "variant_minus_B": "H",
+      "faster_than_B": 29,
+      "n": 30,
+      "median_ns": -1516458.5,
+      "q1_ns": -2468158.75,
+      "q3_ns": -913887.0,
+      "min_ns": -5257042,
+      "max_ns": 137046
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "varying",
+      "variant_minus_B": "P",
+      "faster_than_B": 27,
+      "n": 30,
+      "median_ns": -1766435.5,
+      "q1_ns": -2315966.0,
+      "q3_ns": -869031.5,
+      "min_ns": -6563052,
+      "max_ns": 916432
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "varying",
+      "variant_minus_B": "R",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -3416935.5,
+      "q1_ns": -4164569.0,
+      "q3_ns": -2830851.5,
+      "min_ns": -6788982,
+      "max_ns": -2522495
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "varying",
+      "variant_minus_B": "S",
+      "faster_than_B": 22,
+      "n": 30,
+      "median_ns": -758789.5,
+      "q1_ns": -1527214.5,
+      "q3_ns": -15655.75,
+      "min_ns": -4715775,
+      "max_ns": 4456574
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "fixed",
+      "variant_minus_B": "C",
+      "faster_than_B": 2,
+      "n": 30,
+      "median_ns": 3533105.5,
+      "q1_ns": 3272982.25,
+      "q3_ns": 4880470.75,
+      "min_ns": -5789125,
+      "max_ns": 11026566
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "fixed",
+      "variant_minus_B": "H",
+      "faster_than_B": 27,
+      "n": 30,
+      "median_ns": -282626.5,
+      "q1_ns": -458435.5,
+      "q3_ns": -204028.25,
+      "min_ns": -9458060,
+      "max_ns": 1092629
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "fixed",
+      "variant_minus_B": "P",
+      "faster_than_B": 29,
+      "n": 30,
+      "median_ns": -425537.5,
+      "q1_ns": -748946.75,
+      "q3_ns": -317601.5,
+      "min_ns": -9540314,
+      "max_ns": 1022663
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "fixed",
+      "variant_minus_B": "R",
+      "faster_than_B": 23,
+      "n": 30,
+      "median_ns": -118994.0,
+      "q1_ns": -344059.25,
+      "q3_ns": -4189.25,
+      "min_ns": -9329997,
+      "max_ns": 3931923
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "fixed",
+      "variant_minus_B": "S",
+      "faster_than_B": 25,
+      "n": 30,
+      "median_ns": -306021.5,
+      "q1_ns": -440059.25,
+      "q3_ns": -189402.5,
+      "min_ns": -9472592,
+      "max_ns": 7387186
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "varying",
+      "variant_minus_B": "C",
+      "faster_than_B": 0,
+      "n": 30,
+      "median_ns": 3828020.5,
+      "q1_ns": 3512128.0,
+      "q3_ns": 4376512.25,
+      "min_ns": 1983341,
+      "max_ns": 9323435
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "varying",
+      "variant_minus_B": "H",
+      "faster_than_B": 22,
+      "n": 30,
+      "median_ns": -256797.0,
+      "q1_ns": -469978.75,
+      "q3_ns": 52539.25,
+      "min_ns": -2119418,
+      "max_ns": 11443135
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "varying",
+      "variant_minus_B": "P",
+      "faster_than_B": 27,
+      "n": 30,
+      "median_ns": -399893.5,
+      "q1_ns": -658604.25,
+      "q3_ns": -244794.75,
+      "min_ns": -1663094,
+      "max_ns": 1277272
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "varying",
+      "variant_minus_B": "R",
+      "faster_than_B": 20,
+      "n": 30,
+      "median_ns": -136851.5,
+      "q1_ns": -283968.25,
+      "q3_ns": 110597.0,
+      "min_ns": -2371318,
+      "max_ns": 949794
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "varying",
+      "variant_minus_B": "S",
+      "faster_than_B": 27,
+      "n": 30,
+      "median_ns": -330398.5,
+      "q1_ns": -674655.25,
+      "q3_ns": -201210.5,
+      "min_ns": -2218318,
+      "max_ns": 221524
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "fixed",
+      "variant_minus_B": "C",
+      "faster_than_B": 0,
+      "n": 30,
+      "median_ns": 16387644.0,
+      "q1_ns": 14637310.75,
+      "q3_ns": 20014862.0,
+      "min_ns": 10800425,
+      "max_ns": 48979387
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "fixed",
+      "variant_minus_B": "H",
+      "faster_than_B": 25,
+      "n": 30,
+      "median_ns": -1496477.0,
+      "q1_ns": -2211159.0,
+      "q3_ns": -609632.75,
+      "min_ns": -6256439,
+      "max_ns": 3974487
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "fixed",
+      "variant_minus_B": "P",
+      "faster_than_B": 25,
+      "n": 30,
+      "median_ns": -1560875.0,
+      "q1_ns": -2602569.5,
+      "q3_ns": -528240.5,
+      "min_ns": -6209357,
+      "max_ns": 21422150
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "fixed",
+      "variant_minus_B": "R",
+      "faster_than_B": 28,
+      "n": 30,
+      "median_ns": -3535619.5,
+      "q1_ns": -4335377.0,
+      "q3_ns": -2417179.5,
+      "min_ns": -7848541,
+      "max_ns": 17336816
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "fixed",
+      "variant_minus_B": "S",
+      "faster_than_B": 19,
+      "n": 30,
+      "median_ns": -353673.5,
+      "q1_ns": -1254449.75,
+      "q3_ns": 661831.25,
+      "min_ns": -4506840,
+      "max_ns": 21260496
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "varying",
+      "variant_minus_B": "C",
+      "faster_than_B": 0,
+      "n": 30,
+      "median_ns": 18999911.0,
+      "q1_ns": 15935977.75,
+      "q3_ns": 22235271.25,
+      "min_ns": 5445386,
+      "max_ns": 43421199
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "varying",
+      "variant_minus_B": "H",
+      "faster_than_B": 27,
+      "n": 30,
+      "median_ns": -979051.5,
+      "q1_ns": -2419926.0,
+      "q3_ns": -668213.25,
+      "min_ns": -17729919,
+      "max_ns": 5021746
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "varying",
+      "variant_minus_B": "P",
+      "faster_than_B": 26,
+      "n": 30,
+      "median_ns": -1760821.0,
+      "q1_ns": -2336208.75,
+      "q3_ns": -519496.25,
+      "min_ns": -20478875,
+      "max_ns": 4470785
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "varying",
+      "variant_minus_B": "R",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -3398036.0,
+      "q1_ns": -4296409.25,
+      "q3_ns": -2657140.75,
+      "min_ns": -21974161,
+      "max_ns": -1567935
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "varying",
+      "variant_minus_B": "S",
+      "faster_than_B": 24,
+      "n": 30,
+      "median_ns": -1063289.5,
+      "q1_ns": -2301675.75,
+      "q3_ns": -312048.75,
+      "min_ns": -16861097,
+      "max_ns": 3146322
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "fixed",
+      "variant_minus_B": "C",
+      "faster_than_B": 0,
+      "n": 30,
+      "median_ns": 3962103.0,
+      "q1_ns": 3404433.5,
+      "q3_ns": 4867276.5,
+      "min_ns": 2063579,
+      "max_ns": 7977416
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "fixed",
+      "variant_minus_B": "H",
+      "faster_than_B": 26,
+      "n": 30,
+      "median_ns": -386252.5,
+      "q1_ns": -694601.0,
+      "q3_ns": -81879.0,
+      "min_ns": -1730050,
+      "max_ns": 737442
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "fixed",
+      "variant_minus_B": "P",
+      "faster_than_B": 28,
+      "n": 30,
+      "median_ns": -521392.0,
+      "q1_ns": -791119.0,
+      "q3_ns": -334047.25,
+      "min_ns": -1871203,
+      "max_ns": 1055253
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "fixed",
+      "variant_minus_B": "R",
+      "faster_than_B": 23,
+      "n": 30,
+      "median_ns": -289607.5,
+      "q1_ns": -632608.75,
+      "q3_ns": -22093.75,
+      "min_ns": -1968810,
+      "max_ns": 2365739
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "fixed",
+      "variant_minus_B": "S",
+      "faster_than_B": 24,
+      "n": 30,
+      "median_ns": -531106.0,
+      "q1_ns": -689565.25,
+      "q3_ns": -122359.5,
+      "min_ns": -1645221,
+      "max_ns": 1378830
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "varying",
+      "variant_minus_B": "C",
+      "faster_than_B": 0,
+      "n": 30,
+      "median_ns": 5336374.0,
+      "q1_ns": 4422100.75,
+      "q3_ns": 6364304.0,
+      "min_ns": 899987,
+      "max_ns": 11196784
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "varying",
+      "variant_minus_B": "H",
+      "faster_than_B": 21,
+      "n": 30,
+      "median_ns": -653333.0,
+      "q1_ns": -1296485.5,
+      "q3_ns": 108401.0,
+      "min_ns": -3326619,
+      "max_ns": 3137034
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "varying",
+      "variant_minus_B": "P",
+      "faster_than_B": 28,
+      "n": 30,
+      "median_ns": -712926.0,
+      "q1_ns": -1190613.0,
+      "q3_ns": -391601.75,
+      "min_ns": -3994816,
+      "max_ns": 463628
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "varying",
+      "variant_minus_B": "R",
+      "faster_than_B": 21,
+      "n": 30,
+      "median_ns": -519263.5,
+      "q1_ns": -1042953.5,
+      "q3_ns": 137500.0,
+      "min_ns": -3217224,
+      "max_ns": 3262933
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "varying",
+      "variant_minus_B": "S",
+      "faster_than_B": 26,
+      "n": 30,
+      "median_ns": -600551.0,
+      "q1_ns": -816187.25,
+      "q3_ns": -130629.25,
+      "min_ns": -3721183,
+      "max_ns": 1463868
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "fixed",
+      "variant_minus_B": "C",
+      "faster_than_B": 0,
+      "n": 30,
+      "median_ns": 16830036.5,
+      "q1_ns": 15388925.0,
+      "q3_ns": 19481003.75,
+      "min_ns": 13130972,
+      "max_ns": 21497133
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "fixed",
+      "variant_minus_B": "H",
+      "faster_than_B": 29,
+      "n": 30,
+      "median_ns": -1329295.5,
+      "q1_ns": -1671474.5,
+      "q3_ns": -1133215.25,
+      "min_ns": -2735267,
+      "max_ns": 142576
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "fixed",
+      "variant_minus_B": "P",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -1707761.0,
+      "q1_ns": -2301527.75,
+      "q3_ns": -1032783.0,
+      "min_ns": -3443165,
+      "max_ns": -239291
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "fixed",
+      "variant_minus_B": "R",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -3222962.0,
+      "q1_ns": -3813586.75,
+      "q3_ns": -2827056.75,
+      "min_ns": -4718469,
+      "max_ns": -1376587
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "fixed",
+      "variant_minus_B": "S",
+      "faster_than_B": 20,
+      "n": 30,
+      "median_ns": -425858.0,
+      "q1_ns": -723215.5,
+      "q3_ns": 199131.5,
+      "min_ns": -1457519,
+      "max_ns": 1332380
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "varying",
+      "variant_minus_B": "C",
+      "faster_than_B": 0,
+      "n": 30,
+      "median_ns": 15921617.0,
+      "q1_ns": 14835918.0,
+      "q3_ns": 17574462.75,
+      "min_ns": 13912170,
+      "max_ns": 36354208
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "varying",
+      "variant_minus_B": "H",
+      "faster_than_B": 27,
+      "n": 30,
+      "median_ns": -1355455.5,
+      "q1_ns": -1871538.75,
+      "q3_ns": -916950.75,
+      "min_ns": -2639192,
+      "max_ns": 863874
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "varying",
+      "variant_minus_B": "P",
+      "faster_than_B": 26,
+      "n": 30,
+      "median_ns": -1498541.0,
+      "q1_ns": -1912217.5,
+      "q3_ns": -589221.25,
+      "min_ns": -2811542,
+      "max_ns": 792747
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "varying",
+      "variant_minus_B": "R",
+      "faster_than_B": 29,
+      "n": 30,
+      "median_ns": -3318737.0,
+      "q1_ns": -3661582.0,
+      "q3_ns": -2856632.25,
+      "min_ns": -4312077,
+      "max_ns": 957154
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "varying",
+      "variant_minus_B": "S",
+      "faster_than_B": 20,
+      "n": 30,
+      "median_ns": -418415.5,
+      "q1_ns": -821431.25,
+      "q3_ns": 156518.5,
+      "min_ns": -2213090,
+      "max_ns": 3364364
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "fixed",
+      "variant_minus_B": "C",
+      "faster_than_B": 0,
+      "n": 30,
+      "median_ns": 3610923.0,
+      "q1_ns": 2975841.75,
+      "q3_ns": 4180253.25,
+      "min_ns": 2535296,
+      "max_ns": 5594850
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "fixed",
+      "variant_minus_B": "H",
+      "faster_than_B": 28,
+      "n": 30,
+      "median_ns": -395636.5,
+      "q1_ns": -636470.75,
+      "q3_ns": -255547.75,
+      "min_ns": -1051286,
+      "max_ns": 1193571
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "fixed",
+      "variant_minus_B": "P",
+      "faster_than_B": 27,
+      "n": 30,
+      "median_ns": -554577.5,
+      "q1_ns": -765982.75,
+      "q3_ns": -271873.0,
+      "min_ns": -1421624,
+      "max_ns": 1475957
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "fixed",
+      "variant_minus_B": "R",
+      "faster_than_B": 23,
+      "n": 30,
+      "median_ns": -210893.5,
+      "q1_ns": -425472.25,
+      "q3_ns": -36256.5,
+      "min_ns": -928981,
+      "max_ns": 1876250
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "fixed",
+      "variant_minus_B": "S",
+      "faster_than_B": 22,
+      "n": 30,
+      "median_ns": -429543.5,
+      "q1_ns": -544706.5,
+      "q3_ns": -22315.75,
+      "min_ns": -1119860,
+      "max_ns": 547045
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "varying",
+      "variant_minus_B": "C",
+      "faster_than_B": 0,
+      "n": 30,
+      "median_ns": 3575329.0,
+      "q1_ns": 3183662.5,
+      "q3_ns": 4341279.75,
+      "min_ns": 1841007,
+      "max_ns": 5731638
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "varying",
+      "variant_minus_B": "H",
+      "faster_than_B": 26,
+      "n": 30,
+      "median_ns": -483819.5,
+      "q1_ns": -776366.75,
+      "q3_ns": -303480.5,
+      "min_ns": -1707406,
+      "max_ns": 1786214
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "varying",
+      "variant_minus_B": "P",
+      "faster_than_B": 26,
+      "n": 30,
+      "median_ns": -406083.0,
+      "q1_ns": -765612.5,
+      "q3_ns": -290070.25,
+      "min_ns": -1519573,
+      "max_ns": 1756680
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "varying",
+      "variant_minus_B": "R",
+      "faster_than_B": 26,
+      "n": 30,
+      "median_ns": -348255.5,
+      "q1_ns": -553488.0,
+      "q3_ns": -232576.0,
+      "min_ns": -1617741,
+      "max_ns": 1864763
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "varying",
+      "variant_minus_B": "S",
+      "faster_than_B": 28,
+      "n": 30,
+      "median_ns": -415241.5,
+      "q1_ns": -622437.25,
+      "q3_ns": -232863.75,
+      "min_ns": -1612504,
+      "max_ns": 223568
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "fixed",
+      "variant_minus_B": "C",
+      "faster_than_B": 0,
+      "n": 30,
+      "median_ns": 16144642.5,
+      "q1_ns": 14588716.0,
+      "q3_ns": 17244554.75,
+      "min_ns": 13208858,
+      "max_ns": 20155439
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "fixed",
+      "variant_minus_B": "H",
+      "faster_than_B": 28,
+      "n": 30,
+      "median_ns": -1583383.0,
+      "q1_ns": -2507007.25,
+      "q3_ns": -856267.0,
+      "min_ns": -3166658,
+      "max_ns": 5732179
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "fixed",
+      "variant_minus_B": "P",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -1735493.0,
+      "q1_ns": -2492926.0,
+      "q3_ns": -1341669.25,
+      "min_ns": -4199877,
+      "max_ns": -154078
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "fixed",
+      "variant_minus_B": "R",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -3343624.0,
+      "q1_ns": -4321187.5,
+      "q3_ns": -2904376.25,
+      "min_ns": -5651255,
+      "max_ns": -1971074
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "fixed",
+      "variant_minus_B": "S",
+      "faster_than_B": 21,
+      "n": 30,
+      "median_ns": -601387.5,
+      "q1_ns": -1241300.25,
+      "q3_ns": 13468.5,
+      "min_ns": -2767276,
+      "max_ns": 1598993
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "varying",
+      "variant_minus_B": "C",
+      "faster_than_B": 0,
+      "n": 30,
+      "median_ns": 17138026.0,
+      "q1_ns": 16018426.5,
+      "q3_ns": 19389228.5,
+      "min_ns": 13786529,
+      "max_ns": 28665177
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "varying",
+      "variant_minus_B": "H",
+      "faster_than_B": 29,
+      "n": 30,
+      "median_ns": -1227437.5,
+      "q1_ns": -1865792.0,
+      "q3_ns": -762352.5,
+      "min_ns": -3732522,
+      "max_ns": 1150905
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "varying",
+      "variant_minus_B": "P",
+      "faster_than_B": 26,
+      "n": 30,
+      "median_ns": -1382511.0,
+      "q1_ns": -1901601.25,
+      "q3_ns": -649364.5,
+      "min_ns": -2918675,
+      "max_ns": 3679220
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "varying",
+      "variant_minus_B": "R",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -3217208.0,
+      "q1_ns": -4078701.25,
+      "q3_ns": -2515918.75,
+      "min_ns": -5696008,
+      "max_ns": -990446
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "varying",
+      "variant_minus_B": "S",
+      "faster_than_B": 20,
+      "n": 30,
+      "median_ns": -192707.0,
+      "q1_ns": -1022151.75,
+      "q3_ns": 239263.25,
+      "min_ns": -2870761,
+      "max_ns": 3205987
+    }
+  ],
+  "pmu_diagnostics": [
+    {
+      "session": 0,
+      "batch": 1,
+      "variant": "B",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "variant": "S",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "variant": "P",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "variant": "H",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "variant": "R",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "variant": "C",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "variant": "B",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "variant": "S",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "variant": "P",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "variant": "H",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "variant": "R",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "variant": "C",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "variant": "B",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "variant": "S",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "variant": "P",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "variant": "H",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "variant": "R",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "variant": "C",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "variant": "B",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "variant": "S",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "variant": "P",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "variant": "H",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "variant": "R",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "variant": "C",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "variant": "B",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "variant": "S",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "variant": "P",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "variant": "H",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "variant": "R",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "variant": "C",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "variant": "B",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "variant": "S",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "variant": "P",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "variant": "H",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "variant": "R",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "variant": "C",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "variant": "B",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "variant": "S",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "variant": "P",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "variant": "H",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "variant": "R",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "variant": "C",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "variant": "B",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "variant": "S",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "variant": "P",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "variant": "H",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "variant": "R",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "variant": "C",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "ENOENT"
+        },
+        "instructions": {
+          "unavailable": "ENOENT"
+        },
+        "cache_references": {
+          "unavailable": "ENOENT"
+        },
+        "cache_misses": {
+          "unavailable": "ENOENT"
+        }
+      }
+    }
+  ]
+}

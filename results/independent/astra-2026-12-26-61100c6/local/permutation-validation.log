@@ -1,0 +1,13 @@
+1 rows x 24 rounds x 5 steps and reversal exact
+3 rows x 24 rounds x 5 steps and reversal exact
+8 rows x 24 rounds x 5 steps and reversal exact
+32 rows x 24 rounds x 5 steps and reversal exact
+128 raw full states passed
+sponge domain 6 87 passed
+sponge domain 1 87 passed
+rejected theta [801, 778, 812, 765, 830, 806, 816, 789]
+rejected rho_pi [834, 814, 804, 798, 788, 763, 810, 797]
+rejected chi [790, 849, 787, 805, 803, 808, 826, 778]
+rejected iota [1, 1, 1, 1, 1, 1, 1, 1]
+invalid 0.5 rejected
+batch independence single-row mutation passed

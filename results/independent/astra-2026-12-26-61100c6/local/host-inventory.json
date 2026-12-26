@@ -1,0 +1,16 @@
+{
+  "host_kind": "local host; virtualization not inferred",
+  "logical_cpu_count": 9,
+  "machine": "x86_64",
+  "memory_total_bytes": 10451402752,
+  "python": "3.12.16",
+  "release": "6.18.64",
+  "runner": {
+    "GITHUB_ACTIONS": null,
+    "ImageOS": null,
+    "ImageVersion": null,
+    "RUNNER_ARCH": null,
+    "RUNNER_OS": null
+  },
+  "system": "Linux"
+}

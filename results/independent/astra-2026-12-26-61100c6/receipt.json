@@ -1,0 +1,21 @@
+{
+  "attribution": "Astra, independent AI-assisted reproduction on hosted Linux, no owner hardware.",
+  "utc_start": "2026-12-26T04:07:14.707160+00:00",
+  "utc_end": "2026-12-26T04:13:11.675625+00:00",
+  "commit": "61100c69e71ebc8183a352b94091de1c9d78f8b6",
+  "test_counts": {
+    "hash_api": 4,
+    "evidence": 15,
+    "baseline_validation": "passed",
+    "cells": 12,
+    "raw_domain_log_groups": 36
+  },
+  "legacy": 372,
+  "session_verified": 2880,
+  "offered": 384,
+  "statuses": {
+    "completed": 342,
+    "rejected_full": 42
+  },
+  "physical_ane": "NOT DEMONSTRATED"
+}

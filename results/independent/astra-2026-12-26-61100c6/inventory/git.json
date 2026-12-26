@@ -1,0 +1,24 @@
+{
+  "utc": "2026-12-26T04:13:19.386605+00:00",
+  "source": "61100c69e71ebc8183a352b94091de1c9d78f8b6",
+  "tree": "d34b74247a75e7e2520439f9e45f7fd57c777744",
+  "before": "## HEAD (no branch)",
+  "after": "## HEAD (no branch)",
+  "before_porcelain": "",
+  "after_porcelain": "",
+  "verified_aggregate": [
+    419,
+    "780cc74f37fa8f446194cd17c62d3ae35f3ada63a8ca21a4d62ecfa852d336f7"
+  ],
+  "git_version": "git version 2.56.1",
+  "remote_tip": "b14bad7abdfe5ca28be16db9cb4d6df0d14558f3",
+  "method": "Direct HTTPS. Existing system CA. Git fsck --full --no-dangling passed. cmp tracked aggregate SHA256 over concatenated sorted relative file names + NUL + raw digest per file",
+  "successful_git_commands": [
+    "git ls-remote <public HTTPS remote> HEAD refs/heads/main",
+    "git -c protocol.version=0 clone --no-checkout --single-branch <public HTTPS remote> repo",
+    "git -C repo checkout --detach 61100c69e71ebc8183a352b94091de1c9d78f8b6",
+    "git -C repo status --porcelain=v1 -b",
+    "git -C repo fsck --full --no-dangling"
+  ],
+  "exit_each": 0
+}

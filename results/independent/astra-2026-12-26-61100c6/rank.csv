@@ -1,0 +1,17 @@
+run,session,batch,regime,ranking
+local,0,1,fixed,PSHRBC
+local,0,1,varying,SPRHBC
+local,0,8,fixed,RPHSBC
+local,0,8,varying,RPHSBC
+local,1,8,fixed,RPHSBC
+local,1,8,varying,RPHSBC
+local,1,1,fixed,PSHRBC
+local,1,1,varying,PSHRBC
+local,2,1,varying,PSHRBC
+local,2,1,fixed,PHSRBC
+local,2,8,varying,RPHSBC
+local,2,8,fixed,RPHSBC
+local,3,8,varying,RHPSBC
+local,3,8,fixed,RPHSBC
+local,3,1,varying,HPSRBC
+local,3,1,fixed,PHSRBC

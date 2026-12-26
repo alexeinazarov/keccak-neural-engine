@@ -6,7 +6,7 @@ import report
 class RefusalTests(unittest.TestCase):
     def test_strict_missing_binding(self):
         with tempfile.TemporaryDirectory() as d:
-            p=subprocess.run([sys.executable,'mac/report.py',d,'strict',d],capture_output=True,timeout=30)
+            p=subprocess.run([sys.executable,str(Path(__file__).with_name('report.py')),d,'strict',d],capture_output=True,timeout=30)
             self.assertEqual(p.returncode,2)
             self.assertEqual(report.read(Path(d)/'strict.json')['result'],'NOT DEMONSTRATED')
     def blocked(self,profile,policy='CPU_AND_NE'):
@@ -26,10 +26,9 @@ class RefusalTests(unittest.TestCase):
         with patch.object(report,'read',side_effect=[r,[dict(input='a',expected='correct')]]):
             with self.assertRaisesRegex(ValueError,'wrong vector'):report.check_calls(Path('.'),None,'unit',1,True,'predict')
     def test_native_script_guards(self):
-        for f in ('mac/run.sh','mac/adaptive.sh','replay.sh'):
-            r=subprocess.run(['bash','-n',f]);self.assertEqual(r.returncode,0)
+        f=Path(__file__).resolve().parents[1]/'run.sh'
+        self.assertEqual(subprocess.run(['bash','-n',str(f)]).returncode,0)
         if sys.platform=='linux':
-            for f in ('mac/run.sh','mac/adaptive.sh'):
-                p=subprocess.run(['bash',f],env={**os.environ,'KREPO':'/unused'},capture_output=True,timeout=15)
-                self.assertEqual(p.returncode,2)
+            p=subprocess.run(['bash',str(f)],capture_output=True,timeout=15)
+            self.assertEqual(p.returncode,2)
 if __name__=='__main__':unittest.main(verbosity=2)

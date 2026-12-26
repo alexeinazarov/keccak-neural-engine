@@ -1,0 +1,12 @@
+[
+  {
+    "path": "results/evidence-selftest.log",
+    "bytes": 2403,
+    "sha256": "2e5c193c2f6e15cefb2dadbba1e00012d29b600927c737795d96073a3798be36"
+  },
+  {
+    "path": "results/instrumentation-inventory.log",
+    "bytes": 482,
+    "sha256": "24935e89dfee136e0a4982fdfcc1b8ed5bf614d7e4325ef46e83ba16f2005d52"
+  }
+]

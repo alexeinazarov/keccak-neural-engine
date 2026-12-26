@@ -1,0 +1,29 @@
+test_invalid_length (test_benchmark_design.BenchmarkDesignTests.test_invalid_length) ... ok
+test_order_factorial (test_benchmark_design.BenchmarkDesignTests.test_order_factorial) ... ok
+test_position_balance_within_each_block (test_benchmark_design.BenchmarkDesignTests.test_position_balance_within_each_block) ... ok
+test_matched_schedule_and_exact_completion (test_dispatcher_control.DispatcherControlTests.test_matched_schedule_and_exact_completion) ... ERROR
+test_wrong_output_fails (test_dispatcher_control.DispatcherControlTests.test_wrong_output_fails) ... ok
+test_allowed_paths (test_research_evidence.EvidenceTests.test_allowed_paths) ... ok
+test_artifact_identity (test_research_evidence.EvidenceTests.test_artifact_identity) ... ok
+test_db (test_research_evidence.EvidenceTests.test_db) ... ok
+test_prediction_invariant_before_cast (test_research_evidence.EvidenceTests.test_prediction_invariant_before_cast) ... ok
+test_summary (test_research_evidence.EvidenceTests.test_summary) ... ok
+test_trace_summary_does_not_copy_paths_or_credentials (test_research_evidence.EvidenceTests.test_trace_summary_does_not_copy_paths_or_credentials) ... ok
+test_empty_distinct_from_omitted (test_trace_coverage.TraceCoverageTests.test_empty_distinct_from_omitted) ... ok
+test_priority_and_explicit_omissions (test_trace_coverage.TraceCoverageTests.test_priority_and_explicit_omissions) ... ok
+test_stream_larger_than_original_limit (test_trace_coverage.TraceCoverageTests.test_stream_larger_than_original_limit) ... ok
+
+======================================================================
+ERROR: test_matched_schedule_and_exact_completion (test_dispatcher_control.DispatcherControlTests.test_matched_schedule_and_exact_completion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/runner/work/keccak-neural-engine/keccak-neural-engine/ci/tests/test_dispatcher_control.py", line 11, in test_matched_schedule_and_exact_completion
+    self.assertEqual([r['result_sha256'] for r in a],[r['result_sha256'] for r in b]);self.assertTrue(all(r['verified'] for r in a+b))
+                                                      ~^^^^^^^^^^^^^^^^^
+KeyError: 'result_sha256'
+
+----------------------------------------------------------------------
+Ran 14 tests in 7.589s
+
+FAILED (errors=1)
+Created SQLite evidence database: native-telemetry.sqlite

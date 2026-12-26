@@ -1,0 +1,1 @@
+Relocated ZIP and read-only DMG manifest verified; smoke, trusted-kit screen and launcher preflight passed.

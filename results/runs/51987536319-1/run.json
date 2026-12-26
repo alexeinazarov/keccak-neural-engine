@@ -1,0 +1,149 @@
+{
+  "gate": "physical-mac-kit",
+  "run_id": 51987536319,
+  "run_attempt": 1,
+  "tested_commit": "2efd562d2e9b63655be59d9877ad5ebb5a21d57e",
+  "job_result": "success",
+  "source_url": "https://github.com/alexeinazarov/keccak-neural-engine/commit/2efd562d2e9b63655be59d9877ad5ebb5a21d57e",
+  "run_url": "https://github.com/alexeinazarov/keccak-neural-engine/actions/runs/51987536319",
+  "file_count": 27,
+  "total_bytes": 556063,
+  "results_path": "results/runs/51987536319-1",
+  "outputs": [
+    {
+      "path": "results/host-inventory.json",
+      "bytes": 2617,
+      "sha256": "0487de99eaa9a6f1929898bfe9473fe797e5e3141a7172e2438f747603727fae"
+    },
+    {
+      "path": "results/physical-mac-kit/BUILD.json",
+      "bytes": 1297,
+      "sha256": "ad64a619a12eb88b09258c9c19a01010dfa0f9e40927317851b70d95112c2144"
+    },
+    {
+      "path": "results/physical-mac-kit/distribution-sha256.txt",
+      "bytes": 85,
+      "sha256": "e43765740265cf8c6deee3716af760246814d338c4d572b5b18482a30a5816af"
+    },
+    {
+      "path": "results/physical-mac-kit/distribution-validation.txt",
+      "bytes": 108,
+      "sha256": "0472fcec14fef684bf1411356c6f41457986407691edfe3d5669e497d0737c02"
+    },
+    {
+      "path": "results/physical-mac-kit/dmg-sha256.txt",
+      "bytes": 85,
+      "sha256": "09fd7392e97c98f7a0a4ed273b4ae679c737221aecac87fa0abec2e821644e74"
+    },
+    {
+      "path": "results/physical-mac-kit/smoke/00-Control-CPU_ONLY/binding.json",
+      "bytes": 3905,
+      "sha256": "4c14f5dee6e6858c87747beaa7611097a87792317edd16304b02221a86d6fbd3"
+    },
+    {
+      "path": "results/physical-mac-kit/smoke/00-Control-CPU_ONLY/cpu-plain.json",
+      "bytes": 828,
+      "sha256": "8eacf28406754964a1c4d6192f3e8f15037e2f9c4c77540c580310768e4a0ea2"
+    },
+    {
+      "path": "results/physical-mac-kit/smoke/00-Control-CPU_ONLY/exact.json",
+      "bytes": 174,
+      "sha256": "2bbf3255395ad7bd79394b69b17625c4385ac3bcc6151be6c8160524722970ff"
+    },
+    {
+      "path": "results/physical-mac-kit/smoke/00-Control-CPU_ONLY/gpu-plain.json",
+      "bytes": 828,
+      "sha256": "5601a4f9c51987562194696252c19381441da5453b34631418cc87eab059dabf"
+    },
+    {
+      "path": "results/physical-mac-kit/smoke/00-Control-CPU_ONLY/host.json",
+      "bytes": 2300,
+      "sha256": "7856b609b5003535c78788daf2e12a2b6744a1fc2c64c777f2ee167c3c2a9ae5"
+    },
+    {
+      "path": "results/physical-mac-kit/smoke/00-Control-CPU_ONLY/name-hints.json",
+      "bytes": 7247,
+      "sha256": "758884fa7971a3d2e735cfef8f1a719ff11c59ef8d1db31be4d213dd76b1005b"
+    },
+    {
+      "path": "results/physical-mac-kit/smoke/00-Control-CPU_ONLY/plan.json",
+      "bytes": 18807,
+      "sha256": "96cf50fb10d55f36119c1f2652595549e0f8a8cda696e9b2c17404f0ca33809b"
+    },
+    {
+      "path": "results/physical-mac-kit/smoke/00-Control-CPU_ONLY/report.json",
+      "bytes": 3098,
+      "sha256": "4a2485734dbf3c61ef598475dd62882a07ba5dedc5d244c241d0acefe1fbdfd5"
+    },
+    {
+      "path": "results/physical-mac-kit/smoke/00-Control-CPU_ONLY/untraced.json",
+      "bytes": 20055,
+      "sha256": "1188d566c5aa979ee0d123fd54d72e9625274dd7e9230fdf0717e7e663a42355"
+    },
+    {
+      "path": "results/physical-mac-kit/smoke/00-Control-CPU_ONLY/vectors/expected.json",
+      "bytes": 2003,
+      "sha256": "4912b95d6015b8347364868f11d6a5665d0b6cdf269fed59404735f88bdefa2e"
+    },
+    {
+      "path": "results/physical-mac-kit/smoke/01-W8-CPU_ONLY/binding.json",
+      "bytes": 3990,
+      "sha256": "b266c9437a403f320054f09cf8cd31b36325b56ebdcef908bbc741dfa05b7d0a"
+    },
+    {
+      "path": "results/physical-mac-kit/smoke/01-W8-CPU_ONLY/exact.json",
+      "bytes": 50646,
+      "sha256": "e70dbdb645f7349b71b368718fe35cfb45b90e240845b5b450df3f02b61fc90a"
+    },
+    {
+      "path": "results/physical-mac-kit/smoke/01-W8-CPU_ONLY/host.json",
+      "bytes": 2300,
+      "sha256": "7856b609b5003535c78788daf2e12a2b6744a1fc2c64c777f2ee167c3c2a9ae5"
+    },
+    {
+      "path": "results/physical-mac-kit/smoke/01-W8-CPU_ONLY/name-hints.json",
+      "bytes": 117791,
+      "sha256": "a85234c8f194ad103a880521bae1b4238ec283e5146a7866b573f82d3f4de34e"
+    },
+    {
+      "path": "results/physical-mac-kit/smoke/01-W8-CPU_ONLY/plan.json",
+      "bytes": 287863,
+      "sha256": "e0182c097be8ad87a71db3bd45cb178b5a1a5834f208064bbb9549330ab2e22b"
+    },
+    {
+      "path": "results/physical-mac-kit/smoke/01-W8-CPU_ONLY/report.json",
+      "bytes": 3095,
+      "sha256": "b14d05547acd7f7f4163f2a3df9af9f6822fd16b1150f54ef4235fabfec5e307"
+    },
+    {
+      "path": "results/physical-mac-kit/smoke/01-W8-CPU_ONLY/untraced.json",
+      "bytes": 20198,
+      "sha256": "f9022ce898ddced63930073889f868e09a63adfd9fe520582690c7885a930e16"
+    },
+    {
+      "path": "results/physical-mac-kit/smoke/01-W8-CPU_ONLY/vectors/expected.json",
+      "bytes": 1987,
+      "sha256": "e25682c02c8f730ad047fa4bea23bd0ed8f7240ab5c5beaa22d78b26f9640f0b"
+    },
+    {
+      "path": "results/physical-mac-kit/smoke/BUILD.json",
+      "bytes": 1297,
+      "sha256": "ad64a619a12eb88b09258c9c19a01010dfa0f9e40927317851b70d95112c2144"
+    },
+    {
+      "path": "results/physical-mac-kit/smoke/SHA256SUMS.txt",
+      "bytes": 1985,
+      "sha256": "0daa82630b6e4cc06c4705f69ab26740299e862c6d02a5889f794ab382fface9"
+    },
+    {
+      "path": "results/physical-mac-kit/smoke/run.json",
+      "bytes": 1248,
+      "sha256": "be1427c281fc29fc455593dab87d0be94555106bdf8d17d91802c9120d758360"
+    },
+    {
+      "path": "results/physical-mac-kit/smoke/summary.json",
+      "bytes": 226,
+      "sha256": "1fa6253f54d4274642e38be806132852ab9e39b29abb9058d1a2683fa68bbbbe"
+    }
+  ]
+}

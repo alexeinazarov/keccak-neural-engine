@@ -20,7 +20,7 @@ def binding(run):
         need(tree(Path(tmp)/'vectors')==tree(run/'vectors'),'vector set')
     x=read(run/'exact.json');need(x['binding']==key,'rebound execution')
     if v['label']!='Control':
-        b=int(v['label'][1:]);test_receipt=read(d/'tests.json');expected=test_receipt['receipts']['eager']; reference_path='scalar_reference' if test_receipt.get('reference_only') else 'eager'
+        b=int(v['label'][1:]);test_receipt=read(d/'tests.json'); reference_path='scalar_reference' if test_receipt.get('reference_only') else 'eager';expected=test_receipt['receipts'][reference_path]
         need((x['raw'],x['mutations'],x['domains'])==(128,b,expected['domains']),'incomplete validation')
         with (d/'case-hashes.csv').open() as f:
             expected_pairs=[(r['tensor_in'],r['tensor_out']) for r in csv.DictReader(f) if r['path']==reference_path]

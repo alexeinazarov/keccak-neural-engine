@@ -9,7 +9,7 @@ import re
 import shutil
 from pathlib import Path, PurePosixPath
 
-GATES = {"historical-replay", "linux-cpu", "windows-cpu", "linux-conversion", "macos-runtime", "linux-variants", "macos-characterization", "experimental-linux", "experimental-macos"}
+GATES = {"historical-replay", "linux-cpu", "windows-cpu", "linux-conversion", "macos-runtime", "linux-variants", "macos-characterization", "experimental-linux", "experimental-macos", "physical-mac-kit"}
 
 
 def allowed(path):

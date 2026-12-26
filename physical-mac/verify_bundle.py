@@ -11,7 +11,7 @@ def verify(root):
     actual={}
     for f in root.rglob('*'):
         if f.is_symlink():raise ValueError('Symlink forbidden in bundle')
-        if f.is_file() and f.name!='SHA256SUMS':
+        if f.is_file() and f.relative_to(root).as_posix()!='SHA256SUMS':
             with f.open('rb') as h:actual[f.relative_to(root).as_posix()]=hashlib.file_digest(h,'sha256').hexdigest()
     if actual!=expected:raise ValueError('Bundle inventory or hash differs')
     return len(actual)

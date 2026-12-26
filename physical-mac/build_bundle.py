@@ -68,7 +68,7 @@ def build(out,source_commit):
         receipt=device.exact(label,reference)
         with (d/'case-hashes.csv').open('w',newline='') as h:
             w=csv.writer(h);w.writerow(['path','tensor_in','tensor_out']);w.writerows(('scalar_reference',e['x'],e['y']) for e in receipt['events'])
-        dump(d/'tests.json',dict(label=label,package_sha256=ph,reference_only=True,reference='Independent scalar oracle; baseline model validated in frozen GitHub evidence, native execution here pending.',receipts={'eager':{'domains':receipt['domains']}}))
+        dump(d/'tests.json',dict(label=label,package_sha256=ph,reference_only=True,reference='Independent scalar oracle; baseline model validated in frozen GitHub evidence, native execution here pending.',receipts={'scalar_reference':{'domains':receipt['domains']}}))
     bind=dict(schema=1,source_commit=source_commit,baseline_run='51868244695-1',baseline_source='8ac9cacffa6b6932f8d0472a7bdbee943b606bbe',astra_source='61100c69e71ebc8183a352b94091de1c9d78f8b6',packages={p.name:digest(tree(p/'model.mlpackage')) for p in sorted(out_art.iterdir())},build_host=platform.mac_ver()[0],compiler=subprocess.check_output(['xcrun','swiftc','--version'],text=True).strip(),sdk=subprocess.check_output(['xcrun','--sdk','macosx','--show-sdk-version'],text=True).strip())
     (out/'bin').mkdir();subprocess.run(['xcrun','--sdk','macosx','swiftc','-O','-swift-version','5','-target','arm64-apple-macos15.0',str(out/'mac/Probe.swift'),'-o',str(out/'bin/probe'),'-framework','CoreML','-framework','Metal','-framework','CryptoKit'],check=True)
     bind['binary_sha256']=sha(out/'bin/probe');dump(out/'BUILD.json',bind)

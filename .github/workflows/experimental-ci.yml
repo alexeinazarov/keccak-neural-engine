@@ -8,6 +8,12 @@ on:
         type: choice
         options: [experimental-linux, experimental-macos]
         default: experimental-linux
+      macos_runner:
+        description: Standard hosted ARM64 macOS runner (ignored for Linux)
+        required: true
+        type: choice
+        options: [macos-15, macos-26]
+        default: macos-15
 permissions:
   contents: read
 concurrency:
@@ -15,7 +21,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   experiment:
-    runs-on: ${{ inputs.gate == 'experimental-linux' && 'ubuntu-24.04' || 'macos-15' }}
+    runs-on: ${{ inputs.gate == 'experimental-linux' && 'ubuntu-24.04' || inputs.macos_runner }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1

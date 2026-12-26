@@ -51,11 +51,13 @@ def wrap(k, f):
 
 
 def validate(f,b,count):
-    verify_raw(f,b,count=count); verify_sponge(f,b)
+    raw = verify_raw(f,b,count=count); domains = verify_sponge(f,b)
     a=pack(b''.join(states(8)[:b])); want=pack(b''.join(permutation(z) for z in states(8)[:b]))
     assert torch.equal(f(a.flip(0)), want.flip(0))
     x=a.clone();x[0,0]=1-x[0,0];res=f(x)
-    assert torch.equal(res[1:],want[1:]) and not torch.equal(res[0],want[0])
+    changed_raw = unpack(x[:1]); changed_ref = pack(permutation(changed_raw) + unpack(want[1:])) if b > 1 else pack(permutation(changed_raw))
+    assert torch.equal(res,changed_ref) and not torch.equal(res[0],want[0])
+    return {"raw_states":raw,"domains":domains,"mutated_row_exact":True,"unaffected_rows_checked":b-1,"reversal_nontrivial":b>1}
 
 
 def build(k,b,graph_dir,count):
@@ -70,16 +72,18 @@ def build(k,b,graph_dir,count):
         a=model.step(a,i)
         expect=pack(b''.join(t[5*i+4] for t in traces))
         assert torch.equal(decode('P' if k=='H' else k,a),expect)
-    validate(wrap(k,model),b,count)
+    eager_receipt = validate(wrap(k,model),b,count)
     ep=torch.export.export(model,(xx,),strict=True);torch.export.save(ep,d/'graph.pt2')
-    ep=torch.export.load(d/'graph.pt2');validate(wrap(k,ep.module()),b,count)
+    ep=torch.export.load(d/'graph.pt2');export_receipt=validate(wrap(k,ep.module()),b,count)
     aten=ep.run_decompositions({});(d/'aten.txt').write_text(str(aten))
     ml=ct.convert(aten,source='pytorch',compute_precision=ct.precision.FLOAT16,minimum_deployment_target=ct.target.macOS15,convert_to='mlprogram',skip_model_load=True)
     ml.save(str(d/'model.mlpackage'));(d/'mil.txt').write_text(str(ml._mil_program))
-    offline=Saved(d/'model.mlpackage');validate(wrap(k,lambda x: offline(x.numpy())),b,count)
+    offline=Saved(d/'model.mlpackage');offline_receipt=validate(wrap(k,lambda x: offline(x.numpy())),b,count)
     assert offline.stats['ops']==offline.stats['input_dependent']
-    return model, xx, {'variant':k,'batch':b,'raw_states_each':count,'digest_cases_each_domain':87,'domains':[6,1],
-                        'eager_export_offline_exact':True,'round_checkpoints_per_input':24,'batch_independence':True,
+    assert eager_receipt == export_receipt == offline_receipt
+    return model, xx, {'variant':k,'batch':b,'raw_states_each':eager_receipt['raw_states'],'digest_cases_each_domain':eager_receipt['domains']['6']['messages'],'domains':[6,1],
+                        'eager_export_offline_exact':True,'round_checkpoints_per_input':24,'batch_independence':b>1,
+                        'executed_checks':{'eager':eager_receipt,'strict_reloaded_export':export_receipt,'offline_saved_mil':offline_receipt},
                         'static_cost':offline.stats,'scope':'offline MIL interpreter and CPU; no device placement claim'}
 
 

@@ -8,7 +8,7 @@ from pathlib import Path
 
 from artifact_identity import compare, verified_package, LINUX_RUN
 from host_inventory import inventory
-from native_probe import summary, predict_exact, predict_variant, decode_native, encoded_input
+from native_probe import summary, predict_exact, predict_variant, decode_native, encoded_input, phased_prediction
 from telemetry_db import build
 from trace_probe import safe_tree_summary
 from publish_results import allowed
@@ -38,10 +38,12 @@ class EvidenceTests(unittest.TestCase):
             d=Path(td);(d/'plan-b8-R-ALL.json').write_text(json.dumps([dict(ordinal=0,operator='gather',outputs=['x'],preferred={'class':'GPU'},supported=[],estimated_relative_weight=0.1)]))
             (d/'host-inventory.json').write_text('{"system":"fixture"}')
             (d/'native-samples.csv').write_text('batch,variant,policy,path,path_order,trial,order,wall_ns,process_cpu_ns,process_lifetime_peak_rss_bytes,process_current_rss_bytes\n8,R,ALL,prepared_predict,0,0,1,1000,500,4096,2048\n')
+            (d/'native-phases.csv').write_text('batch,variant,policy,trial,order,input_sha256,output_sha256,verified,encode_wall_ns,copy_wall_ns,predict_wall_ns,decode_wall_ns,encode_cpu_ns,copy_cpu_ns,predict_cpu_ns,decode_cpu_ns,whole_instrumented_wall_ns\n8,R,ALL,0,1,aaa,bbb,True,10,20,30,40,1,2,3,4,110\n')
             build(d)
             with sqlite3.connect(d/'native-telemetry.sqlite') as c:
                 self.assertEqual(c.execute('SELECT wall_ns FROM predictions').fetchone()[0],1000)
                 self.assertEqual(c.execute('SELECT operator FROM compute_plan').fetchone()[0],'gather')
+                self.assertEqual(c.execute('SELECT copy_wall_ns,predict_wall_ns,verified FROM phases').fetchone(),(20,30,1))
             with self.assertRaises(FileExistsError):build(d)
 
     def test_allowed_paths(self):
@@ -66,6 +68,10 @@ class EvidenceTests(unittest.TestCase):
         x[0,0]=1
         for k in 'BSPHRC':
             self.assertTrue(torch.equal(predict_variant(Echo(),'in','out',k,x),x))
+            decoded, times=phased_prediction(Echo(),'in','out',k,x)
+            self.assertTrue(torch.equal(decoded,x))
+            self.assertTrue(all(v>=0 for v in times.values()))
+            self.assertGreaterEqual(times['whole_instrumented_wall_ns'],sum(times[t] for t in ('encode_wall_ns','copy_wall_ns','predict_wall_ns','decode_wall_ns')))
         with self.assertRaises(AssertionError): decode_native('H',np.full((1,200),0.5,np.float32),(1,200))
 
     def test_summary(self):

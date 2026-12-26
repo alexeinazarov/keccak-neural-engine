@@ -6,6 +6,7 @@ exactness, end-to-end wall/CPU time and process memory; none is a hardware count
 import argparse
 import collections
 import csv
+import hashlib
 import json
 import os
 import platform
@@ -106,6 +107,20 @@ def predict_variant(model, inp, out, kind, x):
     return decode_native(kind, y, packed.shape)
 
 
+def phased_prediction(model, inp, out, kind, x):
+    """Directly time stages in ONE invocation, separate from untraced paths."""
+    from variant_study import encode
+    start=time.perf_counter_ns()
+    arr=time_call(lambda: encode(kind,x).numpy())
+    packed=time_call(arr[0].copy)
+    predicted=time_call(lambda: model.predict({inp:packed[0]})[out])
+    decoded=time_call(lambda: decode_native(kind,predicted[0],packed[0].shape))
+    return decoded[0], {'encode_wall_ns':arr[1], 'copy_wall_ns':packed[1], 'predict_wall_ns':predicted[1],
+                        'decode_wall_ns':decoded[1], 'encode_cpu_ns':arr[2], 'copy_cpu_ns':packed[2],
+                        'predict_cpu_ns':predicted[2],'decode_cpu_ns':decoded[2],
+                        'whole_instrumented_wall_ns':time.perf_counter_ns()-start}
+
+
 def predict_exact(model, inp, out, x):
     import numpy as np
     import torch
@@ -148,9 +163,9 @@ def exact_checks(fn, batch):
     import torch
     from validate import verify_raw, verify_sponge, states
     from oracle import permutation
-    from probes import pack, eq
-    verify_raw(fn, batch)
-    verify_sponge(fn, batch)
+    from probes import pack, unpack, eq
+    checked = verify_raw(fn, batch)
+    domains = verify_sponge(fn, batch)
     data = states(8)[:batch]
     x = pack(b''.join(data))
     reference = pack(b''.join(permutation(a) for a in data))
@@ -158,9 +173,12 @@ def exact_checks(fn, batch):
     eq(fn(x.flip(0)), reference.flip(0))
     changed = x.clone(); changed[0, 0] = 1 - changed[0, 0]
     y = fn(changed)
-    assert torch.equal(y[1:], reference[1:]) and not torch.equal(y[0], reference[0])
-    return {'raw_states': 128, 'messages_each_domain': 87, 'domains': [6, 1],
-            'binary_check_before_cast': True, 'batch_reversal_and_single_row_mutation': True}
+    changed_expected = pack(permutation(unpack(changed[:1])) + (unpack(reference[1:]) if batch>1 else b''))
+    eq(y, changed_expected)
+    assert not torch.equal(y[0],reference[0])
+    return {'raw_states': checked, 'messages_each_domain': domains['6']['messages'], 'domains': [6, 1],
+            'binary_check_before_cast': True, 'batch_reversal_and_single_row_mutation': True,
+            'executed_checks':{'domains':domains,'mutated_row_exact':True,'unaffected_rows_checked':batch-1,'reversal_nontrivial':batch>1}}
 
 
 def run(output, repeats, warmup, variant_run=None):
@@ -171,7 +189,7 @@ def run(output, repeats, warmup, variant_run=None):
     process = psutil.Process()
     from coremltools.models.compute_device import MLComputeDevice
     from oracle import permutation
-    from probes import pack, eq
+    from probes import pack, unpack, eq
     from validate import states
     if sys.platform != 'darwin' or platform.machine() != 'arm64' or not __debug__:
         raise RuntimeError('Requires native arm64 macOS and assertions enabled')
@@ -186,7 +204,7 @@ def run(output, repeats, warmup, variant_run=None):
         try: report['devices'][k] = [device_info(d) for d in fn()]
         except Exception as exc: report['devices'][k] = {'unavailable': error_info(exc)}
     write_json(output / 'native-characterization.json', report)
-    rng = random.Random(SEED); samples = []
+    rng = random.Random(SEED); samples = []; phases=[]
     variant_path = verified_variant_run(variant_run) if variant_run else None
     # B always uses the original canonical packages. Other variants use the exact Linux CI output.
     variants = VARIANTS if variant_path else ('B',)
@@ -259,6 +277,20 @@ def run(output, repeats, warmup, variant_run=None):
                                             'process_lifetime_peak_rss_bytes':peak_rss_bytes(),'process_current_rss_bytes':process.memory_info().rss})
                     except Exception as exc:
                         rec['status'] = 'benchmark_failure'; report['failures'].append(f'{kind}{batch} {label} benchmark {type(exc).__name__}')
+            # Diagnostic stage timings after the paired untraced-path samples.
+            # Instrumentation itself perturbs timing; do not merge these with
+            # prepared/full-wrapper distributions or subtract separate calls.
+            phase_rng = random.Random(SEED+batch+ord(kind))
+            for trial in range(min(repeats,15)):
+                order=configs.copy();phase_rng.shuffle(order)
+                for ordinal,(label,fn,rec,model) in enumerate(order):
+                    try:
+                        y, measures=phased_prediction(model,inp,out,kind,x);eq(y,ref)
+                        phases.append({'batch':batch,'variant':kind,'policy':label,'trial':trial,'order':ordinal,
+                                       'input_sha256':hashlib.sha256(unpack(x)).hexdigest(),
+                                       'output_sha256':hashlib.sha256(unpack(y)).hexdigest(),'verified':True,**measures})
+                    except Exception as exc:
+                        rec['status']='phase_benchmark_failure';report['failures'].append(f'{kind}{batch} {label} phase benchmark {type(exc).__name__}')
             for label, fn, rec, model in configs:
                 data = [z for z in samples if z['batch']==batch and z['variant']==kind and z['policy']==label]
                 rec['warm']={path:{'wall_ns':summary([z['wall_ns'] for z in data if z['path']==path]),'process_cpu_ns':summary([z['process_cpu_ns'] for z in data if z['path']==path])} for path in ('prepared_predict','full_wrapper')}
@@ -267,6 +299,11 @@ def run(output, repeats, warmup, variant_run=None):
     with (output / 'native-samples.csv').open('w', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=['batch','variant','policy','path','path_order','trial','order','wall_ns','process_cpu_ns','process_lifetime_peak_rss_bytes','process_current_rss_bytes'])
         writer.writeheader(); writer.writerows(samples)
+    if phases:
+        with (output/'native-phases.csv').open('w',newline='') as f:
+            writer=csv.DictWriter(f,fieldnames=list(phases[0]));writer.writeheader();writer.writerows(phases)
+    report['phase_timing_scope']='Separately instrumented calls after untraced paired paths; encode, copy, synchronous predict bridge/output retrieval and exact decode each directly timed in the same invocation, with external scalar-oracle comparison and hashes outside the timed span. Instrumentation overhead and unmeasured gaps remain; not device transfer or kernel time.'
+    report['phase_samples']=len(phases)
     report['timing_scope'] = 'Two paths: prepared_predict is synchronous Core ML predict including Python/bridge dispatch but excludes host encoding and output check. full_wrapper includes exact host encoding, input copy, output invariant and decoding. Scalar oracle/equality comparison excluded from both. Process CPU/RSS are not device utilization or memory traffic. Cross-variant timings are sequential blocks, not paired across different model loads.'
     report['first_prediction_scope'] = 'First prediction of a loaded configuration; shared compiler/device caches may already be warm.'
     write_json(output / 'native-characterization.json', report)
@@ -274,7 +311,7 @@ def run(output, repeats, warmup, variant_run=None):
     if report['failures']: raise RuntimeError('Mandatory native gate or correctness failure; inspect JSON')
 
 
-def trace_workload(batch, policy, seconds, kind="B", variant_run=None):
+def trace_workload(batch, policy, seconds, kind="B", variant_run=None, receipt=None):
     """Fixed synthetic workload for an independent Instruments recording, not benchmark samples."""
     import coremltools as ct
     import numpy as np
@@ -294,17 +331,19 @@ def trace_workload(batch, policy, seconds, kind="B", variant_run=None):
         y = model.predict({inp: x})[out]
         if not torch.equal(decode_native(kind,y,x.shape),expected): raise AssertionError('Trace workload exactness failure')
         n += 1
+    if receipt is not None:
+        write_json(receipt,{'status':'exact' if n else 'no_predictions','iterations':n,'variant':kind,'batch':batch,'policy':policy,'output_sha256':hashlib.sha256(unpack(expected)).hexdigest(),'scope':'Trace workload correctness receipt, not device placement'})
     print('Trace workload predictions:', n)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--output', type=Path); parser.add_argument('--repeats', type=int, default=31); parser.add_argument('--warmup', type=int, default=5)
-    parser.add_argument('--trace-workload', action='store_true'); parser.add_argument('--batch', type=int, choices=[1, 8], default=8)
+    parser.add_argument('--trace-workload', action='store_true'); parser.add_argument('--trace-receipt',type=Path); parser.add_argument('--batch', type=int, choices=[1, 8], default=8)
     parser.add_argument('--policy', choices=MODES, default='ALL'); parser.add_argument('--seconds', type=int, default=8)
     parser.add_argument('--variant',choices=VARIANTS,default='B');parser.add_argument('--variant-run')
     args = parser.parse_args()
-    if args.trace_workload: trace_workload(args.batch,args.policy,args.seconds,args.variant,args.variant_run)
+    if args.trace_workload: trace_workload(args.batch,args.policy,args.seconds,args.variant,args.variant_run,args.trace_receipt)
     else:
         if args.output is None or not 1 <= args.repeats <= 500 or not 0 <= args.warmup <= 100: parser.error('Invalid output/repeat/warmup')
         run(args.output,args.repeats,args.warmup,args.variant_run)

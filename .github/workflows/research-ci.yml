@@ -254,6 +254,8 @@ jobs:
           python ci/host_inventory.py --output study/results/host-inventory.json
           PYTHONPATH=ci:study python -m unittest discover -s ci/tests -v 2>&1 | tee study/results/evidence-selftest.log
           PYTHONPATH=study python -u ci/variant_study.py --output study/results --graphs study/graphs 2>&1 | tee study/results/variant-study.log
+          PYTHONPATH=study python -u ci/benchmark_sessions.py --output study/results --sessions 4 --trials 30 --warmup 10 2>&1 | tee study/results/benchmark-sessions.log
+          PYTHONPATH=study python -u ci/dispatcher_cpu_probe.py --output study/results --count 32 --rates 20 100 --capacity 4 2>&1 | tee study/results/dispatcher-cpu.log
       - name: Hash generated evidence
         if: always()
         shell: bash

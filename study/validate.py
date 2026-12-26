@@ -56,22 +56,31 @@ def hash_batch(messages, apply, domain=6):
 
 def verify_sponge(f, b, domains=(6, 1)):
     data = list(cases().values())
+    receipts = {}
     for d in domains:
+        checked = 0; filler = 0
         for i in range(0, len(data), b):
             m = data[i : i + b]
-            m += [b""] * (b - len(m))
+            actual = len(m); filler += b - actual
+            m += [b""] * (b - actual)
             out = hash_batch(m, f, d)
             assert out == [expected(x, d) for x in m], (i, d)
-        print("sponge domain", d, len(data), "passed", flush=True)
+            checked += actual
+        receipts[str(d)] = {"messages": checked, "filler_messages": filler}
+        print("sponge domain", d, checked, "passed", flush=True)
+    return receipts
 
 
 def verify_raw(f, b, count=128):
     src = states(count)
+    checked = 0
     for i in range(0, count, b):
         a = src[i : i + b]
         y = f(pack(b"".join(a)))
         eq(y, pack(b"".join(permutation(x) for x in a)))
-    print(count, "raw full states passed", flush=True)
+        checked += len(a)
+    print(checked, "raw full states passed", flush=True)
+    return checked
 
 
 def negative():

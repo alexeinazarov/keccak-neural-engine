@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "profile": "smoke",
+  "seed": 20261226,
+  "trace_scope": "pilot",
+  "start": "2026-12-26T12:27:16.855867+00:00",
+  "source_commit": "8c9b60b72a001870bfaf67451fdb2c249a9a809d",
+  "cells": [
+    {
+      "label": "Control",
+      "policy": "CPU_ONLY",
+      "order": 0,
+      "directory": "00-Control-CPU_ONLY",
+      "compile_and_exact_exit": 0,
+      "prediction_exit": 0,
+      "report_exit": 0,
+      "cpu_exit": 0,
+      "gpu_exit": 0
+    },
+    {
+      "label": "W8",
+      "policy": "CPU_ONLY",
+      "order": 1,
+      "directory": "01-W8-CPU_ONLY",
+      "compile_and_exact_exit": 1
+    }
+  ],
+  "placement": "NOT DEMONSTRATED",
+  "raw_trace_sharing": "Local private files excluded from default archive; independent attribution required.",
+  "end": "2026-12-26T12:27:27.763218+00:00"
+}

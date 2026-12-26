@@ -1,0 +1,72 @@
+{
+  "compile_ns": 323248500,
+  "compile_target": "macOS15",
+  "compiled_files": {
+    "analytics/coremldata.bin": "17d769be35c86c234d386a5b17c2a7af2ba8ebae60b55133c518c758c8d7c59a",
+    "coremldata.bin": "383b03bfe042c8b6c3c9af0abd5be887e083fc132c0667ee5ceca6c39ffb1c50",
+    "metadata.json": "92d6b6e58091587c395163d9de425011533b27e39131784c89117f22e4a45ba6",
+    "model.mil": "97109737a752e3d139f608b4c6d592f6d3c639745d53d02491b3d99490ae6cb9",
+    "weights/weight.bin": "5865d7111756646af766b19c79fb2be76c511a85ca952f3723b48e7343459056"
+  },
+  "compiled_sha256": "f589dfe6ff1cc442c3994c94ddff8493cabd050f8ddf4585d92ebfd173a466c5",
+  "compiler_command": "xcrun coremlcompiler compile model.mlpackage OUTPUT",
+  "compiler_exit": 0,
+  "host": {
+    "all": [
+      "MLGPUComputeDevice",
+      "MLCPUComputeDevice"
+    ],
+    "available": [
+      "MLGPUComputeDevice",
+      "MLCPUComputeDevice"
+    ],
+    "build": "25G342",
+    "compiler": "2026aa25897772b5e637b93d79ce9e63ed4db8b01fbbc8a31b3435f36a841114",
+    "ct": "9.0",
+    "hw.logicalcpu": "3",
+    "hw.memsize": "7516192768",
+    "hw.model": "VirtualMac2,1",
+    "kern.hv_vmm_present": "1",
+    "lock": "7265dc9e833d5025ce34284d42669c61299cfe0d2ef76b03bcf2e99761b7601d",
+    "machdep.cpu.brand_string": "Apple M1 (Virtual)",
+    "machine": "arm64",
+    "numpy": "2.3.5",
+    "os": "26.7.3",
+    "probe": "b5fd5c76689f404f15f75872d4ca7e075fbd0d25b793b2e4a04758095fcea8a4",
+    "python": "3.12.10",
+    "sdk": "26.5",
+    "swift": "Apple Swift version 6.3.3 (swiftlang-6.3.3.1.3 clang-2100.1.1.101)\nTarget: arm64-apple-macosx26.0",
+    "torch": "2.7.0",
+    "xcode": "Xcode 26.6\nBuild version 17F113"
+  },
+  "label": "Control",
+  "ops_sha256": "374aa313d224ac54c7b2dd61a23d2caec4cb430bd1b3930c0d62b655928f784a",
+  "package_sha256": "e23f362c1df9ab3ef9abcd1f3bb17f258c59fc5ee5313fa03efb5848a5e7cfd5",
+  "policy": "CPU_ONLY",
+  "program": {
+    "const_ops": 60,
+    "constants_B": 328090,
+    "dense_conv_macs": 20971520,
+    "dtype": "float16",
+    "input": "x",
+    "input_dependent": 30,
+    "logical_io_B": 2621850,
+    "longest_path": 30,
+    "ops": 30,
+    "output": "relu_9",
+    "package_B": 355400,
+    "peak_temp_B": 65536,
+    "shape": [
+      1,
+      128,
+      1,
+      128
+    ],
+    "total_temp_B": 950272,
+    "types": {
+      "add": 10,
+      "conv": 10,
+      "relu": 10
+    }
+  }
+}

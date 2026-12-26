@@ -1,0 +1,23 @@
+{
+  "astra_source": "61100c69e71ebc8183a352b94091de1c9d78f8b6",
+  "baseline_run": "51868244695-1",
+  "baseline_source": "8ac9cacffa6b6932f8d0472a7bdbee943b606bbe",
+  "binary_sha256": "b5fd5c76689f404f15f75872d4ca7e075fbd0d25b793b2e4a04758095fcea8a4",
+  "build_host": "26.7.3",
+  "compiler": "Apple Swift version 6.3.3 (swiftlang-6.3.3.1.3 clang-2100.1.1.101)\nTarget: arm64-apple-macosx26.0",
+  "packages": {
+    "C32": "3047d7f767f1a80f42435d462f8b41b3c8aeb53d61447b9dd3873bde2defee86",
+    "C8": "f53a430819513289c37e47e0a6db0f34960eb132b81692a9b966c441bc9eacfc",
+    "Control": "e23f362c1df9ab3ef9abcd1f3bb17f258c59fc5ee5313fa03efb5848a5e7cfd5",
+    "R32": "2f9110aebd7637b9982cbdb9b951b9cad66e13fc948561d12d75077a83c56b1d",
+    "R8": "2864c126b5ea24a8d4364beadb44e2c9eff3d02853da3ce9096d3420e4bc3266",
+    "V32": "ea67ea4524c381f83ed6703bd974ee94a444691dcb99b441704317db12418991",
+    "V8": "724d1f9a68d4c3c1f24a37f094ef0dd6102c2c72dc8b3b7ec9adcb940a5fa681",
+    "W1": "e643af22b3fc7ee5043b95aa4932ed598df104268c283e6c50eeda985269beeb",
+    "W32": "a6d608ae5bc8eb21ac1fef2695570b728e6b204f9b380cc46e85f079f29306d7",
+    "W8": "044e37ffbb7ead58b514eb0c45c19d8fbf2b80ac953d3b77488aea75649755cf"
+  },
+  "schema": 1,
+  "sdk": "26.5",
+  "source_commit": "8c9b60b72a001870bfaf67451fdb2c249a9a809d"
+}

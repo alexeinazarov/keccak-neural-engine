@@ -148,5 +148,19 @@ func run() throws {
     let receipt:[String:Any] = ["mode":args[1],"traced":trace,"binding":binding,"calls":results]
     try JSONSerialization.data(withJSONObject:receipt,options:[.sortedKeys]).write(to:file,options:.atomic)
 }
-try run()
-
+do {
+    try run()
+} catch {
+    // Record a bounded error classification, not an arbitrary message containing paths.
+    if args.count == 6, ["predict","cpu","gpu"].contains(args[1]) {
+        let output = URL(fileURLWithPath:args[3]).deletingLastPathComponent().appendingPathComponent("\(args[1])-failure.json")
+        let reason = (error as? Issue).map { String(describing:$0) } ?? "native_api_error"
+        let value:[String:Any] = ["mode":args[1],"traced":args[4]=="trace","reason":reason]
+        if !FileManager.default.fileExists(atPath: output.path), let data = try? JSONSerialization.data(withJSONObject:value,options:[.sortedKeys]) {
+            try? data.write(to:output,options:.atomic)
+        }
+    }
+    // Full native error remains solely in the operator's private log.
+    fputs("Native probe failed: \(error)\n",stderr)
+    exit(2)
+}

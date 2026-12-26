@@ -43,7 +43,7 @@ def build(out,source_commit):
     if out.exists():raise FileExistsError(out)
     out.mkdir(parents=True)
     shutil.copytree(ROOT/'physical-mac/runtime/mac',out/'mac',ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
-    for n in ('launch.py','run.sh','README.md','verify_bundle.py'):
+    for n in ('launch.py','run.sh','README.md','verify_bundle.py','receipt.py','import_result.py'):
         shutil.copy2(ROOT/'physical-mac'/n,out/n)
     shutil.copytree(ROOT/'study',out/'study',ignore=shutil.ignore_patterns('__pycache__','*.pyc','graphs','results','logs','.venv'))
     (out/'ci').mkdir();shutil.copy2(ROOT/'ci/variant_study.py',out/'ci/variant_study.py')

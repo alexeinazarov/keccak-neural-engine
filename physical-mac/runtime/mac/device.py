@@ -30,7 +30,8 @@ def reset_host():
     if not __debug__:raise RuntimeError('Assertions required')
     torch.set_num_threads(1)
 def cmd(*args):
-    p=sp.run(args,capture_output=True,text=True,timeout=30)
+    try:p=sp.run(args,capture_output=True,text=True,timeout=30)
+    except (OSError,sp.TimeoutExpired):return None
     return p.stdout.strip() if p.returncode==0 else None
 def vectors(label,out):
     dst=out/'vectors';dst.mkdir(exist_ok=False)
@@ -71,7 +72,26 @@ def exact(label,call):
         assert torch.equal(f(x),expected)
     return dict(raw=raw,domains=domains,mutations=b,reversal_nontrivial=b>1,events=events)
 def host(ct):
-    vals={k:cmd('sysctl','-n',k) for k in ('hw.model','machdep.cpu.brand_string','hw.memsize','hw.logicalcpu','kern.hv_vmm_present')}
+    keys=('hw.model','machdep.cpu.brand_string','hw.memsize','hw.logicalcpu','hw.physicalcpu','hw.ncpu','hw.cachelinesize','hw.pagesize','hw.nperflevels','hw.optional.neon','hw.optional.arm.FEAT_SHA3','hw.optional.arm.FEAT_SHA256','hw.l1dcachesize','hw.l1icachesize','hw.l2cachesize','hw.l3cachesize','hw.perflevel0.physicalcpu','hw.perflevel1.physicalcpu','hw.perflevel0.logicalcpu','hw.perflevel1.logicalcpu','kern.hv_vmm_present')
+    vals={k:cmd('sysctl','-n',k) for k in keys}
+    levels=vals.get('hw.nperflevels')
+    if levels and levels.isdigit():
+        for i in range(min(int(levels),16)):
+            for k in ('physicalcpu','logicalcpu','l1dcachesize','l1icachesize','l2cachesize','l3cachesize','cpusperl2','cpusperl3'):
+                key=f'hw.perflevel{i}.{k}'
+                vals[key]=cmd('sysctl','-n',key)
+    # Only explicit hardware fields. Never retain the complete system_profiler output.
+    raw=cmd('system_profiler','SPHardwareDataType','SPDisplaysDataType','-json')
+    inventory={'hardware':[],'gpu':[],'status':'unavailable'}
+    if raw:
+        try:
+            j=json.loads(raw);safe_hw=('chip_type','machine_model','number_processors','physical_memory','processor_name','processor_speed','cores')
+            safe_gpu=('sppci_model','sppci_cores','sppci_vendor','sppci_bus','spdisplays_metal','spdisplays_vram','spdisplays_vram_shared')
+            for source,fields,dest in [('SPHardwareDataType',safe_hw,'hardware'),('SPDisplaysDataType',safe_gpu,'gpu')]:
+                for item in j.get(source,[]):inventory[dest].append({k:item[k] for k in fields if k in item and isinstance(item[k],(str,int,float))})
+            inventory['status']='allowlisted'
+        except (ValueError,TypeError):inventory['status']='parse_failed'
+    vals['hardware_inventory']=inventory
     vals.update(os=cmd('sw_vers','-productVersion'),build=cmd('sw_vers','-buildVersion'),sdk=cmd('xcrun','--sdk','macosx','--show-sdk-version'),xcode=cmd('xcodebuild','-version'),swift=cmd('xcrun','swiftc','--version'),compiler=sha(cmd('xcrun','--find','coremlcompiler')),ct=ct.__version__,machine=platform.machine())
     from coremltools.models.compute_device import MLComputeDevice
     vals['all']=[type(x).__name__ for x in MLComputeDevice.get_all_compute_devices()]

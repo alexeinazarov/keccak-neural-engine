@@ -1,11 +1,11 @@
 """Relocatable host-side protocol driver. No automatic elevation, upload, or strict placement claim."""
 from pathlib import Path
-import argparse, datetime, hashlib, json, os, random, re, shutil, subprocess, sys, zipfile
+import argparse, datetime, hashlib, json, os, random, re, shutil, subprocess, sys, uuid, zipfile
+from receipt import evidence_path,decode_public,hardware_provenance,DEVICE_TAG
 ROOT=Path(__file__).resolve().parent
 
 def safe_archive(run, archive):
     # Raw traces, XML, logs, local executable or compiled cache are private by default.
-    allowed={'host.json','binding.json','plan.json','name-hints.json','exact.json','failure.json','untraced.json','report.json','strict.json','expected.json','cpu-plain.json','gpu-plain.json','index.json','traced.json','run.json','BUILD.json','summary.json'}
     files={}
     paths=[p for p in run.iterdir() if p.is_file()]
     for cell in run.iterdir():
@@ -13,9 +13,10 @@ def safe_archive(run, archive):
             paths.extend(p for p in cell.iterdir() if p.is_file())
             paths.extend(p for d in cell.iterdir() if d.is_dir() and not d.is_symlink() and d.name in {'vectors','CoreML','Metal','CPU','GPU','Combined','CPUCombined','GPUCombined'} for p in d.iterdir() if p.is_file())
     for p in sorted(paths):
-        if p.is_file() and not p.is_symlink() and p.name in allowed:
-            data=p.read_bytes();json.loads(data) # validate but preserve exact hashes/encoding
-            files[p.relative_to(run).as_posix()]=data
+        name=p.relative_to(run).as_posix()
+        if p.is_file() and not p.is_symlink() and evidence_path(name):
+            data=p.read_bytes();decode_public(data) # validate, never rewrite evidence
+            files[name]=data
     entries=[f'{hashlib.sha256(v).hexdigest()}  {k}\n' for k,v in sorted(files.items())]
     with zipfile.ZipFile(archive,'x',zipfile.ZIP_DEFLATED) as z:
         for k,v in sorted(files.items()):z.writestr(k,v)
@@ -29,7 +30,19 @@ def invoke(argv,log,env,seconds=1800):
         except OSError:return 127
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True,help='New local output directory outside this kit');p.add_argument('--trace-template',type=Path,help='Optional independently selected combined Instruments template');p.add_argument('--venv',type=Path,help='Reuse a trusted Python 3.12 environment with exact locked dependencies');p.add_argument('--profile',choices=['pilot','full','smoke'],default='pilot');p.add_argument('--seed',type=int,default=20261226);p.add_argument('--trace-scope',choices=['pilot','all','none'],default='pilot',help='Bounded diagnostics, separate from ordinary timing');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True,help='New local output directory outside this kit');p.add_argument('--trace-template',type=Path,help='Optional independently selected combined Instruments template');p.add_argument('--venv',type=Path,help='Reuse a trusted Python 3.12 environment with exact locked dependencies');p.add_argument('--profile',choices=['pilot','full','smoke'],default='pilot');p.add_argument('--seed',type=int,default=20261226);p.add_argument('--trace-scope',choices=['pilot','all','none'],default='pilot',help='Bounded diagnostics, separate from ordinary timing');p.add_argument('--device-tag',help='Reuse a random tag in mac-<12 hex digits> format; default generated locally');p.add_argument('--hardware-provenance',type=Path,help='Optional controlled manufacturing metadata JSON');a=p.parse_args()
+    if a.device_tag is None:
+        # Random local laboratory pseudonym, not a serial/host fingerprint.
+        state=Path.home()/'.config/keccak-neural-engine';state.mkdir(parents=True,exist_ok=True,mode=0o700)
+        tagfile=state/'device-tag'
+        if not tagfile.exists():
+            try:
+                with tagfile.open('x') as f:f.write('mac-'+uuid.uuid4().hex[:12]+'\n')
+            except FileExistsError:pass
+            os.chmod(tagfile,0o600)
+        a.device_tag=tagfile.read_text().strip()
+    if not DEVICE_TAG.fullmatch(a.device_tag) or a.device_tag=='unlabeled':raise ValueError('Use a generated mac-<12 hex digits> tag')
+    provenance=hardware_provenance(json.loads(a.hardware_provenance.read_text()) if a.hardware_provenance else {})
     out=a.out.expanduser().resolve();archive=Path(str(out)+".zip")
     assert not out.exists() and not archive.exists() and not out.is_relative_to(ROOT)
     template=a.trace_template.expanduser().resolve() if a.trace_template else None
@@ -38,7 +51,7 @@ def main():
     env=os.environ.copy();env.update(KREPO=str(ROOT),PYTHONPATH=os.pathsep.join(map(str,[ROOT,ROOT/'study',ROOT/'ci',ROOT/'mac'])),PYTHONDONTWRITEBYTECODE='1',PYTHONOPTIMIZE='',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1',PYTHONHASHSEED='0')
     shutil.copyfile(ROOT/'BUILD.json',out/'BUILD.json')
     venv=a.venv.expanduser().resolve() if a.venv else out/'venv';python=venv/'bin/python'
-    results=[];run={'schema':1,'profile':a.profile,'seed':a.seed,'trace_scope':a.trace_scope,'start':datetime.datetime.now(datetime.timezone.utc).isoformat(),'source_commit':json.loads((ROOT/'BUILD.json').read_text())['source_commit'],'cells':results,'placement':'NOT DEMONSTRATED','raw_trace_sharing':'Local private files excluded from default archive; independent attribution required.'}
+    results=[];run={'schema':1,'run_id':uuid.uuid4().hex,'device_tag':a.device_tag,'hardware_provenance':provenance,'profile':a.profile,'seed':a.seed,'trace_scope':a.trace_scope,'start':datetime.datetime.now(datetime.timezone.utc).isoformat(),'source_commit':json.loads((ROOT/'BUILD.json').read_text())['source_commit'],'cells':results,'placement':'NOT DEMONSTRATED','raw_trace_sharing':'Local private files excluded from default archive; independent attribution required.'}
     try:
         if not a.venv:
             rc=invoke([sys.executable,'-m','venv',str(venv)],out/'venv.log',env);assert rc==0,'virtual environment failed'

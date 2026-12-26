@@ -29,3 +29,53 @@ The Swift probe and original trace/review concepts come from Astra's 26 December
 Record the exact Mac chip, OS build, compiler/SDK and available Core ML devices reported by the kit. Use a fresh directory and a different predeclared seed for each independent process/host repetition, e.g. `bash run.sh --out "$HOME/keccak-test-02" --seed 20261227 --trace-scope none`. Keep ordinary AC-powered foreground conditions and note low-power mode, thermal state, OS updates, external activity or interruption. Do not select or exclude hosts after seeing performance except for a predeclared failed exactness/runtime gate; preserve negative results. Report latency per full pre-encoded batch, throughput only with its batch size and exact call scope, and compare within matched host first.
 
 For energy research, use the installed macOS `powermetrics --help` and Xcode Instruments template inventory to establish supported sampling on that particular chip/OS. Only an explicitly consenting operator should run a permitted diagnostic requiring administrator privileges, separate from the unprivileged model process. Record synchronized idle and workload windows, candidate and device controls, sampling interval and missing counters; do not infer per-operation or per-hash Joules from one whole-machine sample. Raw system-wide trace/power outputs may contain unrelated process names and must be reviewed before sharing. Missing counters or trace attribution are reported as unavailable; they must never be treated as zero activity. The current pilot does not estimate energy or claim full physical hardware counter access.
+
+## Independent laboratory and multi-Mac participation
+
+Choose either a locally built kit (preferred for auditability) or the checksum-identified compiled bundle from a successful GitHub kit gate/release. Neither route requires a paid Github runner or administrator privileges for ordinary computation. The bundle contains the native executable, models and pinned host-side Python launcher; it is not a single dependency-free executable. The native CLI is built for arm64/macOS 15+ and each physical Mac compiles its own Core ML packages.
+
+1. Fork `alexeinazarov/keccak-neural-engine` into your own GitHub account and clone your fork. Checkout the exact source revision named by the verified kit build or release, not an arbitrary changing `main` branch.
+2. Install trusted native arm64 Python 3.12 and Xcode or appropriate command-line developer tools. To build from the clean clone, run `bash physical-mac/build_local.sh "$HOME/keccak-kit-01"`. This installs pinned binary packages in a separate local environment and produces a checksummed kit outside the repository. A downloaded kit instead requires verifying the published ZIP checksum and its internal manifest before running.
+3. The launcher automatically creates a random anonymous local installation tag, e.g. `mac-0123456789ab`, and stores it in a private local configuration file to group repeats. It does not derive the tag from any device identifier. Use a new output directory for each run. A separate random run ID is always generated. Example using the locally built environment:
+
+```sh
+bash "$HOME/keccak-kit-01/run.sh" --out "$HOME/keccak-run-01" \
+    --venv "$HOME/keccak-kit-01.env" --device-tag mac-0123456789ab
+bash "$HOME/keccak-kit-01/run.sh" --out "$HOME/keccak-run-02" \
+    --venv "$HOME/keccak-kit-01.env" --device-tag mac-0123456789ab --seed 20261227
+```
+
+A different Mac automatically generates a different tag; if you copy a local configuration to another machine, generate a fresh random tag or use `--device-tag` with a different random twelve-hex-digit value. Keep the same tag for repeated measurements of one device, and a different predeclared seed for intended independent process repetitions. The tool does not generate tags from a hardware fingerprint or inspect an account identifier.
+
+4. Review the produced ZIP. Import it from your clone with the standard-library verifier; it checks every manifest digest, safe path, source identity, model/CLI/host bindings and exact timing-vector receipts before writing ordinary files. It does **not** make a network request or commit/push for you.
+
+```sh
+python3 physical-mac/import_result.py "$HOME/keccak-run-01.zip" --repo .
+# Use the exact path printed by the importer, then review and publish deliberately:
+git add results/physical/<source-commit>/<device-tag>/<run-id>
+git commit -m "Record physical Mac research run"
+git push origin HEAD
+```
+
+Every result directory uses the full tested source SHA, anonymous device tag and random run ID. There is no shared mutable index, no overwriting, and no need to change the upstream/main implementation merely to add results. A participant can share their fork's result-directory link or return the original archive privately; multiple devices and repeated measurements remain separate. A failed gate is also retained with its exact status. For cross-fork comparison, use the same release/source and compare matching model hashes, batch, policy, seed, exactness and uninstrumented timing scope. A local Git source object is not proof of hardware identity or externally authenticated attestation. Do not equate reported compute policy, static plan, or this public receipt with physical ANE-exclusive execution; that still requires independent raw trace review.
+
+### Technical inventory and manufacturing provenance
+
+The default requests all supported allowlisted fields, without prompting participants to choose the technical inventory: chip and machine model, logical/physical cores, performance levels and available cache/page sizes, RAM, reported GPU capabilities, Core ML device classes, OS/build, Xcode/Swift/SDK, pinned runtime dependencies, compile/model hashes, exactness and timing. It uses public [`sysctl` capability selectors](https://developer.apple.com/documentation/kernel/1387446-sysctlbyname/determining_system_capabilities) and a strictly filtered [System Information report](https://support.apple.com/guide/system-information/welcome/mac). Apple's system report also contains information unrelated to this research, including device identifiers. The hardware/display categories are filtered in memory, and unfiltered output is neither saved nor uploaded by the launcher; never upload the complete report. No username, hostname, serial number, device UUID, network addresses, home-directory path, connected peripheral names or arbitrary raw logs are requested for publication.
+
+Device-specific wafer fabrication date/location, packaging and Mac assembly details are **not inferred** from model name or serial number. Where reliably known, supply a small JSON file with documented or participant-reported nonidentifying manufacturing fields; every field is present in `run.json`, with unknowns as JSON `null`. Example template (fill known fields only):
+
+```json
+{
+  "model_introduction_year": null,
+  "chip_fabrication_month": null,
+  "chip_fabrication_country": null,
+  "chip_process_designation": null,
+  "chip_packaging_country": null,
+  "mac_assembly_month": null,
+  "mac_assembly_country": null,
+  "source": null
+}
+```
+
+Pass `--hardware-provenance /path/to/provenance.json` if you have reliable information. Dates are `YYYY-MM`, countries ISO two-letter codes, source either `participant-reported` or `public-documentation`. For example a documented chip process-node designation is not a measured physical transistor dimension; do not impute factory location, date or node from an undocumented guess. The path to this local file is not recorded. Review JSON before sharing; optional raw trace exports and unfiltered tool logs are retained locally and excluded from the standard public receipt. A public fork's account attribution is inherently visible on GitHub; participants who prefer not to publish their account can return the anonymous archive privately instead.

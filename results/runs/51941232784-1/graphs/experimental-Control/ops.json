@@ -1,0 +1,522 @@
+[
+  {
+    "output": "conv2d",
+    "op": "conv",
+    "shape": [
+      1,
+      128,
+      1,
+      128
+    ],
+    "depth": 1,
+    "dtype": "float16",
+    "activation_inputs": [
+      "x"
+    ],
+    "logical_bytes": 98345,
+    "conv_macs": 2097152
+  },
+  {
+    "output": "add",
+    "op": "add",
+    "shape": [
+      1,
+      128,
+      1,
+      128
+    ],
+    "depth": 2,
+    "dtype": "float16",
+    "activation_inputs": [
+      "x",
+      "conv2d"
+    ],
+    "logical_bytes": 98304,
+    "conv_macs": 0
+  },
+  {
+    "output": "relu",
+    "op": "relu",
+    "shape": [
+      1,
+      128,
+      1,
+      128
+    ],
+    "depth": 3,
+    "dtype": "float16",
+    "activation_inputs": [
+      "add"
+    ],
+    "logical_bytes": 65536,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_1",
+    "op": "conv",
+    "shape": [
+      1,
+      128,
+      1,
+      128
+    ],
+    "depth": 4,
+    "dtype": "float16",
+    "activation_inputs": [
+      "relu"
+    ],
+    "logical_bytes": 98345,
+    "conv_macs": 2097152
+  },
+  {
+    "output": "add_1",
+    "op": "add",
+    "shape": [
+      1,
+      128,
+      1,
+      128
+    ],
+    "depth": 5,
+    "dtype": "float16",
+    "activation_inputs": [
+      "x",
+      "conv2d_1"
+    ],
+    "logical_bytes": 98304,
+    "conv_macs": 0
+  },
+  {
+    "output": "relu_1",
+    "op": "relu",
+    "shape": [
+      1,
+      128,
+      1,
+      128
+    ],
+    "depth": 6,
+    "dtype": "float16",
+    "activation_inputs": [
+      "add_1"
+    ],
+    "logical_bytes": 65536,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_2",
+    "op": "conv",
+    "shape": [
+      1,
+      128,
+      1,
+      128
+    ],
+    "depth": 7,
+    "dtype": "float16",
+    "activation_inputs": [
+      "relu_1"
+    ],
+    "logical_bytes": 98345,
+    "conv_macs": 2097152
+  },
+  {
+    "output": "add_2",
+    "op": "add",
+    "shape": [
+      1,
+      128,
+      1,
+      128
+    ],
+    "depth": 8,
+    "dtype": "float16",
+    "activation_inputs": [
+      "x",
+      "conv2d_2"
+    ],
+    "logical_bytes": 98304,
+    "conv_macs": 0
+  },
+  {
+    "output": "relu_2",
+    "op": "relu",
+    "shape": [
+      1,
+      128,
+      1,
+      128
+    ],
+    "depth": 9,
+    "dtype": "float16",
+    "activation_inputs": [
+      "add_2"
+    ],
+    "logical_bytes": 65536,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_3",
+    "op": "conv",
+    "shape": [
+      1,
+      128,
+      1,
+      128
+    ],
+    "depth": 10,
+    "dtype": "float16",
+    "activation_inputs": [
+      "relu_2"
+    ],
+    "logical_bytes": 98345,
+    "conv_macs": 2097152
+  },
+  {
+    "output": "add_3",
+    "op": "add",
+    "shape": [
+      1,
+      128,
+      1,
+      128
+    ],
+    "depth": 11,
+    "dtype": "float16",
+    "activation_inputs": [
+      "x",
+      "conv2d_3"
+    ],
+    "logical_bytes": 98304,
+    "conv_macs": 0
+  },
+  {
+    "output": "relu_3",
+    "op": "relu",
+    "shape": [
+      1,
+      128,
+      1,
+      128
+    ],
+    "depth": 12,
+    "dtype": "float16",
+    "activation_inputs": [
+      "add_3"
+    ],
+    "logical_bytes": 65536,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_4",
+    "op": "conv",
+    "shape": [
+      1,
+      128,
+      1,
+      128
+    ],
+    "depth": 13,
+    "dtype": "float16",
+    "activation_inputs": [
+      "relu_3"
+    ],
+    "logical_bytes": 98345,
+    "conv_macs": 2097152
+  },
+  {
+    "output": "add_4",
+    "op": "add",
+    "shape": [
+      1,
+      128,
+      1,
+      128
+    ],
+    "depth": 14,
+    "dtype": "float16",
+    "activation_inputs": [
+      "x",
+      "conv2d_4"
+    ],
+    "logical_bytes": 98304,
+    "conv_macs": 0
+  },
+  {
+    "output": "relu_4",
+    "op": "relu",
+    "shape": [
+      1,
+      128,
+      1,
+      128
+    ],
+    "depth": 15,
+    "dtype": "float16",
+    "activation_inputs": [
+      "add_4"
+    ],
+    "logical_bytes": 65536,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_5",
+    "op": "conv",
+    "shape": [
+      1,
+      128,
+      1,
+      128
+    ],
+    "depth": 16,
+    "dtype": "float16",
+    "activation_inputs": [
+      "relu_4"
+    ],
+    "logical_bytes": 98345,
+    "conv_macs": 2097152
+  },
+  {
+    "output": "add_5",
+    "op": "add",
+    "shape": [
+      1,
+      128,
+      1,
+      128
+    ],
+    "depth": 17,
+    "dtype": "float16",
+    "activation_inputs": [
+      "x",
+      "conv2d_5"
+    ],
+    "logical_bytes": 98304,
+    "conv_macs": 0
+  },
+  {
+    "output": "relu_5",
+    "op": "relu",
+    "shape": [
+      1,
+      128,
+      1,
+      128
+    ],
+    "depth": 18,
+    "dtype": "float16",
+    "activation_inputs": [
+      "add_5"
+    ],
+    "logical_bytes": 65536,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_6",
+    "op": "conv",
+    "shape": [
+      1,
+      128,
+      1,
+      128
+    ],
+    "depth": 19,
+    "dtype": "float16",
+    "activation_inputs": [
+      "relu_5"
+    ],
+    "logical_bytes": 98345,
+    "conv_macs": 2097152
+  },
+  {
+    "output": "add_6",
+    "op": "add",
+    "shape": [
+      1,
+      128,
+      1,
+      128
+    ],
+    "depth": 20,
+    "dtype": "float16",
+    "activation_inputs": [
+      "x",
+      "conv2d_6"
+    ],
+    "logical_bytes": 98304,
+    "conv_macs": 0
+  },
+  {
+    "output": "relu_6",
+    "op": "relu",
+    "shape": [
+      1,
+      128,
+      1,
+      128
+    ],
+    "depth": 21,
+    "dtype": "float16",
+    "activation_inputs": [
+      "add_6"
+    ],
+    "logical_bytes": 65536,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_7",
+    "op": "conv",
+    "shape": [
+      1,
+      128,
+      1,
+      128
+    ],
+    "depth": 22,
+    "dtype": "float16",
+    "activation_inputs": [
+      "relu_6"
+    ],
+    "logical_bytes": 98345,
+    "conv_macs": 2097152
+  },
+  {
+    "output": "add_7",
+    "op": "add",
+    "shape": [
+      1,
+      128,
+      1,
+      128
+    ],
+    "depth": 23,
+    "dtype": "float16",
+    "activation_inputs": [
+      "x",
+      "conv2d_7"
+    ],
+    "logical_bytes": 98304,
+    "conv_macs": 0
+  },
+  {
+    "output": "relu_7",
+    "op": "relu",
+    "shape": [
+      1,
+      128,
+      1,
+      128
+    ],
+    "depth": 24,
+    "dtype": "float16",
+    "activation_inputs": [
+      "add_7"
+    ],
+    "logical_bytes": 65536,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_8",
+    "op": "conv",
+    "shape": [
+      1,
+      128,
+      1,
+      128
+    ],
+    "depth": 25,
+    "dtype": "float16",
+    "activation_inputs": [
+      "relu_7"
+    ],
+    "logical_bytes": 98345,
+    "conv_macs": 2097152
+  },
+  {
+    "output": "add_8",
+    "op": "add",
+    "shape": [
+      1,
+      128,
+      1,
+      128
+    ],
+    "depth": 26,
+    "dtype": "float16",
+    "activation_inputs": [
+      "x",
+      "conv2d_8"
+    ],
+    "logical_bytes": 98304,
+    "conv_macs": 0
+  },
+  {
+    "output": "relu_8",
+    "op": "relu",
+    "shape": [
+      1,
+      128,
+      1,
+      128
+    ],
+    "depth": 27,
+    "dtype": "float16",
+    "activation_inputs": [
+      "add_8"
+    ],
+    "logical_bytes": 65536,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_9",
+    "op": "conv",
+    "shape": [
+      1,
+      128,
+      1,
+      128
+    ],
+    "depth": 28,
+    "dtype": "float16",
+    "activation_inputs": [
+      "relu_8"
+    ],
+    "logical_bytes": 98345,
+    "conv_macs": 2097152
+  },
+  {
+    "output": "add_9",
+    "op": "add",
+    "shape": [
+      1,
+      128,
+      1,
+      128
+    ],
+    "depth": 29,
+    "dtype": "float16",
+    "activation_inputs": [
+      "x",
+      "conv2d_9"
+    ],
+    "logical_bytes": 98304,
+    "conv_macs": 0
+  },
+  {
+    "output": "relu_9",
+    "op": "relu",
+    "shape": [
+      1,
+      128,
+      1,
+      128
+    ],
+    "depth": 30,
+    "dtype": "float16",
+    "activation_inputs": [
+      "add_9"
+    ],
+    "logical_bytes": 65536,
+    "conv_macs": 0
+  }
+]

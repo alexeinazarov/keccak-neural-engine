@@ -6,7 +6,7 @@
 
 GitHub's manual physical-kit workflow will build and smoke-test the portable kit on a standard arm64 macOS VM. Select `macos-15` or `macos-26` as the standard runner label. The native CLI and newly exported models keep a macOS 15 minimum deployment target; the newer build host does not change it. This does not substitute for testing the distribution on the supported physical Macs. The attached artifact contains ordinary source, verified models, an arm64 CLI (`bin/probe`), a source/build receipt and complete SHA-256 manifest. GitHub's virtual machine is not a physical ANE validation. Rebuild source with `python physical-mac/build_bundle.py --out NEW_DIRECTORY --source-commit <exact SHA>` from the trusted repository and the pinned macOS requirements installed. Each target Mac compiles `.mlpackage` locally and records the compiler and compiled `.mlmodelc` hashes: compiler and OS specialization matter.
 
-On an Apple Silicon Mac with compatible macOS 15+ and Xcode/Command Line Tools that provide `coremlcompiler` (full Xcode for Instruments), install a trusted native arm64 Python 3.12. Download and unpack the verified release/CI bundle; inspect its source, run without sudo:
+On an Apple Silicon Mac with compatible macOS 15+ and Xcode/Command Line Tools that provide `coremlcompiler` (full Xcode for Instruments), install a trusted native arm64 Python 3.12. Download and unpack the [verified experimental preview v0.1.0](https://github.com/alexeinazarov/keccak-neural-engine/releases/tag/mac-kit-v0.1.0) (or a separately verified CI bundle); compare the ZIP SHA-256 with the accompanying checksum and published [build receipt](../results/runs/51951344621-1/README.md). Inspect its source, run without sudo:
 
 ```sh
 bash run.sh --out "$HOME/keccak-test-01"

@@ -1,0 +1,43 @@
+{
+  "comparison_run": "51841595248-1",
+  "linux_b1_files": {
+    "Data/com.apple.CoreML/model.mlmodel": "7a5f7a9a7cbc9424ee7de1a38cf9a725c8c4ab5a785f4b852ce1165a55cb93cc",
+    "Data/com.apple.CoreML/weights/weight.bin": "a3125a431ce71d5b5e7e2d0cde573c3ce2bf38f509ec1485010f630746d7928b",
+    "Manifest.json": "55b8b668a04f36d1fda474bfc529fbf2c110adf35b5c6bda9431b2d506cbdddb",
+    "executorch_debug_handle_mapping.json": "da117e9d3cb19fac5c8632e8c8c8d52d07b380288eff6d0c52d9bdd01d94c736"
+  },
+  "linux_b8_files": {
+    "Data/com.apple.CoreML/model.mlmodel": "729a3fbc7130a752ac30b0bef5ceb85204430de9465eebace993b2e2ac006e0e",
+    "Data/com.apple.CoreML/weights/weight.bin": "a3125a431ce71d5b5e7e2d0cde573c3ce2bf38f509ec1485010f630746d7928b",
+    "Manifest.json": "f4f938d716e32abeb284c9447c118db0f60196fa83833158d73443575188a54a",
+    "executorch_debug_handle_mapping.json": "da117e9d3cb19fac5c8632e8c8c8d52d07b380288eff6d0c52d9bdd01d94c736"
+  },
+  "logical_package_manifest_equal": true,
+  "mac_b1_files": {
+    "Data/com.apple.CoreML/model.mlmodel": "37213ffc0c52e88496f0f31dfb2ee0c5d4fbe67722369957cd4767fadfd0abe4",
+    "Data/com.apple.CoreML/weights/weight.bin": "a3125a431ce71d5b5e7e2d0cde573c3ce2bf38f509ec1485010f630746d7928b",
+    "Manifest.json": "fbc4eb3d7c5b89a82fd391fd0994e6d689a9ac8c7127adac8cefb214ddb041cb",
+    "executorch_debug_handle_mapping.json": "da117e9d3cb19fac5c8632e8c8c8d52d07b380288eff6d0c52d9bdd01d94c736"
+  },
+  "manifest_difference": "Generated item UUIDs and root identifier; same file entries and root path.",
+  "metadata_differences": {
+    "com.github.apple.coremltools.source": [
+      "torch==2.7.0+cpu",
+      "torch==2.7.0"
+    ],
+    "coremltools-component-torch": [
+      "2.7.0+cpu",
+      "2.7.0"
+    ]
+  },
+  "normalized_deterministic_protobuf_sha256": "fe468420380a545509d79d7dcf706322018c68a47d24fb3dbe47c5a3fbba584a",
+  "normalized_protobuf_equal": true,
+  "original_model_sha256_equal": false,
+  "other_package_files_equal": false,
+  "other_raw_file_differences": [
+    "Manifest.json"
+  ],
+  "scope": "Only two known metadata values normalized in memory. All historical raw artifacts unchanged. Native experiments consume canonical Linux packages verbatim.",
+  "source_run": "51841335842-1",
+  "weights_equal": true
+}

@@ -1,0 +1,10 @@
+Core ML {'unavailable': 'TimeoutExpired'} trace present: True
+Metal System Trace {'returncode': 0, 'diagnostic_categories': []} trace present: True
+CPU Counters {'returncode': 2, 'diagnostic_categories': ['recording_failed']} trace present: True
+Time Profiler {'returncode': 0, 'diagnostic_categories': []} trace present: True
+Core ML {'returncode': 0, 'diagnostic_categories': []} trace present: True
+Metal System Trace {'returncode': 0, 'diagnostic_categories': []} trace present: True
+Core ML {'returncode': 0, 'diagnostic_categories': []} trace present: True
+Metal System Trace {'returncode': 0, 'diagnostic_categories': []} trace present: True
+CPU Counters {'returncode': 2, 'diagnostic_categories': ['recording_failed']} trace present: True
+Metal System Trace {'returncode': 0, 'diagnostic_categories': []} trace present: True

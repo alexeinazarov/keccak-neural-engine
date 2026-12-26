@@ -1,0 +1,7 @@
+{
+  "probe": {
+    "returncode": 1,
+    "diagnostic_categories": []
+  },
+  "scope": "Unprivileged capability check only; no workload-attributed Joules or physical device counters. Actual synchronized measurement requires an appropriate physical Mac."
+}

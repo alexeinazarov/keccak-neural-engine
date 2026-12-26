@@ -1,0 +1,319 @@
+{
+  "gate": "macos-characterization",
+  "run_id": 51875876369,
+  "run_attempt": 1,
+  "tested_commit": "61100c69e71ebc8183a352b94091de1c9d78f8b6",
+  "job_result": "success",
+  "source_url": "https://github.com/alexeinazarov/keccak-neural-engine/commit/61100c69e71ebc8183a352b94091de1c9d78f8b6",
+  "run_url": "https://github.com/alexeinazarov/keccak-neural-engine/actions/runs/51875876369",
+  "file_count": 61,
+  "total_bytes": 57589146,
+  "results_path": "results/runs/51875876369-1",
+  "outputs": [
+    {
+      "path": "results/artifact-identity.json",
+      "bytes": 2268,
+      "sha256": "b8b090f98e01d53e878504d2f0a8ff3ef24a7bce17f50d1e925d6b4ed873f90e"
+    },
+    {
+      "path": "results/dependencies.txt",
+      "bytes": 353,
+      "sha256": "43e3a9f55dc78657d2d3ad702c69aa0f313bfddc38b0166ab17eec724cb618f3"
+    },
+    {
+      "path": "results/evidence-selftest.log",
+      "bytes": 1821,
+      "sha256": "90c1b3b3f17734852992770c423c5e7781e97730de1175b46d8663cd64923952"
+    },
+    {
+      "path": "results/host-inventory.json",
+      "bytes": 2617,
+      "sha256": "0487de99eaa9a6f1929898bfe9473fe797e5e3141a7172e2438f747603727fae"
+    },
+    {
+      "path": "results/instrumentation-inventory.log",
+      "bytes": 482,
+      "sha256": "24935e89dfee136e0a4982fdfcc1b8ed5bf614d7e4325ef46e83ba16f2005d52"
+    },
+    {
+      "path": "results/instruments-summary.json",
+      "bytes": 128777,
+      "sha256": "34444a5fde910380124eb2821aa90d416c529904742f6e141121e8bc1d40490d"
+    },
+    {
+      "path": "results/instruments.log",
+      "bytes": 833,
+      "sha256": "754102410c9ec563660f8a2abf3123313493045e5d56479b3f5478e12f2c4331"
+    },
+    {
+      "path": "results/native-characterization.json",
+      "bytes": 130164,
+      "sha256": "77617d17952388e94bfc0e9c9913eccde3b4acc415fb33715ac109d6acb955f1"
+    },
+    {
+      "path": "results/native-phases.csv",
+      "bytes": 153045,
+      "sha256": "ede81794d72e61060be36833a1e2590890857fe602c5709c5e9c35e7021f7697"
+    },
+    {
+      "path": "results/native-probe.log",
+      "bytes": 7223,
+      "sha256": "adb2171b08e1f0bb46c07507008dd51a461f765e7da415dea0bacf50e2023f40"
+    },
+    {
+      "path": "results/native-samples.csv",
+      "bytes": 212370,
+      "sha256": "07ebde2860b139473453fb253e351a7361d1dfa33667a4f0c92e1962092d1086"
+    },
+    {
+      "path": "results/native-telemetry.sqlite",
+      "bytes": 34746368,
+      "sha256": "7745288db82fd73f9c1b47987d5d327f13078e0b8c0f606f10ebd9ff5f7807e1"
+    },
+    {
+      "path": "results/plan-b1-B-ALL.json",
+      "bytes": 416521,
+      "sha256": "c26b1484614d9fa8c6270ccb9b5af9fa8f1f81ce32b96ebfd0ac1e3567ad540d"
+    },
+    {
+      "path": "results/plan-b1-B-CPU_AND_GPU.json",
+      "bytes": 416521,
+      "sha256": "c26b1484614d9fa8c6270ccb9b5af9fa8f1f81ce32b96ebfd0ac1e3567ad540d"
+    },
+    {
+      "path": "results/plan-b1-B-CPU_AND_NE.json",
+      "bytes": 416521,
+      "sha256": "c26b1484614d9fa8c6270ccb9b5af9fa8f1f81ce32b96ebfd0ac1e3567ad540d"
+    },
+    {
+      "path": "results/plan-b1-B-CPU_ONLY.json",
+      "bytes": 416521,
+      "sha256": "c26b1484614d9fa8c6270ccb9b5af9fa8f1f81ce32b96ebfd0ac1e3567ad540d"
+    },
+    {
+      "path": "results/plan-b1-C-ALL.json",
+      "bytes": 674758,
+      "sha256": "78342d215c1f7d61ff384185e114b27916a809cbad5f96ae624c2d88ef84567e"
+    },
+    {
+      "path": "results/plan-b1-C-CPU_AND_GPU.json",
+      "bytes": 674758,
+      "sha256": "78342d215c1f7d61ff384185e114b27916a809cbad5f96ae624c2d88ef84567e"
+    },
+    {
+      "path": "results/plan-b1-C-CPU_AND_NE.json",
+      "bytes": 674758,
+      "sha256": "78342d215c1f7d61ff384185e114b27916a809cbad5f96ae624c2d88ef84567e"
+    },
+    {
+      "path": "results/plan-b1-C-CPU_ONLY.json",
+      "bytes": 674758,
+      "sha256": "78342d215c1f7d61ff384185e114b27916a809cbad5f96ae624c2d88ef84567e"
+    },
+    {
+      "path": "results/plan-b1-H-ALL.json",
+      "bytes": 389464,
+      "sha256": "e230098ff5eb2409e0d9a7efd3a8bbe3080d91ec49cccd45e3d0a207e8cdfd40"
+    },
+    {
+      "path": "results/plan-b1-H-CPU_AND_GPU.json",
+      "bytes": 389464,
+      "sha256": "e230098ff5eb2409e0d9a7efd3a8bbe3080d91ec49cccd45e3d0a207e8cdfd40"
+    },
+    {
+      "path": "results/plan-b1-H-CPU_AND_NE.json",
+      "bytes": 389464,
+      "sha256": "e230098ff5eb2409e0d9a7efd3a8bbe3080d91ec49cccd45e3d0a207e8cdfd40"
+    },
+    {
+      "path": "results/plan-b1-H-CPU_ONLY.json",
+      "bytes": 389464,
+      "sha256": "e230098ff5eb2409e0d9a7efd3a8bbe3080d91ec49cccd45e3d0a207e8cdfd40"
+    },
+    {
+      "path": "results/plan-b1-P-ALL.json",
+      "bytes": 375062,
+      "sha256": "3ba0559e1698438668d5eec73f9a41ecb8e2bebe25dbf057aa636c2879562916"
+    },
+    {
+      "path": "results/plan-b1-P-CPU_AND_GPU.json",
+      "bytes": 375062,
+      "sha256": "3ba0559e1698438668d5eec73f9a41ecb8e2bebe25dbf057aa636c2879562916"
+    },
+    {
+      "path": "results/plan-b1-P-CPU_AND_NE.json",
+      "bytes": 375062,
+      "sha256": "3ba0559e1698438668d5eec73f9a41ecb8e2bebe25dbf057aa636c2879562916"
+    },
+    {
+      "path": "results/plan-b1-P-CPU_ONLY.json",
+      "bytes": 375062,
+      "sha256": "3ba0559e1698438668d5eec73f9a41ecb8e2bebe25dbf057aa636c2879562916"
+    },
+    {
+      "path": "results/plan-b1-R-ALL.json",
+      "bytes": 568440,
+      "sha256": "e664865488d37157f46c0302f34c4ed8bf10a306062f041119f99f9f9fbd4830"
+    },
+    {
+      "path": "results/plan-b1-R-CPU_AND_GPU.json",
+      "bytes": 568440,
+      "sha256": "e664865488d37157f46c0302f34c4ed8bf10a306062f041119f99f9f9fbd4830"
+    },
+    {
+      "path": "results/plan-b1-R-CPU_AND_NE.json",
+      "bytes": 568440,
+      "sha256": "e664865488d37157f46c0302f34c4ed8bf10a306062f041119f99f9f9fbd4830"
+    },
+    {
+      "path": "results/plan-b1-R-CPU_ONLY.json",
+      "bytes": 568440,
+      "sha256": "e664865488d37157f46c0302f34c4ed8bf10a306062f041119f99f9f9fbd4830"
+    },
+    {
+      "path": "results/plan-b1-S-ALL.json",
+      "bytes": 351498,
+      "sha256": "334f92f8c086274aa7ae3aca378f320f34a984e67538743369eba1b00660f403"
+    },
+    {
+      "path": "results/plan-b1-S-CPU_AND_GPU.json",
+      "bytes": 351498,
+      "sha256": "334f92f8c086274aa7ae3aca378f320f34a984e67538743369eba1b00660f403"
+    },
+    {
+      "path": "results/plan-b1-S-CPU_AND_NE.json",
+      "bytes": 351498,
+      "sha256": "334f92f8c086274aa7ae3aca378f320f34a984e67538743369eba1b00660f403"
+    },
+    {
+      "path": "results/plan-b1-S-CPU_ONLY.json",
+      "bytes": 351498,
+      "sha256": "334f92f8c086274aa7ae3aca378f320f34a984e67538743369eba1b00660f403"
+    },
+    {
+      "path": "results/plan-b8-B-ALL.json",
+      "bytes": 416497,
+      "sha256": "fa52bcd92888c51ca13fd90dfbb04dfea5f094df7cd103a2b5df34a27a123e31"
+    },
+    {
+      "path": "results/plan-b8-B-CPU_AND_GPU.json",
+      "bytes": 416497,
+      "sha256": "fa52bcd92888c51ca13fd90dfbb04dfea5f094df7cd103a2b5df34a27a123e31"
+    },
+    {
+      "path": "results/plan-b8-B-CPU_AND_NE.json",
+      "bytes": 416497,
+      "sha256": "fa52bcd92888c51ca13fd90dfbb04dfea5f094df7cd103a2b5df34a27a123e31"
+    },
+    {
+      "path": "results/plan-b8-B-CPU_ONLY.json",
+      "bytes": 416497,
+      "sha256": "fa52bcd92888c51ca13fd90dfbb04dfea5f094df7cd103a2b5df34a27a123e31"
+    },
+    {
+      "path": "results/plan-b8-C-ALL.json",
+      "bytes": 674110,
+      "sha256": "15fa8f48c453ffa0598eff695bb18798c47c2b559f0b4e986db882a240d31424"
+    },
+    {
+      "path": "results/plan-b8-C-CPU_AND_GPU.json",
+      "bytes": 674110,
+      "sha256": "15fa8f48c453ffa0598eff695bb18798c47c2b559f0b4e986db882a240d31424"
+    },
+    {
+      "path": "results/plan-b8-C-CPU_AND_NE.json",
+      "bytes": 674110,
+      "sha256": "15fa8f48c453ffa0598eff695bb18798c47c2b559f0b4e986db882a240d31424"
+    },
+    {
+      "path": "results/plan-b8-C-CPU_ONLY.json",
+      "bytes": 674110,
+      "sha256": "15fa8f48c453ffa0598eff695bb18798c47c2b559f0b4e986db882a240d31424"
+    },
+    {
+      "path": "results/plan-b8-H-ALL.json",
+      "bytes": 389365,
+      "sha256": "5d542d51b38dd37ce426581bd531a965f67bab7f712ab9ea70bd252596fda95d"
+    },
+    {
+      "path": "results/plan-b8-H-CPU_AND_GPU.json",
+      "bytes": 389365,
+      "sha256": "5d542d51b38dd37ce426581bd531a965f67bab7f712ab9ea70bd252596fda95d"
+    },
+    {
+      "path": "results/plan-b8-H-CPU_AND_NE.json",
+      "bytes": 389365,
+      "sha256": "5d542d51b38dd37ce426581bd531a965f67bab7f712ab9ea70bd252596fda95d"
+    },
+    {
+      "path": "results/plan-b8-H-CPU_ONLY.json",
+      "bytes": 389365,
+      "sha256": "5d542d51b38dd37ce426581bd531a965f67bab7f712ab9ea70bd252596fda95d"
+    },
+    {
+      "path": "results/plan-b8-P-ALL.json",
+      "bytes": 375206,
+      "sha256": "6f40fd4516182a281fbd4dfa1df76206bc2497bd1dbb7183ce72ea4e5954aa1c"
+    },
+    {
+      "path": "results/plan-b8-P-CPU_AND_GPU.json",
+      "bytes": 375206,
+      "sha256": "6f40fd4516182a281fbd4dfa1df76206bc2497bd1dbb7183ce72ea4e5954aa1c"
+    },
+    {
+      "path": "results/plan-b8-P-CPU_AND_NE.json",
+      "bytes": 375206,
+      "sha256": "6f40fd4516182a281fbd4dfa1df76206bc2497bd1dbb7183ce72ea4e5954aa1c"
+    },
+    {
+      "path": "results/plan-b8-P-CPU_ONLY.json",
+      "bytes": 375206,
+      "sha256": "6f40fd4516182a281fbd4dfa1df76206bc2497bd1dbb7183ce72ea4e5954aa1c"
+    },
+    {
+      "path": "results/plan-b8-R-ALL.json",
+      "bytes": 568224,
+      "sha256": "0e326987aff95dbe06fc467fdefda48a9099cb9a4b0b8d5572e0a7ac740b0559"
+    },
+    {
+      "path": "results/plan-b8-R-CPU_AND_GPU.json",
+      "bytes": 568224,
+      "sha256": "0e326987aff95dbe06fc467fdefda48a9099cb9a4b0b8d5572e0a7ac740b0559"
+    },
+    {
+      "path": "results/plan-b8-R-CPU_AND_NE.json",
+      "bytes": 568224,
+      "sha256": "0e326987aff95dbe06fc467fdefda48a9099cb9a4b0b8d5572e0a7ac740b0559"
+    },
+    {
+      "path": "results/plan-b8-R-CPU_ONLY.json",
+      "bytes": 568224,
+      "sha256": "0e326987aff95dbe06fc467fdefda48a9099cb9a4b0b8d5572e0a7ac740b0559"
+    },
+    {
+      "path": "results/plan-b8-S-ALL.json",
+      "bytes": 351498,
+      "sha256": "b03ad312a8d732410b8277fb323ee7a64fddd7e485625abc77164bc4b91abf6a"
+    },
+    {
+      "path": "results/plan-b8-S-CPU_AND_GPU.json",
+      "bytes": 351498,
+      "sha256": "b03ad312a8d732410b8277fb323ee7a64fddd7e485625abc77164bc4b91abf6a"
+    },
+    {
+      "path": "results/plan-b8-S-CPU_AND_NE.json",
+      "bytes": 351498,
+      "sha256": "b03ad312a8d732410b8277fb323ee7a64fddd7e485625abc77164bc4b91abf6a"
+    },
+    {
+      "path": "results/plan-b8-S-CPU_ONLY.json",
+      "bytes": 351498,
+      "sha256": "b03ad312a8d732410b8277fb323ee7a64fddd7e485625abc77164bc4b91abf6a"
+    },
+    {
+      "path": "results/power-capability.json",
+      "bytes": 253,
+      "sha256": "3c4c1e85022a7ca138e0b55c6cfd7c889a51046e250153961ddec54bc97f5c61"
+    }
+  ]
+}

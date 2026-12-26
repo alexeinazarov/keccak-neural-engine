@@ -1,0 +1,4641 @@
+{
+  "configurations": [
+    {
+      "batch": 1,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 0,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 0,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": false,
+          "unaffected_rows_checked": 0
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 5899000,
+      "first_prediction_wall_ns": 7315667,
+      "load_process_cpu_ns": 269914000,
+      "load_wall_ns": 283760500,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 591,
+        "operations": 1471,
+        "path": "plan-b1-H-CPU_ONLY.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 591,
+          "unknown": 880
+        }
+      },
+      "policy": "CPU_ONLY",
+      "process_lifetime_peak_rss_bytes": 354811904,
+      "process_rss_after_load_bytes": 327122944,
+      "process_rss_before_load_bytes": 317276160,
+      "status": "verified",
+      "variant": "H",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 1478000,
+            "median": 1146000,
+            "minimum": 887000,
+            "n": 31,
+            "q1": 1066500.0,
+            "q3": 1224000.0
+          },
+          "wall_ns": {
+            "maximum": 2099875,
+            "median": 1123042,
+            "minimum": 873458,
+            "n": 31,
+            "q1": 1051562.5,
+            "q3": 1196166.5
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 1237000,
+            "median": 967000,
+            "minimum": 796000,
+            "n": 31,
+            "q1": 873000.0,
+            "q3": 1031000.0
+          },
+          "wall_ns": {
+            "maximum": 1236417,
+            "median": 966042,
+            "minimum": 796167,
+            "n": 31,
+            "q1": 872833.5,
+            "q3": 1019021.0
+          }
+        }
+      }
+    },
+    {
+      "batch": 1,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 0,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 0,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": false,
+          "unaffected_rows_checked": 0
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 1586000,
+      "first_prediction_wall_ns": 1544542,
+      "load_process_cpu_ns": 263241000,
+      "load_wall_ns": 263397084,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 591,
+        "operations": 1471,
+        "path": "plan-b1-H-ALL.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 591,
+          "unknown": 880
+        }
+      },
+      "policy": "ALL",
+      "process_lifetime_peak_rss_bytes": 354811904,
+      "process_rss_after_load_bytes": 340393984,
+      "process_rss_before_load_bytes": 339607552,
+      "status": "verified",
+      "variant": "H",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 2014000,
+            "median": 1131000,
+            "minimum": 908000,
+            "n": 31,
+            "q1": 1051500.0,
+            "q3": 1205000.0
+          },
+          "wall_ns": {
+            "maximum": 1910833,
+            "median": 1114875,
+            "minimum": 894125,
+            "n": 31,
+            "q1": 1030104.5,
+            "q3": 1183208.5
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 1199000,
+            "median": 933000,
+            "minimum": 800000,
+            "n": 31,
+            "q1": 879500.0,
+            "q3": 984000.0
+          },
+          "wall_ns": {
+            "maximum": 1178750,
+            "median": 932292,
+            "minimum": 800042,
+            "n": 31,
+            "q1": 876271.0,
+            "q3": 973083.5
+          }
+        }
+      }
+    },
+    {
+      "batch": 1,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 0,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 0,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": false,
+          "unaffected_rows_checked": 0
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 1869000,
+      "first_prediction_wall_ns": 1803250,
+      "load_process_cpu_ns": 69781000,
+      "load_wall_ns": 69822583,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 591,
+        "operations": 1471,
+        "path": "plan-b1-H-CPU_AND_GPU.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 591,
+          "unknown": 880
+        }
+      },
+      "policy": "CPU_AND_GPU",
+      "process_lifetime_peak_rss_bytes": 354811904,
+      "process_rss_after_load_bytes": 348258304,
+      "process_rss_before_load_bytes": 346324992,
+      "status": "verified",
+      "variant": "H",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 1570000,
+            "median": 1213000,
+            "minimum": 969000,
+            "n": 31,
+            "q1": 1098500.0,
+            "q3": 1276000.0
+          },
+          "wall_ns": {
+            "maximum": 1552500,
+            "median": 1194917,
+            "minimum": 953625,
+            "n": 31,
+            "q1": 1075604.0,
+            "q3": 1248124.5
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 1223000,
+            "median": 995000,
+            "minimum": 774000,
+            "n": 31,
+            "q1": 926000.0,
+            "q3": 1047500.0
+          },
+          "wall_ns": {
+            "maximum": 1221791,
+            "median": 983833,
+            "minimum": 774291,
+            "n": 31,
+            "q1": 924875.0,
+            "q3": 1048062.5
+          }
+        }
+      }
+    },
+    {
+      "batch": 1,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 0,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 0,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": false,
+          "unaffected_rows_checked": 0
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 1609000,
+      "first_prediction_wall_ns": 1576541,
+      "load_process_cpu_ns": 79490000,
+      "load_wall_ns": 79510667,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 591,
+        "operations": 1471,
+        "path": "plan-b1-H-CPU_AND_NE.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 591,
+          "unknown": 880
+        }
+      },
+      "policy": "CPU_AND_NE",
+      "process_lifetime_peak_rss_bytes": 354811904,
+      "process_rss_after_load_bytes": 352796672,
+      "process_rss_before_load_bytes": 350437376,
+      "status": "verified",
+      "variant": "H",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 2192000,
+            "median": 1147000,
+            "minimum": 922000,
+            "n": 31,
+            "q1": 1039500.0,
+            "q3": 1227500.0
+          },
+          "wall_ns": {
+            "maximum": 2126125,
+            "median": 1100500,
+            "minimum": 908709,
+            "n": 31,
+            "q1": 1022916.5,
+            "q3": 1203813.0
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 1355000,
+            "median": 977000,
+            "minimum": 783000,
+            "n": 31,
+            "q1": 882000.0,
+            "q3": 1022500.0
+          },
+          "wall_ns": {
+            "maximum": 1338666,
+            "median": 967334,
+            "minimum": 782583,
+            "n": 31,
+            "q1": 882250.0,
+            "q3": 1020771.0
+          }
+        }
+      }
+    },
+    {
+      "batch": 1,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 0,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 0,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": false,
+          "unaffected_rows_checked": 0
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 2101000,
+      "first_prediction_wall_ns": 2044708,
+      "load_process_cpu_ns": 317776000,
+      "load_wall_ns": 332890083,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 696,
+        "operations": 1522,
+        "path": "plan-b1-B-CPU_AND_GPU.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 696,
+          "unknown": 826
+        }
+      },
+      "policy": "CPU_AND_GPU",
+      "process_lifetime_peak_rss_bytes": 397852672,
+      "process_rss_after_load_bytes": 365854720,
+      "process_rss_before_load_bytes": 359366656,
+      "status": "verified",
+      "variant": "B",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 4237000,
+            "median": 1735000,
+            "minimum": 1358000,
+            "n": 31,
+            "q1": 1552500.0,
+            "q3": 1832500.0
+          },
+          "wall_ns": {
+            "maximum": 4208541,
+            "median": 1710542,
+            "minimum": 1339542,
+            "n": 31,
+            "q1": 1532187.0,
+            "q3": 1818354.5
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 2568000,
+            "median": 1475000,
+            "minimum": 1254000,
+            "n": 31,
+            "q1": 1404000.0,
+            "q3": 1564500.0
+          },
+          "wall_ns": {
+            "maximum": 2511875,
+            "median": 1486250,
+            "minimum": 1254916,
+            "n": 31,
+            "q1": 1395479.0,
+            "q3": 1573479.0
+          }
+        }
+      }
+    },
+    {
+      "batch": 1,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 0,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 0,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": false,
+          "unaffected_rows_checked": 0
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 2604000,
+      "first_prediction_wall_ns": 2256666,
+      "load_process_cpu_ns": 317268000,
+      "load_wall_ns": 317638041,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 696,
+        "operations": 1522,
+        "path": "plan-b1-B-CPU_AND_NE.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 696,
+          "unknown": 826
+        }
+      },
+      "policy": "CPU_AND_NE",
+      "process_lifetime_peak_rss_bytes": 397852672,
+      "process_rss_after_load_bytes": 377290752,
+      "process_rss_before_load_bytes": 372834304,
+      "status": "verified",
+      "variant": "B",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 2655000,
+            "median": 1621000,
+            "minimum": 1301000,
+            "n": 31,
+            "q1": 1457500.0,
+            "q3": 1829500.0
+          },
+          "wall_ns": {
+            "maximum": 2628209,
+            "median": 1600708,
+            "minimum": 1286667,
+            "n": 31,
+            "q1": 1432562.5,
+            "q3": 1810479.0
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 1865000,
+            "median": 1447000,
+            "minimum": 1232000,
+            "n": 31,
+            "q1": 1372000.0,
+            "q3": 1583000.0
+          },
+          "wall_ns": {
+            "maximum": 1988125,
+            "median": 1455209,
+            "minimum": 1232542,
+            "n": 31,
+            "q1": 1364833.0,
+            "q3": 1566167.0
+          }
+        }
+      }
+    },
+    {
+      "batch": 1,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 0,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 0,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": false,
+          "unaffected_rows_checked": 0
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 2217000,
+      "first_prediction_wall_ns": 2239167,
+      "load_process_cpu_ns": 78764000,
+      "load_wall_ns": 78743708,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 696,
+        "operations": 1522,
+        "path": "plan-b1-B-ALL.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 696,
+          "unknown": 826
+        }
+      },
+      "policy": "ALL",
+      "process_lifetime_peak_rss_bytes": 397852672,
+      "process_rss_after_load_bytes": 384647168,
+      "process_rss_before_load_bytes": 384598016,
+      "status": "verified",
+      "variant": "B",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 2589000,
+            "median": 1702000,
+            "minimum": 1255000,
+            "n": 31,
+            "q1": 1507500.0,
+            "q3": 1755500.0
+          },
+          "wall_ns": {
+            "maximum": 2556125,
+            "median": 1683166,
+            "minimum": 1230209,
+            "n": 31,
+            "q1": 1491792.0,
+            "q3": 1781208.5
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 3052000,
+            "median": 1428000,
+            "minimum": 1123000,
+            "n": 31,
+            "q1": 1352000.0,
+            "q3": 1494500.0
+          },
+          "wall_ns": {
+            "maximum": 3040334,
+            "median": 1424125,
+            "minimum": 1123333,
+            "n": 31,
+            "q1": 1345104.5,
+            "q3": 1479145.5
+          }
+        }
+      }
+    },
+    {
+      "batch": 1,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 0,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 0,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": false,
+          "unaffected_rows_checked": 0
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 2444000,
+      "first_prediction_wall_ns": 2390917,
+      "load_process_cpu_ns": 80986000,
+      "load_wall_ns": 81319875,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 696,
+        "operations": 1522,
+        "path": "plan-b1-B-CPU_ONLY.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 696,
+          "unknown": 826
+        }
+      },
+      "policy": "CPU_ONLY",
+      "process_lifetime_peak_rss_bytes": 397852672,
+      "process_rss_after_load_bytes": 391512064,
+      "process_rss_before_load_bytes": 386433024,
+      "status": "verified",
+      "variant": "B",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 2218000,
+            "median": 1722000,
+            "minimum": 1296000,
+            "n": 31,
+            "q1": 1582500.0,
+            "q3": 1851500.0
+          },
+          "wall_ns": {
+            "maximum": 2634458,
+            "median": 1703834,
+            "minimum": 1272958,
+            "n": 31,
+            "q1": 1563125.5,
+            "q3": 1902833.0
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 2110000,
+            "median": 1526000,
+            "minimum": 1127000,
+            "n": 31,
+            "q1": 1378500.0,
+            "q3": 1582500.0
+          },
+          "wall_ns": {
+            "maximum": 2182459,
+            "median": 1523209,
+            "minimum": 1126333,
+            "n": 31,
+            "q1": 1362770.5,
+            "q3": 1574083.0
+          }
+        }
+      }
+    },
+    {
+      "batch": 1,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 0,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 0,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": false,
+          "unaffected_rows_checked": 0
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 1615000,
+      "first_prediction_wall_ns": 1579166,
+      "load_process_cpu_ns": 273187000,
+      "load_wall_ns": 274215917,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 576,
+        "operations": 1443,
+        "path": "plan-b1-P-CPU_AND_NE.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 576,
+          "unknown": 867
+        }
+      },
+      "policy": "CPU_AND_NE",
+      "process_lifetime_peak_rss_bytes": 407453696,
+      "process_rss_after_load_bytes": 395919360,
+      "process_rss_before_load_bytes": 395870208,
+      "status": "verified",
+      "variant": "P",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 2956000,
+            "median": 1227000,
+            "minimum": 858000,
+            "n": 31,
+            "q1": 1111500.0,
+            "q3": 1434000.0
+          },
+          "wall_ns": {
+            "maximum": 2922541,
+            "median": 1215542,
+            "minimum": 842584,
+            "n": 31,
+            "q1": 1092729.0,
+            "q3": 1413333.0
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 2836000,
+            "median": 1041000,
+            "minimum": 852000,
+            "n": 31,
+            "q1": 941000.0,
+            "q3": 1173000.0
+          },
+          "wall_ns": {
+            "maximum": 2801542,
+            "median": 1029250,
+            "minimum": 851291,
+            "n": 31,
+            "q1": 940604.0,
+            "q3": 1199000.5
+          }
+        }
+      }
+    },
+    {
+      "batch": 1,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 0,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 0,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": false,
+          "unaffected_rows_checked": 0
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 1762000,
+      "first_prediction_wall_ns": 1728083,
+      "load_process_cpu_ns": 81231000,
+      "load_wall_ns": 81417125,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 576,
+        "operations": 1443,
+        "path": "plan-b1-P-CPU_ONLY.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 576,
+          "unknown": 867
+        }
+      },
+      "policy": "CPU_ONLY",
+      "process_lifetime_peak_rss_bytes": 407453696,
+      "process_rss_after_load_bytes": 397508608,
+      "process_rss_before_load_bytes": 397082624,
+      "status": "verified",
+      "variant": "P",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 2407000,
+            "median": 1246000,
+            "minimum": 838000,
+            "n": 31,
+            "q1": 1141000.0,
+            "q3": 1331500.0
+          },
+          "wall_ns": {
+            "maximum": 2388333,
+            "median": 1244834,
+            "minimum": 824709,
+            "n": 31,
+            "q1": 1121458.5,
+            "q3": 1313937.5
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 2597000,
+            "median": 1023000,
+            "minimum": 837000,
+            "n": 31,
+            "q1": 943500.0,
+            "q3": 1184500.0
+          },
+          "wall_ns": {
+            "maximum": 2715167,
+            "median": 1012250,
+            "minimum": 836459,
+            "n": 31,
+            "q1": 938166.5,
+            "q3": 1171916.5
+          }
+        }
+      }
+    },
+    {
+      "batch": 1,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 0,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 0,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": false,
+          "unaffected_rows_checked": 0
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 1795000,
+      "first_prediction_wall_ns": 1721000,
+      "load_process_cpu_ns": 307707000,
+      "load_wall_ns": 308495958,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 576,
+        "operations": 1443,
+        "path": "plan-b1-P-ALL.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 576,
+          "unknown": 867
+        }
+      },
+      "policy": "ALL",
+      "process_lifetime_peak_rss_bytes": 407453696,
+      "process_rss_after_load_bytes": 399392768,
+      "process_rss_before_load_bytes": 399163392,
+      "status": "verified",
+      "variant": "P",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 2378000,
+            "median": 1231000,
+            "minimum": 958000,
+            "n": 31,
+            "q1": 1106000.0,
+            "q3": 1423500.0
+          },
+          "wall_ns": {
+            "maximum": 2378375,
+            "median": 1210125,
+            "minimum": 931208,
+            "n": 31,
+            "q1": 1077520.5,
+            "q3": 1395270.5
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 1651000,
+            "median": 1041000,
+            "minimum": 763000,
+            "n": 31,
+            "q1": 955000.0,
+            "q3": 1119000.0
+          },
+          "wall_ns": {
+            "maximum": 1636958,
+            "median": 1044959,
+            "minimum": 762000,
+            "n": 31,
+            "q1": 940417.0,
+            "q3": 1112271.0
+          }
+        }
+      }
+    },
+    {
+      "batch": 1,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 0,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 0,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": false,
+          "unaffected_rows_checked": 0
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 1788000,
+      "first_prediction_wall_ns": 1722791,
+      "load_process_cpu_ns": 72090000,
+      "load_wall_ns": 72218167,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 576,
+        "operations": 1443,
+        "path": "plan-b1-P-CPU_AND_GPU.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 576,
+          "unknown": 867
+        }
+      },
+      "policy": "CPU_AND_GPU",
+      "process_lifetime_peak_rss_bytes": 407453696,
+      "process_rss_after_load_bytes": 404193280,
+      "process_rss_before_load_bytes": 402489344,
+      "status": "verified",
+      "variant": "P",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 2407000,
+            "median": 1268000,
+            "minimum": 927000,
+            "n": 31,
+            "q1": 1105000.0,
+            "q3": 1481000.0
+          },
+          "wall_ns": {
+            "maximum": 2371292,
+            "median": 1283125,
+            "minimum": 903458,
+            "n": 31,
+            "q1": 1078875.5,
+            "q3": 1461125.0
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 2014000,
+            "median": 1036000,
+            "minimum": 848000,
+            "n": 31,
+            "q1": 951000.0,
+            "q3": 1099000.0
+          },
+          "wall_ns": {
+            "maximum": 1994500,
+            "median": 1026667,
+            "minimum": 848208,
+            "n": 31,
+            "q1": 949354.5,
+            "q3": 1124625.5
+          }
+        }
+      }
+    },
+    {
+      "batch": 1,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 0,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 0,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": false,
+          "unaffected_rows_checked": 0
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 1399000,
+      "first_prediction_wall_ns": 1294042,
+      "load_process_cpu_ns": 369622000,
+      "load_wall_ns": 370662833,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 792,
+        "operations": 2279,
+        "path": "plan-b1-R-CPU_ONLY.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 792,
+          "unknown": 1487
+        }
+      },
+      "policy": "CPU_ONLY",
+      "process_lifetime_peak_rss_bytes": 407453696,
+      "process_rss_after_load_bytes": 391380992,
+      "process_rss_before_load_bytes": 389251072,
+      "status": "verified",
+      "variant": "R",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 998000,
+            "median": 545000,
+            "minimum": 457000,
+            "n": 31,
+            "q1": 512500.0,
+            "q3": 609000.0
+          },
+          "wall_ns": {
+            "maximum": 974625,
+            "median": 531208,
+            "minimum": 442084,
+            "n": 31,
+            "q1": 496312.5,
+            "q3": 593979.5
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 1199000,
+            "median": 453000,
+            "minimum": 376000,
+            "n": 31,
+            "q1": 404500.0,
+            "q3": 497000.0
+          },
+          "wall_ns": {
+            "maximum": 1173875,
+            "median": 449667,
+            "minimum": 376125,
+            "n": 31,
+            "q1": 404604.5,
+            "q3": 494208.5
+          }
+        }
+      }
+    },
+    {
+      "batch": 1,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 0,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 0,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": false,
+          "unaffected_rows_checked": 0
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 1413000,
+      "first_prediction_wall_ns": 1359667,
+      "load_process_cpu_ns": 354148000,
+      "load_wall_ns": 356350125,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 792,
+        "operations": 2279,
+        "path": "plan-b1-R-ALL.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 792,
+          "unknown": 1487
+        }
+      },
+      "policy": "ALL",
+      "process_lifetime_peak_rss_bytes": 407453696,
+      "process_rss_after_load_bytes": 393854976,
+      "process_rss_before_load_bytes": 393134080,
+      "status": "verified",
+      "variant": "R",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 829000,
+            "median": 549000,
+            "minimum": 445000,
+            "n": 31,
+            "q1": 475000.0,
+            "q3": 586500.0
+          },
+          "wall_ns": {
+            "maximum": 803167,
+            "median": 523500,
+            "minimum": 434417,
+            "n": 31,
+            "q1": 460895.5,
+            "q3": 566521.0
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 611000,
+            "median": 435000,
+            "minimum": 375000,
+            "n": 31,
+            "q1": 401000.0,
+            "q3": 486000.0
+          },
+          "wall_ns": {
+            "maximum": 592625,
+            "median": 434334,
+            "minimum": 375459,
+            "n": 31,
+            "q1": 401166.5,
+            "q3": 477687.5
+          }
+        }
+      }
+    },
+    {
+      "batch": 1,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 0,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 0,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": false,
+          "unaffected_rows_checked": 0
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 1208000,
+      "first_prediction_wall_ns": 1157500,
+      "load_process_cpu_ns": 82221000,
+      "load_wall_ns": 82191208,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 792,
+        "operations": 2279,
+        "path": "plan-b1-R-CPU_AND_GPU.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 792,
+          "unknown": 1487
+        }
+      },
+      "policy": "CPU_AND_GPU",
+      "process_lifetime_peak_rss_bytes": 407453696,
+      "process_rss_after_load_bytes": 396050432,
+      "process_rss_before_load_bytes": 396034048,
+      "status": "verified",
+      "variant": "R",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 1619000,
+            "median": 580000,
+            "minimum": 448000,
+            "n": 31,
+            "q1": 495000.0,
+            "q3": 636000.0
+          },
+          "wall_ns": {
+            "maximum": 1604958,
+            "median": 560083,
+            "minimum": 436916,
+            "n": 31,
+            "q1": 482458.5,
+            "q3": 595500.5
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 849000,
+            "median": 435000,
+            "minimum": 375000,
+            "n": 31,
+            "q1": 412000.0,
+            "q3": 507000.0
+          },
+          "wall_ns": {
+            "maximum": 833000,
+            "median": 434583,
+            "minimum": 375375,
+            "n": 31,
+            "q1": 410729.0,
+            "q3": 510708.5
+          }
+        }
+      }
+    },
+    {
+      "batch": 1,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 0,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 0,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": false,
+          "unaffected_rows_checked": 0
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 1029000,
+      "first_prediction_wall_ns": 991042,
+      "load_process_cpu_ns": 78180000,
+      "load_wall_ns": 78146834,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 792,
+        "operations": 2279,
+        "path": "plan-b1-R-CPU_AND_NE.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 792,
+          "unknown": 1487
+        }
+      },
+      "policy": "CPU_AND_NE",
+      "process_lifetime_peak_rss_bytes": 407453696,
+      "process_rss_after_load_bytes": 398000128,
+      "process_rss_before_load_bytes": 397770752,
+      "status": "verified",
+      "variant": "R",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 850000,
+            "median": 569000,
+            "minimum": 450000,
+            "n": 31,
+            "q1": 494000.0,
+            "q3": 599500.0
+          },
+          "wall_ns": {
+            "maximum": 836834,
+            "median": 550542,
+            "minimum": 439458,
+            "n": 31,
+            "q1": 482292.0,
+            "q3": 582583.0
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 600000,
+            "median": 431000,
+            "minimum": 377000,
+            "n": 31,
+            "q1": 399500.0,
+            "q3": 467000.0
+          },
+          "wall_ns": {
+            "maximum": 717000,
+            "median": 430917,
+            "minimum": 377125,
+            "n": 31,
+            "q1": 399270.5,
+            "q3": 462499.5
+          }
+        }
+      }
+    },
+    {
+      "batch": 1,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 0,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 0,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": false,
+          "unaffected_rows_checked": 0
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 2054000,
+      "first_prediction_wall_ns": 2051708,
+      "load_process_cpu_ns": 279353000,
+      "load_wall_ns": 316351000,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 504,
+        "operations": 1353,
+        "path": "plan-b1-S-CPU_AND_NE.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 504,
+          "unknown": 849
+        }
+      },
+      "policy": "CPU_AND_NE",
+      "process_lifetime_peak_rss_bytes": 410861568,
+      "process_rss_after_load_bytes": 399147008,
+      "process_rss_before_load_bytes": 396935168,
+      "status": "verified",
+      "variant": "S",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 4878000,
+            "median": 1537000,
+            "minimum": 1137000,
+            "n": 31,
+            "q1": 1433500.0,
+            "q3": 1629000.0
+          },
+          "wall_ns": {
+            "maximum": 4914208,
+            "median": 1511083,
+            "minimum": 1122042,
+            "n": 31,
+            "q1": 1408978.5,
+            "q3": 1609416.5
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 2208000,
+            "median": 1360000,
+            "minimum": 1043000,
+            "n": 31,
+            "q1": 1255500.0,
+            "q3": 1494000.0
+          },
+          "wall_ns": {
+            "maximum": 2168875,
+            "median": 1340667,
+            "minimum": 1043042,
+            "n": 31,
+            "q1": 1255521.0,
+            "q3": 1492854.5
+          }
+        }
+      }
+    },
+    {
+      "batch": 1,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 0,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 0,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": false,
+          "unaffected_rows_checked": 0
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 2946000,
+      "first_prediction_wall_ns": 2893208,
+      "load_process_cpu_ns": 71251000,
+      "load_wall_ns": 71370625,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 504,
+        "operations": 1353,
+        "path": "plan-b1-S-CPU_ONLY.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 504,
+          "unknown": 849
+        }
+      },
+      "policy": "CPU_ONLY",
+      "process_lifetime_peak_rss_bytes": 410861568,
+      "process_rss_after_load_bytes": 403341312,
+      "process_rss_before_load_bytes": 403324928,
+      "status": "verified",
+      "variant": "S",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 4519000,
+            "median": 1546000,
+            "minimum": 1134000,
+            "n": 31,
+            "q1": 1398500.0,
+            "q3": 1668500.0
+          },
+          "wall_ns": {
+            "maximum": 4623292,
+            "median": 1535708,
+            "minimum": 1120833,
+            "n": 31,
+            "q1": 1378958.5,
+            "q3": 1662562.5
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 3657000,
+            "median": 1321000,
+            "minimum": 1063000,
+            "n": 31,
+            "q1": 1258500.0,
+            "q3": 1453500.0
+          },
+          "wall_ns": {
+            "maximum": 3705083,
+            "median": 1306166,
+            "minimum": 1063167,
+            "n": 31,
+            "q1": 1254896.0,
+            "q3": 1445875.0
+          }
+        }
+      }
+    },
+    {
+      "batch": 1,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 0,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 0,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": false,
+          "unaffected_rows_checked": 0
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 2231000,
+      "first_prediction_wall_ns": 2188666,
+      "load_process_cpu_ns": 295451000,
+      "load_wall_ns": 319772792,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 504,
+        "operations": 1353,
+        "path": "plan-b1-S-ALL.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 504,
+          "unknown": 849
+        }
+      },
+      "policy": "ALL",
+      "process_lifetime_peak_rss_bytes": 410861568,
+      "process_rss_after_load_bytes": 404488192,
+      "process_rss_before_load_bytes": 404389888,
+      "status": "verified",
+      "variant": "S",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 1744000,
+            "median": 1502000,
+            "minimum": 1151000,
+            "n": 31,
+            "q1": 1377000.0,
+            "q3": 1593500.0
+          },
+          "wall_ns": {
+            "maximum": 1732833,
+            "median": 1482042,
+            "minimum": 1136583,
+            "n": 31,
+            "q1": 1354208.5,
+            "q3": 1576125.0
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 1829000,
+            "median": 1301000,
+            "minimum": 1071000,
+            "n": 31,
+            "q1": 1233000.0,
+            "q3": 1391000.0
+          },
+          "wall_ns": {
+            "maximum": 1775958,
+            "median": 1284333,
+            "minimum": 1068792,
+            "n": 31,
+            "q1": 1231250.5,
+            "q3": 1384708.0
+          }
+        }
+      }
+    },
+    {
+      "batch": 1,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 0,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 0,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": false,
+          "unaffected_rows_checked": 0
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 2176000,
+      "first_prediction_wall_ns": 2134709,
+      "load_process_cpu_ns": 62759000,
+      "load_wall_ns": 62729334,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 504,
+        "operations": 1353,
+        "path": "plan-b1-S-CPU_AND_GPU.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 504,
+          "unknown": 849
+        }
+      },
+      "policy": "CPU_AND_GPU",
+      "process_lifetime_peak_rss_bytes": 410861568,
+      "process_rss_after_load_bytes": 408633344,
+      "process_rss_before_load_bytes": 408518656,
+      "status": "verified",
+      "variant": "S",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 3774000,
+            "median": 1514000,
+            "minimum": 1162000,
+            "n": 31,
+            "q1": 1330000.0,
+            "q3": 1703000.0
+          },
+          "wall_ns": {
+            "maximum": 3738625,
+            "median": 1502458,
+            "minimum": 1148166,
+            "n": 31,
+            "q1": 1314542.0,
+            "q3": 1685708.5
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 2362000,
+            "median": 1279000,
+            "minimum": 1046000,
+            "n": 31,
+            "q1": 1194000.0,
+            "q3": 1373500.0
+          },
+          "wall_ns": {
+            "maximum": 2335708,
+            "median": 1264583,
+            "minimum": 1045125,
+            "n": 31,
+            "q1": 1179896.0,
+            "q3": 1380458.5
+          }
+        }
+      }
+    },
+    {
+      "batch": 1,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 0,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 0,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": false,
+          "unaffected_rows_checked": 0
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 3805000,
+      "first_prediction_wall_ns": 5421916,
+      "load_process_cpu_ns": 847179000,
+      "load_wall_ns": 861611792,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 936,
+        "operations": 2712,
+        "path": "plan-b1-C-CPU_AND_NE.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 936,
+          "unknown": 1776
+        }
+      },
+      "policy": "CPU_AND_NE",
+      "process_lifetime_peak_rss_bytes": 434814976,
+      "process_rss_after_load_bytes": 416530432,
+      "process_rss_before_load_bytes": 413073408,
+      "status": "verified",
+      "variant": "C",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 545000,
+            "median": 388000,
+            "minimum": 350000,
+            "n": 31,
+            "q1": 370000.0,
+            "q3": 414500.0
+          },
+          "wall_ns": {
+            "maximum": 515458,
+            "median": 375791,
+            "minimum": 338750,
+            "n": 31,
+            "q1": 361395.5,
+            "q3": 401042.0
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 632000,
+            "median": 308000,
+            "minimum": 282000,
+            "n": 31,
+            "q1": 293500.0,
+            "q3": 323500.0
+          },
+          "wall_ns": {
+            "maximum": 619875,
+            "median": 304250,
+            "minimum": 280875,
+            "n": 31,
+            "q1": 293833.5,
+            "q3": 317792.0
+          }
+        }
+      }
+    },
+    {
+      "batch": 1,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 0,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 0,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": false,
+          "unaffected_rows_checked": 0
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 1298000,
+      "first_prediction_wall_ns": 1190750,
+      "load_process_cpu_ns": 781527000,
+      "load_wall_ns": 788683750,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 936,
+        "operations": 2712,
+        "path": "plan-b1-C-ALL.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 936,
+          "unknown": 1776
+        }
+      },
+      "policy": "ALL",
+      "process_lifetime_peak_rss_bytes": 434814976,
+      "process_rss_after_load_bytes": 422395904,
+      "process_rss_before_load_bytes": 419823616,
+      "status": "verified",
+      "variant": "C",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 477000,
+            "median": 385000,
+            "minimum": 354000,
+            "n": 31,
+            "q1": 370500.0,
+            "q3": 428000.0
+          },
+          "wall_ns": {
+            "maximum": 465917,
+            "median": 372917,
+            "minimum": 339291,
+            "n": 31,
+            "q1": 358604.0,
+            "q3": 412063.0
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 624000,
+            "median": 305000,
+            "minimum": 282000,
+            "n": 31,
+            "q1": 293500.0,
+            "q3": 316000.0
+          },
+          "wall_ns": {
+            "maximum": 629834,
+            "median": 299875,
+            "minimum": 281375,
+            "n": 31,
+            "q1": 291729.0,
+            "q3": 313312.5
+          }
+        }
+      }
+    },
+    {
+      "batch": 1,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 0,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 0,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": false,
+          "unaffected_rows_checked": 0
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 1010000,
+      "first_prediction_wall_ns": 970750,
+      "load_process_cpu_ns": 55283000,
+      "load_wall_ns": 55296084,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 936,
+        "operations": 2712,
+        "path": "plan-b1-C-CPU_AND_GPU.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 936,
+          "unknown": 1776
+        }
+      },
+      "policy": "CPU_AND_GPU",
+      "process_lifetime_peak_rss_bytes": 434814976,
+      "process_rss_after_load_bytes": 427556864,
+      "process_rss_before_load_bytes": 427376640,
+      "status": "verified",
+      "variant": "C",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 1625000,
+            "median": 377000,
+            "minimum": 350000,
+            "n": 31,
+            "q1": 361000.0,
+            "q3": 397000.0
+          },
+          "wall_ns": {
+            "maximum": 1611667,
+            "median": 361333,
+            "minimum": 339625,
+            "n": 31,
+            "q1": 352520.5,
+            "q3": 385562.5
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 1062000,
+            "median": 311000,
+            "minimum": 282000,
+            "n": 31,
+            "q1": 295500.0,
+            "q3": 328000.0
+          },
+          "wall_ns": {
+            "maximum": 1041208,
+            "median": 305542,
+            "minimum": 281917,
+            "n": 31,
+            "q1": 294396.0,
+            "q3": 321708.5
+          }
+        }
+      }
+    },
+    {
+      "batch": 1,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 0,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 0,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": false,
+          "unaffected_rows_checked": 0
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 1044000,
+      "first_prediction_wall_ns": 1004833,
+      "load_process_cpu_ns": 54915000,
+      "load_wall_ns": 54974625,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 936,
+        "operations": 2712,
+        "path": "plan-b1-C-CPU_ONLY.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 936,
+          "unknown": 1776
+        }
+      },
+      "policy": "CPU_ONLY",
+      "process_lifetime_peak_rss_bytes": 434814976,
+      "process_rss_after_load_bytes": 427753472,
+      "process_rss_before_load_bytes": 427753472,
+      "status": "verified",
+      "variant": "C",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 487000,
+            "median": 381000,
+            "minimum": 349000,
+            "n": 31,
+            "q1": 361500.0,
+            "q3": 411000.0
+          },
+          "wall_ns": {
+            "maximum": 471333,
+            "median": 371042,
+            "minimum": 338958,
+            "n": 31,
+            "q1": 353313.0,
+            "q3": 395646.0
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 396000,
+            "median": 307000,
+            "minimum": 280000,
+            "n": 31,
+            "q1": 292500.0,
+            "q3": 331000.0
+          },
+          "wall_ns": {
+            "maximum": 377542,
+            "median": 303458,
+            "minimum": 279959,
+            "n": 31,
+            "q1": 290291.5,
+            "q3": 319875.0
+          }
+        }
+      }
+    },
+    {
+      "batch": 8,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 1,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 1,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": true,
+          "unaffected_rows_checked": 7
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 6490000,
+      "first_prediction_wall_ns": 4516958,
+      "load_process_cpu_ns": 309230000,
+      "load_wall_ns": 389135875,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 936,
+        "operations": 2712,
+        "path": "plan-b8-C-CPU_ONLY.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 936,
+          "unknown": 1776
+        }
+      },
+      "policy": "CPU_ONLY",
+      "process_lifetime_peak_rss_bytes": 434814976,
+      "process_rss_after_load_bytes": 422494208,
+      "process_rss_before_load_bytes": 422445056,
+      "status": "verified",
+      "variant": "C",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 12609000,
+            "median": 4245000,
+            "minimum": 3654000,
+            "n": 31,
+            "q1": 4015000.0,
+            "q3": 5153500.0
+          },
+          "wall_ns": {
+            "maximum": 9276334,
+            "median": 3163042,
+            "minimum": 2695792,
+            "n": 31,
+            "q1": 2968562.5,
+            "q3": 3473021.0
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 14975000,
+            "median": 3959000,
+            "minimum": 3493000,
+            "n": 31,
+            "q1": 3663500.0,
+            "q3": 4992500.0
+          },
+          "wall_ns": {
+            "maximum": 10687542,
+            "median": 2796458,
+            "minimum": 2470125,
+            "n": 31,
+            "q1": 2647500.0,
+            "q3": 3369625.0
+          }
+        }
+      }
+    },
+    {
+      "batch": 8,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 1,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 1,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": true,
+          "unaffected_rows_checked": 7
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 4569000,
+      "first_prediction_wall_ns": 3516208,
+      "load_process_cpu_ns": 58165000,
+      "load_wall_ns": 58417375,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 936,
+        "operations": 2712,
+        "path": "plan-b8-C-CPU_AND_NE.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 936,
+          "unknown": 1776
+        }
+      },
+      "policy": "CPU_AND_NE",
+      "process_lifetime_peak_rss_bytes": 434814976,
+      "process_rss_after_load_bytes": 424099840,
+      "process_rss_before_load_bytes": 423706624,
+      "status": "verified",
+      "variant": "C",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 14386000,
+            "median": 4424000,
+            "minimum": 3650000,
+            "n": 31,
+            "q1": 4113000.0,
+            "q3": 5264000.0
+          },
+          "wall_ns": {
+            "maximum": 10483959,
+            "median": 3155208,
+            "minimum": 2651958,
+            "n": 31,
+            "q1": 2917833.5,
+            "q3": 3542500.0
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 12095000,
+            "median": 4488000,
+            "minimum": 3200000,
+            "n": 31,
+            "q1": 3735000.0,
+            "q3": 8396000.0
+          },
+          "wall_ns": {
+            "maximum": 8691458,
+            "median": 3154125,
+            "minimum": 2323667,
+            "n": 31,
+            "q1": 2628062.0,
+            "q3": 5500188.0
+          }
+        }
+      }
+    },
+    {
+      "batch": 8,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 1,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 1,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": true,
+          "unaffected_rows_checked": 7
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 8619000,
+      "first_prediction_wall_ns": 7711625,
+      "load_process_cpu_ns": 362119000,
+      "load_wall_ns": 386796416,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 936,
+        "operations": 2712,
+        "path": "plan-b8-C-ALL.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 936,
+          "unknown": 1776
+        }
+      },
+      "policy": "ALL",
+      "process_lifetime_peak_rss_bytes": 434814976,
+      "process_rss_after_load_bytes": 424837120,
+      "process_rss_before_load_bytes": 424378368,
+      "status": "verified",
+      "variant": "C",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 14622000,
+            "median": 4312000,
+            "minimum": 3604000,
+            "n": 31,
+            "q1": 3994500.0,
+            "q3": 5807500.0
+          },
+          "wall_ns": {
+            "maximum": 10388083,
+            "median": 3207042,
+            "minimum": 2562583,
+            "n": 31,
+            "q1": 2925875.0,
+            "q3": 4041062.5
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 14698000,
+            "median": 3939000,
+            "minimum": 3357000,
+            "n": 31,
+            "q1": 3617000.0,
+            "q3": 5388000.0
+          },
+          "wall_ns": {
+            "maximum": 10141167,
+            "median": 2788292,
+            "minimum": 2268292,
+            "n": 31,
+            "q1": 2604688.0,
+            "q3": 3403875.0
+          }
+        }
+      }
+    },
+    {
+      "batch": 8,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 1,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 1,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": true,
+          "unaffected_rows_checked": 7
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 4318000,
+      "first_prediction_wall_ns": 3235208,
+      "load_process_cpu_ns": 58575000,
+      "load_wall_ns": 58955292,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 936,
+        "operations": 2712,
+        "path": "plan-b8-C-CPU_AND_GPU.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 936,
+          "unknown": 1776
+        }
+      },
+      "policy": "CPU_AND_GPU",
+      "process_lifetime_peak_rss_bytes": 434814976,
+      "process_rss_after_load_bytes": 426491904,
+      "process_rss_before_load_bytes": 426491904,
+      "status": "verified",
+      "variant": "C",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 14987000,
+            "median": 4475000,
+            "minimum": 3801000,
+            "n": 31,
+            "q1": 4086500.0,
+            "q3": 5581000.0
+          },
+          "wall_ns": {
+            "maximum": 11044417,
+            "median": 3220750,
+            "minimum": 2882375,
+            "n": 31,
+            "q1": 3023937.5,
+            "q3": 3840833.0
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 9761000,
+            "median": 4058000,
+            "minimum": 2219000,
+            "n": 31,
+            "q1": 3674500.0,
+            "q3": 5066000.0
+          },
+          "wall_ns": {
+            "maximum": 6834292,
+            "median": 2879209,
+            "minimum": 1920209,
+            "n": 31,
+            "q1": 2642750.0,
+            "q3": 3335979.5
+          }
+        }
+      }
+    },
+    {
+      "batch": 8,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 1,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 1,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": true,
+          "unaffected_rows_checked": 7
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 9734000,
+      "first_prediction_wall_ns": 9681541,
+      "load_process_cpu_ns": 331328000,
+      "load_wall_ns": 332579500,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 696,
+        "operations": 1522,
+        "path": "plan-b8-B-ALL.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 696,
+          "unknown": 826
+        }
+      },
+      "policy": "ALL",
+      "process_lifetime_peak_rss_bytes": 460144640,
+      "process_rss_after_load_bytes": 428736512,
+      "process_rss_before_load_bytes": 424951808,
+      "status": "verified",
+      "variant": "B",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 12916000,
+            "median": 9398000,
+            "minimum": 8771000,
+            "n": 31,
+            "q1": 9144000.0,
+            "q3": 9861500.0
+          },
+          "wall_ns": {
+            "maximum": 30884750,
+            "median": 9406667,
+            "minimum": 8724292,
+            "n": 31,
+            "q1": 9104103.5,
+            "q3": 10134624.5
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 11321000,
+            "median": 9026000,
+            "minimum": 8304000,
+            "n": 31,
+            "q1": 8860500.0,
+            "q3": 9303500.0
+          },
+          "wall_ns": {
+            "maximum": 22276209,
+            "median": 8998959,
+            "minimum": 8302250,
+            "n": 31,
+            "q1": 8867104.0,
+            "q3": 9504500.0
+          }
+        }
+      }
+    },
+    {
+      "batch": 8,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 1,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 1,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": true,
+          "unaffected_rows_checked": 7
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 10789000,
+      "first_prediction_wall_ns": 10695292,
+      "load_process_cpu_ns": 77507000,
+      "load_wall_ns": 77511250,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 696,
+        "operations": 1522,
+        "path": "plan-b8-B-CPU_AND_GPU.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 696,
+          "unknown": 826
+        }
+      },
+      "policy": "CPU_AND_GPU",
+      "process_lifetime_peak_rss_bytes": 460144640,
+      "process_rss_after_load_bytes": 441876480,
+      "process_rss_before_load_bytes": 441335808,
+      "status": "verified",
+      "variant": "B",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 10113000,
+            "median": 9279000,
+            "minimum": 8440000,
+            "n": 31,
+            "q1": 9136000.0,
+            "q3": 9466500.0
+          },
+          "wall_ns": {
+            "maximum": 20915875,
+            "median": 9260292,
+            "minimum": 8394042,
+            "n": 31,
+            "q1": 9097084.0,
+            "q3": 9460145.5
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 13567000,
+            "median": 8870000,
+            "minimum": 8274000,
+            "n": 31,
+            "q1": 8719000.0,
+            "q3": 9149500.0
+          },
+          "wall_ns": {
+            "maximum": 13512583,
+            "median": 8929583,
+            "minimum": 8273250,
+            "n": 31,
+            "q1": 8686520.5,
+            "q3": 9165812.5
+          }
+        }
+      }
+    },
+    {
+      "batch": 8,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 1,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 1,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": true,
+          "unaffected_rows_checked": 7
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 12023000,
+      "first_prediction_wall_ns": 11984041,
+      "load_process_cpu_ns": 335439000,
+      "load_wall_ns": 335637250,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 696,
+        "operations": 1522,
+        "path": "plan-b8-B-CPU_ONLY.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 696,
+          "unknown": 826
+        }
+      },
+      "policy": "CPU_ONLY",
+      "process_lifetime_peak_rss_bytes": 460144640,
+      "process_rss_after_load_bytes": 446447616,
+      "process_rss_before_load_bytes": 445644800,
+      "status": "verified",
+      "variant": "B",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 11908000,
+            "median": 9251000,
+            "minimum": 8510000,
+            "n": 31,
+            "q1": 9030000.0,
+            "q3": 9801500.0
+          },
+          "wall_ns": {
+            "maximum": 13453875,
+            "median": 9238833,
+            "minimum": 8471917,
+            "n": 31,
+            "q1": 9023187.0,
+            "q3": 10262520.5
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 10999000,
+            "median": 8997000,
+            "minimum": 8064000,
+            "n": 31,
+            "q1": 8750500.0,
+            "q3": 9378500.0
+          },
+          "wall_ns": {
+            "maximum": 11069666,
+            "median": 9001500,
+            "minimum": 8062167,
+            "n": 31,
+            "q1": 8752145.5,
+            "q3": 9485750.0
+          }
+        }
+      }
+    },
+    {
+      "batch": 8,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 1,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 1,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": true,
+          "unaffected_rows_checked": 7
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 10274000,
+      "first_prediction_wall_ns": 10172000,
+      "load_process_cpu_ns": 84979000,
+      "load_wall_ns": 85048458,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 696,
+        "operations": 1522,
+        "path": "plan-b8-B-CPU_AND_NE.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 696,
+          "unknown": 826
+        }
+      },
+      "policy": "CPU_AND_NE",
+      "process_lifetime_peak_rss_bytes": 460144640,
+      "process_rss_after_load_bytes": 457654272,
+      "process_rss_before_load_bytes": 453541888,
+      "status": "verified",
+      "variant": "B",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 14949000,
+            "median": 9315000,
+            "minimum": 8719000,
+            "n": 31,
+            "q1": 9077000.0,
+            "q3": 9648000.0
+          },
+          "wall_ns": {
+            "maximum": 17070541,
+            "median": 9305791,
+            "minimum": 8691708,
+            "n": 31,
+            "q1": 9051625.0,
+            "q3": 9975895.5
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 14578000,
+            "median": 9054000,
+            "minimum": 8251000,
+            "n": 31,
+            "q1": 8630000.0,
+            "q3": 9260000.0
+          },
+          "wall_ns": {
+            "maximum": 25600167,
+            "median": 9051709,
+            "minimum": 8216042,
+            "n": 31,
+            "q1": 8619875.5,
+            "q3": 9271167.0
+          }
+        }
+      }
+    },
+    {
+      "batch": 8,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 1,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 1,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": true,
+          "unaffected_rows_checked": 7
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 6830000,
+      "first_prediction_wall_ns": 6934167,
+      "load_process_cpu_ns": 268076000,
+      "load_wall_ns": 294112417,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 576,
+        "operations": 1443,
+        "path": "plan-b8-P-CPU_ONLY.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 576,
+          "unknown": 867
+        }
+      },
+      "policy": "CPU_ONLY",
+      "process_lifetime_peak_rss_bytes": 475496448,
+      "process_rss_after_load_bytes": 460980224,
+      "process_rss_before_load_bytes": 458145792,
+      "status": "verified",
+      "variant": "P",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 8622000,
+            "median": 6528000,
+            "minimum": 5470000,
+            "n": 31,
+            "q1": 6265500.0,
+            "q3": 6791000.0
+          },
+          "wall_ns": {
+            "maximum": 8629500,
+            "median": 6486916,
+            "minimum": 5454792,
+            "n": 31,
+            "q1": 6242916.5,
+            "q3": 6747542.0
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 8931000,
+            "median": 6112000,
+            "minimum": 5066000,
+            "n": 31,
+            "q1": 5883500.0,
+            "q3": 6435000.0
+          },
+          "wall_ns": {
+            "maximum": 8807333,
+            "median": 6097500,
+            "minimum": 5065334,
+            "n": 31,
+            "q1": 5864479.5,
+            "q3": 6385895.5
+          }
+        }
+      }
+    },
+    {
+      "batch": 8,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 1,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 1,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": true,
+          "unaffected_rows_checked": 7
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 7386000,
+      "first_prediction_wall_ns": 7703791,
+      "load_process_cpu_ns": 316309000,
+      "load_wall_ns": 353182708,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 576,
+        "operations": 1443,
+        "path": "plan-b8-P-CPU_AND_GPU.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 576,
+          "unknown": 867
+        }
+      },
+      "policy": "CPU_AND_GPU",
+      "process_lifetime_peak_rss_bytes": 475496448,
+      "process_rss_after_load_bytes": 464699392,
+      "process_rss_before_load_bytes": 462438400,
+      "status": "verified",
+      "variant": "P",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 8300000,
+            "median": 6435000,
+            "minimum": 5403000,
+            "n": 31,
+            "q1": 6110000.0,
+            "q3": 6583500.0
+          },
+          "wall_ns": {
+            "maximum": 8264375,
+            "median": 6394292,
+            "minimum": 5382042,
+            "n": 31,
+            "q1": 6084187.5,
+            "q3": 6550791.5
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 7325000,
+            "median": 5906000,
+            "minimum": 5146000,
+            "n": 31,
+            "q1": 5665000.0,
+            "q3": 6135000.0
+          },
+          "wall_ns": {
+            "maximum": 7309500,
+            "median": 5882958,
+            "minimum": 5145875,
+            "n": 31,
+            "q1": 5655395.5,
+            "q3": 6128708.0
+          }
+        }
+      }
+    },
+    {
+      "batch": 8,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 1,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 1,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": true,
+          "unaffected_rows_checked": 7
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 6348000,
+      "first_prediction_wall_ns": 6311125,
+      "load_process_cpu_ns": 68950000,
+      "load_wall_ns": 68939000,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 576,
+        "operations": 1443,
+        "path": "plan-b8-P-CPU_AND_NE.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 576,
+          "unknown": 867
+        }
+      },
+      "policy": "CPU_AND_NE",
+      "process_lifetime_peak_rss_bytes": 475496448,
+      "process_rss_after_load_bytes": 470335488,
+      "process_rss_before_load_bytes": 467828736,
+      "status": "verified",
+      "variant": "P",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 9317000,
+            "median": 6452000,
+            "minimum": 5601000,
+            "n": 31,
+            "q1": 6190500.0,
+            "q3": 6737000.0
+          },
+          "wall_ns": {
+            "maximum": 9269959,
+            "median": 6429167,
+            "minimum": 5578459,
+            "n": 31,
+            "q1": 6194000.0,
+            "q3": 6696833.5
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 8044000,
+            "median": 5988000,
+            "minimum": 5555000,
+            "n": 31,
+            "q1": 5843500.0,
+            "q3": 6405000.0
+          },
+          "wall_ns": {
+            "maximum": 8164875,
+            "median": 5989292,
+            "minimum": 5553167,
+            "n": 31,
+            "q1": 5825833.0,
+            "q3": 6457271.0
+          }
+        }
+      }
+    },
+    {
+      "batch": 8,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 1,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 1,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": true,
+          "unaffected_rows_checked": 7
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 6624000,
+      "first_prediction_wall_ns": 6503833,
+      "load_process_cpu_ns": 66661000,
+      "load_wall_ns": 66637583,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 576,
+        "operations": 1443,
+        "path": "plan-b8-P-ALL.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 576,
+          "unknown": 867
+        }
+      },
+      "policy": "ALL",
+      "process_lifetime_peak_rss_bytes": 475496448,
+      "process_rss_after_load_bytes": 473055232,
+      "process_rss_before_load_bytes": 473038848,
+      "status": "verified",
+      "variant": "P",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 11173000,
+            "median": 6472000,
+            "minimum": 5743000,
+            "n": 31,
+            "q1": 6311000.0,
+            "q3": 6583500.0
+          },
+          "wall_ns": {
+            "maximum": 11109709,
+            "median": 6454458,
+            "minimum": 5717250,
+            "n": 31,
+            "q1": 6284792.0,
+            "q3": 6559666.5
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 11150000,
+            "median": 6102000,
+            "minimum": 5355000,
+            "n": 31,
+            "q1": 5736000.0,
+            "q3": 6458000.0
+          },
+          "wall_ns": {
+            "maximum": 11124667,
+            "median": 6099750,
+            "minimum": 5353459,
+            "n": 31,
+            "q1": 5733312.5,
+            "q3": 6476896.0
+          }
+        }
+      }
+    },
+    {
+      "batch": 8,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 1,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 1,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": true,
+          "unaffected_rows_checked": 7
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 6760000,
+      "first_prediction_wall_ns": 6699209,
+      "load_process_cpu_ns": 281088000,
+      "load_wall_ns": 283348625,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 591,
+        "operations": 1471,
+        "path": "plan-b8-H-CPU_AND_NE.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 591,
+          "unknown": 880
+        }
+      },
+      "policy": "CPU_AND_NE",
+      "process_lifetime_peak_rss_bytes": 476282880,
+      "process_rss_after_load_bytes": 470745088,
+      "process_rss_before_load_bytes": 470728704,
+      "status": "verified",
+      "variant": "H",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 17893000,
+            "median": 7073000,
+            "minimum": 6100000,
+            "n": 31,
+            "q1": 6580000.0,
+            "q3": 8381000.0
+          },
+          "wall_ns": {
+            "maximum": 40387333,
+            "median": 6942750,
+            "minimum": 6052667,
+            "n": 31,
+            "q1": 6469916.5,
+            "q3": 8319895.5
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 12520000,
+            "median": 6392000,
+            "minimum": 5717000,
+            "n": 31,
+            "q1": 6020000.0,
+            "q3": 7130500.0
+          },
+          "wall_ns": {
+            "maximum": 12636666,
+            "median": 6335375,
+            "minimum": 5715167,
+            "n": 31,
+            "q1": 6016750.0,
+            "q3": 7286187.5
+          }
+        }
+      }
+    },
+    {
+      "batch": 8,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 1,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 1,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": true,
+          "unaffected_rows_checked": 7
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 7585000,
+      "first_prediction_wall_ns": 7803792,
+      "load_process_cpu_ns": 316122000,
+      "load_wall_ns": 319065250,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 591,
+        "operations": 1471,
+        "path": "plan-b8-H-ALL.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 591,
+          "unknown": 880
+        }
+      },
+      "policy": "ALL",
+      "process_lifetime_peak_rss_bytes": 476282880,
+      "process_rss_after_load_bytes": 471531520,
+      "process_rss_before_load_bytes": 471515136,
+      "status": "verified",
+      "variant": "H",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 10585000,
+            "median": 6928000,
+            "minimum": 5964000,
+            "n": 31,
+            "q1": 6601000.0,
+            "q3": 7643000.0
+          },
+          "wall_ns": {
+            "maximum": 10541292,
+            "median": 6887625,
+            "minimum": 5876666,
+            "n": 31,
+            "q1": 6534145.5,
+            "q3": 7579666.5
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 10952000,
+            "median": 6200000,
+            "minimum": 5627000,
+            "n": 31,
+            "q1": 5812500.0,
+            "q3": 6622000.0
+          },
+          "wall_ns": {
+            "maximum": 10900875,
+            "median": 6199459,
+            "minimum": 5626708,
+            "n": 31,
+            "q1": 5822875.0,
+            "q3": 6592812.5
+          }
+        }
+      }
+    },
+    {
+      "batch": 8,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 1,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 1,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": true,
+          "unaffected_rows_checked": 7
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 6822000,
+      "first_prediction_wall_ns": 6703375,
+      "load_process_cpu_ns": 71258000,
+      "load_wall_ns": 71255459,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 591,
+        "operations": 1471,
+        "path": "plan-b8-H-CPU_ONLY.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 591,
+          "unknown": 880
+        }
+      },
+      "policy": "CPU_ONLY",
+      "process_lifetime_peak_rss_bytes": 476282880,
+      "process_rss_after_load_bytes": 474333184,
+      "process_rss_before_load_bytes": 474316800,
+      "status": "verified",
+      "variant": "H",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 12095000,
+            "median": 6717000,
+            "minimum": 6074000,
+            "n": 31,
+            "q1": 6457500.0,
+            "q3": 7740000.0
+          },
+          "wall_ns": {
+            "maximum": 12036708,
+            "median": 6685500,
+            "minimum": 6042500,
+            "n": 31,
+            "q1": 6406604.0,
+            "q3": 7718354.0
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 9518000,
+            "median": 6261000,
+            "minimum": 5533000,
+            "n": 31,
+            "q1": 5871000.0,
+            "q3": 7083500.0
+          },
+          "wall_ns": {
+            "maximum": 9558042,
+            "median": 6260041,
+            "minimum": 5532000,
+            "n": 31,
+            "q1": 5910292.0,
+            "q3": 7021187.5
+          }
+        }
+      }
+    },
+    {
+      "batch": 8,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 1,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 1,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": true,
+          "unaffected_rows_checked": 7
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 7838000,
+      "first_prediction_wall_ns": 7716500,
+      "load_process_cpu_ns": 79258000,
+      "load_wall_ns": 79552459,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 591,
+        "operations": 1471,
+        "path": "plan-b8-H-CPU_AND_GPU.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 591,
+          "unknown": 880
+        }
+      },
+      "policy": "CPU_AND_GPU",
+      "process_lifetime_peak_rss_bytes": 476282880,
+      "process_rss_after_load_bytes": 475086848,
+      "process_rss_before_load_bytes": 475070464,
+      "status": "verified",
+      "variant": "H",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 12678000,
+            "median": 6659000,
+            "minimum": 5989000,
+            "n": 31,
+            "q1": 6453500.0,
+            "q3": 7074500.0
+          },
+          "wall_ns": {
+            "maximum": 12614750,
+            "median": 6620958,
+            "minimum": 5918625,
+            "n": 31,
+            "q1": 6410333.0,
+            "q3": 7024500.0
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 12942000,
+            "median": 6181000,
+            "minimum": 5620000,
+            "n": 31,
+            "q1": 6043500.0,
+            "q3": 7062000.0
+          },
+          "wall_ns": {
+            "maximum": 12915917,
+            "median": 6180583,
+            "minimum": 5618459,
+            "n": 31,
+            "q1": 6019458.0,
+            "q3": 7061687.5
+          }
+        }
+      }
+    },
+    {
+      "batch": 8,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 1,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 1,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": true,
+          "unaffected_rows_checked": 7
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 11699000,
+      "first_prediction_wall_ns": 11618375,
+      "load_process_cpu_ns": 267783000,
+      "load_wall_ns": 268582500,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 504,
+        "operations": 1353,
+        "path": "plan-b8-S-CPU_AND_NE.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 504,
+          "unknown": 849
+        }
+      },
+      "policy": "CPU_AND_NE",
+      "process_lifetime_peak_rss_bytes": 486178816,
+      "process_rss_after_load_bytes": 471842816,
+      "process_rss_before_load_bytes": 471826432,
+      "status": "verified",
+      "variant": "S",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 14182000,
+            "median": 8708000,
+            "minimum": 8212000,
+            "n": 31,
+            "q1": 8418000.0,
+            "q3": 9590000.0
+          },
+          "wall_ns": {
+            "maximum": 48073250,
+            "median": 8670542,
+            "minimum": 8193875,
+            "n": 31,
+            "q1": 8387917.0,
+            "q3": 9660687.5
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 15771000,
+            "median": 8321000,
+            "minimum": 7871000,
+            "n": 31,
+            "q1": 8119000.0,
+            "q3": 9411000.0
+          },
+          "wall_ns": {
+            "maximum": 21796250,
+            "median": 8316333,
+            "minimum": 7870833,
+            "n": 31,
+            "q1": 8109916.5,
+            "q3": 9721542.0
+          }
+        }
+      }
+    },
+    {
+      "batch": 8,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 1,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 1,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": true,
+          "unaffected_rows_checked": 7
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 9398000,
+      "first_prediction_wall_ns": 9314917,
+      "load_process_cpu_ns": 253510000,
+      "load_wall_ns": 253776833,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 504,
+        "operations": 1353,
+        "path": "plan-b8-S-CPU_AND_GPU.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 504,
+          "unknown": 849
+        }
+      },
+      "policy": "CPU_AND_GPU",
+      "process_lifetime_peak_rss_bytes": 486178816,
+      "process_rss_after_load_bytes": 475447296,
+      "process_rss_before_load_bytes": 475430912,
+      "status": "verified",
+      "variant": "S",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 17523000,
+            "median": 8761000,
+            "minimum": 8135000,
+            "n": 31,
+            "q1": 8404500.0,
+            "q3": 10307000.0
+          },
+          "wall_ns": {
+            "maximum": 17765959,
+            "median": 8948375,
+            "minimum": 8107958,
+            "n": 31,
+            "q1": 8350333.0,
+            "q3": 10241396.0
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 13350000,
+            "median": 8425000,
+            "minimum": 7863000,
+            "n": 31,
+            "q1": 8156500.0,
+            "q3": 9294500.0
+          },
+          "wall_ns": {
+            "maximum": 13421833,
+            "median": 8380750,
+            "minimum": 7861875,
+            "n": 31,
+            "q1": 8129708.5,
+            "q3": 9690812.5
+          }
+        }
+      }
+    },
+    {
+      "batch": 8,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 1,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 1,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": true,
+          "unaffected_rows_checked": 7
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 9079000,
+      "first_prediction_wall_ns": 8995333,
+      "load_process_cpu_ns": 64379000,
+      "load_wall_ns": 64349250,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 504,
+        "operations": 1353,
+        "path": "plan-b8-S-CPU_ONLY.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 504,
+          "unknown": 849
+        }
+      },
+      "policy": "CPU_ONLY",
+      "process_lifetime_peak_rss_bytes": 486178816,
+      "process_rss_after_load_bytes": 477118464,
+      "process_rss_before_load_bytes": 477036544,
+      "status": "verified",
+      "variant": "S",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 13763000,
+            "median": 8593000,
+            "minimum": 8099000,
+            "n": 31,
+            "q1": 8327500.0,
+            "q3": 9156000.0
+          },
+          "wall_ns": {
+            "maximum": 13732750,
+            "median": 8568959,
+            "minimum": 8058458,
+            "n": 31,
+            "q1": 8282770.5,
+            "q3": 9106645.5
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 12466000,
+            "median": 8248000,
+            "minimum": 7953000,
+            "n": 31,
+            "q1": 8097500.0,
+            "q3": 8837000.0
+          },
+          "wall_ns": {
+            "maximum": 12441375,
+            "median": 8240042,
+            "minimum": 7951125,
+            "n": 31,
+            "q1": 8086958.0,
+            "q3": 8900458.0
+          }
+        }
+      }
+    },
+    {
+      "batch": 8,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 1,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 1,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": true,
+          "unaffected_rows_checked": 7
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 9476000,
+      "first_prediction_wall_ns": 9261625,
+      "load_process_cpu_ns": 67823000,
+      "load_wall_ns": 67801542,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 504,
+        "operations": 1353,
+        "path": "plan-b8-S-ALL.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 504,
+          "unknown": 849
+        }
+      },
+      "policy": "ALL",
+      "process_lifetime_peak_rss_bytes": 486178816,
+      "process_rss_after_load_bytes": 484540416,
+      "process_rss_before_load_bytes": 484524032,
+      "status": "verified",
+      "variant": "S",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 12951000,
+            "median": 8671000,
+            "minimum": 8245000,
+            "n": 31,
+            "q1": 8396000.0,
+            "q3": 9421000.0
+          },
+          "wall_ns": {
+            "maximum": 13132167,
+            "median": 8627167,
+            "minimum": 8203792,
+            "n": 31,
+            "q1": 8356145.5,
+            "q3": 9394645.5
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 13843000,
+            "median": 8376000,
+            "minimum": 7939000,
+            "n": 31,
+            "q1": 8099500.0,
+            "q3": 8912500.0
+          },
+          "wall_ns": {
+            "maximum": 13834708,
+            "median": 8350500,
+            "minimum": 7916833,
+            "n": 31,
+            "q1": 8076604.5,
+            "q3": 9281875.5
+          }
+        }
+      }
+    },
+    {
+      "batch": 8,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 1,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 1,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": true,
+          "unaffected_rows_checked": 7
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 3593000,
+      "first_prediction_wall_ns": 3529916,
+      "load_process_cpu_ns": 343507000,
+      "load_wall_ns": 381434333,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 792,
+        "operations": 2279,
+        "path": "plan-b8-R-CPU_AND_NE.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 792,
+          "unknown": 1487
+        }
+      },
+      "policy": "CPU_AND_NE",
+      "process_lifetime_peak_rss_bytes": 486178816,
+      "process_rss_after_load_bytes": 481853440,
+      "process_rss_before_load_bytes": 481722368,
+      "status": "verified",
+      "variant": "R",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 6225000,
+            "median": 2915000,
+            "minimum": 2518000,
+            "n": 31,
+            "q1": 2723000.0,
+            "q3": 3956000.0
+          },
+          "wall_ns": {
+            "maximum": 6168458,
+            "median": 2863667,
+            "minimum": 2482333,
+            "n": 31,
+            "q1": 2670249.5,
+            "q3": 3895083.5
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 5363000,
+            "median": 2678000,
+            "minimum": 2309000,
+            "n": 31,
+            "q1": 2434000.0,
+            "q3": 3297000.0
+          },
+          "wall_ns": {
+            "maximum": 5357708,
+            "median": 2583125,
+            "minimum": 2308958,
+            "n": 31,
+            "q1": 2434042.0,
+            "q3": 3204916.0
+          }
+        }
+      }
+    },
+    {
+      "batch": 8,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 1,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 1,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": true,
+          "unaffected_rows_checked": 7
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 3107000,
+      "first_prediction_wall_ns": 3048208,
+      "load_process_cpu_ns": 318415000,
+      "load_wall_ns": 319353292,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 792,
+        "operations": 2279,
+        "path": "plan-b8-R-CPU_AND_GPU.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 792,
+          "unknown": 1487
+        }
+      },
+      "policy": "CPU_AND_GPU",
+      "process_lifetime_peak_rss_bytes": 486178816,
+      "process_rss_after_load_bytes": 482377728,
+      "process_rss_before_load_bytes": 482344960,
+      "status": "verified",
+      "variant": "R",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 5400000,
+            "median": 3000000,
+            "minimum": 2539000,
+            "n": 31,
+            "q1": 2759000.0,
+            "q3": 3750500.0
+          },
+          "wall_ns": {
+            "maximum": 5442917,
+            "median": 2979625,
+            "minimum": 2493459,
+            "n": 31,
+            "q1": 2691208.5,
+            "q3": 3736687.5
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 5587000,
+            "median": 2820000,
+            "minimum": 2302000,
+            "n": 31,
+            "q1": 2475000.0,
+            "q3": 3401000.0
+          },
+          "wall_ns": {
+            "maximum": 5503208,
+            "median": 2818834,
+            "minimum": 2303000,
+            "n": 31,
+            "q1": 2474625.0,
+            "q3": 3404625.0
+          }
+        }
+      }
+    },
+    {
+      "batch": 8,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 1,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 1,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": true,
+          "unaffected_rows_checked": 7
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 3813000,
+      "first_prediction_wall_ns": 3747083,
+      "load_process_cpu_ns": 98057000,
+      "load_wall_ns": 98594250,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 792,
+        "operations": 2279,
+        "path": "plan-b8-R-ALL.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 792,
+          "unknown": 1487
+        }
+      },
+      "policy": "ALL",
+      "process_lifetime_peak_rss_bytes": 486178816,
+      "process_rss_after_load_bytes": 482902016,
+      "process_rss_before_load_bytes": 482885632,
+      "status": "verified",
+      "variant": "R",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 5431000,
+            "median": 3044000,
+            "minimum": 2539000,
+            "n": 31,
+            "q1": 2707000.0,
+            "q3": 3760000.0
+          },
+          "wall_ns": {
+            "maximum": 5416250,
+            "median": 3023792,
+            "minimum": 2508291,
+            "n": 31,
+            "q1": 2651041.5,
+            "q3": 3665333.5
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 4790000,
+            "median": 2669000,
+            "minimum": 2311000,
+            "n": 31,
+            "q1": 2427000.0,
+            "q3": 3058500.0
+          },
+          "wall_ns": {
+            "maximum": 4795209,
+            "median": 2656667,
+            "minimum": 2310792,
+            "n": 31,
+            "q1": 2421437.5,
+            "q3": 3113145.5
+          }
+        }
+      }
+    },
+    {
+      "batch": 8,
+      "exactness": {
+        "batch_reversal_and_single_row_mutation": true,
+        "binary_check_before_cast": true,
+        "domains": [
+          6,
+          1
+        ],
+        "executed_checks": {
+          "domains": {
+            "1": {
+              "filler_messages": 1,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 1,
+              "messages": 87
+            }
+          },
+          "mutated_row_exact": true,
+          "reversal_nontrivial": true,
+          "unaffected_rows_checked": 7
+        },
+        "messages_each_domain": 87,
+        "raw_states": 128
+      },
+      "first_prediction_process_cpu_ns": 5302000,
+      "first_prediction_wall_ns": 5502125,
+      "load_process_cpu_ns": 77580000,
+      "load_wall_ns": 77612167,
+      "placement_kind": "compiler estimate, not observed execution",
+      "plan": {
+        "estimated_weights_present": 792,
+        "operations": 2279,
+        "path": "plan-b8-R-CPU_ONLY.json",
+        "preferred_counts": {
+          "MLCPUComputeDevice": 792,
+          "unknown": 1487
+        }
+      },
+      "policy": "CPU_ONLY",
+      "process_lifetime_peak_rss_bytes": 486178816,
+      "process_rss_after_load_bytes": 483409920,
+      "process_rss_before_load_bytes": 483393536,
+      "status": "verified",
+      "variant": "R",
+      "warm": {
+        "full_wrapper": {
+          "process_cpu_ns": {
+            "maximum": 6974000,
+            "median": 3205000,
+            "minimum": 2492000,
+            "n": 31,
+            "q1": 2690500.0,
+            "q3": 3749500.0
+          },
+          "wall_ns": {
+            "maximum": 6946667,
+            "median": 3166542,
+            "minimum": 2442500,
+            "n": 31,
+            "q1": 2624916.5,
+            "q3": 3711666.5
+          }
+        },
+        "prepared_predict": {
+          "process_cpu_ns": {
+            "maximum": 5202000,
+            "median": 2571000,
+            "minimum": 2297000,
+            "n": 31,
+            "q1": 2420000.0,
+            "q3": 2840000.0
+          },
+          "wall_ns": {
+            "maximum": 5377417,
+            "median": 2564708,
+            "minimum": 2297958,
+            "n": 31,
+            "q1": 2420125.0,
+            "q3": 2848250.5
+          }
+        }
+      }
+    }
+  ],
+  "devices": {
+    "all": [
+      {
+        "class": "MLGPUComputeDevice",
+        "total_core_count": null
+      },
+      {
+        "class": "MLCPUComputeDevice",
+        "total_core_count": null
+      }
+    ],
+    "available": [
+      {
+        "class": "MLGPUComputeDevice",
+        "total_core_count": null
+      },
+      {
+        "class": "MLCPUComputeDevice",
+        "total_core_count": null
+      }
+    ]
+  },
+  "environment_claim": "No inference of physical GPU or ANE use from a device class or policy.",
+  "failures": [],
+  "first_prediction_scope": "First prediction of a loaded configuration; shared compiler/device caches may already be warm.",
+  "models": [
+    {
+      "batch": 1,
+      "canonical_source_run": "51868244695-1",
+      "compile_process_cpu_ns": 179082000,
+      "compile_wall_ns": 203317333,
+      "compiled_files": [
+        {
+          "bytes": 243,
+          "path": "analytics/coremldata.bin",
+          "sha256": "035818bc24e95f47e7f729ade84d80bdcfbad4801d60505ebb11d2b27e85da30"
+        },
+        {
+          "bytes": 375,
+          "path": "coremldata.bin",
+          "sha256": "ec9cec3488971a002b38b7a57258556c500622d75ba90b57b2fe8e849917245f"
+        },
+        {
+          "bytes": 229667,
+          "path": "model.mil",
+          "sha256": "1633491f154420f69b518b4c8e0e125df0a4defab9c2997c969b87922f1fcfb8"
+        },
+        {
+          "bytes": 83072,
+          "path": "weights/weight.bin",
+          "sha256": "d8ba6a0ca1fce594752c289fef8660ae7079802c6390567f0dfa4da9d6b16a3d"
+        }
+      ],
+      "package_file_sha256": {
+        "Data/com.apple.CoreML/model.mlmodel": "119d40dcbdb0539f8fdad63372e97efc8708b4bf094eedfd91858bca22d5e66d",
+        "Data/com.apple.CoreML/weights/weight.bin": "d8ba6a0ca1fce594752c289fef8660ae7079802c6390567f0dfa4da9d6b16a3d",
+        "Manifest.json": "ec7dc92741a8413a9ad55d1102e2959b513520f52b20167b030c2099de098508",
+        "executorch_debug_handle_mapping.json": "529581249e45f602bf10e3dd7c1853dfa009790afd52ac210aaa1931452f0ffb"
+      },
+      "variant": "H"
+    },
+    {
+      "batch": 1,
+      "canonical_source_run": "51841335842-1",
+      "compile_process_cpu_ns": 143924000,
+      "compile_wall_ns": 144043375,
+      "compiled_files": [
+        {
+          "bytes": 243,
+          "path": "analytics/coremldata.bin",
+          "sha256": "7bedc6834fac8dcf1e13dc8933d5ea25a71fa1237846e52acc8cfcc77b26ce37"
+        },
+        {
+          "bytes": 377,
+          "path": "coremldata.bin",
+          "sha256": "dd8940e286aa23e831d136d84dd841ad54f94db3e4ec6fc4ed298731bf53220b"
+        },
+        {
+          "bytes": 217503,
+          "path": "model.mil",
+          "sha256": "d0da05441f48789057983228614166796967eac61b90bf7e0960272cfbec2b92"
+        },
+        {
+          "bytes": 89856,
+          "path": "weights/weight.bin",
+          "sha256": "a3125a431ce71d5b5e7e2d0cde573c3ce2bf38f509ec1485010f630746d7928b"
+        }
+      ],
+      "package_file_sha256": {
+        "Data/com.apple.CoreML/model.mlmodel": "7a5f7a9a7cbc9424ee7de1a38cf9a725c8c4ab5a785f4b852ce1165a55cb93cc",
+        "Data/com.apple.CoreML/weights/weight.bin": "a3125a431ce71d5b5e7e2d0cde573c3ce2bf38f509ec1485010f630746d7928b",
+        "Manifest.json": "55b8b668a04f36d1fda474bfc529fbf2c110adf35b5c6bda9431b2d506cbdddb",
+        "executorch_debug_handle_mapping.json": "da117e9d3cb19fac5c8632e8c8c8d52d07b380288eff6d0c52d9bdd01d94c736"
+      },
+      "variant": "B"
+    },
+    {
+      "batch": 1,
+      "canonical_source_run": "51868244695-1",
+      "compile_process_cpu_ns": 152368000,
+      "compile_wall_ns": 152973792,
+      "compiled_files": [
+        {
+          "bytes": 243,
+          "path": "analytics/coremldata.bin",
+          "sha256": "d29e8c0c56535e9674d73c9e3e4e17d6cfa1e72eaa2e22501c297ab9897f4592"
+        },
+        {
+          "bytes": 381,
+          "path": "coremldata.bin",
+          "sha256": "fe18dea62d9a70362b0248a2b81d202a7e0722ed06f94b187b8405cda8117632"
+        },
+        {
+          "bytes": 205176,
+          "path": "model.mil",
+          "sha256": "a5f29e33723153e956157cc4325f6035e3132c2de4cb68d9f8fd4c481bbd11a4"
+        },
+        {
+          "bytes": 83072,
+          "path": "weights/weight.bin",
+          "sha256": "ae4878eac8ba2ad878f4b9ef7c241cf564bee1c80718c4923e5707a2e661e237"
+        }
+      ],
+      "package_file_sha256": {
+        "Data/com.apple.CoreML/model.mlmodel": "5ec92cc4dd8970a880c83996e17f142918361738a2ed2a417ebd6420d7136b28",
+        "Data/com.apple.CoreML/weights/weight.bin": "ae4878eac8ba2ad878f4b9ef7c241cf564bee1c80718c4923e5707a2e661e237",
+        "Manifest.json": "ba21c2dd1e90ceb4776f7af675262fe464946808175e19edb4929f976e0a2141",
+        "executorch_debug_handle_mapping.json": "f7049dc8de31ee1130cb4846c76b67b4e72fabcdb417a65980f6a8b2fa1b7a18"
+      },
+      "variant": "P"
+    },
+    {
+      "batch": 1,
+      "canonical_source_run": "51868244695-1",
+      "compile_process_cpu_ns": 224209000,
+      "compile_wall_ns": 224435208,
+      "compiled_files": [
+        {
+          "bytes": 243,
+          "path": "analytics/coremldata.bin",
+          "sha256": "49c549cacd9fc7caccce3acab0235b158f64126d03ae537300fe2288aacb4145"
+        },
+        {
+          "bytes": 379,
+          "path": "coremldata.bin",
+          "sha256": "a79e26fa51ede6486d7241e4d33cba70c7e028e4daa0f2b9c731454bcf2a54d1"
+        },
+        {
+          "bytes": 321773,
+          "path": "model.mil",
+          "sha256": "366a6df571b250f96f39767e113e1d2b464239a97cd0c256f37995b095de7144"
+        },
+        {
+          "bytes": 75136,
+          "path": "weights/weight.bin",
+          "sha256": "5c164b55833240221fb87b01dca9206c0edf60ab305baf7f3c26ae01ef48beed"
+        }
+      ],
+      "package_file_sha256": {
+        "Data/com.apple.CoreML/model.mlmodel": "17a479cd430c9c1466fd423c9d9e039313b0e2a16f8c3884c5445b491676ac49",
+        "Data/com.apple.CoreML/weights/weight.bin": "5c164b55833240221fb87b01dca9206c0edf60ab305baf7f3c26ae01ef48beed",
+        "Manifest.json": "f265696e9913f2606f2ee0f8831d4f00f63b1b8d5a8a006c12889e3b2a068d2a",
+        "executorch_debug_handle_mapping.json": "6c53da4a22908d4e11de2901b7b70b3cf5b5b933de0a651f29fec93643d46710"
+      },
+      "variant": "R"
+    },
+    {
+      "batch": 1,
+      "canonical_source_run": "51868244695-1",
+      "compile_process_cpu_ns": 149123000,
+      "compile_wall_ns": 150102583,
+      "compiled_files": [
+        {
+          "bytes": 243,
+          "path": "analytics/coremldata.bin",
+          "sha256": "413f0af821f6b7f72b1fb9a41d1d9b11d7f8303653b2dfb2a312f17437c85f7b"
+        },
+        {
+          "bytes": 377,
+          "path": "coremldata.bin",
+          "sha256": "aa5f1ba5879357e5b41f876afbde1c1ac01c3e9268a0a92c2f45f632b0822c8c"
+        },
+        {
+          "bytes": 203660,
+          "path": "model.mil",
+          "sha256": "6fb89f78da4b982ef5902f97907b164951809389ed616b520be582d26a37c07c"
+        },
+        {
+          "bytes": 89856,
+          "path": "weights/weight.bin",
+          "sha256": "929af37a9bca67cfa1bcbdf094548ecda4dd8f1f4b0aae44ad23dce386b0b298"
+        }
+      ],
+      "package_file_sha256": {
+        "Data/com.apple.CoreML/model.mlmodel": "52288121059ecb044b8c4348785e08c0132429b73c41f082f4b13c0327d15df8",
+        "Data/com.apple.CoreML/weights/weight.bin": "929af37a9bca67cfa1bcbdf094548ecda4dd8f1f4b0aae44ad23dce386b0b298",
+        "Manifest.json": "ec26c8af781b705e46f9b87ab9f0f06eded7193d15e360c03a3bd6b2e3e983ac",
+        "executorch_debug_handle_mapping.json": "9e192bba9cd14add6524632b1f8f5e55ae0542db73c64cb32700b7d29a44a599"
+      },
+      "variant": "S"
+    },
+    {
+      "batch": 1,
+      "canonical_source_run": "51868244695-1",
+      "compile_process_cpu_ns": 240553000,
+      "compile_wall_ns": 272108250,
+      "compiled_files": [
+        {
+          "bytes": 243,
+          "path": "analytics/coremldata.bin",
+          "sha256": "9bacc82bf4cd5944a07008d7d19622cfea2b4cd395f9fc0c96beee86247c04ed"
+        },
+        {
+          "bytes": 379,
+          "path": "coremldata.bin",
+          "sha256": "3d3ca7b02c5a4404c328c17a80a46048c18304d5319b1ae86342a1027f38eca0"
+        },
+        {
+          "bytes": 379559,
+          "path": "model.mil",
+          "sha256": "6ae07cfe68af18081dc705cef605ef7b85b622f7cc35ebb8609de8444d2e1265"
+        },
+        {
+          "bytes": 278080,
+          "path": "weights/weight.bin",
+          "sha256": "08ed8179d578b120b96246c34b3090d535bbe73dcffc1f744a5defff29167aad"
+        }
+      ],
+      "package_file_sha256": {
+        "Data/com.apple.CoreML/model.mlmodel": "049ea2fc7254c7ce60f1246138e12f7ccdc7ebc84c51e8cb14d9153a3aef707d",
+        "Data/com.apple.CoreML/weights/weight.bin": "08ed8179d578b120b96246c34b3090d535bbe73dcffc1f744a5defff29167aad",
+        "Manifest.json": "ee661ab6eca0caf9b56d8ca4e10c1724de44c80c044c9d2d5cd4c7a19bfec97d",
+        "executorch_debug_handle_mapping.json": "b4c4ae5ccc025e1916471b54e27f352c09e8198baf9500408e73649d1c1ad2a7"
+      },
+      "variant": "C"
+    },
+    {
+      "batch": 8,
+      "canonical_source_run": "51868244695-1",
+      "compile_process_cpu_ns": 270187000,
+      "compile_wall_ns": 370925208,
+      "compiled_files": [
+        {
+          "bytes": 243,
+          "path": "analytics/coremldata.bin",
+          "sha256": "2c6c6522c597d7934a7bde8138634f0ebb03a6406a07622d812eff1be24fca0d"
+        },
+        {
+          "bytes": 379,
+          "path": "coremldata.bin",
+          "sha256": "4e4483a40dfb6441834b624bbeecfd6825e33d078c76d277b64451591da5a75f"
+        },
+        {
+          "bytes": 379559,
+          "path": "model.mil",
+          "sha256": "0867f1f0b6ef28bd1b50945bead932f353c86e28e6cb2779007dc9c42e113ca5"
+        },
+        {
+          "bytes": 278080,
+          "path": "weights/weight.bin",
+          "sha256": "08ed8179d578b120b96246c34b3090d535bbe73dcffc1f744a5defff29167aad"
+        }
+      ],
+      "package_file_sha256": {
+        "Data/com.apple.CoreML/model.mlmodel": "8c2ec26a785dc120598204e85fa1cb25238a0d3fe4b7be2876bd4ea715daf8d0",
+        "Data/com.apple.CoreML/weights/weight.bin": "08ed8179d578b120b96246c34b3090d535bbe73dcffc1f744a5defff29167aad",
+        "Manifest.json": "b14217fdd2ed0a6d22fa8e508c91d0269ad6b93d33a522787b31c9d272a584d0",
+        "executorch_debug_handle_mapping.json": "b4c4ae5ccc025e1916471b54e27f352c09e8198baf9500408e73649d1c1ad2a7"
+      },
+      "variant": "C"
+    },
+    {
+      "batch": 8,
+      "canonical_source_run": "51841335842-1",
+      "compile_process_cpu_ns": 148150000,
+      "compile_wall_ns": 150148541,
+      "compiled_files": [
+        {
+          "bytes": 243,
+          "path": "analytics/coremldata.bin",
+          "sha256": "3f75eb33e44930b50a6c92c03af2113f0966023b0a568aca1910898e14201a1b"
+        },
+        {
+          "bytes": 377,
+          "path": "coremldata.bin",
+          "sha256": "48904e793ed7b1eb753f6fc4eaf974a6d491ef1a1f7fd980fe99b35a75690ddf"
+        },
+        {
+          "bytes": 217503,
+          "path": "model.mil",
+          "sha256": "c06a10c09fdd8f75499e89fa71af56b82349d8b70bd2c236c069a7ef381f8e72"
+        },
+        {
+          "bytes": 89856,
+          "path": "weights/weight.bin",
+          "sha256": "a3125a431ce71d5b5e7e2d0cde573c3ce2bf38f509ec1485010f630746d7928b"
+        }
+      ],
+      "package_file_sha256": {
+        "Data/com.apple.CoreML/model.mlmodel": "729a3fbc7130a752ac30b0bef5ceb85204430de9465eebace993b2e2ac006e0e",
+        "Data/com.apple.CoreML/weights/weight.bin": "a3125a431ce71d5b5e7e2d0cde573c3ce2bf38f509ec1485010f630746d7928b",
+        "Manifest.json": "f4f938d716e32abeb284c9447c118db0f60196fa83833158d73443575188a54a",
+        "executorch_debug_handle_mapping.json": "da117e9d3cb19fac5c8632e8c8c8d52d07b380288eff6d0c52d9bdd01d94c736"
+      },
+      "variant": "B"
+    },
+    {
+      "batch": 8,
+      "canonical_source_run": "51868244695-1",
+      "compile_process_cpu_ns": 134137000,
+      "compile_wall_ns": 134159875,
+      "compiled_files": [
+        {
+          "bytes": 243,
+          "path": "analytics/coremldata.bin",
+          "sha256": "4055b728e49cd804041a2eaf991b77042f307b4c89699635123f0c481aff4731"
+        },
+        {
+          "bytes": 381,
+          "path": "coremldata.bin",
+          "sha256": "a4c2e3eb26a0e1a84c87e526678acdce253646ee1d1bea0e6c12ae94af870d94"
+        },
+        {
+          "bytes": 205176,
+          "path": "model.mil",
+          "sha256": "9bf32b27ac116ec34460f0cebfd32060fe716d285ab14fa30665331fec59fc6c"
+        },
+        {
+          "bytes": 83072,
+          "path": "weights/weight.bin",
+          "sha256": "ae4878eac8ba2ad878f4b9ef7c241cf564bee1c80718c4923e5707a2e661e237"
+        }
+      ],
+      "package_file_sha256": {
+        "Data/com.apple.CoreML/model.mlmodel": "2069e8dedf43c7fc6d1cd4a7d3ba9699b87755598e3b76a7af961c5c202f613b",
+        "Data/com.apple.CoreML/weights/weight.bin": "ae4878eac8ba2ad878f4b9ef7c241cf564bee1c80718c4923e5707a2e661e237",
+        "Manifest.json": "37999769db54f378fd0b7403239bcd11e9c8335b19af9859e9f37aee00f660e4",
+        "executorch_debug_handle_mapping.json": "f7049dc8de31ee1130cb4846c76b67b4e72fabcdb417a65980f6a8b2fa1b7a18"
+      },
+      "variant": "P"
+    },
+    {
+      "batch": 8,
+      "canonical_source_run": "51868244695-1",
+      "compile_process_cpu_ns": 146919000,
+      "compile_wall_ns": 147061708,
+      "compiled_files": [
+        {
+          "bytes": 243,
+          "path": "analytics/coremldata.bin",
+          "sha256": "22a350e2a016f6e0fa606109e945952f9c846b623e78c4924411797b5e49bded"
+        },
+        {
+          "bytes": 375,
+          "path": "coremldata.bin",
+          "sha256": "16909970eb8bec4241d2e8d8d0d2c63265aef69ce59b944b86943edace49cf2e"
+        },
+        {
+          "bytes": 229667,
+          "path": "model.mil",
+          "sha256": "eb0b17e1747300f56b3c471116bf16d30a89720f0f26db0276f73228f5791b1c"
+        },
+        {
+          "bytes": 83072,
+          "path": "weights/weight.bin",
+          "sha256": "d8ba6a0ca1fce594752c289fef8660ae7079802c6390567f0dfa4da9d6b16a3d"
+        }
+      ],
+      "package_file_sha256": {
+        "Data/com.apple.CoreML/model.mlmodel": "6ee05c9a44903fff1afdb1edc28e341ee72480f90c7ea83844735601816cf582",
+        "Data/com.apple.CoreML/weights/weight.bin": "d8ba6a0ca1fce594752c289fef8660ae7079802c6390567f0dfa4da9d6b16a3d",
+        "Manifest.json": "2d71f687081670e514f1c06caa00287a7ead91c98256b1debf5bca2d8e73feb5",
+        "executorch_debug_handle_mapping.json": "529581249e45f602bf10e3dd7c1853dfa009790afd52ac210aaa1931452f0ffb"
+      },
+      "variant": "H"
+    },
+    {
+      "batch": 8,
+      "canonical_source_run": "51868244695-1",
+      "compile_process_cpu_ns": 138944000,
+      "compile_wall_ns": 139280833,
+      "compiled_files": [
+        {
+          "bytes": 243,
+          "path": "analytics/coremldata.bin",
+          "sha256": "99ec6514a83a0d45b49778fc6baab0696d5a537e237cbf64e692ccab2c9bb0b6"
+        },
+        {
+          "bytes": 377,
+          "path": "coremldata.bin",
+          "sha256": "751b0d8c065b5fe49a168b4f9557989ebd3f228b38f2c77146ea106d4afedabb"
+        },
+        {
+          "bytes": 203660,
+          "path": "model.mil",
+          "sha256": "aecf2f898ae294498ce64f10fcd990fd887999d6f3cbcaadb7ef177a46c9b16c"
+        },
+        {
+          "bytes": 89856,
+          "path": "weights/weight.bin",
+          "sha256": "929af37a9bca67cfa1bcbdf094548ecda4dd8f1f4b0aae44ad23dce386b0b298"
+        }
+      ],
+      "package_file_sha256": {
+        "Data/com.apple.CoreML/model.mlmodel": "348a522596e7a306c5f2874f167fad947077fad50f7c9e48ef469ab7be8c9fe4",
+        "Data/com.apple.CoreML/weights/weight.bin": "929af37a9bca67cfa1bcbdf094548ecda4dd8f1f4b0aae44ad23dce386b0b298",
+        "Manifest.json": "24e790e2a45153c6c029fa41bebbb6226b775cac41c8009690b285ffcd7abcf9",
+        "executorch_debug_handle_mapping.json": "9e192bba9cd14add6524632b1f8f5e55ae0542db73c64cb32700b7d29a44a599"
+      },
+      "variant": "S"
+    },
+    {
+      "batch": 8,
+      "canonical_source_run": "51868244695-1",
+      "compile_process_cpu_ns": 219084000,
+      "compile_wall_ns": 219184250,
+      "compiled_files": [
+        {
+          "bytes": 243,
+          "path": "analytics/coremldata.bin",
+          "sha256": "06a593842963d21912963d3923b67ddcf62a1c51b3e4f10c5071e38a2a9c31e3"
+        },
+        {
+          "bytes": 379,
+          "path": "coremldata.bin",
+          "sha256": "511122359e1a20104e68b98596931a78cf5626f463b28c56d860a50c0e99eabf"
+        },
+        {
+          "bytes": 321773,
+          "path": "model.mil",
+          "sha256": "b89484b188aca9da56c5d5068d7ac3d447d3429cd966c50a57aa83213bbb62a4"
+        },
+        {
+          "bytes": 75136,
+          "path": "weights/weight.bin",
+          "sha256": "5c164b55833240221fb87b01dca9206c0edf60ab305baf7f3c26ae01ef48beed"
+        }
+      ],
+      "package_file_sha256": {
+        "Data/com.apple.CoreML/model.mlmodel": "4074440578619b3db2a5d4fe486d1f2935904053b425dbfd00ca3b0549a670cd",
+        "Data/com.apple.CoreML/weights/weight.bin": "5c164b55833240221fb87b01dca9206c0edf60ab305baf7f3c26ae01ef48beed",
+        "Manifest.json": "db4a3fee63a686ebf729f3e87d81593e22237d76e773e3753f49580a5ed07069",
+        "executorch_debug_handle_mapping.json": "6c53da4a22908d4e11de2901b7b70b3cf5b5b933de0a651f29fec93643d46710"
+      },
+      "variant": "R"
+    }
+  ],
+  "phase_samples": 720,
+  "phase_timing_scope": "Separately instrumented calls after untraced paired paths; encode, copy, synchronous predict bridge/output retrieval and exact decode each directly timed in the same invocation, with external scalar-oracle comparison and hashes outside the timed span. Instrumentation overhead and unmeasured gaps remain; not device transfer or kernel time.",
+  "randomized_variant_block_order": [
+    {
+      "batch": 1,
+      "variant": "H"
+    },
+    {
+      "batch": 1,
+      "variant": "B"
+    },
+    {
+      "batch": 1,
+      "variant": "P"
+    },
+    {
+      "batch": 1,
+      "variant": "R"
+    },
+    {
+      "batch": 1,
+      "variant": "S"
+    },
+    {
+      "batch": 1,
+      "variant": "C"
+    },
+    {
+      "batch": 8,
+      "variant": "C"
+    },
+    {
+      "batch": 8,
+      "variant": "B"
+    },
+    {
+      "batch": 8,
+      "variant": "P"
+    },
+    {
+      "batch": 8,
+      "variant": "H"
+    },
+    {
+      "batch": 8,
+      "variant": "S"
+    },
+    {
+      "batch": 8,
+      "variant": "R"
+    }
+  ],
+  "samples_per_configuration": 31,
+  "seed": 20261225,
+  "timing_scope": "Two paths: prepared_predict is synchronous Core ML predict including Python/bridge dispatch but excludes host encoding and output check. full_wrapper includes exact host encoding, input copy, output invariant and decoding. Scalar oracle/equality comparison excluded from both. Process CPU/RSS are not device utilization or memory traffic. Cross-variant timings are sequential blocks, not paired across different model loads.",
+  "variant_run": "51868244695-1",
+  "versions": {
+    "coremltools": "9.0",
+    "numpy": "2.3.5",
+    "torch": "2.7.0"
+  },
+  "warmups_per_configuration": 5
+}

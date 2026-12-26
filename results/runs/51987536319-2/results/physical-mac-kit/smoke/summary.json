@@ -1,0 +1,15 @@
+{
+  "placement": "NOT DEMONSTRATED",
+  "cells": [
+    {
+      "label": "Control",
+      "policy": "CPU_ONLY",
+      "passed": true
+    },
+    {
+      "label": "W8",
+      "policy": "CPU_ONLY",
+      "passed": true
+    }
+  ]
+}

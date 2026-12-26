@@ -1,0 +1,90 @@
+[
+  {
+    "expected": "366d2d676c18569b6826fe0ad924dd6a3a536e4ddb23bcecaa8d94dae1f80d27",
+    "index": 0,
+    "input": "be9015633e4478b96ea359f471eea20540dfe7e5899ee0037c64d0960a1cc3ea",
+    "shape": [
+      1,
+      128,
+      1,
+      128
+    ]
+  },
+  {
+    "expected": "8ead549490f72d6e20587e1c30a7492b05cba40901a4625542cdd993ec2e3793",
+    "index": 1,
+    "input": "fad8bf43b5db53d616242dbb04ad622107a2772b0d367f00489ec24ba1f70e00",
+    "shape": [
+      1,
+      128,
+      1,
+      128
+    ]
+  },
+  {
+    "expected": "148a9f93cad151c908d1f6bcb9f6a02c5be976deb064c2ddf3f5406a725e7689",
+    "index": 2,
+    "input": "7964c054a80bdf52eb97b0c43e39113abae6a846d99758b10f7865d14ac2775a",
+    "shape": [
+      1,
+      128,
+      1,
+      128
+    ]
+  },
+  {
+    "expected": "e73c40e38dcc22117b5cd718c106ffbed3de13f2729bec2be21ea5aca664ed9f",
+    "index": 3,
+    "input": "3d76848311a77938e94ab0f28ff849dc0477c6bb72bb463a91640306b3a196d8",
+    "shape": [
+      1,
+      128,
+      1,
+      128
+    ]
+  },
+  {
+    "expected": "7cac06094261f81c142b3a5e2dd8453b2442cff7626270cfd8d439172fa2aeeb",
+    "index": 4,
+    "input": "7937e85fc6abf7029a727b3e5ce0effc6a75c27cd5b318361d911d985701fa27",
+    "shape": [
+      1,
+      128,
+      1,
+      128
+    ]
+  },
+  {
+    "expected": "283b322ee7e2b2c529438008d104610758f738f003994444130ad579ad2dc840",
+    "index": 5,
+    "input": "9ec15378cca76456eca48d3008d7953827afa93d6950f2b597c33d6279c93bb8",
+    "shape": [
+      1,
+      128,
+      1,
+      128
+    ]
+  },
+  {
+    "expected": "9fc60224ee637701e25ca3a9dc2db7e1b8afaff0da66ba9fb44229a9b2a84d99",
+    "index": 6,
+    "input": "7dad25a32d93341ef88c9c263de10b7edc2010eccf7bbe752a9d2f1b8ecf57bd",
+    "shape": [
+      1,
+      128,
+      1,
+      128
+    ]
+  },
+  {
+    "expected": "0390785fdc1d33bd51592022abf95bb9f7b181a7f3ef02a79249883469fe15ac",
+    "index": 7,
+    "input": "1506de6ef91a64cdf8593b525daf46d7d717f52527d23b26ad8999d781b166ff",
+    "shape": [
+      1,
+      128,
+      1,
+      128
+    ]
+  }
+]

@@ -1,0 +1,106 @@
+{
+  "compiler_available": true,
+  "host_kind": "GitHub-hosted VM (workflow context)",
+  "logical_cpu_count": 3,
+  "machine": "arm64",
+  "macos": {
+    "returncode": 0,
+    "stdout": "ProductName:\t\tmacOS\nProductVersion:\t\t15.8.3\nBuildVersion:\t\t24H241"
+  },
+  "python": "3.12.10",
+  "release": "24.6.0",
+  "runner": {
+    "GITHUB_ACTIONS": "true",
+    "ImageOS": "macos15",
+    "ImageVersion": "20261215.0602.1",
+    "RUNNER_ARCH": "ARM64",
+    "RUNNER_OS": "macOS"
+  },
+  "sysctl": {
+    "hw.cachelinesize": {
+      "returncode": 0,
+      "stdout": "128"
+    },
+    "hw.l1dcachesize": {
+      "returncode": 0,
+      "stdout": "131072"
+    },
+    "hw.l1icachesize": {
+      "returncode": 0,
+      "stdout": "196608"
+    },
+    "hw.l2cachesize": {
+      "returncode": 0,
+      "stdout": "12582912"
+    },
+    "hw.l3cachesize": {
+      "returncode": 0,
+      "stdout": ""
+    },
+    "hw.logicalcpu": {
+      "returncode": 0,
+      "stdout": "3"
+    },
+    "hw.machine": {
+      "returncode": 0,
+      "stdout": "arm64"
+    },
+    "hw.memsize": {
+      "returncode": 0,
+      "stdout": "7516192768"
+    },
+    "hw.model": {
+      "returncode": 0,
+      "stdout": "VirtualMac2,1"
+    },
+    "hw.ncpu": {
+      "returncode": 0,
+      "stdout": "3"
+    },
+    "hw.perflevel0.physicalcpu": {
+      "returncode": 0,
+      "stdout": "3"
+    },
+    "hw.perflevel1.physicalcpu": {
+      "returncode": 0,
+      "stdout": ""
+    },
+    "hw.physicalcpu": {
+      "returncode": 0,
+      "stdout": "3"
+    },
+    "kern.hv_vmm_present": {
+      "returncode": 0,
+      "stdout": "1"
+    },
+    "kern.osversion": {
+      "returncode": 0,
+      "stdout": "24H241"
+    },
+    "machdep.cpu.brand_string": {
+      "returncode": 0,
+      "stdout": "Apple M1 (Virtual)"
+    }
+  },
+  "system": "Darwin",
+  "system_profiler": {
+    "SPDisplaysDataType": [],
+    "SPHardwareDataType": [
+      {
+        "chip_type": "Apple M1 (Virtual)",
+        "machine_model": "VirtualMac2,1",
+        "machine_name": "Apple Virtual Machine 1",
+        "number_processors": 3,
+        "physical_memory": "7 GB"
+      }
+    ]
+  },
+  "xcode": {
+    "returncode": 0,
+    "stdout": "Xcode 16.4\nBuild version 16F6"
+  },
+  "xctrace_templates": {
+    "returncode": 0,
+    "stdout": "== User Templates ==\nActivity Monitor\nAllocations\nAnimation Hitches\nApp Launch\nAudio System Trace\nCPU Counters\nCPU Profiler\nCore ML\nData Persistence\nFile Activity\nGame Memory\nGame Performance\nLeaks\nLogging\nMetal System Trace\nNetwork\nProcessor Trace\nRealityKit Trace\nSceneKit\nSwift Concurrency\nSwiftUI\nSystem Trace\nTailspin\nTime Profiler\nZombies"
+  }
+}

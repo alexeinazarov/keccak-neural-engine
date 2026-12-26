@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "run_id": "be0b5c076dc84a25bcdc9869f8085793",
+  "device_tag": "mac-6f1067f9f7fe",
+  "hardware_provenance": {
+    "chip_fabrication_country": null,
+    "chip_fabrication_month": null,
+    "chip_packaging_country": null,
+    "chip_process_designation": null,
+    "mac_assembly_country": null,
+    "mac_assembly_month": null,
+    "model_introduction_year": null,
+    "source": null
+  },
+  "profile": "smoke",
+  "seed": 20261226,
+  "trace_scope": "pilot",
+  "start": "2026-12-26T18:35:04.118152+00:00",
+  "source_commit": "2efd562d2e9b63655be59d9877ad5ebb5a21d57e",
+  "cells": [
+    {
+      "label": "Control",
+      "policy": "CPU_ONLY",
+      "order": 0,
+      "directory": "00-Control-CPU_ONLY",
+      "compile_and_exact_exit": 0,
+      "prediction_exit": 0,
+      "report_exit": 0,
+      "cpu_exit": 0,
+      "gpu_exit": 0
+    },
+    {
+      "label": "W8",
+      "policy": "CPU_ONLY",
+      "order": 1,
+      "directory": "01-W8-CPU_ONLY",
+      "compile_and_exact_exit": 0,
+      "prediction_exit": 0,
+      "report_exit": 0
+    }
+  ],
+  "placement": "NOT DEMONSTRATED",
+  "raw_trace_sharing": "Local private files excluded from default archive; independent attribution required.",
+  "end": "2026-12-26T18:35:24.896731+00:00"
+}

@@ -23,6 +23,50 @@ def read_csv(p):
 def normalize_manifest(p):
     j=json.loads(p.read_text());entries=j['itemInfoEntries'];return (j['fileFormatVersion'],sorted(entries.values(),key=lambda z:z['path']),entries[j['rootModelIdentifier']])
 
+def read_varint(data, i):
+    n = 0
+    for shift in range(0, 70, 7):
+        if i >= len(data): raise ValueError('Truncated protobuf varint')
+        byte = data[i]; i += 1; n |= (byte & 127) << shift
+        if byte < 128: return n, i
+    raise ValueError('Oversized protobuf varint')
+
+def encode_varint(n):
+    out = bytearray()
+    while n >= 128:
+        out.append((n & 127) | 128); n >>= 7
+    return bytes(out) + bytes([n])
+
+def normalize_known_torch_provenance(data, depth=0):
+    """In-memory comparison only, not a model parser or an artifact rewrite.
+
+    Strip the exact observed Linux +cpu suffix in two known version strings,
+    updating enclosing protobuf length fields. All unmodified bytes retain their
+    original wire order. Unexpected structure fails rather than being ignored.
+    """
+    if b'+cpu' not in data: return data, 0
+    if data in (b'torch==2.7.0+cpu', b'2.7.0+cpu'): return data[:-4], 1
+    if depth > 64: raise ValueError('Unexpected protobuf nesting')
+    i = count = 0; out = bytearray()
+    while i < len(data):
+        start = i; key,i = read_varint(data,i)
+        if key >> 3 == 0: raise ValueError('Invalid protobuf field')
+        out += data[start:i]; wire = key & 7
+        if wire == 0:
+            j = i; _,i = read_varint(data,i); out += data[j:i]
+        elif wire in (1,5):
+            n = 8 if wire == 1 else 4
+            if i+n > len(data): raise ValueError('Truncated fixed field')
+            out += data[i:i+n]; i += n
+        elif wire == 2:
+            j=i; n,i=read_varint(data,i)
+            if i+n > len(data): raise ValueError('Truncated length field')
+            z,c=normalize_known_torch_provenance(data[i:i+n],depth+1)
+            out += (encode_varint(len(z)) if c else data[j:i]) + z
+            i += n; count += c
+        else: raise ValueError('Unsupported protobuf wire type')
+    return bytes(out), count
+
 def inspect(root,astra=False):
     if astra:
         count=check_manifest(root,root/'publication-manifest.json');raw=root/'analysis';graphs=root/'artifacts'
@@ -53,7 +97,10 @@ def compare(astra,run):
         ct=(a/'case-hashes.csv').exists()
         if ct and read_csv(a/'case-hashes.csv')!=read_csv(b/'case-hashes.csv'):raise ValueError('Candidate correctness hashes differ: '+name)
         changed=[k for k in sorted(set(ar['package'])|set(br['package'])) if ar['package'].get(k)!=br['package'].get(k)]
-        model.append({'label':name,'case_hashes_identical':ct or None,'package_file_differences':changed,'normalized_manifest_equal':normalize_manifest(a/'model.mlpackage/Manifest.json')==normalize_manifest(b/'model.mlpackage/Manifest.json'),'operation_list_identical':sha(a/'ops.json')==sha(b/'ops.json'),'static_cost_identical':ar['stats']==br['stats']})
+        proto=Path('model.mlpackage/Data/com.apple.CoreML/model.mlmodel')
+        original=(a/proto).read_bytes();candidate=(b/proto).read_bytes()
+        normalized,c=normalize_known_torch_provenance(original)
+        model.append({'label':name,'case_hashes_identical':ct or None,'package_file_differences':changed,'normalized_manifest_equal':normalize_manifest(a/'model.mlpackage/Manifest.json')==normalize_manifest(b/'model.mlpackage/Manifest.json'),'operation_list_identical':sha(a/'ops.json')==sha(b/'ops.json'),'static_cost_identical':ar['stats']==br['stats'],'static_cost_excluding_package_B_identical':{k:v for k,v in ar['stats'].items() if k!='package_B'}=={k:v for k,v in br['stats'].items() if k!='package_B'},'model_protobuf_exact':original==candidate,'known_torch_provenance_only_difference':c==2 and len(original)-len(candidate)==8 and normalized==candidate})
     return {'astra_manifest_count':ac,'run_manifest_count':rc,'matched_trials':len(ak),'all_trial_non_timing_fields_identical':True,'packages':model,'by_configuration':{k:{'astra':am[k],'run':rm[k],'latency_ratio_run_over_astra':rm[k]['median_ns']/am[k]['median_ns']} for k in am},'scope':'Cross-host observations, not causal platform comparison. Exact output and metadata checks do not prove ANE execution.'}
 
 if __name__=='__main__':

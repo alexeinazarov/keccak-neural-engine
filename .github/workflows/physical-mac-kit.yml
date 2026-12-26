@@ -1,6 +1,13 @@
 name: Build and verify physical Mac research kit (manual)
 on:
   workflow_dispatch:
+    inputs:
+      macos_runner:
+        description: Standard hosted ARM64 macOS runner
+        required: true
+        type: choice
+        options: [macos-15, macos-26]
+        default: macos-15
 permissions:
   contents: read
 concurrency:
@@ -8,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: ${{ inputs.macos_runner }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1

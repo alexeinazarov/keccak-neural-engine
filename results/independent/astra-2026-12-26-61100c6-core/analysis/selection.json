@@ -1,0 +1,97 @@
+{
+  "utc": "2026-12-26T04:17:15.477686+00:00",
+  "pinned_order": [
+    "W8",
+    "W1",
+    "V32",
+    "V8",
+    "W32"
+  ],
+  "strict_constraint": "All 24 rounds in one static signed FP16 ML Program, exact checks including conversion, must subsequently prove exclusive physical placement. No ANE latency target inferred.",
+  "hardware_evidence": "Core ML CPU+NE permits fallback. Instrument tracks and Xcode unit mappings are complementary. Require complete per-call coverage. No Mac here.",
+  "preference": "W ordinary channel mixing, fixed 4D width 64, no groups, transpose or gather. V alternative avoids dilation via channel folding and grouped rho, intended at width 32. D negative large tap screen only. Keep survivors only after tests. Compare to C and R. No CPU selection.",
+  "bounds": "width<=13 and dilation<=8 as conservative reverse-engineering hypothesis for M1, all groups dense 25-channel for W. Exact total support 64. Objective lexicographic max tap count, intermediate width, dense MACs excluding theta, filter weights.",
+  "tested_integer_tuples": 1352,
+  "legal_ordered": [
+    {
+      "d": 8,
+      "high": 8,
+      "low": 8,
+      "order": "high-first",
+      "mid": 71,
+      "dense_macs": 995000,
+      "weights": 15000,
+      "unique": 64
+    },
+    {
+      "d": 8,
+      "high": 8,
+      "low": 8,
+      "order": "low-first",
+      "mid": 120,
+      "dense_macs": 1240000,
+      "weights": 15000,
+      "unique": 64
+    },
+    {
+      "d": 7,
+      "high": 9,
+      "low": 8,
+      "order": "high-first",
+      "mid": 71,
+      "dense_macs": 1039375,
+      "weights": 15625,
+      "unique": 64
+    },
+    {
+      "d": 7,
+      "high": 9,
+      "low": 8,
+      "order": "low-first",
+      "mid": 120,
+      "dense_macs": 1320000,
+      "weights": 16250,
+      "unique": 64
+    },
+    {
+      "d": 6,
+      "high": 10,
+      "low": 10,
+      "order": "high-first",
+      "mid": 73,
+      "dense_macs": 1256250,
+      "weights": 18750,
+      "unique": 64
+    },
+    {
+      "d": 6,
+      "high": 10,
+      "low": 10,
+      "order": "low-first",
+      "mid": 118,
+      "dense_macs": 1537500,
+      "weights": 18750,
+      "unique": 64
+    },
+    {
+      "d": 5,
+      "high": 12,
+      "low": 9,
+      "order": "high-first",
+      "mid": 72,
+      "dense_macs": 1260000,
+      "weights": 18750,
+      "unique": 64
+    },
+    {
+      "d": 5,
+      "high": 12,
+      "low": 9,
+      "order": "low-first",
+      "mid": 119,
+      "dense_macs": 1629375,
+      "weights": 20625,
+      "unique": 64
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "label": "Control",
+  "utc_start": "2026-12-26T04:18:30.291463+00:00",
+  "utc_end": "2026-12-26T04:18:31.293485+00:00",
+  "torch": "2.7.0+cpu",
+  "converter": "9.0",
+  "strict": true,
+  "target": "macOS15",
+  "reloaded_example_equal": true,
+  "torch_export_sha256": "7eec9c3d0e48e0fd78d0440041e3324a7ab6f4e7746fe99768c69bbcc636e5b7",
+  "package": {
+    "Data/com.apple.CoreML/model.mlmodel": "b0b543d1a570c9e03cd35ace2a39e707ec62d85eed84dbd8cd7d19c37ac1885a",
+    "Data/com.apple.CoreML/weights/weight.bin": "5865d7111756646af766b19c79fb2be76c511a85ca952f3723b48e7343459056",
+    "Manifest.json": "7a201798bebb390bfb2fb947bc811a7c9c5b028fd84dc5a94c2edc9f5d925711",
+    "executorch_debug_handle_mapping.json": "bb8c9629d292753e3c2d998e16572f131197a17d3552d2d9c369a566de054981"
+  },
+  "package_sha256": "e23f362c1df9ab3ef9abcd1f3bb17f258c59fc5ee5313fa03efb5848a5e7cfd5",
+  "stats": {
+    "input": "x",
+    "output": "relu_9",
+    "shape": [
+      1,
+      128,
+      1,
+      128
+    ],
+    "dtype": "float16",
+    "ops": 30,
+    "const_ops": 60,
+    "input_dependent": 30,
+    "types": {
+      "conv": 10,
+      "add": 10,
+      "relu": 10
+    },
+    "constants_B": 328090,
+    "peak_temp_B": 65536,
+    "total_temp_B": 950272,
+    "logical_io_B": 2621850,
+    "package_B": 355400,
+    "longest_path": 30,
+    "dense_conv_macs": 20971520
+  }
+}

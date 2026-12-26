@@ -1,0 +1,95 @@
+name: Experimental gather-free Keccak evidence (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      gate:
+        description: One standard hosted runner, experimental exactness and CPU comparison
+        required: true
+        type: choice
+        options: [experimental-linux, experimental-macos]
+        default: experimental-linux
+permissions:
+  contents: read
+concurrency:
+  group: sha3-research-manual
+  cancel-in-progress: false
+jobs:
+  experiment:
+    runs-on: ${{ inputs.gate == 'experimental-linux' && 'ubuntu-24.04' || 'macos-15' }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Pinned dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p study/results
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            python -m pip install --only-binary=:all: --extra-index-url https://download.pytorch.org/whl/cpu -r study/requirements-linux.lock
+          else
+            test "$(uname -m)" = arm64
+            python -m pip install --only-binary=:all: -r study/requirements-mac.lock
+          fi
+      - name: Reproduce experimental graphs and matched CPU study
+        shell: bash
+        run: |
+          set -euo pipefail
+          PYTHONPATH=ci:study python -m unittest discover -s ci/tests -v 2>&1 | tee study/results/evidence-selftest.log
+          bash experiments/ane-core/reproduce.sh
+      - name: Hash generated evidence
+        if: always()
+        run: |
+          mkdir -p study/results
+          printf 'keccak-evidence-v1\n' > study/evidence-root.txt
+          python ci/hash_artifacts.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: research-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            study/graphs/
+            study/results/
+            study/evidence-root.txt
+          if-no-files-found: warn
+          retention-days: 7
+  publish-evidence:
+    needs: experiment
+    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/main' && github.actor == github.repository_owner && (needs.experiment.result == 'success' || needs.experiment.result == 'failure') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: true
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: research-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: incoming
+      - name: Validate and commit ordinary evidence
+        env:
+          GATE: ${{ inputs.gate }}
+          RESULT: ${{ needs.experiment.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(cat incoming/evidence-root.txt)" = keccak-evidence-v1
+          rm incoming/evidence-root.txt
+          destination="results/runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          python ci/publish_results.py --incoming incoming --destination "$destination" --gate "$GATE" --tested-commit "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --status "$RESULT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$destination" results/latest.json results/latest.md
+          git diff --cached --name-only | python -c 'import sys; p=sys.argv[1]+"/"; files=sys.stdin.read().splitlines(); assert files and all(f.startswith(p) or f in {"results/latest.json","results/latest.md"} for f in files)' "$destination"
+          git commit -m "Record $GATE results for run $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT" -m "Tested $GITHUB_SHA; $RESULT. Preserve verified generated evidence; never infer physical ANE execution."
+          git push origin HEAD:main

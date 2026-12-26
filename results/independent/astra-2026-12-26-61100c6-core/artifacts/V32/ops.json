@@ -1,0 +1,8210 @@
+[
+  {
+    "output": "slice_1",
+    "op": "slice_by_index",
+    "shape": [
+      1,
+      25,
+      1,
+      32
+    ],
+    "depth": 1,
+    "dtype": "float16",
+    "activation_inputs": [
+      "a"
+    ],
+    "logical_bytes": 104036,
+    "conv_macs": 0
+  },
+  {
+    "output": "cat",
+    "op": "concat",
+    "shape": [
+      1,
+      25,
+      65,
+      32
+    ],
+    "depth": 2,
+    "dtype": "float16",
+    "activation_inputs": [
+      "slice_1",
+      "a"
+    ],
+    "logical_bytes": 208005,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 3,
+    "dtype": "float16",
+    "activation_inputs": [
+      "cat"
+    ],
+    "logical_bytes": 208991,
+    "conv_macs": 2560000
+  },
+  {
+    "output": "abs_1",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 4,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 5,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_1"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_2",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 6,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_1",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 7,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_2"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_3",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 8,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_1"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_2",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 9,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_3"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_4",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 10,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_2"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 11,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_4"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "view",
+    "op": "reshape",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 12,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_1",
+    "op": "conv",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 13,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view"
+    ],
+    "logical_bytes": 409641,
+    "conv_macs": 3276800
+  },
+  {
+    "output": "view_1",
+    "op": "reshape",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 14,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_1"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_2",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 15,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_1"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "conv2d_3",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 15,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_1"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "relu",
+    "op": "relu",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 16,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_3"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_1",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 17,
+    "dtype": "float16",
+    "activation_inputs": [
+      "relu"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 18,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_1",
+      "conv2d_2"
+    ],
+    "logical_bytes": 307200,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_1",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 19,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul"
+    ],
+    "logical_bytes": 208000,
+    "conv_macs": 0
+  },
+  {
+    "output": "slice_2",
+    "op": "slice_by_index",
+    "shape": [
+      1,
+      25,
+      1,
+      32
+    ],
+    "depth": 20,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_1"
+    ],
+    "logical_bytes": 104036,
+    "conv_macs": 0
+  },
+  {
+    "output": "cat_1",
+    "op": "concat",
+    "shape": [
+      1,
+      25,
+      65,
+      32
+    ],
+    "depth": 21,
+    "dtype": "float16",
+    "activation_inputs": [
+      "slice_2",
+      "mul_1"
+    ],
+    "logical_bytes": 208005,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_4",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 22,
+    "dtype": "float16",
+    "activation_inputs": [
+      "cat_1"
+    ],
+    "logical_bytes": 208991,
+    "conv_macs": 2560000
+  },
+  {
+    "output": "abs_5",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 23,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_4"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_3",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 24,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_5"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_6",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 25,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_3"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_4",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 26,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_6"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_7",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 27,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_4"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_5",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 28,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_7"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_8",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 29,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_5"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_2",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 30,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_8"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "view_2",
+    "op": "reshape",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 31,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_2"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_5",
+    "op": "conv",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 32,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_2"
+    ],
+    "logical_bytes": 409641,
+    "conv_macs": 3276800
+  },
+  {
+    "output": "view_3",
+    "op": "reshape",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 33,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_5"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_6",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 34,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_3"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "conv2d_7",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 34,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_3"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "relu_1",
+    "op": "relu",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 35,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_7"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_3",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 36,
+    "dtype": "float16",
+    "activation_inputs": [
+      "relu_1"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_2",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 37,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_3",
+      "conv2d_6"
+    ],
+    "logical_bytes": 307200,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_3",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 38,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_2"
+    ],
+    "logical_bytes": 208000,
+    "conv_macs": 0
+  },
+  {
+    "output": "slice_3",
+    "op": "slice_by_index",
+    "shape": [
+      1,
+      25,
+      1,
+      32
+    ],
+    "depth": 39,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_3"
+    ],
+    "logical_bytes": 104036,
+    "conv_macs": 0
+  },
+  {
+    "output": "cat_2",
+    "op": "concat",
+    "shape": [
+      1,
+      25,
+      65,
+      32
+    ],
+    "depth": 40,
+    "dtype": "float16",
+    "activation_inputs": [
+      "slice_3",
+      "mul_3"
+    ],
+    "logical_bytes": 208005,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_8",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 41,
+    "dtype": "float16",
+    "activation_inputs": [
+      "cat_2"
+    ],
+    "logical_bytes": 208991,
+    "conv_macs": 2560000
+  },
+  {
+    "output": "abs_9",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 42,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_8"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_6",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 43,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_9"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_10",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 44,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_6"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_7",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 45,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_10"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_11",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 46,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_7"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_8",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 47,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_11"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_12",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 48,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_8"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_4",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 49,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_12"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "view_4",
+    "op": "reshape",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 50,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_4"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_9",
+    "op": "conv",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 51,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_4"
+    ],
+    "logical_bytes": 409641,
+    "conv_macs": 3276800
+  },
+  {
+    "output": "view_5",
+    "op": "reshape",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 52,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_9"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_10",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 53,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_5"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "conv2d_11",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 53,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_5"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "relu_2",
+    "op": "relu",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 54,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_11"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_5",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 55,
+    "dtype": "float16",
+    "activation_inputs": [
+      "relu_2"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_4",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 56,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_5",
+      "conv2d_10"
+    ],
+    "logical_bytes": 307200,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_5",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 57,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_4"
+    ],
+    "logical_bytes": 208000,
+    "conv_macs": 0
+  },
+  {
+    "output": "slice_4",
+    "op": "slice_by_index",
+    "shape": [
+      1,
+      25,
+      1,
+      32
+    ],
+    "depth": 58,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_5"
+    ],
+    "logical_bytes": 104036,
+    "conv_macs": 0
+  },
+  {
+    "output": "cat_3",
+    "op": "concat",
+    "shape": [
+      1,
+      25,
+      65,
+      32
+    ],
+    "depth": 59,
+    "dtype": "float16",
+    "activation_inputs": [
+      "slice_4",
+      "mul_5"
+    ],
+    "logical_bytes": 208005,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_12",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 60,
+    "dtype": "float16",
+    "activation_inputs": [
+      "cat_3"
+    ],
+    "logical_bytes": 208991,
+    "conv_macs": 2560000
+  },
+  {
+    "output": "abs_13",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 61,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_12"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_9",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 62,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_13"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_14",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 63,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_9"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_10",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 64,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_14"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_15",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 65,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_10"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_11",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 66,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_15"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_16",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 67,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_11"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_6",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 68,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_16"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "view_6",
+    "op": "reshape",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 69,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_6"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_13",
+    "op": "conv",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 70,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_6"
+    ],
+    "logical_bytes": 409641,
+    "conv_macs": 3276800
+  },
+  {
+    "output": "view_7",
+    "op": "reshape",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 71,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_13"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_14",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 72,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_7"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "conv2d_15",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 72,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_7"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "relu_3",
+    "op": "relu",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 73,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_15"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_7",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 74,
+    "dtype": "float16",
+    "activation_inputs": [
+      "relu_3"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_6",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 75,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_7",
+      "conv2d_14"
+    ],
+    "logical_bytes": 307200,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_7",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 76,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_6"
+    ],
+    "logical_bytes": 208000,
+    "conv_macs": 0
+  },
+  {
+    "output": "slice_5",
+    "op": "slice_by_index",
+    "shape": [
+      1,
+      25,
+      1,
+      32
+    ],
+    "depth": 77,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_7"
+    ],
+    "logical_bytes": 104036,
+    "conv_macs": 0
+  },
+  {
+    "output": "cat_4",
+    "op": "concat",
+    "shape": [
+      1,
+      25,
+      65,
+      32
+    ],
+    "depth": 78,
+    "dtype": "float16",
+    "activation_inputs": [
+      "slice_5",
+      "mul_7"
+    ],
+    "logical_bytes": 208005,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_16",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 79,
+    "dtype": "float16",
+    "activation_inputs": [
+      "cat_4"
+    ],
+    "logical_bytes": 208991,
+    "conv_macs": 2560000
+  },
+  {
+    "output": "abs_17",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 80,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_16"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_12",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 81,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_17"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_18",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 82,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_12"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_13",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 83,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_18"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_19",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 84,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_13"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_14",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 85,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_19"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_20",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 86,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_14"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_8",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 87,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_20"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "view_8",
+    "op": "reshape",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 88,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_8"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_17",
+    "op": "conv",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 89,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_8"
+    ],
+    "logical_bytes": 409641,
+    "conv_macs": 3276800
+  },
+  {
+    "output": "view_9",
+    "op": "reshape",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 90,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_17"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_18",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 91,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_9"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "conv2d_19",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 91,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_9"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "relu_4",
+    "op": "relu",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 92,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_19"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_9",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 93,
+    "dtype": "float16",
+    "activation_inputs": [
+      "relu_4"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_8",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 94,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_9",
+      "conv2d_18"
+    ],
+    "logical_bytes": 307200,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_9",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 95,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_8"
+    ],
+    "logical_bytes": 208000,
+    "conv_macs": 0
+  },
+  {
+    "output": "slice_6",
+    "op": "slice_by_index",
+    "shape": [
+      1,
+      25,
+      1,
+      32
+    ],
+    "depth": 96,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_9"
+    ],
+    "logical_bytes": 104036,
+    "conv_macs": 0
+  },
+  {
+    "output": "cat_5",
+    "op": "concat",
+    "shape": [
+      1,
+      25,
+      65,
+      32
+    ],
+    "depth": 97,
+    "dtype": "float16",
+    "activation_inputs": [
+      "slice_6",
+      "mul_9"
+    ],
+    "logical_bytes": 208005,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_20",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 98,
+    "dtype": "float16",
+    "activation_inputs": [
+      "cat_5"
+    ],
+    "logical_bytes": 208991,
+    "conv_macs": 2560000
+  },
+  {
+    "output": "abs_21",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 99,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_20"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_15",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 100,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_21"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_22",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 101,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_15"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_16",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 102,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_22"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_23",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 103,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_16"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_17",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 104,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_23"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_24",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 105,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_17"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_10",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 106,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_24"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "view_10",
+    "op": "reshape",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 107,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_10"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_21",
+    "op": "conv",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 108,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_10"
+    ],
+    "logical_bytes": 409641,
+    "conv_macs": 3276800
+  },
+  {
+    "output": "view_11",
+    "op": "reshape",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 109,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_21"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_22",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 110,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_11"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "conv2d_23",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 110,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_11"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "relu_5",
+    "op": "relu",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 111,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_23"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_11",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 112,
+    "dtype": "float16",
+    "activation_inputs": [
+      "relu_5"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_10",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 113,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_11",
+      "conv2d_22"
+    ],
+    "logical_bytes": 307200,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_11",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 114,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_10"
+    ],
+    "logical_bytes": 208000,
+    "conv_macs": 0
+  },
+  {
+    "output": "slice_7",
+    "op": "slice_by_index",
+    "shape": [
+      1,
+      25,
+      1,
+      32
+    ],
+    "depth": 115,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_11"
+    ],
+    "logical_bytes": 104036,
+    "conv_macs": 0
+  },
+  {
+    "output": "cat_6",
+    "op": "concat",
+    "shape": [
+      1,
+      25,
+      65,
+      32
+    ],
+    "depth": 116,
+    "dtype": "float16",
+    "activation_inputs": [
+      "slice_7",
+      "mul_11"
+    ],
+    "logical_bytes": 208005,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_24",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 117,
+    "dtype": "float16",
+    "activation_inputs": [
+      "cat_6"
+    ],
+    "logical_bytes": 208991,
+    "conv_macs": 2560000
+  },
+  {
+    "output": "abs_25",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 118,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_24"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_18",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 119,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_25"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_26",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 120,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_18"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_19",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 121,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_26"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_27",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 122,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_19"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_20",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 123,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_27"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_28",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 124,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_20"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_12",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 125,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_28"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "view_12",
+    "op": "reshape",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 126,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_12"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_25",
+    "op": "conv",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 127,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_12"
+    ],
+    "logical_bytes": 409641,
+    "conv_macs": 3276800
+  },
+  {
+    "output": "view_13",
+    "op": "reshape",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 128,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_25"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_26",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 129,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_13"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "conv2d_27",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 129,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_13"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "relu_6",
+    "op": "relu",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 130,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_27"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_13",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 131,
+    "dtype": "float16",
+    "activation_inputs": [
+      "relu_6"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_12",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 132,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_13",
+      "conv2d_26"
+    ],
+    "logical_bytes": 307200,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_13",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 133,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_12"
+    ],
+    "logical_bytes": 208000,
+    "conv_macs": 0
+  },
+  {
+    "output": "slice_8",
+    "op": "slice_by_index",
+    "shape": [
+      1,
+      25,
+      1,
+      32
+    ],
+    "depth": 134,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_13"
+    ],
+    "logical_bytes": 104036,
+    "conv_macs": 0
+  },
+  {
+    "output": "cat_7",
+    "op": "concat",
+    "shape": [
+      1,
+      25,
+      65,
+      32
+    ],
+    "depth": 135,
+    "dtype": "float16",
+    "activation_inputs": [
+      "slice_8",
+      "mul_13"
+    ],
+    "logical_bytes": 208005,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_28",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 136,
+    "dtype": "float16",
+    "activation_inputs": [
+      "cat_7"
+    ],
+    "logical_bytes": 208991,
+    "conv_macs": 2560000
+  },
+  {
+    "output": "abs_29",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 137,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_28"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_21",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 138,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_29"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_30",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 139,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_21"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_22",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 140,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_30"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_31",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 141,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_22"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_23",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 142,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_31"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_32",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 143,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_23"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_14",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 144,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_32"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "view_14",
+    "op": "reshape",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 145,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_14"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_29",
+    "op": "conv",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 146,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_14"
+    ],
+    "logical_bytes": 409641,
+    "conv_macs": 3276800
+  },
+  {
+    "output": "view_15",
+    "op": "reshape",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 147,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_29"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_30",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 148,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_15"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "conv2d_31",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 148,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_15"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "relu_7",
+    "op": "relu",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 149,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_31"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_15",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 150,
+    "dtype": "float16",
+    "activation_inputs": [
+      "relu_7"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_14",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 151,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_15",
+      "conv2d_30"
+    ],
+    "logical_bytes": 307200,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_15",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 152,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_14"
+    ],
+    "logical_bytes": 208000,
+    "conv_macs": 0
+  },
+  {
+    "output": "slice_9",
+    "op": "slice_by_index",
+    "shape": [
+      1,
+      25,
+      1,
+      32
+    ],
+    "depth": 153,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_15"
+    ],
+    "logical_bytes": 104036,
+    "conv_macs": 0
+  },
+  {
+    "output": "cat_8",
+    "op": "concat",
+    "shape": [
+      1,
+      25,
+      65,
+      32
+    ],
+    "depth": 154,
+    "dtype": "float16",
+    "activation_inputs": [
+      "slice_9",
+      "mul_15"
+    ],
+    "logical_bytes": 208005,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_32",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 155,
+    "dtype": "float16",
+    "activation_inputs": [
+      "cat_8"
+    ],
+    "logical_bytes": 208991,
+    "conv_macs": 2560000
+  },
+  {
+    "output": "abs_33",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 156,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_32"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_24",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 157,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_33"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_34",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 158,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_24"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_25",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 159,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_34"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_35",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 160,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_25"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_26",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 161,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_35"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_36",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 162,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_26"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_16",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 163,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_36"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "view_16",
+    "op": "reshape",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 164,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_16"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_33",
+    "op": "conv",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 165,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_16"
+    ],
+    "logical_bytes": 409641,
+    "conv_macs": 3276800
+  },
+  {
+    "output": "view_17",
+    "op": "reshape",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 166,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_33"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_34",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 167,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_17"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "conv2d_35",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 167,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_17"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "relu_8",
+    "op": "relu",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 168,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_35"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_17",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 169,
+    "dtype": "float16",
+    "activation_inputs": [
+      "relu_8"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_16",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 170,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_17",
+      "conv2d_34"
+    ],
+    "logical_bytes": 307200,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_17",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 171,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_16"
+    ],
+    "logical_bytes": 208000,
+    "conv_macs": 0
+  },
+  {
+    "output": "slice_10",
+    "op": "slice_by_index",
+    "shape": [
+      1,
+      25,
+      1,
+      32
+    ],
+    "depth": 172,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_17"
+    ],
+    "logical_bytes": 104036,
+    "conv_macs": 0
+  },
+  {
+    "output": "cat_9",
+    "op": "concat",
+    "shape": [
+      1,
+      25,
+      65,
+      32
+    ],
+    "depth": 173,
+    "dtype": "float16",
+    "activation_inputs": [
+      "slice_10",
+      "mul_17"
+    ],
+    "logical_bytes": 208005,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_36",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 174,
+    "dtype": "float16",
+    "activation_inputs": [
+      "cat_9"
+    ],
+    "logical_bytes": 208991,
+    "conv_macs": 2560000
+  },
+  {
+    "output": "abs_37",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 175,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_36"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_27",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 176,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_37"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_38",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 177,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_27"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_28",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 178,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_38"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_39",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 179,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_28"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_29",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 180,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_39"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_40",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 181,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_29"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_18",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 182,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_40"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "view_18",
+    "op": "reshape",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 183,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_18"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_37",
+    "op": "conv",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 184,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_18"
+    ],
+    "logical_bytes": 409641,
+    "conv_macs": 3276800
+  },
+  {
+    "output": "view_19",
+    "op": "reshape",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 185,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_37"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_38",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 186,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_19"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "conv2d_39",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 186,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_19"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "relu_9",
+    "op": "relu",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 187,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_39"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_19",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 188,
+    "dtype": "float16",
+    "activation_inputs": [
+      "relu_9"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_18",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 189,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_19",
+      "conv2d_38"
+    ],
+    "logical_bytes": 307200,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_19",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 190,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_18"
+    ],
+    "logical_bytes": 208000,
+    "conv_macs": 0
+  },
+  {
+    "output": "slice_11",
+    "op": "slice_by_index",
+    "shape": [
+      1,
+      25,
+      1,
+      32
+    ],
+    "depth": 191,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_19"
+    ],
+    "logical_bytes": 104036,
+    "conv_macs": 0
+  },
+  {
+    "output": "cat_10",
+    "op": "concat",
+    "shape": [
+      1,
+      25,
+      65,
+      32
+    ],
+    "depth": 192,
+    "dtype": "float16",
+    "activation_inputs": [
+      "slice_11",
+      "mul_19"
+    ],
+    "logical_bytes": 208005,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_40",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 193,
+    "dtype": "float16",
+    "activation_inputs": [
+      "cat_10"
+    ],
+    "logical_bytes": 208991,
+    "conv_macs": 2560000
+  },
+  {
+    "output": "abs_41",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 194,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_40"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_30",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 195,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_41"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_42",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 196,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_30"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_31",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 197,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_42"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_43",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 198,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_31"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_32",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 199,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_43"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_44",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 200,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_32"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_20",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 201,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_44"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "view_20",
+    "op": "reshape",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 202,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_20"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_41",
+    "op": "conv",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 203,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_20"
+    ],
+    "logical_bytes": 409641,
+    "conv_macs": 3276800
+  },
+  {
+    "output": "view_21",
+    "op": "reshape",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 204,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_41"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_42",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 205,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_21"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "conv2d_43",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 205,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_21"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "relu_10",
+    "op": "relu",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 206,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_43"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_21",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 207,
+    "dtype": "float16",
+    "activation_inputs": [
+      "relu_10"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_20",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 208,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_21",
+      "conv2d_42"
+    ],
+    "logical_bytes": 307200,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_21",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 209,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_20"
+    ],
+    "logical_bytes": 208000,
+    "conv_macs": 0
+  },
+  {
+    "output": "slice_12",
+    "op": "slice_by_index",
+    "shape": [
+      1,
+      25,
+      1,
+      32
+    ],
+    "depth": 210,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_21"
+    ],
+    "logical_bytes": 104036,
+    "conv_macs": 0
+  },
+  {
+    "output": "cat_11",
+    "op": "concat",
+    "shape": [
+      1,
+      25,
+      65,
+      32
+    ],
+    "depth": 211,
+    "dtype": "float16",
+    "activation_inputs": [
+      "slice_12",
+      "mul_21"
+    ],
+    "logical_bytes": 208005,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_44",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 212,
+    "dtype": "float16",
+    "activation_inputs": [
+      "cat_11"
+    ],
+    "logical_bytes": 208991,
+    "conv_macs": 2560000
+  },
+  {
+    "output": "abs_45",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 213,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_44"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_33",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 214,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_45"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_46",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 215,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_33"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_34",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 216,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_46"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_47",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 217,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_34"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_35",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 218,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_47"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_48",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 219,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_35"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_22",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 220,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_48"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "view_22",
+    "op": "reshape",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 221,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_22"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_45",
+    "op": "conv",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 222,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_22"
+    ],
+    "logical_bytes": 409641,
+    "conv_macs": 3276800
+  },
+  {
+    "output": "view_23",
+    "op": "reshape",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 223,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_45"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_46",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 224,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_23"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "conv2d_47",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 224,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_23"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "relu_11",
+    "op": "relu",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 225,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_47"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_23",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 226,
+    "dtype": "float16",
+    "activation_inputs": [
+      "relu_11"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_22",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 227,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_23",
+      "conv2d_46"
+    ],
+    "logical_bytes": 307200,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_23",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 228,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_22"
+    ],
+    "logical_bytes": 208000,
+    "conv_macs": 0
+  },
+  {
+    "output": "slice_13",
+    "op": "slice_by_index",
+    "shape": [
+      1,
+      25,
+      1,
+      32
+    ],
+    "depth": 229,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_23"
+    ],
+    "logical_bytes": 104036,
+    "conv_macs": 0
+  },
+  {
+    "output": "cat_12",
+    "op": "concat",
+    "shape": [
+      1,
+      25,
+      65,
+      32
+    ],
+    "depth": 230,
+    "dtype": "float16",
+    "activation_inputs": [
+      "slice_13",
+      "mul_23"
+    ],
+    "logical_bytes": 208005,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_48",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 231,
+    "dtype": "float16",
+    "activation_inputs": [
+      "cat_12"
+    ],
+    "logical_bytes": 208991,
+    "conv_macs": 2560000
+  },
+  {
+    "output": "abs_49",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 232,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_48"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_36",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 233,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_49"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_50",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 234,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_36"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_37",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 235,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_50"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_51",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 236,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_37"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_38",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 237,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_51"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_52",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 238,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_38"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_24",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 239,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_52"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "view_24",
+    "op": "reshape",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 240,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_24"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_49",
+    "op": "conv",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 241,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_24"
+    ],
+    "logical_bytes": 409641,
+    "conv_macs": 3276800
+  },
+  {
+    "output": "view_25",
+    "op": "reshape",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 242,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_49"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_50",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 243,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_25"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "conv2d_51",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 243,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_25"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "relu_12",
+    "op": "relu",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 244,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_51"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_25",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 245,
+    "dtype": "float16",
+    "activation_inputs": [
+      "relu_12"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_24",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 246,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_25",
+      "conv2d_50"
+    ],
+    "logical_bytes": 307200,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_25",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 247,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_24"
+    ],
+    "logical_bytes": 208000,
+    "conv_macs": 0
+  },
+  {
+    "output": "slice_14",
+    "op": "slice_by_index",
+    "shape": [
+      1,
+      25,
+      1,
+      32
+    ],
+    "depth": 248,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_25"
+    ],
+    "logical_bytes": 104036,
+    "conv_macs": 0
+  },
+  {
+    "output": "cat_13",
+    "op": "concat",
+    "shape": [
+      1,
+      25,
+      65,
+      32
+    ],
+    "depth": 249,
+    "dtype": "float16",
+    "activation_inputs": [
+      "slice_14",
+      "mul_25"
+    ],
+    "logical_bytes": 208005,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_52",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 250,
+    "dtype": "float16",
+    "activation_inputs": [
+      "cat_13"
+    ],
+    "logical_bytes": 208991,
+    "conv_macs": 2560000
+  },
+  {
+    "output": "abs_53",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 251,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_52"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_39",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 252,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_53"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_54",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 253,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_39"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_40",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 254,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_54"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_55",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 255,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_40"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_41",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 256,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_55"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_56",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 257,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_41"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_26",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 258,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_56"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "view_26",
+    "op": "reshape",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 259,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_26"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_53",
+    "op": "conv",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 260,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_26"
+    ],
+    "logical_bytes": 409641,
+    "conv_macs": 3276800
+  },
+  {
+    "output": "view_27",
+    "op": "reshape",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 261,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_53"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_54",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 262,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_27"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "conv2d_55",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 262,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_27"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "relu_13",
+    "op": "relu",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 263,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_55"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_27",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 264,
+    "dtype": "float16",
+    "activation_inputs": [
+      "relu_13"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_26",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 265,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_27",
+      "conv2d_54"
+    ],
+    "logical_bytes": 307200,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_27",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 266,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_26"
+    ],
+    "logical_bytes": 208000,
+    "conv_macs": 0
+  },
+  {
+    "output": "slice_15",
+    "op": "slice_by_index",
+    "shape": [
+      1,
+      25,
+      1,
+      32
+    ],
+    "depth": 267,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_27"
+    ],
+    "logical_bytes": 104036,
+    "conv_macs": 0
+  },
+  {
+    "output": "cat_14",
+    "op": "concat",
+    "shape": [
+      1,
+      25,
+      65,
+      32
+    ],
+    "depth": 268,
+    "dtype": "float16",
+    "activation_inputs": [
+      "slice_15",
+      "mul_27"
+    ],
+    "logical_bytes": 208005,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_56",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 269,
+    "dtype": "float16",
+    "activation_inputs": [
+      "cat_14"
+    ],
+    "logical_bytes": 208991,
+    "conv_macs": 2560000
+  },
+  {
+    "output": "abs_57",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 270,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_56"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_42",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 271,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_57"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_58",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 272,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_42"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_43",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 273,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_58"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_59",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 274,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_43"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_44",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 275,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_59"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_60",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 276,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_44"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_28",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 277,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_60"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "view_28",
+    "op": "reshape",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 278,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_28"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_57",
+    "op": "conv",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 279,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_28"
+    ],
+    "logical_bytes": 409641,
+    "conv_macs": 3276800
+  },
+  {
+    "output": "view_29",
+    "op": "reshape",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 280,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_57"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_58",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 281,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_29"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "conv2d_59",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 281,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_29"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "relu_14",
+    "op": "relu",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 282,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_59"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_29",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 283,
+    "dtype": "float16",
+    "activation_inputs": [
+      "relu_14"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_28",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 284,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_29",
+      "conv2d_58"
+    ],
+    "logical_bytes": 307200,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_29",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 285,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_28"
+    ],
+    "logical_bytes": 208000,
+    "conv_macs": 0
+  },
+  {
+    "output": "slice_16",
+    "op": "slice_by_index",
+    "shape": [
+      1,
+      25,
+      1,
+      32
+    ],
+    "depth": 286,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_29"
+    ],
+    "logical_bytes": 104036,
+    "conv_macs": 0
+  },
+  {
+    "output": "cat_15",
+    "op": "concat",
+    "shape": [
+      1,
+      25,
+      65,
+      32
+    ],
+    "depth": 287,
+    "dtype": "float16",
+    "activation_inputs": [
+      "slice_16",
+      "mul_29"
+    ],
+    "logical_bytes": 208005,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_60",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 288,
+    "dtype": "float16",
+    "activation_inputs": [
+      "cat_15"
+    ],
+    "logical_bytes": 208991,
+    "conv_macs": 2560000
+  },
+  {
+    "output": "abs_61",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 289,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_60"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_45",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 290,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_61"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_62",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 291,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_45"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_46",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 292,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_62"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_63",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 293,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_46"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_47",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 294,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_63"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_64",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 295,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_47"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_30",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 296,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_64"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "view_30",
+    "op": "reshape",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 297,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_30"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_61",
+    "op": "conv",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 298,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_30"
+    ],
+    "logical_bytes": 409641,
+    "conv_macs": 3276800
+  },
+  {
+    "output": "view_31",
+    "op": "reshape",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 299,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_61"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_62",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 300,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_31"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "conv2d_63",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 300,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_31"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "relu_15",
+    "op": "relu",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 301,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_63"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_31",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 302,
+    "dtype": "float16",
+    "activation_inputs": [
+      "relu_15"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_30",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 303,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_31",
+      "conv2d_62"
+    ],
+    "logical_bytes": 307200,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_31",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 304,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_30"
+    ],
+    "logical_bytes": 208000,
+    "conv_macs": 0
+  },
+  {
+    "output": "slice_17",
+    "op": "slice_by_index",
+    "shape": [
+      1,
+      25,
+      1,
+      32
+    ],
+    "depth": 305,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_31"
+    ],
+    "logical_bytes": 104036,
+    "conv_macs": 0
+  },
+  {
+    "output": "cat_16",
+    "op": "concat",
+    "shape": [
+      1,
+      25,
+      65,
+      32
+    ],
+    "depth": 306,
+    "dtype": "float16",
+    "activation_inputs": [
+      "slice_17",
+      "mul_31"
+    ],
+    "logical_bytes": 208005,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_64",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 307,
+    "dtype": "float16",
+    "activation_inputs": [
+      "cat_16"
+    ],
+    "logical_bytes": 208991,
+    "conv_macs": 2560000
+  },
+  {
+    "output": "abs_65",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 308,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_64"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_48",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 309,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_65"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_66",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 310,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_48"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_49",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 311,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_66"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_67",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 312,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_49"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_50",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 313,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_67"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_68",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 314,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_50"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_32",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 315,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_68"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "view_32",
+    "op": "reshape",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 316,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_32"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_65",
+    "op": "conv",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 317,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_32"
+    ],
+    "logical_bytes": 409641,
+    "conv_macs": 3276800
+  },
+  {
+    "output": "view_33",
+    "op": "reshape",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 318,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_65"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_66",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 319,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_33"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "conv2d_67",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 319,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_33"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "relu_16",
+    "op": "relu",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 320,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_67"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_33",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 321,
+    "dtype": "float16",
+    "activation_inputs": [
+      "relu_16"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_32",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 322,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_33",
+      "conv2d_66"
+    ],
+    "logical_bytes": 307200,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_33",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 323,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_32"
+    ],
+    "logical_bytes": 208000,
+    "conv_macs": 0
+  },
+  {
+    "output": "slice_18",
+    "op": "slice_by_index",
+    "shape": [
+      1,
+      25,
+      1,
+      32
+    ],
+    "depth": 324,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_33"
+    ],
+    "logical_bytes": 104036,
+    "conv_macs": 0
+  },
+  {
+    "output": "cat_17",
+    "op": "concat",
+    "shape": [
+      1,
+      25,
+      65,
+      32
+    ],
+    "depth": 325,
+    "dtype": "float16",
+    "activation_inputs": [
+      "slice_18",
+      "mul_33"
+    ],
+    "logical_bytes": 208005,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_68",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 326,
+    "dtype": "float16",
+    "activation_inputs": [
+      "cat_17"
+    ],
+    "logical_bytes": 208991,
+    "conv_macs": 2560000
+  },
+  {
+    "output": "abs_69",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 327,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_68"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_51",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 328,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_69"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_70",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 329,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_51"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_52",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 330,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_70"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_71",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 331,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_52"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_53",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 332,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_71"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_72",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 333,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_53"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_34",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 334,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_72"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "view_34",
+    "op": "reshape",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 335,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_34"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_69",
+    "op": "conv",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 336,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_34"
+    ],
+    "logical_bytes": 409641,
+    "conv_macs": 3276800
+  },
+  {
+    "output": "view_35",
+    "op": "reshape",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 337,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_69"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_70",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 338,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_35"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "conv2d_71",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 338,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_35"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "relu_17",
+    "op": "relu",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 339,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_71"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_35",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 340,
+    "dtype": "float16",
+    "activation_inputs": [
+      "relu_17"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_34",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 341,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_35",
+      "conv2d_70"
+    ],
+    "logical_bytes": 307200,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_35",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 342,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_34"
+    ],
+    "logical_bytes": 208000,
+    "conv_macs": 0
+  },
+  {
+    "output": "slice_19",
+    "op": "slice_by_index",
+    "shape": [
+      1,
+      25,
+      1,
+      32
+    ],
+    "depth": 343,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_35"
+    ],
+    "logical_bytes": 104036,
+    "conv_macs": 0
+  },
+  {
+    "output": "cat_18",
+    "op": "concat",
+    "shape": [
+      1,
+      25,
+      65,
+      32
+    ],
+    "depth": 344,
+    "dtype": "float16",
+    "activation_inputs": [
+      "slice_19",
+      "mul_35"
+    ],
+    "logical_bytes": 208005,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_72",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 345,
+    "dtype": "float16",
+    "activation_inputs": [
+      "cat_18"
+    ],
+    "logical_bytes": 208991,
+    "conv_macs": 2560000
+  },
+  {
+    "output": "abs_73",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 346,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_72"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_54",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 347,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_73"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_74",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 348,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_54"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_55",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 349,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_74"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_75",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 350,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_55"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_56",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 351,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_75"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_76",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 352,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_56"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_36",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 353,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_76"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "view_36",
+    "op": "reshape",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 354,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_36"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_73",
+    "op": "conv",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 355,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_36"
+    ],
+    "logical_bytes": 409641,
+    "conv_macs": 3276800
+  },
+  {
+    "output": "view_37",
+    "op": "reshape",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 356,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_73"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_74",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 357,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_37"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "conv2d_75",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 357,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_37"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "relu_18",
+    "op": "relu",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 358,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_75"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_37",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 359,
+    "dtype": "float16",
+    "activation_inputs": [
+      "relu_18"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_36",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 360,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_37",
+      "conv2d_74"
+    ],
+    "logical_bytes": 307200,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_37",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 361,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_36"
+    ],
+    "logical_bytes": 208000,
+    "conv_macs": 0
+  },
+  {
+    "output": "slice_20",
+    "op": "slice_by_index",
+    "shape": [
+      1,
+      25,
+      1,
+      32
+    ],
+    "depth": 362,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_37"
+    ],
+    "logical_bytes": 104036,
+    "conv_macs": 0
+  },
+  {
+    "output": "cat_19",
+    "op": "concat",
+    "shape": [
+      1,
+      25,
+      65,
+      32
+    ],
+    "depth": 363,
+    "dtype": "float16",
+    "activation_inputs": [
+      "slice_20",
+      "mul_37"
+    ],
+    "logical_bytes": 208005,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_76",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 364,
+    "dtype": "float16",
+    "activation_inputs": [
+      "cat_19"
+    ],
+    "logical_bytes": 208991,
+    "conv_macs": 2560000
+  },
+  {
+    "output": "abs_77",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 365,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_76"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_57",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 366,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_77"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_78",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 367,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_57"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_58",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 368,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_78"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_79",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 369,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_58"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_59",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 370,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_79"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_80",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 371,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_59"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_38",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 372,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_80"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "view_38",
+    "op": "reshape",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 373,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_38"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_77",
+    "op": "conv",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 374,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_38"
+    ],
+    "logical_bytes": 409641,
+    "conv_macs": 3276800
+  },
+  {
+    "output": "view_39",
+    "op": "reshape",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 375,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_77"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_78",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 376,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_39"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "conv2d_79",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 376,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_39"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "relu_19",
+    "op": "relu",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 377,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_79"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_39",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 378,
+    "dtype": "float16",
+    "activation_inputs": [
+      "relu_19"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_38",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 379,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_39",
+      "conv2d_78"
+    ],
+    "logical_bytes": 307200,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_39",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 380,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_38"
+    ],
+    "logical_bytes": 208000,
+    "conv_macs": 0
+  },
+  {
+    "output": "slice_21",
+    "op": "slice_by_index",
+    "shape": [
+      1,
+      25,
+      1,
+      32
+    ],
+    "depth": 381,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_39"
+    ],
+    "logical_bytes": 104036,
+    "conv_macs": 0
+  },
+  {
+    "output": "cat_20",
+    "op": "concat",
+    "shape": [
+      1,
+      25,
+      65,
+      32
+    ],
+    "depth": 382,
+    "dtype": "float16",
+    "activation_inputs": [
+      "slice_21",
+      "mul_39"
+    ],
+    "logical_bytes": 208005,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_80",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 383,
+    "dtype": "float16",
+    "activation_inputs": [
+      "cat_20"
+    ],
+    "logical_bytes": 208991,
+    "conv_macs": 2560000
+  },
+  {
+    "output": "abs_81",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 384,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_80"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_60",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 385,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_81"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_82",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 386,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_60"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_61",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 387,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_82"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_83",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 388,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_61"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_62",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 389,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_83"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_84",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 390,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_62"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_40",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 391,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_84"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "view_40",
+    "op": "reshape",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 392,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_40"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_81",
+    "op": "conv",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 393,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_40"
+    ],
+    "logical_bytes": 409641,
+    "conv_macs": 3276800
+  },
+  {
+    "output": "view_41",
+    "op": "reshape",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 394,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_81"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_82",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 395,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_41"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "conv2d_83",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 395,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_41"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "relu_20",
+    "op": "relu",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 396,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_83"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_41",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 397,
+    "dtype": "float16",
+    "activation_inputs": [
+      "relu_20"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_40",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 398,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_41",
+      "conv2d_82"
+    ],
+    "logical_bytes": 307200,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_41",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 399,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_40"
+    ],
+    "logical_bytes": 208000,
+    "conv_macs": 0
+  },
+  {
+    "output": "slice_22",
+    "op": "slice_by_index",
+    "shape": [
+      1,
+      25,
+      1,
+      32
+    ],
+    "depth": 400,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_41"
+    ],
+    "logical_bytes": 104036,
+    "conv_macs": 0
+  },
+  {
+    "output": "cat_21",
+    "op": "concat",
+    "shape": [
+      1,
+      25,
+      65,
+      32
+    ],
+    "depth": 401,
+    "dtype": "float16",
+    "activation_inputs": [
+      "slice_22",
+      "mul_41"
+    ],
+    "logical_bytes": 208005,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_84",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 402,
+    "dtype": "float16",
+    "activation_inputs": [
+      "cat_21"
+    ],
+    "logical_bytes": 208991,
+    "conv_macs": 2560000
+  },
+  {
+    "output": "abs_85",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 403,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_84"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_63",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 404,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_85"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_86",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 405,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_63"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_64",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 406,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_86"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_87",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 407,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_64"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_65",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 408,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_87"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_88",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 409,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_65"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_42",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 410,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_88"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "view_42",
+    "op": "reshape",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 411,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_42"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_85",
+    "op": "conv",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 412,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_42"
+    ],
+    "logical_bytes": 409641,
+    "conv_macs": 3276800
+  },
+  {
+    "output": "view_43",
+    "op": "reshape",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 413,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_85"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_86",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 414,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_43"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "conv2d_87",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 414,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_43"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "relu_21",
+    "op": "relu",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 415,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_87"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_43",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 416,
+    "dtype": "float16",
+    "activation_inputs": [
+      "relu_21"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_42",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 417,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_43",
+      "conv2d_86"
+    ],
+    "logical_bytes": 307200,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_43",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 418,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_42"
+    ],
+    "logical_bytes": 208000,
+    "conv_macs": 0
+  },
+  {
+    "output": "slice_23",
+    "op": "slice_by_index",
+    "shape": [
+      1,
+      25,
+      1,
+      32
+    ],
+    "depth": 419,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_43"
+    ],
+    "logical_bytes": 104036,
+    "conv_macs": 0
+  },
+  {
+    "output": "cat_22",
+    "op": "concat",
+    "shape": [
+      1,
+      25,
+      65,
+      32
+    ],
+    "depth": 420,
+    "dtype": "float16",
+    "activation_inputs": [
+      "slice_23",
+      "mul_43"
+    ],
+    "logical_bytes": 208005,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_88",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 421,
+    "dtype": "float16",
+    "activation_inputs": [
+      "cat_22"
+    ],
+    "logical_bytes": 208991,
+    "conv_macs": 2560000
+  },
+  {
+    "output": "abs_89",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 422,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_88"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_66",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 423,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_89"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_90",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 424,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_66"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_67",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 425,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_90"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_91",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 426,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_67"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_68",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 427,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_91"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_92",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 428,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_68"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_44",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 429,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_92"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "view_44",
+    "op": "reshape",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 430,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_44"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_89",
+    "op": "conv",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 431,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_44"
+    ],
+    "logical_bytes": 409641,
+    "conv_macs": 3276800
+  },
+  {
+    "output": "view_45",
+    "op": "reshape",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 432,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_89"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_90",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 433,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_45"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "conv2d_91",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 433,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_45"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "relu_22",
+    "op": "relu",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 434,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_91"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_45",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 435,
+    "dtype": "float16",
+    "activation_inputs": [
+      "relu_22"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_44",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 436,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_45",
+      "conv2d_90"
+    ],
+    "logical_bytes": 307200,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_45",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 437,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_44"
+    ],
+    "logical_bytes": 208000,
+    "conv_macs": 0
+  },
+  {
+    "output": "slice_24",
+    "op": "slice_by_index",
+    "shape": [
+      1,
+      25,
+      1,
+      32
+    ],
+    "depth": 438,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_45"
+    ],
+    "logical_bytes": 104036,
+    "conv_macs": 0
+  },
+  {
+    "output": "cat_23",
+    "op": "concat",
+    "shape": [
+      1,
+      25,
+      65,
+      32
+    ],
+    "depth": 439,
+    "dtype": "float16",
+    "activation_inputs": [
+      "slice_24",
+      "mul_45"
+    ],
+    "logical_bytes": 208005,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_92",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 440,
+    "dtype": "float16",
+    "activation_inputs": [
+      "cat_23"
+    ],
+    "logical_bytes": 208991,
+    "conv_macs": 2560000
+  },
+  {
+    "output": "abs_93",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 441,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_92"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_69",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 442,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_93"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_94",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 443,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_69"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_70",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 444,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_94"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_95",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 445,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_70"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "sub_71",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 446,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_95"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "abs_96",
+    "op": "abs",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 447,
+    "dtype": "float16",
+    "activation_inputs": [
+      "sub_71"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_46",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 448,
+    "dtype": "float16",
+    "activation_inputs": [
+      "abs_96"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "view_46",
+    "op": "reshape",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 449,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_46"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_93",
+    "op": "conv",
+    "shape": [
+      1,
+      1600,
+      1,
+      32
+    ],
+    "depth": 450,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_46"
+    ],
+    "logical_bytes": 409641,
+    "conv_macs": 3276800
+  },
+  {
+    "output": "view_47",
+    "op": "reshape",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 451,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_93"
+    ],
+    "logical_bytes": 204816,
+    "conv_macs": 0
+  },
+  {
+    "output": "conv2d_94",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 452,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_47"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "conv2d_95",
+    "op": "conv",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 452,
+    "dtype": "float16",
+    "activation_inputs": [
+      "view_47"
+    ],
+    "logical_bytes": 206091,
+    "conv_macs": 1280000
+  },
+  {
+    "output": "relu_23",
+    "op": "relu",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 453,
+    "dtype": "float16",
+    "activation_inputs": [
+      "conv2d_95"
+    ],
+    "logical_bytes": 204800,
+    "conv_macs": 0
+  },
+  {
+    "output": "rsub_47",
+    "op": "sub",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 454,
+    "dtype": "float16",
+    "activation_inputs": [
+      "relu_23"
+    ],
+    "logical_bytes": 204802,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_46",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 455,
+    "dtype": "float16",
+    "activation_inputs": [
+      "rsub_47",
+      "conv2d_94"
+    ],
+    "logical_bytes": 307200,
+    "conv_macs": 0
+  },
+  {
+    "output": "mul_47",
+    "op": "mul",
+    "shape": [
+      1,
+      25,
+      64,
+      32
+    ],
+    "depth": 456,
+    "dtype": "float16",
+    "activation_inputs": [
+      "mul_46"
+    ],
+    "logical_bytes": 208000,
+    "conv_macs": 0
+  }
+]

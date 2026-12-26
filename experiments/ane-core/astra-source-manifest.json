@@ -1,0 +1,34 @@
+[
+  {
+    "path": "METHOD.md",
+    "sha256": "5a8906ca4b716a81cbc2d6c86e3fb79c2c9220b578f6048cd33c42d07fd25991"
+  },
+  {
+    "path": "SOURCES.md",
+    "sha256": "1979bb01523840f76128af0d2fb442a4eb007b7287b211f697cedf8a2dc638c4"
+  },
+  {
+    "path": "compare.py",
+    "sha256": "86594c36311c270c46820e8ced18bedc1dbc833f8b0d31b37bc873fde44eca42"
+  },
+  {
+    "path": "core_candidates.py",
+    "sha256": "67406a55c9a9913d14806fd040b81690d0f164b4551685d1ec5127a3753f0e80"
+  },
+  {
+    "path": "export_models.py",
+    "sha256": "e6c75320603ab0c6c8ce0341cdbf69f2e9862939c047133b5ee89056227230bf"
+  },
+  {
+    "path": "offline.py",
+    "sha256": "7a8f80cddca10378287058f615627057a32d1cdc498c3082c78316652ee20e0d"
+  },
+  {
+    "path": "screen.py",
+    "sha256": "797c3073d744df2c72b952a5a2c649a0405c23da45982cccf27dd9fec108f715"
+  },
+  {
+    "path": "verify_core.py",
+    "sha256": "8b83ebd42db02b7dfe845a5957240cee11d724e65436c3fbed80f0a4b8bfb903"
+  }
+]

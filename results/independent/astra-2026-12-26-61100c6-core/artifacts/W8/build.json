@@ -1,0 +1,48 @@
+{
+  "label": "W8",
+  "utc_start": "2026-12-26T04:17:48.088949+00:00",
+  "utc_end": "2026-12-26T04:17:54.685497+00:00",
+  "torch": "2.7.0+cpu",
+  "converter": "9.0",
+  "strict": true,
+  "target": "macOS15",
+  "reloaded_example_equal": true,
+  "torch_export_sha256": "ac02fc4259edaf56e584ce8720dba6e9b092e05cec200bc348ac05b85cf9a680",
+  "package": {
+    "Data/com.apple.CoreML/model.mlmodel": "c3fe62887f0449622dfd5221aa1cd2f946647f956909d300a42922b97987411d",
+    "Data/com.apple.CoreML/weights/weight.bin": "137e3260a1454c460a6200092d0b29ef58e9ad92ad11a9bc0f9684675f03979a",
+    "Manifest.json": "d411e9ecb5b4539045a9a2663cfcbfe3b395ec4a0ee5c87c50df75842113bd0f",
+    "executorch_debug_handle_mapping.json": "710e6b1c3df585f4e131243e1a857ccecec0defd603b9f4fd38bd86b49fab507"
+  },
+  "package_sha256": "044e37ffbb7ead58b514eb0c45c19d8fbf2b80ac953d3b77488aea75649755cf",
+  "stats": {
+    "input": "a",
+    "output": "mul_47",
+    "shape": [
+      1,
+      25,
+      8,
+      64
+    ],
+    "dtype": "float16",
+    "ops": 480,
+    "const_ops": 867,
+    "input_dependent": 480,
+    "types": {
+      "slice_by_index": 48,
+      "concat": 48,
+      "conv": 96,
+      "abs": 96,
+      "sub": 120,
+      "relu": 24,
+      "mul": 48
+    },
+    "constants_B": 109094,
+    "peak_temp_B": 101600,
+    "total_temp_B": 12329600,
+    "logical_io_B": 27484944,
+    "package_B": 488531,
+    "longest_path": 456,
+    "dense_conv_macs": 206400000
+  }
+}

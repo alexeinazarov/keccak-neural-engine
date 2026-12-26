@@ -9,7 +9,8 @@ study = root / "study"
 paths = []
 graphs = study / "graphs"
 variants = [p for p in graphs.glob("variant-*") if re.fullmatch(r"variant-[BSPHRC][18]", p.name)]
-for directory in (graphs / "f1", graphs / "f8", *variants, study / "results"):
+experimental = [p for p in graphs.glob("experimental-*") if re.fullmatch(r"experimental-(?:W(?:1|8|32)|V(?:8|32)|Control)", p.name)]
+for directory in (graphs / "f1", graphs / "f8", *variants, *experimental, study / "results"):
     if directory.is_dir():
         paths.extend(p for p in directory.rglob("*")
                      if p.is_file() and not p.is_symlink() and p.name != "artifact_sha256.json")

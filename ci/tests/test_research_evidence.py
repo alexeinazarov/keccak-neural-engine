@@ -51,6 +51,10 @@ class EvidenceTests(unittest.TestCase):
         self.assertTrue(allowed('graphs/variant-R8/model.mlpackage/Data/com.apple.CoreML/model.mlmodel'))
         self.assertFalse(allowed('results/other.sqlite'))
         self.assertFalse(allowed('graphs/variant-X8/model.mlpackage/Data/com.apple.CoreML/model.mlmodel'))
+        self.assertTrue(allowed('graphs/experimental-W8/model.mlpackage/Data/com.apple.CoreML/model.mlmodel'))
+        self.assertTrue(allowed('graphs/experimental-V32/case-hashes.csv'))
+        self.assertFalse(allowed('graphs/experimental-V1/anything.json'))
+        self.assertFalse(allowed('graphs/experimental-W8/private.trace'))
         self.assertFalse(allowed('results/../other.log'))
         self.assertFalse(allowed('results/private.trace'))
 

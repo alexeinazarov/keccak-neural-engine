@@ -1,0 +1,334 @@
+{
+  "utc": "2026-12-26T04:40:33.218208+00:00",
+  "commit": "61100c69e71ebc8183a352b94091de1c9d78f8b6",
+  "tree": "d34b74247a75e7e2520439f9e45f7fd57c777744",
+  "status": "## HEAD (no branch)",
+  "host": {
+    "UTC": "2026-12-26T04:13:11.730233+00:00",
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "kernel": "6.18.64",
+    "arch": "x86_64",
+    "machine_byteorder": "little",
+    "libc": [
+      "glibc",
+      "2.41"
+    ],
+    "python": "3.12.16",
+    "logical_online": 9,
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "guest_topology": [
+      {
+        "processor": "0",
+        "physical id": "0",
+        "core id": "0",
+        "siblings": "9",
+        "cpu cores": "9"
+      },
+      {
+        "processor": "1",
+        "physical id": "0",
+        "core id": "1",
+        "siblings": "9",
+        "cpu cores": "9"
+      },
+      {
+        "processor": "2",
+        "physical id": "0",
+        "core id": "2",
+        "siblings": "9",
+        "cpu cores": "9"
+      },
+      {
+        "processor": "3",
+        "physical id": "0",
+        "core id": "3",
+        "siblings": "9",
+        "cpu cores": "9"
+      },
+      {
+        "processor": "4",
+        "physical id": "0",
+        "core id": "4",
+        "siblings": "9",
+        "cpu cores": "9"
+      },
+      {
+        "processor": "5",
+        "physical id": "0",
+        "core id": "5",
+        "siblings": "9",
+        "cpu cores": "9"
+      },
+      {
+        "processor": "6",
+        "physical id": "0",
+        "core id": "6",
+        "siblings": "9",
+        "cpu cores": "9"
+      },
+      {
+        "processor": "7",
+        "physical id": "0",
+        "core id": "7",
+        "siblings": "9",
+        "cpu cores": "9"
+      },
+      {
+        "processor": "8",
+        "physical id": "0",
+        "core id": "8",
+        "siblings": "9",
+        "cpu cores": "9"
+      }
+    ],
+    "physical_core_pairs_visible": 9,
+    "model": [
+      "AMD EPYC 9V74 80-Core Processor"
+    ],
+    "hypervisor_flag": true,
+    "isa_flags": [
+      "sse4_2",
+      "avx",
+      "avx2",
+      "avx512f",
+      "avx512_bf16",
+      "f16c"
+    ],
+    "guest_memory_bytes": {
+      "MemTotal": 10451402752,
+      "MemFree": 9167323136,
+      "MemAvailable": 9678938112,
+      "SwapTotal": 0,
+      "SwapFree": 0
+    },
+    "rlimits_bytes_soft_hard": {
+      "AS": [
+        -1,
+        -1
+      ],
+      "DATA": [
+        -1,
+        -1
+      ],
+      "RSS": [
+        -1,
+        -1
+      ],
+      "MEMLOCK": [
+        8388608,
+        8388608
+      ]
+    },
+    "rlimit_infinity": -1,
+    "root_cgroup_is_unified": true,
+    "limits": {
+      "memory.max": {
+        "unavailable": "ENOENT"
+      },
+      "memory.high": {
+        "unavailable": "ENOENT"
+      },
+      "memory.current": {
+        "unavailable": "ENOENT"
+      },
+      "memory/memory.limit_in_bytes": {
+        "unavailable": "ENOENT"
+      },
+      "cpu.max": {
+        "unavailable": "ENOENT"
+      },
+      "cpuset.cpus.effective": {
+        "unavailable": "ENOENT"
+      }
+    },
+    "perf_event_paranoid": "2",
+    "pmu_availability": {
+      "cycles": {
+        "opened": false,
+        "errno": 2,
+        "description": "ENOENT"
+      },
+      "instructions": {
+        "opened": false,
+        "errno": 2,
+        "description": "ENOENT"
+      },
+      "cache_references": {
+        "opened": false,
+        "errno": 2,
+        "description": "ENOENT"
+      },
+      "cache_misses": {
+        "opened": false,
+        "errno": 2,
+        "description": "ENOENT"
+      }
+    },
+    "pmu_method": "perf_event_open on own thread with disabled, exclude_kernel and exclude_hv. No counter values measured.",
+    "tools": [
+      {
+        "command": "git --version",
+        "exit": 0,
+        "stdout": "git version 2.56.1",
+        "stderr": ""
+      },
+      {
+        "command": "lscpu -J",
+        "exit": 1,
+        "stdout": "",
+        "stderr": "lscpu: failed to determine number of CPUs: /sys/devices/system/cpu/possible: No such file or directory"
+      },
+      {
+        "command": "systemd-detect-virt",
+        "exit": 0,
+        "stdout": "container-other",
+        "stderr": ""
+      },
+      {
+        "command": "systemd-detect-virt --vm",
+        "exit": 0,
+        "stdout": "kvm",
+        "stderr": ""
+      },
+      {
+        "command": "perf --version",
+        "unavailable": "ENOENT"
+      },
+      {
+        "command": "gcc -dumpfullversion",
+        "exit": 0,
+        "stdout": "14.2.0",
+        "stderr": ""
+      },
+      {
+        "command": "openssl version",
+        "exit": 0,
+        "stdout": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+        "stderr": ""
+      },
+      {
+        "command": "python -V",
+        "exit": 0,
+        "stdout": "Python 3.12.16",
+        "stderr": ""
+      }
+    ],
+    "unknown": [
+      "Host CPU allocation, oversubscription, physical RAM, throttle, hypervisor scheduler, thermal state, power and energy"
+    ]
+  },
+  "exports": [
+    {
+      "label": "Control",
+      "buffers": "5e7171c1d31e23b5c9f6755cd7b04c93ea00b4f66e7564d7f5480f7ea25962f2",
+      "strict_serialized": "7eec9c3d0e48e0fd78d0440041e3324a7ab6f4e7746fe99768c69bbcc636e5b7",
+      "package": "e23f362c1df9ab3ef9abcd1f3bb17f258c59fc5ee5313fa03efb5848a5e7cfd5",
+      "path": "fresh eager instance and original reloaded export state_dict identical"
+    },
+    {
+      "label": "V32",
+      "buffers": "79ef3845e55a89dd7262b0b2f99790580d7ab20cbaaff3285129ada37eb22a74",
+      "strict_serialized": "99d54153a5655bd1041b2d447d04b86818250e1a6de38e6b1bda3b90d3785f24",
+      "package": "ea67ea4524c381f83ed6703bd974ee94a444691dcb99b441704317db12418991",
+      "path": "fresh eager instance and original reloaded export state_dict identical"
+    },
+    {
+      "label": "V8",
+      "buffers": "79ef3845e55a89dd7262b0b2f99790580d7ab20cbaaff3285129ada37eb22a74",
+      "strict_serialized": "e3de605013d5140fe2b94c5518809eb15d598d7431fffdd5e464abbf14ce737f",
+      "package": "724d1f9a68d4c3c1f24a37f094ef0dd6102c2c72dc8b3b7ec9adcb940a5fa681",
+      "path": "fresh eager instance and original reloaded export state_dict identical"
+    },
+    {
+      "label": "W1",
+      "buffers": "c1f6bcdd96074045724f4b2f936e715b9cac22313daafb4216cb11467b574f94",
+      "strict_serialized": "ed362e0200a1d244ca7cff16ac0558d3f1e56268047f74b7afdcbb11fc7bdcec",
+      "package": "e643af22b3fc7ee5043b95aa4932ed598df104268c283e6c50eeda985269beeb",
+      "path": "fresh eager instance and original reloaded export state_dict identical"
+    },
+    {
+      "label": "W32",
+      "buffers": "c1f6bcdd96074045724f4b2f936e715b9cac22313daafb4216cb11467b574f94",
+      "strict_serialized": "9b245f024095a6e1fd0cf5ba7b29f6f81efdaff89c4be3267a665d07bbbb6e0c",
+      "package": "a6d608ae5bc8eb21ac1fef2695570b728e6b204f9b380cc46e85f079f29306d7",
+      "path": "fresh eager instance and original reloaded export state_dict identical"
+    },
+    {
+      "label": "W8",
+      "buffers": "c1f6bcdd96074045724f4b2f936e715b9cac22313daafb4216cb11467b574f94",
+      "strict_serialized": "ac02fc4259edaf56e584ce8720dba6e9b092e05cec200bc348ac05b85cf9a680",
+      "package": "044e37ffbb7ead58b514eb0c45c19d8fbf2b80ac953d3b77488aea75649755cf",
+      "path": "fresh eager instance and original reloaded export state_dict identical"
+    },
+    {
+      "label": "P1",
+      "buffers": "af122c1db1ab7c8687975919ebd361ffe374ebcd232d86bf1a9c09b3e5fa3d2e",
+      "strict_serialized": "8df10ed7fbf9b77aa713dcb0c46797b153cb354593daa7a14ca25b16338df0a9",
+      "package": "c54bc08b4f0583aca210eb71377d04e0d6589c12d88d906deabd2c6dd5c416f4",
+      "path": "control, eager only at 32"
+    },
+    {
+      "label": "C1",
+      "buffers": "b0580ef23748efea6f677815809d741c3f44f493566462ad7bd2ac0ffbf36abf",
+      "strict_serialized": "2a42f8a27dad7482af6bccf0c5e7ae8cd8d233c1e064b9b2ad3b7b661c999ce8",
+      "package": "34b1d7ac590147a18bef06d6e108d256865eac75bce09db2be4ce1f3e9f77f24",
+      "path": "control, eager only at 32"
+    },
+    {
+      "label": "R1",
+      "buffers": "92abdaa13aa1ee55ce8592d1b100de0339068a8f577f63daa3fd1c81a7b1f361",
+      "strict_serialized": "67a6b65bd89c8afb9468d2d69d582e0e842b5a7d1ae3419650fd6397b97e7db5",
+      "package": "170f0464a7d6003fd72bb8988d281ee01ca08d665980b8b7040d532a2a581094",
+      "path": "control, eager only at 32"
+    },
+    {
+      "label": "R8",
+      "buffers": "92abdaa13aa1ee55ce8592d1b100de0339068a8f577f63daa3fd1c81a7b1f361",
+      "strict_serialized": "f3c9ae8194e7b624ad248e3d418186c2cab0d326b741e1232e9cf20b01c72407",
+      "package": "23a4725fe104ea03348d6d3a51cf87277f241f15b78dfba6f55472f77eaeaf3b",
+      "path": "control, eager only at 32"
+    },
+    {
+      "label": "C8",
+      "buffers": "b0580ef23748efea6f677815809d741c3f44f493566462ad7bd2ac0ffbf36abf",
+      "strict_serialized": "4f5c925707846c704442437bdd651fff6ccf46db3bd72762b8dc0ee2b0b74030",
+      "package": "64e20223ec7c24bb12fd84406599058a16defa7be552bcc5cde9597d25034b8d",
+      "path": "control, eager only at 32"
+    },
+    {
+      "label": "R32",
+      "buffers": "92abdaa13aa1ee55ce8592d1b100de0339068a8f577f63daa3fd1c81a7b1f361",
+      "strict_serialized": null,
+      "package": null,
+      "path": "control, eager only at 32"
+    },
+    {
+      "label": "C32",
+      "buffers": "b0580ef23748efea6f677815809d741c3f44f493566462ad7bd2ac0ffbf36abf",
+      "strict_serialized": null,
+      "package": null,
+      "path": "control, eager only at 32"
+    }
+  ],
+  "control_and_candidate_records_replayed": 576,
+  "sources": {
+    "core_candidates.py": "67406a55c9a9913d14806fd040b81690d0f164b4551685d1ec5127a3753f0e80",
+    "offline.py": "7a8f80cddca10378287058f615627057a32d1cdc498c3082c78316652ee20e0d",
+    "matched.py": "de24a55ecde99d8f0a431641ba0e0a3868896bdbb4949019a399535b6fdf7bed",
+    "export_models.py": "e6c75320603ab0c6c8ce0341cdbf69f2e9862939c047133b5ee89056227230bf",
+    "verify_core.py": "8b83ebd42db02b7dfe845a5957240cee11d724e65436c3fbed80f0a4b8bfb903",
+    "screen.py": "797c3073d744df2c72b952a5a2c649a0405c23da45982cccf27dd9fec108f715",
+    "compare.py": "86594c36311c270c46820e8ced18bedc1dbc833f8b0d31b37bc873fde44eca42"
+  },
+  "scope": "Only PyTorch eager was timed. State fingerprints and per-call inputs and outputs bind source and data. A serialized model was not timed. No Apple runtime, SDK, chip or physical placement."
+}

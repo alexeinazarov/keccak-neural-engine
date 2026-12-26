@@ -80,3 +80,7 @@ The aim is to characterize execution of exact cryptographic operations on availa
 ## Architecture characterization and telemetry
 
 The original binary-tensor graph remains the clean implementation; profiling and alternative representations live in separate experimental modules. See [the research method and telemetry contract](docs/RESEARCH_METHOD.md) for the six exact representation candidates, artifact identity, observed hardware limitations and the evidence required before an accelerator placement or performance claim. The manual `linux-variants` and `macos-characterization` gates commit their source-hash-linked generated files, including raw timings and operation plans where available. Run `bash ci/run_native_probe.sh <new-output-directory>` on an ARM64 Mac after installing the pinned dependencies; the primary outputs include JSON/CSV and a queryable SQLite database.
+
+## Experimental gather-free alternatives (26 December 2026)
+
+[Astra W/V research and replay instructions](experiments/ane-core/README.md), [raw independent evidence and exact model packages](results/independent/astra-2026-12-26-61100c6-core/README.md). W and V reduce input-dependent MIL operations from 936 (C) to 480, but lose on the measured Linux CPU. They remain experimental; the unchanged R/C controls and the physical placement question are distinct. GitHub manual experimental gates publish independent matched measurements with hardware inventories.

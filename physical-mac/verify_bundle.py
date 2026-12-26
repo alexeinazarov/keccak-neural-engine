@@ -16,7 +16,7 @@ def verify(root):
         if f.is_symlink():raise ValueError('Symlink forbidden in bundle')
         mode=f.stat().st_mode
         if not (stat.S_ISDIR(mode) or stat.S_ISREG(mode)):raise ValueError('Non-regular bundle member')
-        if f.relative_to(root).as_posix() in ('bin/probe','run.sh') and not mode&stat.S_IXUSR:
+        if f.relative_to(root).as_posix() in ('bin/probe','run.sh','Start Research.command') and not mode&stat.S_IXUSR:
             raise ValueError('Missing owner execute bit')
         if f.is_file() and f.relative_to(root).as_posix()!='SHA256SUMS':
             with f.open('rb') as h:actual[f.relative_to(root).as_posix()]=hashlib.file_digest(h,'sha256').hexdigest()

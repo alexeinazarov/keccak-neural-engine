@@ -4,6 +4,7 @@ No network calls, Git push, or executable extraction. Uses stdlib only.
 import argparse,csv,hashlib,io,json,statistics,subprocess,tempfile
 from pathlib import Path
 from receipt import read_archive,require,hardware_provenance,DEVICE_TAG,RUN_ID,SHA,COMMIT,LABELS,POLICIES
+from protocol import cohort,DEVICES,GPU
 
 
 # Fingerprints of the deterministic v1 vector corpus. Reproduce from device.vectors
@@ -77,6 +78,8 @@ def inspect(objects,data):
             require(report['plain']==dict(first_ns=calls[0]['predict_ns'],load_ns=calls[0]['load_ns'],verified=72,warmup_including_first=8,median_prediction_ns=statistics.median(c['predict_ns'] for c in calls[8:])),'Untraced statistics')
             if label=='Control':
                 for mode in ('cpu','gpu'):
+                    if mode=='gpu' and c.get('gpu_status')=='NOT_EXPOSED':
+                        require(run.get('profile') in ('strict','adaptive') and GPU not in run.get('capability',{}).get('devices',[]) and c.get('gpu_exit') is None,'Invalid GPU skip');continue
                     require(type(c.get(mode+'_exit')) is int,'Missing control exit')
                     if c.get(mode+'_exit')!=0:continue # preserve failed control evidence
                     a=objects[prefix+'/'+mode+'-plain.json']
@@ -85,8 +88,11 @@ def inspect(objects,data):
         statuses.append({'label':label,'policy':policy,'passed':passed})
     if all(z['passed'] for z in statuses):
         require('error' not in run,'Interrupted run, review partial data privately')
-        expected={'smoke':2,'pilot':16,'full':38}
-        require(len(statuses)==expected.get(run.get('profile')),'Incomplete profile')
+        profile=run.get('profile');cap=run.get('capability',{});devices=cap.get('devices',[])
+        require(type(run.get('seed')) is int,'Invalid seed')
+        if profile in ('strict','adaptive'):
+            require(set(cap)=={'status','devices'} and cap['status'] in ('queried','unavailable') and type(devices) is list and len(set(devices))==len(devices) and set(devices)<=DEVICES,'Invalid capabilities')
+        require([(z['label'],z['policy']) for z in statuses]==cohort(profile,run['seed'],devices),'Incomplete or reordered profile')
     require(summary.get('cells')==statuses and summary.get('placement')=='NOT DEMONSTRATED' and run.get('placement')=='NOT DEMONSTRATED','Default receipt cannot certify exclusive ANE placement')
     roots={x.split('/')[0] for x in objects if '/' in x};require(roots<={c['directory'] for c in cells},'Unreferenced cell data')
     return source,tag,runid,statuses
@@ -142,5 +148,7 @@ def import_receipt(archive,repo,*,trusted_kit=None):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('archive',type=Path);p.add_argument('--repo',type=Path,required=True,help='Local clone of your fork; no network upload');p.add_argument('--trusted-kit',required=True,type=Path,help='Independently authenticated matching kit folder');a=p.parse_args()
+    from screen_result import validate
+    validate(a.archive,a.trusted_kit) # complete, closed ordinary receipt only; otherwise private quarantine
     dest=import_receipt(a.archive,a.repo,trusted_kit=a.trusted_kit);print('Private staging only. Check personal data, vectors and cohort completeness manually:',dest.relative_to(a.repo.resolve()))
 if __name__=='__main__':main()

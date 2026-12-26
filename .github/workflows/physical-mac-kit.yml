@@ -33,7 +33,7 @@ jobs:
           mkdir -p study/results
           python ci/host_inventory.py --output study/results/host-inventory.json
           python -m venv "$RUNNER_TEMP/keccak-venv"
-          "$RUNNER_TEMP/keccak-venv/bin/python" -m pip install --only-binary=:all: -r study/requirements-mac.lock
+          "$RUNNER_TEMP/keccak-venv/bin/python" -m pip install --only-binary=:all: --require-hashes --index-url https://pypi.org/simple -r physical-mac/requirements-mac-hashes.lock
           "$RUNNER_TEMP/keccak-venv/bin/python" -m pip check
           "$RUNNER_TEMP/keccak-venv/bin/python" -m unittest discover -s physical-mac/tests -v
       - name: Build native CLI and bind model packages
@@ -45,15 +45,33 @@ jobs:
           KIT="$RUNNER_TEMP/keccak-mac-kit"
           PYTHONPATH="$KIT:$KIT/study:$KIT/ci:$KIT/mac" "$RUNNER_TEMP/keccak-venv/bin/python" "$KIT/mac/gate_tests.py"
           "$RUNNER_TEMP/keccak-venv/bin/python" "$KIT/verify_bundle.py" "$KIT"
+          bash physical-mac/package_dmg.sh "$KIT" "$RUNNER_TEMP/keccak-mac-kit.dmg" "$RUNNER_TEMP/keccak-venv/bin/python"
           cd "$RUNNER_TEMP"
           ditto -c -k --keepParent keccak-mac-kit keccak-mac-kit.zip
           shasum -a 256 keccak-mac-kit.zip > keccak-mac-kit.zip.sha256
-      - name: Verify the portable launcher with CPU-only VM smoke (not physical ANE)
+      - name: Verify relocated ZIP and mounted disk image, CPU-only VM smoke (not physical ANE)
         shell: bash
         run: |
           set -euo pipefail
-          cd "$RUNNER_TEMP/keccak-mac-kit"
-          KECCAK_PYTHON="$RUNNER_TEMP/keccak-venv/bin/python" bash run.sh --out "$RUNNER_TEMP/smoke-result" --venv "$RUNNER_TEMP/keccak-venv" --profile smoke
+          export PYTHONDONTWRITEBYTECODE=1
+          PYTHON="$RUNNER_TEMP/keccak-venv/bin/python"
+          ZIP_DIR="$RUNNER_TEMP/relocated ZIP check"
+          mkdir "$ZIP_DIR"
+          (cd "$RUNNER_TEMP"; shasum -a 256 -c keccak-mac-kit.zip.sha256; shasum -a 256 -c keccak-mac-kit.dmg.sha256)
+          ditto -x -k "$RUNNER_TEMP/keccak-mac-kit.zip" "$ZIP_DIR"
+          "$PYTHON" physical-mac/verify_bundle.py "$ZIP_DIR/keccak-mac-kit"
+          MOUNT="$RUNNER_TEMP/Keccak kit mount"
+          mkdir "$MOUNT"
+          hdiutil attach -quiet -readonly -nobrowse -mountpoint "$MOUNT" "$RUNNER_TEMP/keccak-mac-kit.dmg"
+          trap 'hdiutil detach -quiet "$MOUNT" || true' EXIT
+          "$PYTHON" physical-mac/verify_bundle.py "$MOUNT"
+          cmp "$MOUNT/SHA256SUMS" "$ZIP_DIR/keccak-mac-kit/SHA256SUMS"
+          KECCAK_PYTHON="$PYTHON" bash "$MOUNT/run.sh" --out "$RUNNER_TEMP/smoke-result" --venv "$RUNNER_TEMP/keccak-venv" --profile smoke
+          "$PYTHON" "$MOUNT/screen_result.py" "$RUNNER_TEMP/smoke-result.zip" "$MOUNT"
+          mkdir "$RUNNER_TEMP/launcher preflight"
+          KECCAK_PYTHON="$PYTHON" KECCAK_PREFLIGHT_ONLY=1 KECCAK_NO_OPEN=1 KECCAK_OUTPUT_ROOT="$RUNNER_TEMP/launcher preflight" bash "$MOUNT/Start Research.command"
+          "$PYTHON" -c 'import json,pathlib,sys,zipfile,hashlib; archives=list(pathlib.Path(sys.argv[1]).glob("*-results.zip")); assert len(archives)==1; z=zipfile.ZipFile(archives[0]); assert set(z.namelist())=={"compatibility.json","SHA256SUMS"}; b=z.read("compatibility.json"); x=json.loads(b); assert x["status"]=="PREFLIGHT_ONLY" and x["placement"]=="NOT DEMONSTRATED"; assert z.read("SHA256SUMS").decode().split()[0]==hashlib.sha256(b).hexdigest()' "$RUNNER_TEMP/launcher preflight"
+          printf 'Relocated ZIP and read-only DMG manifest verified; smoke, trusted-kit screen and launcher preflight passed.\n' > "$RUNNER_TEMP/distribution-validation.txt"
       - name: Transfer build artifact and VM smoke receipt
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -62,6 +80,8 @@ jobs:
           path: |
             ${{ runner.temp }}/keccak-mac-kit.zip
             ${{ runner.temp }}/keccak-mac-kit.zip.sha256
+            ${{ runner.temp }}/keccak-mac-kit.dmg
+            ${{ runner.temp }}/keccak-mac-kit.dmg.sha256
             ${{ runner.temp }}/smoke-result.zip
           if-no-files-found: warn
           retention-days: 7
@@ -74,6 +94,8 @@ jobs:
           mkdir -p study/results/physical-mac-kit
           if [[ -f "$RUNNER_TEMP/keccak-mac-kit/BUILD.json" ]]; then cp "$RUNNER_TEMP/keccak-mac-kit/BUILD.json" study/results/physical-mac-kit/; fi
           if [[ -f "$RUNNER_TEMP/keccak-mac-kit.zip.sha256" ]]; then cp "$RUNNER_TEMP/keccak-mac-kit.zip.sha256" study/results/physical-mac-kit/distribution-sha256.txt; fi
+          if [[ -f "$RUNNER_TEMP/keccak-mac-kit.dmg.sha256" ]]; then cp "$RUNNER_TEMP/keccak-mac-kit.dmg.sha256" study/results/physical-mac-kit/dmg-sha256.txt; fi
+          if [[ -f "$RUNNER_TEMP/distribution-validation.txt" ]]; then cp "$RUNNER_TEMP/distribution-validation.txt" study/results/physical-mac-kit/; fi
           if [[ -f "$RUNNER_TEMP/smoke-result.zip" ]]; then python physical-mac/publish_smoke.py "$RUNNER_TEMP/smoke-result.zip" study/results/physical-mac-kit/smoke; fi
           printf 'keccak-evidence-v1\n' > study/evidence-root.txt
           python ci/hash_artifacts.py

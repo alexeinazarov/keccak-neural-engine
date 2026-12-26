@@ -1,5 +1,5 @@
 """Shared, standard-library result archive rules; no arbitrary extraction."""
-import hashlib,json,re,stat,zipfile,math
+import hashlib,json,re,stat,zipfile,math,datetime
 from pathlib import PurePosixPath
 
 ROOT_FILES={'BUILD.json','run.json','summary.json'}
@@ -84,11 +84,13 @@ def hardware_provenance(data):
     require(isinstance(data,dict) and set(data)<=allowed,'Unsupported hardware provenance field')
     out={k:data.get(k) for k in sorted(allowed)}
     for key in ('chip_fabrication_month','mac_assembly_month'):
-        require(out[key] is None or isinstance(out[key],str) and re.fullmatch(r'20\d\d-(0[1-9]|1[0-2])',out[key]),'Use YYYY-MM or null: '+key)
+        require(out[key] is None or isinstance(out[key],str) and re.fullmatch(r'20\d\d-(0[1-9]|1[0-2])',out[key]) and out[key]<=datetime.date.today().strftime('%Y-%m'),'Use known past/present YYYY-MM or null: '+key)
+    # ISO 3166-1 alpha-2 assigned codes; anonymous country granularity only.
+    countries=set('AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW'.split())
     for key in ('chip_fabrication_country','chip_packaging_country','mac_assembly_country'):
-        require(out[key] is None or isinstance(out[key],str) and re.fullmatch(r'[A-Z]{2}',out[key]),'Use ISO two-letter country code or null: '+key)
-    y=out['model_introduction_year'];require(y is None or type(y) is int and 2020<=y<=2100,'Invalid model year')
-    node=out['chip_process_designation'];require(node is None or isinstance(node,str) and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9 ._-]{0,23}',node),'Invalid process designation')
+        require(out[key] is None or isinstance(out[key],str) and out[key] in countries,'Use ISO two-letter country code or null: '+key)
+    y=out['model_introduction_year'];require(y is None or type(y) is int and 2020<=y<=datetime.date.today().year,'Invalid model year')
+    node=out['chip_process_designation'];require(node is None or isinstance(node,str) and re.fullmatch(r'(?:(?:TSMC|Samsung|Intel) )?(?:N[0-9]{1,2}[A-Z]{0,2}|[0-9]{1,2}(?:\.[0-9])? ?nm|[0-9]{1,2}A)',node,re.I),'Use a conventional process designation or null; other provenance requires manual review')
     require(out['source'] in (None,'participant-reported','public-documentation'),'Invalid provenance source')
     if any(v is not None for k,v in out.items() if k!='source'):require(out['source'] is not None,'Identify provenance source')
     return out

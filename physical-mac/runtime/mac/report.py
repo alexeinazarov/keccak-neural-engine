@@ -111,20 +111,22 @@ def strict(run,control):
         need(b['host']['probe']==build['binary_sha256'] and b['package_sha256']==build['packages'][b['label']],'session build')
         need(any(z['directory']==folder.name and z['label']==b['label'] and z['policy']==b['policy'] for z in session['cells']),'session cell')
     in_session(run,v)
-    t=manual(run,'Combined',k,'predict','ANE',v['program']['ops'],target=True)
     a,j=binding(control)
     in_session(control,a)
     need(a['label']=='Control' and v['host']==a['host'] and a['policy']=='CPU_AND_NE','control binding')
-    need(t==manual(control,'Combined',j,'predict','ANE',a['program']['ops']),'ANE control mismatch')
+    t=manual(control,'Combined',j,'predict','ANE',a['program']['ops'])
     for name in ['CPU','GPU']:
         need(t==manual(control,name+'Combined',j,name.lower(),name,1),'control template mismatch')
-    # The independent interpretation is an explicit trust input, never inferred from plan eligibility.
-    return dict(result='INDEPENDENT REVIEW SUPPLIED AND COVERAGE CHECKED',binding=k,control=j,scope='only the 32 annotated target calls',evidence='reviewed local traces, manual attribution required')
+    # Failed or unestablished calibration cannot be mistaken for target fallback.
+    need(t==manual(run,'Combined',k,'predict','ANE',v['program']['ops'],target=True),'target template mismatch')
+    # Structural evidence validation does not interpret event payload semantics, clocks
+    # or compiled partitions. Never automatically certify a physical placement pass.
+    return dict(result='NOT DEMONSTRATED',review_status='INDEPENDENT REVIEW SUPPLIED AND STRUCTURAL COVERAGE CHECKED',binding=k,control=j,scope='only the 32 annotated target calls',evidence='semantic attribution and corroborated independent physical review required')
 if __name__=='__main__':
     run=Path(sys.argv[1])
     if len(sys.argv)==2:report(run)
     elif sys.argv[2]=='strict':
-        try:res=strict(run,Path(sys.argv[3]));code=0
+        try:res=strict(run,Path(sys.argv[3]));code=2
         except ObservedTargetFallback as e:res=dict(result='FAIL',reason=str(e));code=3
         except Exception as e:res=dict(result='NOT DEMONSTRATED',reason=str(e));code=2
         print(res)

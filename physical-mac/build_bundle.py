@@ -59,7 +59,7 @@ def build(out,source_commit):
     if out.exists():raise FileExistsError(out)
     out.mkdir(parents=True)
     shutil.copytree(ROOT/'physical-mac/runtime/mac',out/'mac',ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
-    for n in ('launch.py','run.sh','README.md','verify_bundle.py','receipt.py','import_result.py'):
+    for n in ('launch.py','run.sh','README.md','verify_bundle.py','receipt.py','import_result.py','protocol.py','screen_result.py','Start Research.command','requirements-mac-hashes.lock'):
         shutil.copy2(ROOT/'physical-mac'/n,out/n)
     shutil.copytree(ROOT/'study',out/'study',ignore=shutil.ignore_patterns('__pycache__','*.pyc','graphs','results','logs','.venv'))
     (out/'ci').mkdir();shutil.copy2(ROOT/'ci/variant_study.py',out/'ci/variant_study.py')
@@ -92,6 +92,7 @@ def build(out,source_commit):
                 for name,fn in [('eager',lambda a:model(torch.from_numpy(a)).numpy()),('reloaded_export',lambda a:reload(torch.from_numpy(a)).numpy()),('offline_mil',offline)]:
                     executed[name]=device.exact(label,fn)
                 assert len({tuple((e['x'],e['y']) for e in rr['events']) for rr in executed.values()})==1
+            tmp.unlink() # only the runtime model and verified receipts enter the kit
         stats=structure(Saved(pkg));seq=stats.pop('sequence');dump(d/'ops.json',seq)
         files=tree(pkg);ph=digest(files)
         dump(d/'build.json',dict(label=label,target='macOS15',package_sha256=ph,package=files,stats=stats,source=provenance))

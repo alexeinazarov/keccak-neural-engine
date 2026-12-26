@@ -35,6 +35,10 @@ def build(out,source_commit):
     from architecture_milcheck import Saved
     from oracle import permutation
     from probes import pack,unpack
+    from validate import states
+    from variant_study import encode as basein,decode as baseout
+    from architecture_variants import Perm,shape
+    import coremltools as ct
     import device
     if out.exists():raise FileExistsError(out)
     out.mkdir(parents=True)
@@ -53,13 +57,28 @@ def build(out,source_commit):
     # R8/C8 controls are exactly the immutable, previously CI-validated packages.
     # Reference receipts generated using the scalar oracle, not pretending to have executed the native model.
     torch.set_num_threads(1)
-    for label in ('R8','C8'):
-        source=BASE/'graphs'/f'variant-{label}'/'model.mlpackage'
-        d=out_art/label;d.mkdir();pkg=d/'model.mlpackage'
-        checked_copy(source,pkg,baseline,BASE)
+    for label in ('R8','C8','R32','C32'):
+        k=label[0];b=int(label[1:]);d=out_art/label;d.mkdir();pkg=d/'model.mlpackage'
+        executed={}
+        if b==8:
+            source=BASE/'graphs'/f'variant-{label}'/'model.mlpackage'
+            checked_copy(source,pkg,baseline,BASE)
+            provenance='Verified GitHub run 51868244695-1; no new model conversion'
+        else:
+            provenance='Same unchanged baseline Perm source; new shape-specific CI export at batch 32'
+            with torch.inference_mode():
+                model=Perm(k,b).eval();x=basein(k,pack(b''.join(states(b)[:b])))
+                assert tuple(x.shape)==shape(k,b)
+                ep=torch.export.export(model,(x,),strict=True)
+                tmp=d/'graph.pt2';torch.export.save(ep,tmp);reload=torch.export.load(tmp).module();assert torch.equal(model(x),reload(x))
+                ml=ct.convert(ep.run_decompositions({}),source='pytorch',compute_precision=ct.precision.FLOAT16,minimum_deployment_target=ct.target.macOS15,convert_to='mlprogram',skip_model_load=True)
+                ml.save(str(pkg));offline=Saved(pkg)
+                for name,fn in [('eager',lambda a:model(torch.from_numpy(a)).numpy()),('reloaded_export',lambda a:reload(torch.from_numpy(a)).numpy()),('offline_mil',offline)]:
+                    executed[name]=device.exact(label,fn)
+                assert len({tuple((e['x'],e['y']) for e in rr['events']) for rr in executed.values()})==1
         stats=structure(Saved(pkg));seq=stats.pop('sequence');dump(d/'ops.json',seq)
         files=tree(pkg);ph=digest(files)
-        dump(d/'build.json',dict(label=label,target='macOS15',package_sha256=ph,package=files,stats=stats,source='Verified GitHub run 51868244695-1; no new model conversion'))
+        dump(d/'build.json',dict(label=label,target='macOS15',package_sha256=ph,package=files,stats=stats,source=provenance))
         def reference(arr):
             from variant_study import decode,encode
             x=decode(label[0],torch.from_numpy(arr));raw=unpack(x)
@@ -68,7 +87,9 @@ def build(out,source_commit):
         receipt=device.exact(label,reference)
         with (d/'case-hashes.csv').open('w',newline='') as h:
             w=csv.writer(h);w.writerow(['path','tensor_in','tensor_out']);w.writerows(('scalar_reference',e['x'],e['y']) for e in receipt['events'])
-        dump(d/'tests.json',dict(label=label,package_sha256=ph,reference_only=True,reference='Independent scalar oracle; baseline model validated in frozen GitHub evidence, native execution here pending.',receipts={'scalar_reference':{'domains':receipt['domains']}}))
+        for name,rr in executed.items():
+            assert [(e['x'],e['y']) for e in rr['events']]==[(e['x'],e['y']) for e in receipt['events']]
+        dump(d/'tests.json',dict(label=label,package_sha256=ph,reference_only=True,reference='Independent scalar oracle; native execution pending.',receipts={'scalar_reference':{'domains':receipt['domains']}},new_portable_paths={name:{'raw':rr['raw'],'domains':rr['domains'],'mutations':rr['mutations'],'calls':len(rr['events'])} for name,rr in executed.items()}))
     bind=dict(schema=1,source_commit=source_commit,baseline_run='51868244695-1',baseline_source='8ac9cacffa6b6932f8d0472a7bdbee943b606bbe',astra_source='61100c69e71ebc8183a352b94091de1c9d78f8b6',packages={p.name:digest(tree(p/'model.mlpackage')) for p in sorted(out_art.iterdir())},build_host=platform.mac_ver()[0],compiler=subprocess.check_output(['xcrun','swiftc','--version'],text=True).strip(),sdk=subprocess.check_output(['xcrun','--sdk','macosx','--show-sdk-version'],text=True).strip())
     (out/'bin').mkdir();subprocess.run(['xcrun','--sdk','macosx','swiftc','-O','-swift-version','5','-target','arm64-apple-macos15.0',str(out/'mac/Probe.swift'),'-o',str(out/'bin/probe'),'-framework','CoreML','-framework','Metal','-framework','CryptoKit'],check=True)
     bind['binary_sha256']=sha(out/'bin/probe');dump(out/'BUILD.json',bind)

@@ -47,9 +47,10 @@ def main():
         cells=[('Control','CPU_AND_NE'),('Control','CPU_ONLY')]
         if a.profile=='smoke':cells=[('Control','CPU_ONLY'),('W8','CPU_ONLY')]
         else:
-            matched=[(k,p) for k in ('R8','C8','W8','V8','V32') for p in ('CPU_ONLY','CPU_AND_NE')];random.Random(a.seed).shuffle(matched);cells+=matched
+            matched=[(k,p) for k in ('R8','C8','W8','V8','R32','C32','V32') for p in ('CPU_ONLY','CPU_AND_NE')];random.Random(a.seed).shuffle(matched);cells+=matched
             if a.profile=='full':
-                rest=[(k,p) for k in ('R8','C8','W8','V8','V32','W32','W1') for p in ('CPU_AND_GPU','ALL')];random.Random(a.seed+1).shuffle(rest);cells+=rest
+                cells += [('W32','CPU_ONLY'),('W32','CPU_AND_NE'),('W1','CPU_ONLY'),('W1','CPU_AND_NE')]
+                rest=[(k,p) for k in ('R8','C8','W8','V8','R32','C32','V32','W32','W1') for p in ('CPU_AND_GPU','ALL')];random.Random(a.seed+1).shuffle(rest);cells+=rest
         for i,(label,policy) in enumerate(cells):
             cell=out/f'{i:02d}-{label}-{policy}';cell.mkdir();shutil.copy2(ROOT/'bin/probe',cell/'probe')
             row={'label':label,'policy':policy,'order':i,'directory':cell.name};results.append(row)

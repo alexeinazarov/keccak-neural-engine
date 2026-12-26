@@ -35,6 +35,9 @@ jobs:
           set -euo pipefail
           export PYTHONDONTWRITEBYTECODE=1 PYTHONOPTIMIZE= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONHASHSEED=0
           "$RUNNER_TEMP/keccak-venv/bin/python" physical-mac/build_bundle.py --out "$RUNNER_TEMP/keccak-mac-kit" --source-commit "$GITHUB_SHA"
+          KIT="$RUNNER_TEMP/keccak-mac-kit"
+          PYTHONPATH="$KIT:$KIT/study:$KIT/ci:$KIT/mac" "$RUNNER_TEMP/keccak-venv/bin/python" "$KIT/mac/gate_tests.py"
+          "$RUNNER_TEMP/keccak-venv/bin/python" "$KIT/verify_bundle.py" "$KIT"
           cd "$RUNNER_TEMP"
           ditto -c -k --keepParent keccak-mac-kit keccak-mac-kit.zip
           shasum -a 256 keccak-mac-kit.zip > keccak-mac-kit.zip.sha256

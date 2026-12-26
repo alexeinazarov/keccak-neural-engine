@@ -29,7 +29,7 @@ def invoke(argv,log,env,seconds=1800):
         except OSError:return 127
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True,help='New local output directory outside this kit');p.add_argument('--trace-template',type=Path,help='Optional independently selected combined Instruments template');p.add_argument('--venv',type=Path,help='Reuse a trusted Python 3.12 environment with exact locked dependencies');p.add_argument('--profile',choices=['pilot','full','smoke'],default='pilot');p.add_argument('--seed',type=int,default=20261226);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True,help='New local output directory outside this kit');p.add_argument('--trace-template',type=Path,help='Optional independently selected combined Instruments template');p.add_argument('--venv',type=Path,help='Reuse a trusted Python 3.12 environment with exact locked dependencies');p.add_argument('--profile',choices=['pilot','full','smoke'],default='pilot');p.add_argument('--seed',type=int,default=20261226);p.add_argument('--trace-scope',choices=['pilot','all','none'],default='pilot',help='Bounded diagnostics, separate from ordinary timing');a=p.parse_args()
     out=a.out.expanduser().resolve();archive=Path(str(out)+".zip")
     assert not out.exists() and not archive.exists() and not out.is_relative_to(ROOT)
     template=a.trace_template.expanduser().resolve() if a.trace_template else None
@@ -38,7 +38,7 @@ def main():
     env=os.environ.copy();env.update(KREPO=str(ROOT),PYTHONPATH=os.pathsep.join(map(str,[ROOT,ROOT/'study',ROOT/'ci',ROOT/'mac'])),PYTHONDONTWRITEBYTECODE='1',PYTHONOPTIMIZE='',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1',PYTHONHASHSEED='0')
     shutil.copyfile(ROOT/'BUILD.json',out/'BUILD.json')
     venv=a.venv.expanduser().resolve() if a.venv else out/'venv';python=venv/'bin/python'
-    results=[];run={'schema':1,'profile':a.profile,'seed':a.seed,'start':datetime.datetime.now(datetime.timezone.utc).isoformat(),'source_commit':json.loads((ROOT/'BUILD.json').read_text())['source_commit'],'cells':results,'placement':'NOT DEMONSTRATED','raw_trace_sharing':'Local private files excluded from default archive; independent attribution required.'}
+    results=[];run={'schema':1,'profile':a.profile,'seed':a.seed,'trace_scope':a.trace_scope,'start':datetime.datetime.now(datetime.timezone.utc).isoformat(),'source_commit':json.loads((ROOT/'BUILD.json').read_text())['source_commit'],'cells':results,'placement':'NOT DEMONSTRATED','raw_trace_sharing':'Local private files excluded from default archive; independent attribution required.'}
     try:
         if not a.venv:
             rc=invoke([sys.executable,'-m','venv',str(venv)],out/'venv.log',env);assert rc==0,'virtual environment failed'
@@ -63,7 +63,7 @@ def main():
                 for mode in ('cpu','gpu'):
                     row[mode+'_exit']=invoke([str(cell/'probe'),mode,str(cell),str(cell/f'{mode}-plain.json'),'plain','8'],cell/f'{mode}.log',env)
             # Keep diagnostics separate from latency. No automatic sudo or security changes.
-            if a.profile!='smoke' and policy=='CPU_AND_NE' and label in ('Control','W8','V32'):
+            if a.profile!='smoke' and a.trace_scope!='none' and policy=='CPU_AND_NE' and (a.trace_scope=='all' or label in ('Control','R8','C8','W8','V32')):
                 tests=[('predict','Core ML','CoreML'),('predict','Metal System Trace','Metal')]
                 if label=='Control':tests += [('cpu','Time Profiler','CPU'),('gpu','Metal System Trace','GPU')]
                 if template:

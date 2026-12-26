@@ -1,5 +1,5 @@
-# Latest CI result: macos-characterization
+# Latest CI result: linux-variants
 
-Build outcome: **success**. Tested [source commit](https://github.com/alexeinazarov/keccak-neural-engine/commit/0c5ba5c0089e4cb664c66144ed27d6157782e60c). [Actions run](https://github.com/alexeinazarov/keccak-neural-engine/actions/runs/51848090773).
+Build outcome: **success**. Tested [source commit](https://github.com/alexeinazarov/keccak-neural-engine/commit/8ac9cacffa6b6932f8d0472a7bdbee943b606bbe). [Actions run](https://github.com/alexeinazarov/keccak-neural-engine/actions/runs/51868244695).
 
-[Browse the 60 generated evidence files](runs/51848090773-1/README.md); [SHA-256 manifest](runs/51848090773-1/results/artifact_sha256.json).
+[Browse the 101 generated evidence files](runs/51868244695-1/README.md); [SHA-256 manifest](runs/51868244695-1/results/artifact_sha256.json).

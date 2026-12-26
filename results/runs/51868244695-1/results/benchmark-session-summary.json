@@ -1,0 +1,3359 @@
+{
+  "scope": "per-session descriptive distributions and paired differences; no treating within-session calls as independent sessions or chip-to-chip attribution",
+  "metadata": [
+    {
+      "session": 0,
+      "seed": 20261225,
+      "batch_order": [
+        1,
+        8
+      ],
+      "regime_order": [
+        "fixed",
+        "varying"
+      ],
+      "affinity_available": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "affinity_actual": [
+        0
+      ],
+      "affinity_error": null,
+      "cpu_frequency_start_reported": {
+        "current_mhz": 3145.13075,
+        "min_mhz": 0.0,
+        "max_mhz": 0.0
+      },
+      "warmup_calls_per_variant_regime": 10,
+      "scope": "independent process; pre-encoded eager permutation only; check and output digest after clock. CPU frequency is reported by guest, not physical hardware measurement.",
+      "utc_start_ns": 1798243706835231469,
+      "cpu_frequency_end_reported": {
+        "current_mhz": 2870.674,
+        "min_mhz": 0.0,
+        "max_mhz": 0.0
+      },
+      "utc_end_ns": 1798243711599445428,
+      "rows": 720
+    },
+    {
+      "session": 1,
+      "seed": 20262234,
+      "batch_order": [
+        8,
+        1
+      ],
+      "regime_order": [
+        "fixed",
+        "varying"
+      ],
+      "affinity_available": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "affinity_actual": [
+        0
+      ],
+      "affinity_error": null,
+      "cpu_frequency_start_reported": {
+        "current_mhz": 3144.71425,
+        "min_mhz": 0.0,
+        "max_mhz": 0.0
+      },
+      "warmup_calls_per_variant_regime": 10,
+      "scope": "independent process; pre-encoded eager permutation only; check and output digest after clock. CPU frequency is reported by guest, not physical hardware measurement.",
+      "utc_start_ns": 1798243714363897503,
+      "cpu_frequency_end_reported": {
+        "current_mhz": 3412.611,
+        "min_mhz": 0.0,
+        "max_mhz": 0.0
+      },
+      "utc_end_ns": 1798243719134034142,
+      "rows": 720
+    },
+    {
+      "session": 2,
+      "seed": 20263243,
+      "batch_order": [
+        1,
+        8
+      ],
+      "regime_order": [
+        "varying",
+        "fixed"
+      ],
+      "affinity_available": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "affinity_actual": [
+        0
+      ],
+      "affinity_error": null,
+      "cpu_frequency_start_reported": {
+        "current_mhz": 3702.0685,
+        "min_mhz": 0.0,
+        "max_mhz": 0.0
+      },
+      "warmup_calls_per_variant_regime": 10,
+      "scope": "independent process; pre-encoded eager permutation only; check and output digest after clock. CPU frequency is reported by guest, not physical hardware measurement.",
+      "utc_start_ns": 1798243721713606991,
+      "cpu_frequency_end_reported": {
+        "current_mhz": 3425.74425,
+        "min_mhz": 0.0,
+        "max_mhz": 0.0
+      },
+      "utc_end_ns": 1798243726424029048,
+      "rows": 720
+    },
+    {
+      "session": 3,
+      "seed": 20264252,
+      "batch_order": [
+        8,
+        1
+      ],
+      "regime_order": [
+        "varying",
+        "fixed"
+      ],
+      "affinity_available": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "affinity_actual": [
+        0
+      ],
+      "affinity_error": null,
+      "cpu_frequency_start_reported": {
+        "current_mhz": 3702.61175,
+        "min_mhz": 0.0,
+        "max_mhz": 0.0
+      },
+      "warmup_calls_per_variant_regime": 10,
+      "scope": "independent process; pre-encoded eager permutation only; check and output digest after clock. CPU frequency is reported by guest, not physical hardware measurement.",
+      "utc_start_ns": 1798243729191673542,
+      "cpu_frequency_end_reported": {
+        "current_mhz": 3144.934,
+        "min_mhz": 0.0,
+        "max_mhz": 0.0
+      },
+      "utc_end_ns": 1798243733966714780,
+      "rows": 720
+    }
+  ],
+  "distributions": [
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "B",
+      "n": 30,
+      "median_ns": 1658315.0,
+      "q1_ns": 1638453.0,
+      "q3_ns": 1691490.25,
+      "min_ns": 1589997,
+      "max_ns": 2667316
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "C",
+      "n": 30,
+      "median_ns": 4415060.0,
+      "q1_ns": 4389159.25,
+      "q3_ns": 4479139.5,
+      "min_ns": 4337173,
+      "max_ns": 7247154
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "H",
+      "n": 30,
+      "median_ns": 1282421.0,
+      "q1_ns": 1268121.75,
+      "q3_ns": 1301209.0,
+      "min_ns": 1254615,
+      "max_ns": 2083009
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "P",
+      "n": 30,
+      "median_ns": 1227933.5,
+      "q1_ns": 1212255.25,
+      "q3_ns": 1259478.5,
+      "min_ns": 1173092,
+      "max_ns": 1919652
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "R",
+      "n": 30,
+      "median_ns": 1489782.0,
+      "q1_ns": 1477268.75,
+      "q3_ns": 1540273.0,
+      "min_ns": 1450678,
+      "max_ns": 2535227
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "S",
+      "n": 30,
+      "median_ns": 1364809.5,
+      "q1_ns": 1352676.5,
+      "q3_ns": 1379739.25,
+      "min_ns": 1258059,
+      "max_ns": 1953563
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "B",
+      "n": 30,
+      "median_ns": 1659792.5,
+      "q1_ns": 1649402.25,
+      "q3_ns": 1705802.25,
+      "min_ns": 1609927,
+      "max_ns": 1743328
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "C",
+      "n": 30,
+      "median_ns": 4476042.0,
+      "q1_ns": 4445062.5,
+      "q3_ns": 4514352.5,
+      "min_ns": 4396132,
+      "max_ns": 4651936
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "H",
+      "n": 30,
+      "median_ns": 1301634.0,
+      "q1_ns": 1290626.0,
+      "q3_ns": 1329736.5,
+      "min_ns": 1232491,
+      "max_ns": 1386472
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "P",
+      "n": 30,
+      "median_ns": 1233452.5,
+      "q1_ns": 1226227.0,
+      "q3_ns": 1245182.5,
+      "min_ns": 1204439,
+      "max_ns": 1325471
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "R",
+      "n": 30,
+      "median_ns": 1495035.0,
+      "q1_ns": 1481352.0,
+      "q3_ns": 1506452.0,
+      "min_ns": 1469207,
+      "max_ns": 1565231
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "S",
+      "n": 30,
+      "median_ns": 1388525.0,
+      "q1_ns": 1383157.0,
+      "q3_ns": 1402739.0,
+      "min_ns": 1340303,
+      "max_ns": 1462146
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "B",
+      "n": 30,
+      "median_ns": 6009840.0,
+      "q1_ns": 5978959.0,
+      "q3_ns": 6039056.75,
+      "min_ns": 5081531,
+      "max_ns": 8248908
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "C",
+      "n": 30,
+      "median_ns": 17996011.0,
+      "q1_ns": 17922981.0,
+      "q3_ns": 18089843.5,
+      "min_ns": 17840262,
+      "max_ns": 28300539
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "H",
+      "n": 30,
+      "median_ns": 4148019.5,
+      "q1_ns": 4125344.75,
+      "q3_ns": 4169416.0,
+      "min_ns": 3835280,
+      "max_ns": 5969064
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "P",
+      "n": 30,
+      "median_ns": 4022245.0,
+      "q1_ns": 4014353.5,
+      "q3_ns": 4031381.25,
+      "min_ns": 3717672,
+      "max_ns": 5663836
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "R",
+      "n": 30,
+      "median_ns": 2602738.5,
+      "q1_ns": 2593154.5,
+      "q3_ns": 2618560.0,
+      "min_ns": 2515107,
+      "max_ns": 3797512
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "S",
+      "n": 30,
+      "median_ns": 5649579.0,
+      "q1_ns": 5632085.5,
+      "q3_ns": 5679760.0,
+      "min_ns": 4730314,
+      "max_ns": 6099740
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "B",
+      "n": 30,
+      "median_ns": 6024877.5,
+      "q1_ns": 5987829.5,
+      "q3_ns": 6144783.0,
+      "min_ns": 5082332,
+      "max_ns": 6569856
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "C",
+      "n": 30,
+      "median_ns": 17930576.5,
+      "q1_ns": 17889877.25,
+      "q3_ns": 17974189.5,
+      "min_ns": 17832439,
+      "max_ns": 20084862
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "H",
+      "n": 30,
+      "median_ns": 4151534.0,
+      "q1_ns": 4137075.5,
+      "q3_ns": 4186862.75,
+      "min_ns": 3827558,
+      "max_ns": 5893651
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "P",
+      "n": 30,
+      "median_ns": 4027779.0,
+      "q1_ns": 4019813.75,
+      "q3_ns": 4062100.0,
+      "min_ns": 3733006,
+      "max_ns": 4405275
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "R",
+      "n": 30,
+      "median_ns": 2644661.5,
+      "q1_ns": 2615640.0,
+      "q3_ns": 2700089.5,
+      "min_ns": 2521187,
+      "max_ns": 2731472
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "S",
+      "n": 30,
+      "median_ns": 5649383.5,
+      "q1_ns": 5630097.75,
+      "q3_ns": 5700365.5,
+      "min_ns": 4742532,
+      "max_ns": 6540222
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "B",
+      "n": 30,
+      "median_ns": 1763313.0,
+      "q1_ns": 1746415.0,
+      "q3_ns": 1774260.0,
+      "min_ns": 1677689,
+      "max_ns": 1800815
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "C",
+      "n": 30,
+      "median_ns": 4503543.5,
+      "q1_ns": 4481007.0,
+      "q3_ns": 4531593.0,
+      "min_ns": 4460057,
+      "max_ns": 5552378
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "H",
+      "n": 30,
+      "median_ns": 1326582.0,
+      "q1_ns": 1315413.5,
+      "q3_ns": 1336958.25,
+      "min_ns": 1305771,
+      "max_ns": 1850018
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "P",
+      "n": 30,
+      "median_ns": 1262335.5,
+      "q1_ns": 1254819.25,
+      "q3_ns": 1268370.0,
+      "min_ns": 1234064,
+      "max_ns": 1397588
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "R",
+      "n": 30,
+      "median_ns": 1547083.5,
+      "q1_ns": 1539442.0,
+      "q3_ns": 1558332.75,
+      "min_ns": 1528776,
+      "max_ns": 1630679
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "S",
+      "n": 30,
+      "median_ns": 1426341.5,
+      "q1_ns": 1418973.5,
+      "q3_ns": 1472769.25,
+      "min_ns": 1408796,
+      "max_ns": 1689046
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "B",
+      "n": 30,
+      "median_ns": 1709617.5,
+      "q1_ns": 1701650.5,
+      "q3_ns": 1733643.75,
+      "min_ns": 1594755,
+      "max_ns": 1804380
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "C",
+      "n": 30,
+      "median_ns": 4493698.5,
+      "q1_ns": 4475539.0,
+      "q3_ns": 4520271.25,
+      "min_ns": 4448891,
+      "max_ns": 4633819
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "H",
+      "n": 30,
+      "median_ns": 1324634.5,
+      "q1_ns": 1310365.5,
+      "q3_ns": 1329481.5,
+      "min_ns": 1265861,
+      "max_ns": 1399151
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "P",
+      "n": 30,
+      "median_ns": 1265415.0,
+      "q1_ns": 1258735.25,
+      "q3_ns": 1296517.0,
+      "min_ns": 1224409,
+      "max_ns": 1330668
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "R",
+      "n": 30,
+      "median_ns": 1547409.0,
+      "q1_ns": 1541888.25,
+      "q3_ns": 1557609.25,
+      "min_ns": 1522426,
+      "max_ns": 1626843
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "S",
+      "n": 30,
+      "median_ns": 1431570.0,
+      "q1_ns": 1422553.25,
+      "q3_ns": 1455747.0,
+      "min_ns": 1357007,
+      "max_ns": 1512712
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "B",
+      "n": 30,
+      "median_ns": 6032178.0,
+      "q1_ns": 6008473.25,
+      "q3_ns": 6054158.5,
+      "min_ns": 5197405,
+      "max_ns": 6541684
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "C",
+      "n": 30,
+      "median_ns": 18014112.5,
+      "q1_ns": 17989022.25,
+      "q3_ns": 18068325.5,
+      "min_ns": 17909645,
+      "max_ns": 18206621
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "H",
+      "n": 30,
+      "median_ns": 4144804.5,
+      "q1_ns": 4135315.25,
+      "q3_ns": 4179361.0,
+      "min_ns": 3828870,
+      "max_ns": 4437273
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "P",
+      "n": 30,
+      "median_ns": 4039020.5,
+      "q1_ns": 4015254.25,
+      "q3_ns": 4095445.25,
+      "min_ns": 3730813,
+      "max_ns": 5304295
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "R",
+      "n": 30,
+      "median_ns": 2640806.0,
+      "q1_ns": 2622105.25,
+      "q3_ns": 2694662.25,
+      "min_ns": 2546685,
+      "max_ns": 2746865
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "S",
+      "n": 30,
+      "median_ns": 5648872.5,
+      "q1_ns": 5607172.75,
+      "q3_ns": 5682267.75,
+      "min_ns": 4762542,
+      "max_ns": 6137067
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "B",
+      "n": 30,
+      "median_ns": 6038683.0,
+      "q1_ns": 6022043.5,
+      "q3_ns": 6056886.0,
+      "min_ns": 5575393,
+      "max_ns": 6944249
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "C",
+      "n": 30,
+      "median_ns": 18071623.0,
+      "q1_ns": 18014633.5,
+      "q3_ns": 18125649.5,
+      "min_ns": 17952541,
+      "max_ns": 18583447
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "H",
+      "n": 30,
+      "median_ns": 4172742.0,
+      "q1_ns": 4150350.0,
+      "q3_ns": 4184611.25,
+      "min_ns": 3874399,
+      "max_ns": 4242511
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "P",
+      "n": 30,
+      "median_ns": 4041845.0,
+      "q1_ns": 4035299.25,
+      "q3_ns": 4095691.0,
+      "min_ns": 3745575,
+      "max_ns": 5284535
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "R",
+      "n": 30,
+      "median_ns": 2651612.5,
+      "q1_ns": 2634358.25,
+      "q3_ns": 2724937.0,
+      "min_ns": 2559123,
+      "max_ns": 2799964
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "S",
+      "n": 30,
+      "median_ns": 5671953.5,
+      "q1_ns": 5646867.5,
+      "q3_ns": 5714511.75,
+      "min_ns": 5121811,
+      "max_ns": 6143566
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "B",
+      "n": 30,
+      "median_ns": 1661555.0,
+      "q1_ns": 1653363.5,
+      "q3_ns": 1678420.25,
+      "min_ns": 1596598,
+      "max_ns": 1760904
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "C",
+      "n": 30,
+      "median_ns": 4415045.0,
+      "q1_ns": 4400456.75,
+      "q3_ns": 4431820.0,
+      "min_ns": 4378986,
+      "max_ns": 4519617
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "H",
+      "n": 30,
+      "median_ns": 1290178.0,
+      "q1_ns": 1284080.75,
+      "q3_ns": 1295075.5,
+      "min_ns": 1236217,
+      "max_ns": 1328645
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "P",
+      "n": 30,
+      "median_ns": 1227573.5,
+      "q1_ns": 1216687.0,
+      "q3_ns": 1246088.5,
+      "min_ns": 1182596,
+      "max_ns": 1332200
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "R",
+      "n": 30,
+      "median_ns": 1497499.0,
+      "q1_ns": 1491309.75,
+      "q3_ns": 1506815.25,
+      "min_ns": 1466822,
+      "max_ns": 1597970
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "S",
+      "n": 30,
+      "median_ns": 1374569.0,
+      "q1_ns": 1353893.0,
+      "q3_ns": 1390115.25,
+      "min_ns": 1303418,
+      "max_ns": 1489347
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "B",
+      "n": 30,
+      "median_ns": 1665786.5,
+      "q1_ns": 1657501.25,
+      "q3_ns": 1688811.0,
+      "min_ns": 1594645,
+      "max_ns": 1773133
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "C",
+      "n": 30,
+      "median_ns": 4479817.5,
+      "q1_ns": 4445456.75,
+      "q3_ns": 4504622.75,
+      "min_ns": 4394990,
+      "max_ns": 4595000
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "H",
+      "n": 30,
+      "median_ns": 1297793.5,
+      "q1_ns": 1291662.25,
+      "q3_ns": 1301697.5,
+      "min_ns": 1239451,
+      "max_ns": 1734885
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "P",
+      "n": 30,
+      "median_ns": 1233267.0,
+      "q1_ns": 1226689.5,
+      "q3_ns": 1240280.75,
+      "min_ns": 1181725,
+      "max_ns": 1292030
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "R",
+      "n": 30,
+      "median_ns": 1506522.5,
+      "q1_ns": 1499083.75,
+      "q3_ns": 1517534.0,
+      "min_ns": 1477389,
+      "max_ns": 1621876
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "S",
+      "n": 30,
+      "median_ns": 1382696.5,
+      "q1_ns": 1375923.75,
+      "q3_ns": 1392549.0,
+      "min_ns": 1316467,
+      "max_ns": 1444849
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "B",
+      "n": 30,
+      "median_ns": 6045089.0,
+      "q1_ns": 5619697.0,
+      "q3_ns": 6062542.25,
+      "min_ns": 5126288,
+      "max_ns": 6516867
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "C",
+      "n": 30,
+      "median_ns": 18105231.0,
+      "q1_ns": 18048348.25,
+      "q3_ns": 18170815.0,
+      "min_ns": 17984129,
+      "max_ns": 18786785
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "H",
+      "n": 30,
+      "median_ns": 4187704.0,
+      "q1_ns": 4156107.0,
+      "q3_ns": 4216390.25,
+      "min_ns": 3860408,
+      "max_ns": 4474910
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "P",
+      "n": 30,
+      "median_ns": 4040107.5,
+      "q1_ns": 3763032.0,
+      "q3_ns": 4071314.25,
+      "min_ns": 3735961,
+      "max_ns": 4400629
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "R",
+      "n": 30,
+      "median_ns": 2661097.0,
+      "q1_ns": 2630703.5,
+      "q3_ns": 2686627.75,
+      "min_ns": 2568538,
+      "max_ns": 2854576
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "S",
+      "n": 30,
+      "median_ns": 5672098.5,
+      "q1_ns": 5288444.5,
+      "q3_ns": 5692507.25,
+      "min_ns": 4737244,
+      "max_ns": 5788494
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "B",
+      "n": 30,
+      "median_ns": 6035929.5,
+      "q1_ns": 6005799.75,
+      "q3_ns": 6050511.25,
+      "min_ns": 5113339,
+      "max_ns": 6748955
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "C",
+      "n": 30,
+      "median_ns": 18014153.5,
+      "q1_ns": 17955046.75,
+      "q3_ns": 18084839.0,
+      "min_ns": 17892820,
+      "max_ns": 18202876
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "H",
+      "n": 30,
+      "median_ns": 4159797.0,
+      "q1_ns": 4145552.5,
+      "q3_ns": 4173928.25,
+      "min_ns": 4100548,
+      "max_ns": 4442181
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "P",
+      "n": 30,
+      "median_ns": 4038405.0,
+      "q1_ns": 4030603.25,
+      "q3_ns": 4071549.25,
+      "min_ns": 3817773,
+      "max_ns": 4308711
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "R",
+      "n": 30,
+      "median_ns": 2635998.5,
+      "q1_ns": 2627175.5,
+      "q3_ns": 2659602.0,
+      "min_ns": 2545714,
+      "max_ns": 2744972
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "S",
+      "n": 30,
+      "median_ns": 5667145.5,
+      "q1_ns": 5645117.25,
+      "q3_ns": 5695809.0,
+      "min_ns": 4750975,
+      "max_ns": 6128113
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "B",
+      "n": 30,
+      "median_ns": 1739308.5,
+      "q1_ns": 1703194.0,
+      "q3_ns": 1751126.75,
+      "min_ns": 1675888,
+      "max_ns": 1800695
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "C",
+      "n": 30,
+      "median_ns": 4519140.0,
+      "q1_ns": 4499680.5,
+      "q3_ns": 4553654.5,
+      "min_ns": 4473472,
+      "max_ns": 4698729
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "H",
+      "n": 30,
+      "median_ns": 1334190.0,
+      "q1_ns": 1309121.5,
+      "q3_ns": 1352239.5,
+      "min_ns": 1296758,
+      "max_ns": 1379142
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "P",
+      "n": 30,
+      "median_ns": 1265977.0,
+      "q1_ns": 1252539.75,
+      "q3_ns": 1289852.75,
+      "min_ns": 1242527,
+      "max_ns": 1309658
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "R",
+      "n": 30,
+      "median_ns": 1543979.5,
+      "q1_ns": 1534422.75,
+      "q3_ns": 1554037.75,
+      "min_ns": 1516689,
+      "max_ns": 1589598
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "fixed",
+      "variant": "S",
+      "n": 30,
+      "median_ns": 1443484.0,
+      "q1_ns": 1401874.5,
+      "q3_ns": 1452692.75,
+      "min_ns": 1379653,
+      "max_ns": 1500445
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "B",
+      "n": 30,
+      "median_ns": 1694811.5,
+      "q1_ns": 1686610.5,
+      "q3_ns": 1701104.75,
+      "min_ns": 1661595,
+      "max_ns": 1739794
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "C",
+      "n": 30,
+      "median_ns": 4527390.5,
+      "q1_ns": 4516350.0,
+      "q3_ns": 4555482.5,
+      "min_ns": 4476596,
+      "max_ns": 4729122
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "H",
+      "n": 30,
+      "median_ns": 1321454.5,
+      "q1_ns": 1306535.0,
+      "q3_ns": 1333938.75,
+      "min_ns": 1294215,
+      "max_ns": 1371600
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "P",
+      "n": 30,
+      "median_ns": 1267278.0,
+      "q1_ns": 1253217.25,
+      "q3_ns": 1287596.25,
+      "min_ns": 1241425,
+      "max_ns": 1310408
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "R",
+      "n": 30,
+      "median_ns": 1540304.0,
+      "q1_ns": 1530574.0,
+      "q3_ns": 1547772.25,
+      "min_ns": 1511310,
+      "max_ns": 1620444
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "varying",
+      "variant": "S",
+      "n": 30,
+      "median_ns": 1404384.0,
+      "q1_ns": 1398895.5,
+      "q3_ns": 1444296.75,
+      "min_ns": 1384350,
+      "max_ns": 1511231
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "B",
+      "n": 30,
+      "median_ns": 6036741.5,
+      "q1_ns": 6020279.0,
+      "q3_ns": 6052412.25,
+      "min_ns": 5995395,
+      "max_ns": 6504969
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "C",
+      "n": 30,
+      "median_ns": 18011210.5,
+      "q1_ns": 17964302.25,
+      "q3_ns": 18059455.25,
+      "min_ns": 17873784,
+      "max_ns": 19158283
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "H",
+      "n": 30,
+      "median_ns": 4174484.0,
+      "q1_ns": 4149278.75,
+      "q3_ns": 4272820.0,
+      "min_ns": 3920468,
+      "max_ns": 4506368
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "P",
+      "n": 30,
+      "median_ns": 4055946.5,
+      "q1_ns": 4031720.5,
+      "q3_ns": 4307354.0,
+      "min_ns": 3733237,
+      "max_ns": 4371826
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "R",
+      "n": 30,
+      "median_ns": 2674156.0,
+      "q1_ns": 2638389.5,
+      "q3_ns": 2692899.75,
+      "min_ns": 2554797,
+      "max_ns": 2833275
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "fixed",
+      "variant": "S",
+      "n": 30,
+      "median_ns": 5670917.0,
+      "q1_ns": 5647554.25,
+      "q3_ns": 6101210.5,
+      "min_ns": 5609665,
+      "max_ns": 6172820
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "B",
+      "n": 30,
+      "median_ns": 6056941.5,
+      "q1_ns": 6046303.0,
+      "q3_ns": 6485668.5,
+      "min_ns": 5917918,
+      "max_ns": 7293955
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "C",
+      "n": 30,
+      "median_ns": 18082842.5,
+      "q1_ns": 18028405.75,
+      "q3_ns": 18156984.0,
+      "min_ns": 17972061,
+      "max_ns": 19217702
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "H",
+      "n": 30,
+      "median_ns": 4170208.0,
+      "q1_ns": 4153100.0,
+      "q3_ns": 4197129.0,
+      "min_ns": 4129923,
+      "max_ns": 4409462
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "P",
+      "n": 30,
+      "median_ns": 4047338.0,
+      "q1_ns": 4032987.25,
+      "q3_ns": 4327774.5,
+      "min_ns": 4002030,
+      "max_ns": 4401580
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "R",
+      "n": 30,
+      "median_ns": 2656720.5,
+      "q1_ns": 2629499.0,
+      "q3_ns": 2713197.75,
+      "min_ns": 2587276,
+      "max_ns": 2771122
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "varying",
+      "variant": "S",
+      "n": 30,
+      "median_ns": 5681287.0,
+      "q1_ns": 5651250.25,
+      "q3_ns": 6112214.75,
+      "min_ns": 5626610,
+      "max_ns": 6520453
+    }
+  ],
+  "paired": [
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "fixed",
+      "variant_minus_B": "C",
+      "faster_than_B": 0,
+      "n": 30,
+      "median_ns": 2771091.5,
+      "q1_ns": 2732490.0,
+      "q3_ns": 2815911.75,
+      "min_ns": 2609889,
+      "max_ns": 4579838
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "fixed",
+      "variant_minus_B": "H",
+      "faster_than_B": 28,
+      "n": 30,
+      "median_ns": -368709.5,
+      "q1_ns": -391610.25,
+      "q3_ns": -335932.0,
+      "min_ns": -758660,
+      "max_ns": 219100
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "fixed",
+      "variant_minus_B": "P",
+      "faster_than_B": 27,
+      "n": 30,
+      "median_ns": -435359.5,
+      "q1_ns": -467209.0,
+      "q3_ns": -384088.75,
+      "min_ns": -936687,
+      "max_ns": 260621
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "fixed",
+      "variant_minus_B": "R",
+      "faster_than_B": 27,
+      "n": 30,
+      "median_ns": -156890.5,
+      "q1_ns": -207474.0,
+      "q3_ns": -123945.75,
+      "min_ns": -659631,
+      "max_ns": 744147
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "fixed",
+      "variant_minus_B": "S",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -312114.0,
+      "q1_ns": -342000.75,
+      "q3_ns": -270100.5,
+      "min_ns": -713753,
+      "max_ns": -100642
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "varying",
+      "variant_minus_B": "C",
+      "faster_than_B": 0,
+      "n": 30,
+      "median_ns": 2802489.0,
+      "q1_ns": 2771197.25,
+      "q3_ns": 2845445.75,
+      "min_ns": 2695247,
+      "max_ns": 2977782
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "varying",
+      "variant_minus_B": "H",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -369274.0,
+      "q1_ns": -378939.0,
+      "q3_ns": -356409.75,
+      "min_ns": -424177,
+      "max_ns": -245980
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "varying",
+      "variant_minus_B": "P",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -429189.5,
+      "q1_ns": -449500.0,
+      "q3_ns": -417804.75,
+      "min_ns": -502415,
+      "max_ns": -367522
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "varying",
+      "variant_minus_B": "R",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -168167.0,
+      "q1_ns": -199091.25,
+      "q3_ns": -154427.25,
+      "min_ns": -236926,
+      "max_ns": -95423
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "regime": "varying",
+      "variant_minus_B": "S",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -271833.5,
+      "q1_ns": -287762.5,
+      "q3_ns": -264519.75,
+      "min_ns": -367822,
+      "max_ns": -214012
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "fixed",
+      "variant_minus_B": "C",
+      "faster_than_B": 0,
+      "n": 30,
+      "median_ns": 11994508.5,
+      "q1_ns": 11874147.0,
+      "q3_ns": 12416943.0,
+      "min_ns": 11427822,
+      "max_ns": 20051631
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "fixed",
+      "variant_minus_B": "H",
+      "faster_than_B": 29,
+      "n": 30,
+      "median_ns": -1866723.5,
+      "q1_ns": -1901145.5,
+      "q3_ns": -1703076.75,
+      "min_ns": -2689960,
+      "max_ns": 887533
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "fixed",
+      "variant_minus_B": "P",
+      "faster_than_B": 29,
+      "n": 30,
+      "median_ns": -1981515.0,
+      "q1_ns": -2039923.0,
+      "q3_ns": -1656064.75,
+      "min_ns": -4226167,
+      "max_ns": 582305
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "fixed",
+      "variant_minus_B": "R",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -3396455.0,
+      "q1_ns": -3462549.25,
+      "q3_ns": -3319382.0,
+      "min_ns": -5733801,
+      "max_ns": -1284019
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "fixed",
+      "variant_minus_B": "S",
+      "faster_than_B": 24,
+      "n": 30,
+      "median_ns": -367381.5,
+      "q1_ns": -719074.75,
+      "q3_ns": -318813.5,
+      "min_ns": -2599454,
+      "max_ns": 987022
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "varying",
+      "variant_minus_B": "C",
+      "faster_than_B": 0,
+      "n": 30,
+      "median_ns": 11891237.0,
+      "q1_ns": 11764506.25,
+      "q3_ns": 11961505.5,
+      "min_ns": 11380820,
+      "max_ns": 14065182
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "varying",
+      "variant_minus_B": "H",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -1859061.5,
+      "q1_ns": -2001766.0,
+      "q3_ns": -1803710.5,
+      "min_ns": -2420696,
+      "max_ns": -126029
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "varying",
+      "variant_minus_B": "P",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -1992672.5,
+      "q1_ns": -2045417.0,
+      "q3_ns": -1947409.25,
+      "min_ns": -2460825,
+      "max_ns": -1002825
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "varying",
+      "variant_minus_B": "R",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -3397307.0,
+      "q1_ns": -3519575.5,
+      "q3_ns": -3297344.5,
+      "min_ns": -3989431,
+      "max_ns": -2449968
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "regime": "varying",
+      "variant_minus_B": "S",
+      "faster_than_B": 23,
+      "n": 30,
+      "median_ns": -365589.0,
+      "q1_ns": -734515.25,
+      "q3_ns": -105463.5,
+      "min_ns": -1283667,
+      "max_ns": 570077
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "fixed",
+      "variant_minus_B": "C",
+      "faster_than_B": 0,
+      "n": 30,
+      "median_ns": 2750466.0,
+      "q1_ns": 2715312.25,
+      "q3_ns": 2785894.0,
+      "min_ns": 2682909,
+      "max_ns": 3864182
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "fixed",
+      "variant_minus_B": "H",
+      "faster_than_B": 29,
+      "n": 30,
+      "median_ns": -433971.5,
+      "q1_ns": -447099.25,
+      "q3_ns": -392253.75,
+      "min_ns": -476656,
+      "max_ns": 161822
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "fixed",
+      "variant_minus_B": "P",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -491778.5,
+      "q1_ns": -512021.5,
+      "q3_ns": -455364.0,
+      "min_ns": -546891,
+      "max_ns": -382064
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "fixed",
+      "variant_minus_B": "R",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -216479.0,
+      "q1_ns": -222795.0,
+      "q3_ns": -187579.5,
+      "min_ns": -239810,
+      "max_ns": -47010
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "fixed",
+      "variant_minus_B": "S",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -301066.5,
+      "q1_ns": -342373.5,
+      "q3_ns": -287654.25,
+      "min_ns": -380511,
+      "max_ns": -96606
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "varying",
+      "variant_minus_B": "C",
+      "faster_than_B": 0,
+      "n": 30,
+      "median_ns": 2787591.5,
+      "q1_ns": 2757518.75,
+      "q3_ns": 2807541.0,
+      "min_ns": 2665252,
+      "max_ns": 2932985
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "varying",
+      "variant_minus_B": "H",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -393140.0,
+      "q1_ns": -421384.5,
+      "q3_ns": -377576.75,
+      "min_ns": -469726,
+      "max_ns": -277687
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "varying",
+      "variant_minus_B": "P",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -438794.5,
+      "q1_ns": -457311.5,
+      "q3_ns": -411994.0,
+      "min_ns": -540362,
+      "max_ns": -335524
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "varying",
+      "variant_minus_B": "R",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -163375.5,
+      "q1_ns": -182004.5,
+      "q3_ns": -145537.75,
+      "min_ns": -247442,
+      "max_ns": -20030
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "regime": "varying",
+      "variant_minus_B": "S",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -282570.0,
+      "q1_ns": -291560.25,
+      "q3_ns": -268140.0,
+      "min_ns": -347282,
+      "max_ns": -173841
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "fixed",
+      "variant_minus_B": "C",
+      "faster_than_B": 0,
+      "n": 30,
+      "median_ns": 11980141.0,
+      "q1_ns": 11918375.0,
+      "q3_ns": 12048497.75,
+      "min_ns": 11466469,
+      "max_ns": 12842466
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "fixed",
+      "variant_minus_B": "H",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -1878856.0,
+      "q1_ns": -1964229.25,
+      "q3_ns": -1843032.0,
+      "min_ns": -2384221,
+      "max_ns": -1043107
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "fixed",
+      "variant_minus_B": "P",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -1991601.0,
+      "q1_ns": -2025005.5,
+      "q3_ns": -1873504.0,
+      "min_ns": -2536159,
+      "max_ns": -1158460
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "fixed",
+      "variant_minus_B": "R",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -3403991.5,
+      "q1_ns": -3442882.5,
+      "q3_ns": -3311806.0,
+      "min_ns": -3922040,
+      "max_ns": -2539774
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "fixed",
+      "variant_minus_B": "S",
+      "faster_than_B": 27,
+      "n": 30,
+      "median_ns": -384788.0,
+      "q1_ns": -812217.5,
+      "q3_ns": -321480.0,
+      "min_ns": -1262586,
+      "max_ns": 445088
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "varying",
+      "variant_minus_B": "C",
+      "faster_than_B": 0,
+      "n": 30,
+      "median_ns": 12024547.0,
+      "q1_ns": 11950942.25,
+      "q3_ns": 12129343.0,
+      "min_ns": 11070044,
+      "max_ns": 12579882
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "varying",
+      "variant_minus_B": "H",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -1865962.5,
+      "q1_ns": -1903073.0,
+      "q3_ns": -1845914.75,
+      "min_ns": -2783260,
+      "max_ns": -1404279
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "varying",
+      "variant_minus_B": "P",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -1993493.0,
+      "q1_ns": -2020484.25,
+      "q3_ns": -1913272.75,
+      "min_ns": -2862799,
+      "max_ns": -719030
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "varying",
+      "variant_minus_B": "R",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -3387172.0,
+      "q1_ns": -3417937.25,
+      "q3_ns": -3318092.75,
+      "min_ns": -4215000,
+      "max_ns": -2941848
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "regime": "varying",
+      "variant_minus_B": "S",
+      "faster_than_B": 25,
+      "n": 30,
+      "median_ns": -372690.0,
+      "q1_ns": -394371.5,
+      "q3_ns": -332505.5,
+      "min_ns": -1822438,
+      "max_ns": 180240
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "fixed",
+      "variant_minus_B": "C",
+      "faster_than_B": 0,
+      "n": 30,
+      "median_ns": 2750826.5,
+      "q1_ns": 2722829.75,
+      "q3_ns": 2789969.25,
+      "min_ns": 2668348,
+      "max_ns": 2895338
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "fixed",
+      "variant_minus_B": "H",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -374383.0,
+      "q1_ns": -389975.5,
+      "q3_ns": -359084.0,
+      "min_ns": -496816,
+      "max_ns": -310296
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "fixed",
+      "variant_minus_B": "P",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -437492.0,
+      "q1_ns": -446101.75,
+      "q3_ns": -417349.5,
+      "min_ns": -534732,
+      "max_ns": -328933
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "fixed",
+      "variant_minus_B": "R",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -161898.0,
+      "q1_ns": -181360.25,
+      "q3_ns": -144053.75,
+      "min_ns": -265568,
+      "max_ns": -68543
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "fixed",
+      "variant_minus_B": "S",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -285208.5,
+      "q1_ns": -296329.0,
+      "q3_ns": -280971.25,
+      "min_ns": -359799,
+      "max_ns": -229144
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "varying",
+      "variant_minus_B": "C",
+      "faster_than_B": 0,
+      "n": 30,
+      "median_ns": 2812339.0,
+      "q1_ns": 2776894.5,
+      "q3_ns": 2849097.75,
+      "min_ns": 2660425,
+      "max_ns": 2944481
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "varying",
+      "variant_minus_B": "H",
+      "faster_than_B": 29,
+      "n": 30,
+      "median_ns": -370562.0,
+      "q1_ns": -387387.25,
+      "q3_ns": -356413.5,
+      "min_ns": -470356,
+      "max_ns": 67451
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "varying",
+      "variant_minus_B": "P",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -430576.0,
+      "q1_ns": -450844.0,
+      "q3_ns": -416783.75,
+      "min_ns": -536375,
+      "max_ns": -373782
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "varying",
+      "variant_minus_B": "R",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -158783.5,
+      "q1_ns": -172070.75,
+      "q3_ns": -136720.75,
+      "min_ns": -259340,
+      "max_ns": -70535
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "regime": "varying",
+      "variant_minus_B": "S",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -280236.0,
+      "q1_ns": -294163.75,
+      "q3_ns": -264060.75,
+      "min_ns": -391068,
+      "max_ns": -219910
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "fixed",
+      "variant_minus_B": "C",
+      "faster_than_B": 0,
+      "n": 30,
+      "median_ns": 12118451.0,
+      "q1_ns": 12020029.75,
+      "q3_ns": 12459214.75,
+      "min_ns": 11509204,
+      "max_ns": 13642168
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "fixed",
+      "variant_minus_B": "H",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -1845882.5,
+      "q1_ns": -1896533.0,
+      "q3_ns": -1419403.75,
+      "min_ns": -2189919,
+      "max_ns": -816986
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "fixed",
+      "variant_minus_B": "P",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -1984019.5,
+      "q1_ns": -2106616.5,
+      "q3_ns": -1546915.0,
+      "min_ns": -2456860,
+      "max_ns": -1107893
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "fixed",
+      "variant_minus_B": "R",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -3349300.0,
+      "q1_ns": -3407770.25,
+      "q3_ns": -2937649.75,
+      "min_ns": -3890953,
+      "max_ns": -2293895
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "fixed",
+      "variant_minus_B": "S",
+      "faster_than_B": 24,
+      "n": 30,
+      "median_ns": -378408.5,
+      "q1_ns": -404903.0,
+      "q3_ns": -275308.25,
+      "min_ns": -1310128,
+      "max_ns": 551529
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "varying",
+      "variant_minus_B": "C",
+      "faster_than_B": 0,
+      "n": 30,
+      "median_ns": 12014002.0,
+      "q1_ns": 11947808.25,
+      "q3_ns": 12138098.0,
+      "min_ns": 11245248,
+      "max_ns": 12994975
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "varying",
+      "variant_minus_B": "H",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -1867704.0,
+      "q1_ns": -1888657.25,
+      "q3_ns": -1778137.75,
+      "min_ns": -2334526,
+      "max_ns": -686982
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "varying",
+      "variant_minus_B": "P",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -1981204.5,
+      "q1_ns": -2001324.75,
+      "q3_ns": -1737031.25,
+      "min_ns": -2652433,
+      "max_ns": -1088274
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "varying",
+      "variant_minus_B": "R",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -3383120.5,
+      "q1_ns": -3423929.0,
+      "q3_ns": -3294878.5,
+      "min_ns": -4003983,
+      "max_ns": -2444681
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "regime": "varying",
+      "variant_minus_B": "S",
+      "faster_than_B": 25,
+      "n": 30,
+      "median_ns": -365574.5,
+      "q1_ns": -388631.5,
+      "q3_ns": -303428.5,
+      "min_ns": -1287503,
+      "max_ns": 535525
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "fixed",
+      "variant_minus_B": "C",
+      "faster_than_B": 0,
+      "n": 30,
+      "median_ns": 2784573.5,
+      "q1_ns": 2755875.0,
+      "q3_ns": 2853827.5,
+      "min_ns": 2715370,
+      "max_ns": 3006878
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "fixed",
+      "variant_minus_B": "H",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -387297.0,
+      "q1_ns": -437644.25,
+      "q3_ns": -371501.0,
+      "min_ns": -453852,
+      "max_ns": -336016
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "fixed",
+      "variant_minus_B": "P",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -445960.5,
+      "q1_ns": -492993.5,
+      "q3_ns": -433354.0,
+      "min_ns": -532650,
+      "max_ns": -368243
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "fixed",
+      "variant_minus_B": "R",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -193120.0,
+      "q1_ns": -211982.25,
+      "q3_ns": -152420.75,
+      "min_ns": -253521,
+      "max_ns": -113490
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "fixed",
+      "variant_minus_B": "S",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -296871.0,
+      "q1_ns": -306685.0,
+      "q3_ns": -278969.0,
+      "min_ns": -403106,
+      "max_ns": -226199
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "varying",
+      "variant_minus_B": "C",
+      "faster_than_B": 0,
+      "n": 30,
+      "median_ns": 2834178.0,
+      "q1_ns": 2817378.5,
+      "q3_ns": 2859531.75,
+      "min_ns": 2759606,
+      "max_ns": 3020636
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "varying",
+      "variant_minus_B": "H",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -377126.5,
+      "q1_ns": -386020.5,
+      "q3_ns": -357988.25,
+      "min_ns": -440612,
+      "max_ns": -289995
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "varying",
+      "variant_minus_B": "P",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -419735.5,
+      "q1_ns": -442507.25,
+      "q3_ns": -399407.0,
+      "min_ns": -493402,
+      "max_ns": -375444
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "varying",
+      "variant_minus_B": "R",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -156430.0,
+      "q1_ns": -168525.25,
+      "q3_ns": -144183.5,
+      "min_ns": -195985,
+      "max_ns": -61823
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "regime": "varying",
+      "variant_minus_B": "S",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -294427.0,
+      "q1_ns": -298546.0,
+      "q3_ns": -249038.75,
+      "min_ns": -322375,
+      "max_ns": -172088
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "fixed",
+      "variant_minus_B": "C",
+      "faster_than_B": 0,
+      "n": 30,
+      "median_ns": 11977943.5,
+      "q1_ns": 11929881.75,
+      "q3_ns": 12016630.25,
+      "min_ns": 11436978,
+      "max_ns": 13139514
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "fixed",
+      "variant_minus_B": "H",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -1852317.0,
+      "q1_ns": -1886684.5,
+      "q3_ns": -1754026.5,
+      "min_ns": -2356629,
+      "max_ns": -1528535
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "fixed",
+      "variant_minus_B": "P",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -1975015.5,
+      "q1_ns": -2049843.0,
+      "q3_ns": -1735922.0,
+      "min_ns": -2496569,
+      "max_ns": -1667104
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "fixed",
+      "variant_minus_B": "R",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -3377077.0,
+      "q1_ns": -3401876.5,
+      "q3_ns": -3349305.5,
+      "min_ns": -3877573,
+      "max_ns": -3198945
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "fixed",
+      "variant_minus_B": "S",
+      "faster_than_B": 21,
+      "n": 30,
+      "median_ns": -356555.0,
+      "q1_ns": -397261.5,
+      "q3_ns": 60408.25,
+      "min_ns": -827172,
+      "max_ns": 166320
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "varying",
+      "variant_minus_B": "C",
+      "faster_than_B": 0,
+      "n": 30,
+      "median_ns": 11970382.5,
+      "q1_ns": 11637341.75,
+      "q3_ns": 12058116.75,
+      "min_ns": 11480532,
+      "max_ns": 13170410
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "varying",
+      "variant_minus_B": "H",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -1899818.0,
+      "q1_ns": -2295066.75,
+      "q3_ns": -1865243.75,
+      "min_ns": -3016161,
+      "max_ns": -1639603
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "varying",
+      "variant_minus_B": "P",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -2023925.0,
+      "q1_ns": -2162800.75,
+      "q3_ns": -1812059.25,
+      "min_ns": -3256240,
+      "max_ns": -1645692
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "varying",
+      "variant_minus_B": "R",
+      "faster_than_B": 30,
+      "n": 30,
+      "median_ns": -3420356.5,
+      "q1_ns": -3811307.0,
+      "q3_ns": -3385657.25,
+      "min_ns": -4548381,
+      "max_ns": -3255209
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "regime": "varying",
+      "variant_minus_B": "S",
+      "faster_than_B": 21,
+      "n": 30,
+      "median_ns": -390326.0,
+      "q1_ns": -466256.0,
+      "q3_ns": 37703.5,
+      "min_ns": -1632743,
+      "max_ns": 198187
+    }
+  ],
+  "pmu_diagnostics": [
+    {
+      "session": 0,
+      "batch": 1,
+      "variant": "B",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "variant": "S",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "variant": "P",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "variant": "H",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "variant": "R",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 0,
+      "batch": 1,
+      "variant": "C",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "variant": "B",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "variant": "S",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "variant": "P",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "variant": "H",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "variant": "R",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 0,
+      "batch": 8,
+      "variant": "C",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "variant": "B",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "variant": "S",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "variant": "P",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "variant": "H",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "variant": "R",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 1,
+      "batch": 8,
+      "variant": "C",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "variant": "B",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "variant": "S",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "variant": "P",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "variant": "H",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "variant": "R",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 1,
+      "batch": 1,
+      "variant": "C",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "variant": "B",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "variant": "S",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "variant": "P",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "variant": "H",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "variant": "R",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 2,
+      "batch": 1,
+      "variant": "C",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "variant": "B",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "variant": "S",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "variant": "P",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "variant": "H",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "variant": "R",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 2,
+      "batch": 8,
+      "variant": "C",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "variant": "B",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "variant": "S",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "variant": "P",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "variant": "H",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "variant": "R",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 3,
+      "batch": 8,
+      "variant": "C",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "variant": "B",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "variant": "S",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "variant": "P",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "variant": "H",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "variant": "R",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    },
+    {
+      "session": 3,
+      "batch": 1,
+      "variant": "C",
+      "scope": "calling thread only, user mode; separate diagnostic loop including Python/framework and repeated model calls; not all process threads, DRAM traffic or accelerator counters",
+      "calls": 20,
+      "events": {
+        "cycles": {
+          "unavailable": "EACCES"
+        },
+        "instructions": {
+          "unavailable": "EACCES"
+        },
+        "cache_references": {
+          "unavailable": "EACCES"
+        },
+        "cache_misses": {
+          "unavailable": "EACCES"
+        }
+      }
+    }
+  ]
+}

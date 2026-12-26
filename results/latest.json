@@ -1,24 +1,24 @@
 {
-  "gate": "experimental-linux",
-  "run_id": 51941232784,
-  "run_attempt": 1,
+  "gate": "experimental-macos",
+  "run_id": 51937663366,
+  "run_attempt": 3,
   "tested_commit": "14c651bf642d820a257e9b6e539d127dd28e4ff7",
   "job_result": "success",
   "source_url": "https://github.com/alexeinazarov/keccak-neural-engine/commit/14c651bf642d820a257e9b6e539d127dd28e4ff7",
-  "run_url": "https://github.com/alexeinazarov/keccak-neural-engine/actions/runs/51941232784",
+  "run_url": "https://github.com/alexeinazarov/keccak-neural-engine/actions/runs/51937663366",
   "file_count": 64,
-  "total_bytes": 5127745,
-  "results_path": "results/runs/51941232784-1",
+  "total_bytes": 5124943,
+  "results_path": "results/runs/51937663366-3",
   "outputs": [
     {
       "path": "graphs/experimental-Control/build.json",
-      "bytes": 1347,
-      "sha256": "2bdff635f10e1f0b28531927d55d3f379fe02b2099b182dddc615ce3a06d9d5f"
+      "bytes": 1343,
+      "sha256": "ba6c318f56b787c9e88fce34d2b04fd99c398ba73446386bcfe18a1b87df7f86"
     },
     {
       "path": "graphs/experimental-Control/model.mlpackage/Data/com.apple.CoreML/model.mlmodel",
-      "bytes": 12884,
-      "sha256": "b0b543d1a570c9e03cd35ace2a39e707ec62d85eed84dbd8cd7d19c37ac1885a"
+      "bytes": 12876,
+      "sha256": "b519bd0eefd8e7d7c20a4c3ae00ffbe62871d5ecefd880e1f9f046710447d9f5"
     },
     {
       "path": "graphs/experimental-Control/model.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
@@ -28,7 +28,7 @@
     {
       "path": "graphs/experimental-Control/model.mlpackage/Manifest.json",
       "bytes": 617,
-      "sha256": "cb1ce1411c1419120858b565533643f4132e806a441711a1f6487293727fb384"
+      "sha256": "62aca336daa6a6475d4bdacfdcf6402772aee217e9b98dc072d1fb50e6cffd0f"
     },
     {
       "path": "graphs/experimental-Control/model.mlpackage/executorch_debug_handle_mapping.json",
@@ -43,12 +43,12 @@
     {
       "path": "graphs/experimental-Control/tests.json",
       "bytes": 493,
-      "sha256": "96d2d77d00d3664fe1cfc42cb9f871b94000f555698f48596daf030f278881d2"
+      "sha256": "04e7c0f9297b05db0c7b0a25ed825f594ae7bc9f9b04dba1d32306a8ffff8152"
     },
     {
       "path": "graphs/experimental-V32/build.json",
-      "bytes": 1456,
-      "sha256": "ae8673f84c47daed03916f20325086c138f9befb71bf7e9a2562edefd2002b18"
+      "bytes": 1452,
+      "sha256": "f4f3c241db5f0b8c4a091fd32c5c6fe4ecdc75dba53f85a49e88d628dfeb0785"
     },
     {
       "path": "graphs/experimental-V32/case-hashes.csv",
@@ -57,8 +57,8 @@
     },
     {
       "path": "graphs/experimental-V32/model.mlpackage/Data/com.apple.CoreML/model.mlmodel",
-      "bytes": 167743,
-      "sha256": "155a47ca4fc4bf8f9d474a84f25c817e74d0fb8c2ee3110ea51620eab4d67c71"
+      "bytes": 167735,
+      "sha256": "58c462b67deb94c7875a64ae26b4a10f0146cc2c81e7d0700414c5d3dffc1a18"
     },
     {
       "path": "graphs/experimental-V32/model.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
@@ -68,7 +68,7 @@
     {
       "path": "graphs/experimental-V32/model.mlpackage/Manifest.json",
       "bytes": 617,
-      "sha256": "6a512239509c6a38cfe501957d21e269240929d71f5f5592a154a777b193c722"
+      "sha256": "220b506f8fe7ebc4ddfa46495268d23a62ae7533e9824f6ef78c2f75710dfbcd"
     },
     {
       "path": "graphs/experimental-V32/model.mlpackage/executorch_debug_handle_mapping.json",
@@ -83,12 +83,12 @@
     {
       "path": "graphs/experimental-V32/tests.json",
       "bytes": 2346,
-      "sha256": "3bb22f6f1e9da1974e7a943337ffd71a3e5f813c82807eb9171664378073dc3a"
+      "sha256": "4744ba2b72e1d832e4b1667526da29018c1410699d54be5d0b605355c8e7cf3f"
     },
     {
       "path": "graphs/experimental-V8/build.json",
-      "bytes": 1451,
-      "sha256": "8639f7b2fd11ecaec0bbeefbd1ad0c158b5a14a84fab0129586daeea00073318"
+      "bytes": 1447,
+      "sha256": "36393ef6873244a68d9513ef88549f8e71061ea23746f5f66d34a734390494bb"
     },
     {
       "path": "graphs/experimental-V8/case-hashes.csv",
@@ -97,8 +97,8 @@
     },
     {
       "path": "graphs/experimental-V8/model.mlpackage/Data/com.apple.CoreML/model.mlmodel",
-      "bytes": 167743,
-      "sha256": "e5874ed6ee5ec9b9dd7abafff6b8eb4fd89570de8a1e09640e77b5b7bbae2f90"
+      "bytes": 167735,
+      "sha256": "1e7ff8b0c8d3544703a0187b000ad93cb78ec57898c6aa365750330fa82fb598"
     },
     {
       "path": "graphs/experimental-V8/model.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
@@ -108,7 +108,7 @@
     {
       "path": "graphs/experimental-V8/model.mlpackage/Manifest.json",
       "bytes": 617,
-      "sha256": "6b0a220d789161be84e6f4ad695ec111bdfed6c04c3acaa541ef112157e73b82"
+      "sha256": "f7c7801cbd43066107cb2a4e773c35357c341625a38baeaba110f040a66d91c5"
     },
     {
       "path": "graphs/experimental-V8/model.mlpackage/executorch_debug_handle_mapping.json",
@@ -123,12 +123,12 @@
     {
       "path": "graphs/experimental-V8/tests.json",
       "bytes": 2457,
-      "sha256": "ee996ffcdb38a53cb9309d993a77ce26a3adca05e117f8fa309f15a764811b24"
+      "sha256": "627feea38c8d228005905846bdabdf47e16638cf325bca61f1079cd5af28c6f7"
     },
     {
       "path": "graphs/experimental-W1/build.json",
-      "bytes": 1428,
-      "sha256": "c2966097b72e53b6ef88f7857619918c8ce84e6d3f99d81555b1c5eb976070a9"
+      "bytes": 1424,
+      "sha256": "8f54da8c059ecbbb386ddd0ef8629c684b64d3f1e14daf02e8cd84acd3820ebf"
     },
     {
       "path": "graphs/experimental-W1/case-hashes.csv",
@@ -137,8 +137,8 @@
     },
     {
       "path": "graphs/experimental-W1/model.mlpackage/Data/com.apple.CoreML/model.mlmodel",
-      "bytes": 179113,
-      "sha256": "596344671579e67ba6a607365f64ee4764d490a17d5247f64ecd5c5891d2b299"
+      "bytes": 179105,
+      "sha256": "6bb18795c1463c2852871496470d8f63c4d610ab8e119978410af59a4ee26f86"
     },
     {
       "path": "graphs/experimental-W1/model.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
@@ -148,7 +148,7 @@
     {
       "path": "graphs/experimental-W1/model.mlpackage/Manifest.json",
       "bytes": 617,
-      "sha256": "cb20c22998959245bf85a8fa6635fab4297499fed23eb6dac95fd3e792f17a4e"
+      "sha256": "0a79f636a67ee1263edb44aa6f13a2e3c1e105d54130957bd11bb3a430aa8f98"
     },
     {
       "path": "graphs/experimental-W1/model.mlpackage/executorch_debug_handle_mapping.json",
@@ -163,12 +163,12 @@
     {
       "path": "graphs/experimental-W1/tests.json",
       "bytes": 2334,
-      "sha256": "3661c8a64b2e784915cc021e2a0a970b25601f8740c4c234ba5f5e38827c723f"
+      "sha256": "a98c1ac8f900be298c937e6e2a4c724a4340bacf725ce09ade3548be7c1f9920"
     },
     {
       "path": "graphs/experimental-W32/build.json",
-      "bytes": 1435,
-      "sha256": "754da80af5f5bfc4355ad96c6f7525310a260a652c11d0d1b9fde32846cf92d3"
+      "bytes": 1431,
+      "sha256": "f4e381f204717681147812919aa12791a1aaf98c20453956ead52c572117959e"
     },
     {
       "path": "graphs/experimental-W32/case-hashes.csv",
@@ -177,8 +177,8 @@
     },
     {
       "path": "graphs/experimental-W32/model.mlpackage/Data/com.apple.CoreML/model.mlmodel",
-      "bytes": 179113,
-      "sha256": "3c58378d5a77e297cc8dff1903b1285557fc58cb3e185039f11c6b7c5a7b7c27"
+      "bytes": 179105,
+      "sha256": "ac8a046dc4b646340949748abb4d1df46b35634df2df878048e70f87b0eee59b"
     },
     {
       "path": "graphs/experimental-W32/model.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
@@ -188,7 +188,7 @@
     {
       "path": "graphs/experimental-W32/model.mlpackage/Manifest.json",
       "bytes": 617,
-      "sha256": "a1b46ee08eea1c9ea2a1f7f692fe8746257d1cd780d077c4448c3f9a2339078c"
+      "sha256": "0f344943b52d8af87821cec5fee3a30397d9a6a7cfc7ef09dba549d71e24950d"
     },
     {
       "path": "graphs/experimental-W32/model.mlpackage/executorch_debug_handle_mapping.json",
@@ -203,12 +203,12 @@
     {
       "path": "graphs/experimental-W32/tests.json",
       "bytes": 2336,
-      "sha256": "ea663143ec897105a3230e88cb4b8b53d91a8a03d50aaed213250bdb38deef9e"
+      "sha256": "b138e572ec86307f9017a4ba382631a50f7b414f06fef3d93ee218b17d1d8fe3"
     },
     {
       "path": "graphs/experimental-W8/build.json",
-      "bytes": 1432,
-      "sha256": "474caf22b107e3f242684404607b0f05bcc5675626a923bf5258b79e4f87d78d"
+      "bytes": 1428,
+      "sha256": "8bb5a5d8f9c18415a0c9f6cc304a5c1488dc9d7710b759cddb16bf6e3bb1dc61"
     },
     {
       "path": "graphs/experimental-W8/case-hashes.csv",
@@ -217,8 +217,8 @@
     },
     {
       "path": "graphs/experimental-W8/model.mlpackage/Data/com.apple.CoreML/model.mlmodel",
-      "bytes": 179113,
-      "sha256": "c3fe62887f0449622dfd5221aa1cd2f946647f956909d300a42922b97987411d"
+      "bytes": 179105,
+      "sha256": "8390dace85cc4a1dd584408ee3242902c4df1e694ad172d1ede8cf9f994e082e"
     },
     {
       "path": "graphs/experimental-W8/model.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
@@ -228,7 +228,7 @@
     {
       "path": "graphs/experimental-W8/model.mlpackage/Manifest.json",
       "bytes": 617,
-      "sha256": "d00248b465737b0562cc44ad4fe723d3724ffa4a216caf43c73cb9ee279e2c8a"
+      "sha256": "6407fd5aacf1c34904cf1b8b01711ac5938f6b509530fa1c60eb93cdebdafb5f"
     },
     {
       "path": "graphs/experimental-W8/model.mlpackage/executorch_debug_handle_mapping.json",
@@ -243,62 +243,62 @@
     {
       "path": "graphs/experimental-W8/tests.json",
       "bytes": 2447,
-      "sha256": "708f69aafafe63e2ddee527775524f6c41ef7e506043063071fd1c9ab1b5f460"
+      "sha256": "5854f722d1e60026de787c078fe37c8885eb55c76361e17386e4a1073dd95b77"
     },
     {
       "path": "results/ane-core/compare.log",
-      "bytes": 3523,
-      "sha256": "3828f2d837ca4d6b6c7ac8e8a0f4028dfd9b9c316db2796379bd50b4971e3687"
+      "bytes": 286,
+      "sha256": "f46a5949dabe70c39bee15f3d1af0cf6e61f9452a972470f24e7cb53190b7b59"
     },
     {
       "path": "results/ane-core/core-0.csv",
-      "bytes": 25410,
-      "sha256": "604ccc062816ab46fca85a7b31bf45c3b95fba7e490e426e333ff5287c861e2f"
+      "bytes": 25431,
+      "sha256": "61dd62eb3043c7c61605efe88c42465630143c088c0a2882c060312525390541"
     },
     {
       "path": "results/ane-core/core-1.csv",
-      "bytes": 25408,
-      "sha256": "d2e51b9f171a25ec646fb4edbcbb409d1bdf2e9065ab672761d3ca8af49f18a6"
+      "bytes": 25428,
+      "sha256": "1293744bc257b25b0a1c7a2b0c8ea5e06c27b76dfa0634e674617ac621fe1ef3"
     },
     {
       "path": "results/ane-core/core-2.csv",
-      "bytes": 25425,
-      "sha256": "34db8692fb85088877688f5c91614bbf1dba61574efa3454f5d13d3f85de52a7"
+      "bytes": 25376,
+      "sha256": "e91134ec3984da4a9ca7ec906d53a579cc4c4e81886a95bcfb19a4dc4dd8c8a9"
     },
     {
       "path": "results/ane-core/core-3.csv",
-      "bytes": 25426,
-      "sha256": "b34adaa43e511c2adbcc31d1723a317b1dec511db9220eb48ffd1eeda723a283"
+      "bytes": 25348,
+      "sha256": "a974cca992d8c2390d482d1a11b97183ef2ede2de83366e5096c9333d2b9a860"
     },
     {
       "path": "results/ane-core/core-commands.json",
       "bytes": 643,
-      "sha256": "4d0cbf88b80315c7f8431d8cf9b428003582853c6fa9a87fff3448f2cc0a8455"
+      "sha256": "f89e761a77fe6ae89aac74ab17dc1ebe4df10e2cf61a5cd4e916f3a5e2b792c0"
     },
     {
       "path": "results/ane-core/core-effects.csv",
-      "bytes": 1653,
-      "sha256": "2f5d685dc16495a3f340d320d505130b718e61bf72004d3400cdcea2179dc034"
+      "bytes": 1652,
+      "sha256": "e61f2cedadf561a4f20765b969b8798b482b4045f348807fa0457efcdad3af2c"
     },
     {
       "path": "results/ane-core/core-profile-aggregate.csv",
-      "bytes": 15163,
-      "sha256": "cfd7bd583366af172c5584adfdccfe50b407a759ee39a201f8a735802fa308e4"
+      "bytes": 15102,
+      "sha256": "e599788ddd1dbff737752042701935b557baf9ee0062edf97e8e8834dc516e23"
     },
     {
       "path": "results/ane-core/core-profile.csv",
-      "bytes": 49326,
-      "sha256": "b76cf695c99ca40b281a207162691dacd22364aabaa651aff469a51078bf983f"
+      "bytes": 49270,
+      "sha256": "5e51a073ef1946f8f039dd675a953048a1e8308168c6bb2ebd2feecb6c0c7af3"
     },
     {
       "path": "results/ane-core/core-sessions.csv",
-      "bytes": 2532,
-      "sha256": "f900c1431c685dbf4757be4a0baf9e13a9cce3cff8e2a365b39ddcdf943b6c37"
+      "bytes": 2508,
+      "sha256": "299893aa3f0a7fe00182f62d556ae94f509470575d945bb725134e6469b97196"
     },
     {
       "path": "results/ane-core/dependencies.txt",
-      "bytes": 337,
-      "sha256": "f86653e65b20e501c24f5a326e87abdece33c34e31c8efe3de825d99c8e0c6d5"
+      "bytes": 353,
+      "sha256": "43e3a9f55dc78657d2d3ad702c69aa0f313bfddc38b0166ab17eec724cb618f3"
     },
     {
       "path": "results/ane-core/dependency-check.log",
@@ -307,13 +307,13 @@
     },
     {
       "path": "results/ane-core/export.log",
-      "bytes": 12247,
-      "sha256": "349a5c31a8ebe9d000aed10a6caad6565443ee6751b66bde2bc43348bcc5a505"
+      "bytes": 12537,
+      "sha256": "76c1499a8c8c44ed394adb5961dd99d53ea2911f511ad1eb5702163deecf0e02"
     },
     {
       "path": "results/ane-core/host-inventory.json",
-      "bytes": 866,
-      "sha256": "4ab104da416dc1228fe4343d3732b90be13c3c0402a192e880220d3d34dc2298"
+      "bytes": 2617,
+      "sha256": "0487de99eaa9a6f1929898bfe9473fe797e5e3141a7172e2438f747603727fae"
     },
     {
       "path": "results/ane-core/source-sha256.json",
@@ -322,13 +322,13 @@
     },
     {
       "path": "results/ane-core/verify.log",
-      "bytes": 4948,
-      "sha256": "80106f546816da494e608ff55c33831aed530270d40e7944835c8aca98cd2d3a"
+      "bytes": 4287,
+      "sha256": "fe3f5b0e62fed0e5af8b6f451f6d77a6b8a51be28dd0737d2274786bf94159bb"
     },
     {
       "path": "results/evidence-selftest.log",
-      "bytes": 2482,
-      "sha256": "7975e1d865150a71b3e672ed9d06417624dcf3336905ab159310046552802fb3"
+      "bytes": 1821,
+      "sha256": "484579b730fb032daea76452a2b9492aafe0c8a2f447a680322b338e514b0c98"
     }
   ]
 }

@@ -1,0 +1,10 @@
+{
+  "label": "Control",
+  "package_sha256": "df03385459527521c61c11d864656be7878d39220a26c63f94fb8f6b47636991",
+  "start": "2026-12-26T11:57:48.904682+00:00",
+  "torch_export_sha256": "e827267d1236e82b4d81b37bd3f2ad5c05980c7425aaa579b804078e9af9c7ca",
+  "input_sha256": "be9015633e4478b96ea359f471eea20540dfe7e5899ee0037c64d0960a1cc3ea",
+  "expected_sha256": "366d2d676c18569b6826fe0ad924dd6a3a536e4ddb23bcecaa8d94dae1f80d27",
+  "end": "2026-12-26T11:57:48.937295+00:00",
+  "paths_exact": 3
+}

@@ -1,0 +1,79 @@
+"""Build a relocatable source+arm64 executable kit from immutable public model evidence.
+The build runs on arm64 macOS in CI. A package is never a placement result.
+"""
+from pathlib import Path
+import argparse, csv, hashlib, json, os, re, shutil, subprocess, sys
+ROOT = Path(__file__).resolve().parents[1]
+EXP = ROOT / 'experiments/ane-core'
+ASTRA = ROOT / 'results/independent/astra-2026-12-26-61100c6-core'
+BASE = ROOT / 'results/runs/51868244695-1'
+
+def sha(p):
+    with Path(p).open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def dump(p,v): Path(p).write_text(json.dumps(v,indent=2,sort_keys=True,allow_nan=False)+'\n')
+def tree(p):
+    p=Path(p); assert not any(x.is_symlink() for x in p.rglob('*'))
+    return {f.relative_to(p).as_posix():sha(f) for f in sorted(p.rglob('*')) if f.is_file()}
+def digest(d): return hashlib.sha256(''.join(f'{v}  {k}\n' for k,v in sorted(d.items())).encode()).hexdigest()
+
+def checked_copy(artifact, target, manifest, relative):
+    for f in artifact.rglob('*'):
+        if f.is_file():
+            name=f.relative_to(relative).as_posix()
+            if manifest.get(name)!=sha(f): raise ValueError(f'Artifact manifest mismatch: {name}')
+    shutil.copytree(artifact,target)
+
+def build(out,source_commit):
+    import platform
+    if not re.fullmatch('[a-f0-9]{40}',source_commit):raise ValueError('Expected full source SHA')
+    if subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip()!=source_commit:raise ValueError('Source commit mismatch')
+    if subprocess.check_output(['git','-C',str(ROOT),'status','--porcelain','--untracked-files=normal'],text=True).strip():raise ValueError('Build requires clean source checkout')
+    if platform.system()!='Darwin' or platform.machine()!='arm64':raise RuntimeError('Native arm64 macOS build host required')
+    sys.path[:0]=[str(EXP), str(ROOT/'study'), str(ROOT/'ci'),str(ROOT/'physical-mac/runtime/mac')]
+    import torch
+    from export_models import structure
+    from architecture_milcheck import Saved
+    from oracle import permutation
+    from probes import pack,unpack
+    import device
+    if out.exists():raise FileExistsError(out)
+    out.mkdir(parents=True)
+    shutil.copytree(ROOT/'physical-mac/runtime/mac',out/'mac',ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
+    for n in ('launch.py','run.sh','README.md','verify_bundle.py'):
+        shutil.copy2(ROOT/'physical-mac'/n,out/n)
+    shutil.copytree(ROOT/'study',out/'study',ignore=shutil.ignore_patterns('__pycache__','*.pyc','graphs','results','logs','.venv'))
+    (out/'ci').mkdir();shutil.copy2(ROOT/'ci/variant_study.py',out/'ci/variant_study.py')
+    for n in ('core_candidates.py','offline.py','export_models.py'):
+        shutil.copy2(EXP/n,out/n)
+    manifest={r['path']:r['sha256'] for r in json.loads((ASTRA/'publication-manifest.json').read_text())}
+    baseline={r['path']:r['sha256'] for r in json.loads((BASE/'results/artifact_sha256.json').read_text())}
+    out_art=out/'artifacts';out_art.mkdir()
+    for label in ('W1','W8','W32','V8','V32','Control'):
+        checked_copy(ASTRA/'artifacts'/label,out_art/label,manifest,ASTRA)
+    # R8/C8 controls are exactly the immutable, previously CI-validated packages.
+    # Reference receipts generated using the scalar oracle, not pretending to have executed the native model.
+    torch.set_num_threads(1)
+    for label in ('R8','C8'):
+        source=BASE/'graphs'/f'variant-{label}'/'model.mlpackage'
+        d=out_art/label;d.mkdir();pkg=d/'model.mlpackage'
+        checked_copy(source,pkg,baseline,BASE)
+        stats=structure(Saved(pkg));seq=stats.pop('sequence');dump(d/'ops.json',seq)
+        files=tree(pkg);ph=digest(files)
+        dump(d/'build.json',dict(label=label,target='macOS15',package_sha256=ph,package=files,stats=stats,source='Verified GitHub run 51868244695-1; no new model conversion'))
+        def reference(arr):
+            from variant_study import decode,encode
+            x=decode(label[0],torch.from_numpy(arr));raw=unpack(x)
+            y=b''.join(permutation(raw[i:i+200]) for i in range(0,len(raw),200))
+            return encode(label[0],pack(y)).numpy()
+        receipt=device.exact(label,reference)
+        with (d/'case-hashes.csv').open('w',newline='') as h:
+            w=csv.writer(h);w.writerow(['path','tensor_in','tensor_out']);w.writerows(('scalar_reference',e['x'],e['y']) for e in receipt['events'])
+        dump(d/'tests.json',dict(label=label,package_sha256=ph,reference_only=True,reference='Independent scalar oracle; baseline model validated in frozen GitHub evidence, native execution here pending.',receipts={'eager':{'domains':receipt['domains']}}))
+    bind=dict(schema=1,source_commit=source_commit,baseline_run='51868244695-1',baseline_source='8ac9cacffa6b6932f8d0472a7bdbee943b606bbe',astra_source='61100c69e71ebc8183a352b94091de1c9d78f8b6',packages={p.name:digest(tree(p/'model.mlpackage')) for p in sorted(out_art.iterdir())},build_host=platform.mac_ver()[0],compiler=subprocess.check_output(['xcrun','swiftc','--version'],text=True).strip(),sdk=subprocess.check_output(['xcrun','--sdk','macosx','--show-sdk-version'],text=True).strip())
+    (out/'bin').mkdir();subprocess.run(['xcrun','--sdk','macosx','swiftc','-O','-swift-version','5','-target','arm64-apple-macos15.0',str(out/'mac/Probe.swift'),'-o',str(out/'bin/probe'),'-framework','CoreML','-framework','Metal','-framework','CryptoKit'],check=True)
+    bind['binary_sha256']=sha(out/'bin/probe');dump(out/'BUILD.json',bind)
+    entries=tree(out);(out/'SHA256SUMS').write_text(''.join(f'{v}  {k}\n' for k,v in sorted(entries.items())))
+    subprocess.run([sys.executable,str(out/'verify_bundle.py'),str(out)],check=True)
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--source-commit',required=True);a=p.parse_args();build(a.out.resolve(),a.source_commit)

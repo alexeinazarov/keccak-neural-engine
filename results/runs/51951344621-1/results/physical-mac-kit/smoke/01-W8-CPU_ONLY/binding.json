@@ -1,0 +1,130 @@
+{
+  "compile_ns": 341466959,
+  "compile_target": "macOS15",
+  "compiled_files": {
+    "analytics/coremldata.bin": "1aa50c79aa765cfec44eb3af05f8c336c4f12a1f36d00cfa3deed9b7c167395e",
+    "coremldata.bin": "4fd053177bf1a07f7f28bbcc2837c7aacb37dad1bee558c84b986a47e040665d",
+    "metadata.json": "4c1e0834e81bd655ca61c2a5be888959e080a06a62de24cdf3a2616644ee17ac",
+    "model.mil": "1ffe54c33eebaa35c0a4bbb59d5f1ffd4e68ec2c643c48614c923fcfd2b43d90",
+    "weights/weight.bin": "137e3260a1454c460a6200092d0b29ef58e9ad92ad11a9bc0f9684675f03979a"
+  },
+  "compiled_sha256": "8a27cf4b1f5e6bb7c1ddc6d4bb61c41cc12ee39041ad275c7bfc49c77807db5a",
+  "compiler_command": "xcrun coremlcompiler compile model.mlpackage OUTPUT",
+  "compiler_exit": 0,
+  "host": {
+    "all": [
+      "MLGPUComputeDevice",
+      "MLCPUComputeDevice"
+    ],
+    "all_device_details": [
+      {
+        "class": "MLGPUComputeDevice"
+      },
+      {
+        "class": "MLCPUComputeDevice"
+      }
+    ],
+    "available": [
+      "MLGPUComputeDevice",
+      "MLCPUComputeDevice"
+    ],
+    "available_device_details": [
+      {
+        "class": "MLGPUComputeDevice"
+      },
+      {
+        "class": "MLCPUComputeDevice"
+      }
+    ],
+    "build": "25G342",
+    "compiler": "2026aa25897772b5e637b93d79ce9e63ed4db8b01fbbc8a31b3435f36a841114",
+    "ct": "9.0",
+    "hardware_inventory": {
+      "gpu": [],
+      "hardware": [
+        {
+          "chip_type": "Apple M1 (Virtual)",
+          "machine_model": "VirtualMac2,1",
+          "number_processors": 3,
+          "physical_memory": "7 GB"
+        }
+      ],
+      "status": "allowlisted"
+    },
+    "hw.byteorder": "1234",
+    "hw.cachelinesize": "128",
+    "hw.cpufamily": "0",
+    "hw.cpusubtype": "2",
+    "hw.cputype": "16777228",
+    "hw.l1dcachesize": "131072",
+    "hw.l1icachesize": "196608",
+    "hw.l2cachesize": "12582912",
+    "hw.l3cachesize": "",
+    "hw.logicalcpu": "3",
+    "hw.memsize": "7516192768",
+    "hw.model": "VirtualMac2,1",
+    "hw.ncpu": "3",
+    "hw.nperflevels": "1",
+    "hw.optional.arm.FEAT_SHA256": "1",
+    "hw.optional.arm.FEAT_SHA3": "1",
+    "hw.optional.neon": "1",
+    "hw.pagesize": "16384",
+    "hw.perflevel0.cpusperl2": "3",
+    "hw.perflevel0.cpusperl3": "",
+    "hw.perflevel0.l1dcachesize": "131072",
+    "hw.perflevel0.l1icachesize": "196608",
+    "hw.perflevel0.l2cachesize": "12582912",
+    "hw.perflevel0.l3cachesize": "",
+    "hw.perflevel0.logicalcpu": "3",
+    "hw.perflevel0.physicalcpu": "3",
+    "hw.perflevel1.logicalcpu": "",
+    "hw.perflevel1.physicalcpu": "",
+    "hw.physicalcpu": "3",
+    "kern.hv_vmm_present": "1",
+    "lock": "7265dc9e833d5025ce34284d42669c61299cfe0d2ef76b03bcf2e99761b7601d",
+    "machdep.cpu.brand_string": "Apple M1 (Virtual)",
+    "machine": "arm64",
+    "numpy": "2.3.5",
+    "os": "26.7.3",
+    "probe": "2e17cc71de0f94bf4b22d5ed6f6ad1ddb08d20b480e41db1cb0f0fb28ed001c3",
+    "python": "3.12.10",
+    "sdk": "26.5",
+    "swift": "Apple Swift version 6.3.3 (swiftlang-6.3.3.1.3 clang-2100.1.1.101)\nTarget: arm64-apple-macosx26.0",
+    "torch": "2.7.0",
+    "xcode": "Xcode 26.6\nBuild version 17F113"
+  },
+  "label": "W8",
+  "ops_sha256": "3dd7a06f1ab2a0caded566534c32cb5018f16be719106250235ffa4496868bd7",
+  "package_sha256": "044e37ffbb7ead58b514eb0c45c19d8fbf2b80ac953d3b77488aea75649755cf",
+  "policy": "CPU_ONLY",
+  "program": {
+    "const_ops": 867,
+    "constants_B": 109094,
+    "dense_conv_macs": 206400000,
+    "dtype": "float16",
+    "input": "a",
+    "input_dependent": 480,
+    "logical_io_B": 27484944,
+    "longest_path": 456,
+    "ops": 480,
+    "output": "mul_47",
+    "package_B": 488531,
+    "peak_temp_B": 101600,
+    "shape": [
+      1,
+      25,
+      8,
+      64
+    ],
+    "total_temp_B": 12329600,
+    "types": {
+      "abs": 96,
+      "concat": 48,
+      "conv": 96,
+      "mul": 48,
+      "relu": 24,
+      "slice_by_index": 48,
+      "sub": 120
+    }
+  }
+}

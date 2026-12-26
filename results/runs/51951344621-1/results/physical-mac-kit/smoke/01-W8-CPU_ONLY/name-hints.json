@@ -1,0 +1,5762 @@
+[
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 0,
+    "op": "slice_by_index",
+    "output": "slice_1",
+    "plan_ordinals": [
+      30
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 1,
+    "op": "concat",
+    "output": "cat",
+    "plan_ordinals": [
+      33
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 2,
+    "op": "conv",
+    "output": "conv2d",
+    "plan_ordinals": [
+      39
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 3,
+    "op": "abs",
+    "output": "abs_1",
+    "plan_ordinals": [
+      40
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 4,
+    "op": "sub",
+    "output": "sub",
+    "plan_ordinals": [
+      42
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 5,
+    "op": "abs",
+    "output": "abs_2",
+    "plan_ordinals": [
+      43
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 6,
+    "op": "sub",
+    "output": "sub_1",
+    "plan_ordinals": [
+      45
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 7,
+    "op": "abs",
+    "output": "abs_3",
+    "plan_ordinals": [
+      46
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 8,
+    "op": "sub",
+    "output": "sub_2",
+    "plan_ordinals": [
+      48
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 9,
+    "op": "abs",
+    "output": "abs_4",
+    "plan_ordinals": [
+      49
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 10,
+    "op": "sub",
+    "output": "rsub",
+    "plan_ordinals": [
+      51
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 11,
+    "op": "slice_by_index",
+    "output": "slice_2",
+    "plan_ordinals": [
+      55
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 12,
+    "op": "concat",
+    "output": "cat_1",
+    "plan_ordinals": [
+      58
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 13,
+    "op": "conv",
+    "output": "conv2d_1",
+    "plan_ordinals": [
+      64
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 14,
+    "op": "conv",
+    "output": "conv2d_2",
+    "plan_ordinals": [
+      70
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 15,
+    "op": "conv",
+    "output": "conv2d_3",
+    "plan_ordinals": [
+      76
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 16,
+    "op": "relu",
+    "output": "relu",
+    "plan_ordinals": [
+      77
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 17,
+    "op": "sub",
+    "output": "rsub_1",
+    "plan_ordinals": [
+      79
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 18,
+    "op": "mul",
+    "output": "mul",
+    "plan_ordinals": [
+      80
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 19,
+    "op": "mul",
+    "output": "mul_1",
+    "plan_ordinals": [
+      81
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 20,
+    "op": "slice_by_index",
+    "output": "slice_3",
+    "plan_ordinals": [
+      85
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 21,
+    "op": "concat",
+    "output": "cat_2",
+    "plan_ordinals": [
+      88
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 22,
+    "op": "conv",
+    "output": "conv2d_4",
+    "plan_ordinals": [
+      94
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 23,
+    "op": "abs",
+    "output": "abs_5",
+    "plan_ordinals": [
+      95
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 24,
+    "op": "sub",
+    "output": "sub_3",
+    "plan_ordinals": [
+      97
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 25,
+    "op": "abs",
+    "output": "abs_6",
+    "plan_ordinals": [
+      98
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 26,
+    "op": "sub",
+    "output": "sub_4",
+    "plan_ordinals": [
+      100
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 27,
+    "op": "abs",
+    "output": "abs_7",
+    "plan_ordinals": [
+      101
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 28,
+    "op": "sub",
+    "output": "sub_5",
+    "plan_ordinals": [
+      103
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 29,
+    "op": "abs",
+    "output": "abs_8",
+    "plan_ordinals": [
+      104
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 30,
+    "op": "sub",
+    "output": "rsub_2",
+    "plan_ordinals": [
+      106
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 31,
+    "op": "slice_by_index",
+    "output": "slice_4",
+    "plan_ordinals": [
+      110
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 32,
+    "op": "concat",
+    "output": "cat_3",
+    "plan_ordinals": [
+      113
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 33,
+    "op": "conv",
+    "output": "conv2d_5",
+    "plan_ordinals": [
+      119
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 34,
+    "op": "conv",
+    "output": "conv2d_6",
+    "plan_ordinals": [
+      125
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 35,
+    "op": "conv",
+    "output": "conv2d_7",
+    "plan_ordinals": [
+      131
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 36,
+    "op": "relu",
+    "output": "relu_1",
+    "plan_ordinals": [
+      132
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 37,
+    "op": "sub",
+    "output": "rsub_3",
+    "plan_ordinals": [
+      134
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 38,
+    "op": "mul",
+    "output": "mul_2",
+    "plan_ordinals": [
+      135
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 39,
+    "op": "mul",
+    "output": "mul_3",
+    "plan_ordinals": [
+      136
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 40,
+    "op": "slice_by_index",
+    "output": "slice_5",
+    "plan_ordinals": [
+      140
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 41,
+    "op": "concat",
+    "output": "cat_4",
+    "plan_ordinals": [
+      143
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 42,
+    "op": "conv",
+    "output": "conv2d_8",
+    "plan_ordinals": [
+      149
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 43,
+    "op": "abs",
+    "output": "abs_9",
+    "plan_ordinals": [
+      150
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 44,
+    "op": "sub",
+    "output": "sub_6",
+    "plan_ordinals": [
+      152
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 45,
+    "op": "abs",
+    "output": "abs_10",
+    "plan_ordinals": [
+      153
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 46,
+    "op": "sub",
+    "output": "sub_7",
+    "plan_ordinals": [
+      155
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 47,
+    "op": "abs",
+    "output": "abs_11",
+    "plan_ordinals": [
+      156
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 48,
+    "op": "sub",
+    "output": "sub_8",
+    "plan_ordinals": [
+      158
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 49,
+    "op": "abs",
+    "output": "abs_12",
+    "plan_ordinals": [
+      159
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 50,
+    "op": "sub",
+    "output": "rsub_4",
+    "plan_ordinals": [
+      161
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 51,
+    "op": "slice_by_index",
+    "output": "slice_6",
+    "plan_ordinals": [
+      165
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 52,
+    "op": "concat",
+    "output": "cat_5",
+    "plan_ordinals": [
+      168
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 53,
+    "op": "conv",
+    "output": "conv2d_9",
+    "plan_ordinals": [
+      174
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 54,
+    "op": "conv",
+    "output": "conv2d_10",
+    "plan_ordinals": [
+      180
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 55,
+    "op": "conv",
+    "output": "conv2d_11",
+    "plan_ordinals": [
+      186
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 56,
+    "op": "relu",
+    "output": "relu_2",
+    "plan_ordinals": [
+      187
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 57,
+    "op": "sub",
+    "output": "rsub_5",
+    "plan_ordinals": [
+      189
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 58,
+    "op": "mul",
+    "output": "mul_4",
+    "plan_ordinals": [
+      190
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 59,
+    "op": "mul",
+    "output": "mul_5",
+    "plan_ordinals": [
+      191
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 60,
+    "op": "slice_by_index",
+    "output": "slice_7",
+    "plan_ordinals": [
+      195
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 61,
+    "op": "concat",
+    "output": "cat_6",
+    "plan_ordinals": [
+      198
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 62,
+    "op": "conv",
+    "output": "conv2d_12",
+    "plan_ordinals": [
+      204
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 63,
+    "op": "abs",
+    "output": "abs_13",
+    "plan_ordinals": [
+      205
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 64,
+    "op": "sub",
+    "output": "sub_9",
+    "plan_ordinals": [
+      207
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 65,
+    "op": "abs",
+    "output": "abs_14",
+    "plan_ordinals": [
+      208
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 66,
+    "op": "sub",
+    "output": "sub_10",
+    "plan_ordinals": [
+      210
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 67,
+    "op": "abs",
+    "output": "abs_15",
+    "plan_ordinals": [
+      211
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 68,
+    "op": "sub",
+    "output": "sub_11",
+    "plan_ordinals": [
+      213
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 69,
+    "op": "abs",
+    "output": "abs_16",
+    "plan_ordinals": [
+      214
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 70,
+    "op": "sub",
+    "output": "rsub_6",
+    "plan_ordinals": [
+      216
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 71,
+    "op": "slice_by_index",
+    "output": "slice_8",
+    "plan_ordinals": [
+      220
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 72,
+    "op": "concat",
+    "output": "cat_7",
+    "plan_ordinals": [
+      223
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 73,
+    "op": "conv",
+    "output": "conv2d_13",
+    "plan_ordinals": [
+      229
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 74,
+    "op": "conv",
+    "output": "conv2d_14",
+    "plan_ordinals": [
+      235
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 75,
+    "op": "conv",
+    "output": "conv2d_15",
+    "plan_ordinals": [
+      241
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 76,
+    "op": "relu",
+    "output": "relu_3",
+    "plan_ordinals": [
+      242
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 77,
+    "op": "sub",
+    "output": "rsub_7",
+    "plan_ordinals": [
+      244
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 78,
+    "op": "mul",
+    "output": "mul_6",
+    "plan_ordinals": [
+      245
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 79,
+    "op": "mul",
+    "output": "mul_7",
+    "plan_ordinals": [
+      246
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 80,
+    "op": "slice_by_index",
+    "output": "slice_9",
+    "plan_ordinals": [
+      250
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 81,
+    "op": "concat",
+    "output": "cat_8",
+    "plan_ordinals": [
+      253
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 82,
+    "op": "conv",
+    "output": "conv2d_16",
+    "plan_ordinals": [
+      259
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 83,
+    "op": "abs",
+    "output": "abs_17",
+    "plan_ordinals": [
+      260
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 84,
+    "op": "sub",
+    "output": "sub_12",
+    "plan_ordinals": [
+      262
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 85,
+    "op": "abs",
+    "output": "abs_18",
+    "plan_ordinals": [
+      263
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 86,
+    "op": "sub",
+    "output": "sub_13",
+    "plan_ordinals": [
+      265
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 87,
+    "op": "abs",
+    "output": "abs_19",
+    "plan_ordinals": [
+      266
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 88,
+    "op": "sub",
+    "output": "sub_14",
+    "plan_ordinals": [
+      268
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 89,
+    "op": "abs",
+    "output": "abs_20",
+    "plan_ordinals": [
+      269
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 90,
+    "op": "sub",
+    "output": "rsub_8",
+    "plan_ordinals": [
+      271
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 91,
+    "op": "slice_by_index",
+    "output": "slice_10",
+    "plan_ordinals": [
+      275
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 92,
+    "op": "concat",
+    "output": "cat_9",
+    "plan_ordinals": [
+      278
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 93,
+    "op": "conv",
+    "output": "conv2d_17",
+    "plan_ordinals": [
+      284
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 94,
+    "op": "conv",
+    "output": "conv2d_18",
+    "plan_ordinals": [
+      290
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 95,
+    "op": "conv",
+    "output": "conv2d_19",
+    "plan_ordinals": [
+      296
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 96,
+    "op": "relu",
+    "output": "relu_4",
+    "plan_ordinals": [
+      297
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 97,
+    "op": "sub",
+    "output": "rsub_9",
+    "plan_ordinals": [
+      299
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 98,
+    "op": "mul",
+    "output": "mul_8",
+    "plan_ordinals": [
+      300
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 99,
+    "op": "mul",
+    "output": "mul_9",
+    "plan_ordinals": [
+      301
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 100,
+    "op": "slice_by_index",
+    "output": "slice_11",
+    "plan_ordinals": [
+      305
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 101,
+    "op": "concat",
+    "output": "cat_10",
+    "plan_ordinals": [
+      308
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 102,
+    "op": "conv",
+    "output": "conv2d_20",
+    "plan_ordinals": [
+      314
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 103,
+    "op": "abs",
+    "output": "abs_21",
+    "plan_ordinals": [
+      315
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 104,
+    "op": "sub",
+    "output": "sub_15",
+    "plan_ordinals": [
+      317
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 105,
+    "op": "abs",
+    "output": "abs_22",
+    "plan_ordinals": [
+      318
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 106,
+    "op": "sub",
+    "output": "sub_16",
+    "plan_ordinals": [
+      320
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 107,
+    "op": "abs",
+    "output": "abs_23",
+    "plan_ordinals": [
+      321
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 108,
+    "op": "sub",
+    "output": "sub_17",
+    "plan_ordinals": [
+      323
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 109,
+    "op": "abs",
+    "output": "abs_24",
+    "plan_ordinals": [
+      324
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 110,
+    "op": "sub",
+    "output": "rsub_10",
+    "plan_ordinals": [
+      326
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 111,
+    "op": "slice_by_index",
+    "output": "slice_12",
+    "plan_ordinals": [
+      330
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 112,
+    "op": "concat",
+    "output": "cat_11",
+    "plan_ordinals": [
+      333
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 113,
+    "op": "conv",
+    "output": "conv2d_21",
+    "plan_ordinals": [
+      339
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 114,
+    "op": "conv",
+    "output": "conv2d_22",
+    "plan_ordinals": [
+      345
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 115,
+    "op": "conv",
+    "output": "conv2d_23",
+    "plan_ordinals": [
+      351
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 116,
+    "op": "relu",
+    "output": "relu_5",
+    "plan_ordinals": [
+      352
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 117,
+    "op": "sub",
+    "output": "rsub_11",
+    "plan_ordinals": [
+      354
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 118,
+    "op": "mul",
+    "output": "mul_10",
+    "plan_ordinals": [
+      355
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 119,
+    "op": "mul",
+    "output": "mul_11",
+    "plan_ordinals": [
+      356
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 120,
+    "op": "slice_by_index",
+    "output": "slice_13",
+    "plan_ordinals": [
+      360
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 121,
+    "op": "concat",
+    "output": "cat_12",
+    "plan_ordinals": [
+      363
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 122,
+    "op": "conv",
+    "output": "conv2d_24",
+    "plan_ordinals": [
+      369
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 123,
+    "op": "abs",
+    "output": "abs_25",
+    "plan_ordinals": [
+      370
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 124,
+    "op": "sub",
+    "output": "sub_18",
+    "plan_ordinals": [
+      372
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 125,
+    "op": "abs",
+    "output": "abs_26",
+    "plan_ordinals": [
+      373
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 126,
+    "op": "sub",
+    "output": "sub_19",
+    "plan_ordinals": [
+      375
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 127,
+    "op": "abs",
+    "output": "abs_27",
+    "plan_ordinals": [
+      376
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 128,
+    "op": "sub",
+    "output": "sub_20",
+    "plan_ordinals": [
+      378
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 129,
+    "op": "abs",
+    "output": "abs_28",
+    "plan_ordinals": [
+      379
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 130,
+    "op": "sub",
+    "output": "rsub_12",
+    "plan_ordinals": [
+      381
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 131,
+    "op": "slice_by_index",
+    "output": "slice_14",
+    "plan_ordinals": [
+      385
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 132,
+    "op": "concat",
+    "output": "cat_13",
+    "plan_ordinals": [
+      388
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 133,
+    "op": "conv",
+    "output": "conv2d_25",
+    "plan_ordinals": [
+      394
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 134,
+    "op": "conv",
+    "output": "conv2d_26",
+    "plan_ordinals": [
+      400
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 135,
+    "op": "conv",
+    "output": "conv2d_27",
+    "plan_ordinals": [
+      406
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 136,
+    "op": "relu",
+    "output": "relu_6",
+    "plan_ordinals": [
+      407
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 137,
+    "op": "sub",
+    "output": "rsub_13",
+    "plan_ordinals": [
+      409
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 138,
+    "op": "mul",
+    "output": "mul_12",
+    "plan_ordinals": [
+      410
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 139,
+    "op": "mul",
+    "output": "mul_13",
+    "plan_ordinals": [
+      411
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 140,
+    "op": "slice_by_index",
+    "output": "slice_15",
+    "plan_ordinals": [
+      415
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 141,
+    "op": "concat",
+    "output": "cat_14",
+    "plan_ordinals": [
+      418
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 142,
+    "op": "conv",
+    "output": "conv2d_28",
+    "plan_ordinals": [
+      424
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 143,
+    "op": "abs",
+    "output": "abs_29",
+    "plan_ordinals": [
+      425
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 144,
+    "op": "sub",
+    "output": "sub_21",
+    "plan_ordinals": [
+      427
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 145,
+    "op": "abs",
+    "output": "abs_30",
+    "plan_ordinals": [
+      428
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 146,
+    "op": "sub",
+    "output": "sub_22",
+    "plan_ordinals": [
+      430
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 147,
+    "op": "abs",
+    "output": "abs_31",
+    "plan_ordinals": [
+      431
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 148,
+    "op": "sub",
+    "output": "sub_23",
+    "plan_ordinals": [
+      433
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 149,
+    "op": "abs",
+    "output": "abs_32",
+    "plan_ordinals": [
+      434
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 150,
+    "op": "sub",
+    "output": "rsub_14",
+    "plan_ordinals": [
+      436
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 151,
+    "op": "slice_by_index",
+    "output": "slice_16",
+    "plan_ordinals": [
+      440
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 152,
+    "op": "concat",
+    "output": "cat_15",
+    "plan_ordinals": [
+      443
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 153,
+    "op": "conv",
+    "output": "conv2d_29",
+    "plan_ordinals": [
+      449
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 154,
+    "op": "conv",
+    "output": "conv2d_30",
+    "plan_ordinals": [
+      455
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 155,
+    "op": "conv",
+    "output": "conv2d_31",
+    "plan_ordinals": [
+      461
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 156,
+    "op": "relu",
+    "output": "relu_7",
+    "plan_ordinals": [
+      462
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 157,
+    "op": "sub",
+    "output": "rsub_15",
+    "plan_ordinals": [
+      464
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 158,
+    "op": "mul",
+    "output": "mul_14",
+    "plan_ordinals": [
+      465
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 159,
+    "op": "mul",
+    "output": "mul_15",
+    "plan_ordinals": [
+      466
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 160,
+    "op": "slice_by_index",
+    "output": "slice_17",
+    "plan_ordinals": [
+      470
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 161,
+    "op": "concat",
+    "output": "cat_16",
+    "plan_ordinals": [
+      473
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 162,
+    "op": "conv",
+    "output": "conv2d_32",
+    "plan_ordinals": [
+      479
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 163,
+    "op": "abs",
+    "output": "abs_33",
+    "plan_ordinals": [
+      480
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 164,
+    "op": "sub",
+    "output": "sub_24",
+    "plan_ordinals": [
+      482
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 165,
+    "op": "abs",
+    "output": "abs_34",
+    "plan_ordinals": [
+      483
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 166,
+    "op": "sub",
+    "output": "sub_25",
+    "plan_ordinals": [
+      485
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 167,
+    "op": "abs",
+    "output": "abs_35",
+    "plan_ordinals": [
+      486
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 168,
+    "op": "sub",
+    "output": "sub_26",
+    "plan_ordinals": [
+      488
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 169,
+    "op": "abs",
+    "output": "abs_36",
+    "plan_ordinals": [
+      489
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 170,
+    "op": "sub",
+    "output": "rsub_16",
+    "plan_ordinals": [
+      491
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 171,
+    "op": "slice_by_index",
+    "output": "slice_18",
+    "plan_ordinals": [
+      495
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 172,
+    "op": "concat",
+    "output": "cat_17",
+    "plan_ordinals": [
+      498
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 173,
+    "op": "conv",
+    "output": "conv2d_33",
+    "plan_ordinals": [
+      504
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 174,
+    "op": "conv",
+    "output": "conv2d_34",
+    "plan_ordinals": [
+      510
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 175,
+    "op": "conv",
+    "output": "conv2d_35",
+    "plan_ordinals": [
+      516
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 176,
+    "op": "relu",
+    "output": "relu_8",
+    "plan_ordinals": [
+      517
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 177,
+    "op": "sub",
+    "output": "rsub_17",
+    "plan_ordinals": [
+      519
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 178,
+    "op": "mul",
+    "output": "mul_16",
+    "plan_ordinals": [
+      520
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 179,
+    "op": "mul",
+    "output": "mul_17",
+    "plan_ordinals": [
+      521
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 180,
+    "op": "slice_by_index",
+    "output": "slice_19",
+    "plan_ordinals": [
+      525
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 181,
+    "op": "concat",
+    "output": "cat_18",
+    "plan_ordinals": [
+      528
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 182,
+    "op": "conv",
+    "output": "conv2d_36",
+    "plan_ordinals": [
+      534
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 183,
+    "op": "abs",
+    "output": "abs_37",
+    "plan_ordinals": [
+      535
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 184,
+    "op": "sub",
+    "output": "sub_27",
+    "plan_ordinals": [
+      537
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 185,
+    "op": "abs",
+    "output": "abs_38",
+    "plan_ordinals": [
+      538
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 186,
+    "op": "sub",
+    "output": "sub_28",
+    "plan_ordinals": [
+      540
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 187,
+    "op": "abs",
+    "output": "abs_39",
+    "plan_ordinals": [
+      541
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 188,
+    "op": "sub",
+    "output": "sub_29",
+    "plan_ordinals": [
+      543
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 189,
+    "op": "abs",
+    "output": "abs_40",
+    "plan_ordinals": [
+      544
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 190,
+    "op": "sub",
+    "output": "rsub_18",
+    "plan_ordinals": [
+      546
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 191,
+    "op": "slice_by_index",
+    "output": "slice_20",
+    "plan_ordinals": [
+      550
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 192,
+    "op": "concat",
+    "output": "cat_19",
+    "plan_ordinals": [
+      553
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 193,
+    "op": "conv",
+    "output": "conv2d_37",
+    "plan_ordinals": [
+      559
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 194,
+    "op": "conv",
+    "output": "conv2d_38",
+    "plan_ordinals": [
+      565
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 195,
+    "op": "conv",
+    "output": "conv2d_39",
+    "plan_ordinals": [
+      571
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 196,
+    "op": "relu",
+    "output": "relu_9",
+    "plan_ordinals": [
+      572
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 197,
+    "op": "sub",
+    "output": "rsub_19",
+    "plan_ordinals": [
+      574
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 198,
+    "op": "mul",
+    "output": "mul_18",
+    "plan_ordinals": [
+      575
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 199,
+    "op": "mul",
+    "output": "mul_19",
+    "plan_ordinals": [
+      576
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 200,
+    "op": "slice_by_index",
+    "output": "slice_21",
+    "plan_ordinals": [
+      580
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 201,
+    "op": "concat",
+    "output": "cat_20",
+    "plan_ordinals": [
+      583
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 202,
+    "op": "conv",
+    "output": "conv2d_40",
+    "plan_ordinals": [
+      589
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 203,
+    "op": "abs",
+    "output": "abs_41",
+    "plan_ordinals": [
+      590
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 204,
+    "op": "sub",
+    "output": "sub_30",
+    "plan_ordinals": [
+      592
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 205,
+    "op": "abs",
+    "output": "abs_42",
+    "plan_ordinals": [
+      593
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 206,
+    "op": "sub",
+    "output": "sub_31",
+    "plan_ordinals": [
+      595
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 207,
+    "op": "abs",
+    "output": "abs_43",
+    "plan_ordinals": [
+      596
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 208,
+    "op": "sub",
+    "output": "sub_32",
+    "plan_ordinals": [
+      598
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 209,
+    "op": "abs",
+    "output": "abs_44",
+    "plan_ordinals": [
+      599
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 210,
+    "op": "sub",
+    "output": "rsub_20",
+    "plan_ordinals": [
+      601
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 211,
+    "op": "slice_by_index",
+    "output": "slice_22",
+    "plan_ordinals": [
+      605
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 212,
+    "op": "concat",
+    "output": "cat_21",
+    "plan_ordinals": [
+      608
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 213,
+    "op": "conv",
+    "output": "conv2d_41",
+    "plan_ordinals": [
+      614
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 214,
+    "op": "conv",
+    "output": "conv2d_42",
+    "plan_ordinals": [
+      620
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 215,
+    "op": "conv",
+    "output": "conv2d_43",
+    "plan_ordinals": [
+      626
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 216,
+    "op": "relu",
+    "output": "relu_10",
+    "plan_ordinals": [
+      627
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 217,
+    "op": "sub",
+    "output": "rsub_21",
+    "plan_ordinals": [
+      629
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 218,
+    "op": "mul",
+    "output": "mul_20",
+    "plan_ordinals": [
+      630
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 219,
+    "op": "mul",
+    "output": "mul_21",
+    "plan_ordinals": [
+      631
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 220,
+    "op": "slice_by_index",
+    "output": "slice_23",
+    "plan_ordinals": [
+      635
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 221,
+    "op": "concat",
+    "output": "cat_22",
+    "plan_ordinals": [
+      638
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 222,
+    "op": "conv",
+    "output": "conv2d_44",
+    "plan_ordinals": [
+      644
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 223,
+    "op": "abs",
+    "output": "abs_45",
+    "plan_ordinals": [
+      645
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 224,
+    "op": "sub",
+    "output": "sub_33",
+    "plan_ordinals": [
+      647
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 225,
+    "op": "abs",
+    "output": "abs_46",
+    "plan_ordinals": [
+      648
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 226,
+    "op": "sub",
+    "output": "sub_34",
+    "plan_ordinals": [
+      650
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 227,
+    "op": "abs",
+    "output": "abs_47",
+    "plan_ordinals": [
+      651
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 228,
+    "op": "sub",
+    "output": "sub_35",
+    "plan_ordinals": [
+      653
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 229,
+    "op": "abs",
+    "output": "abs_48",
+    "plan_ordinals": [
+      654
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 230,
+    "op": "sub",
+    "output": "rsub_22",
+    "plan_ordinals": [
+      656
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 231,
+    "op": "slice_by_index",
+    "output": "slice_24",
+    "plan_ordinals": [
+      660
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 232,
+    "op": "concat",
+    "output": "cat_23",
+    "plan_ordinals": [
+      663
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 233,
+    "op": "conv",
+    "output": "conv2d_45",
+    "plan_ordinals": [
+      669
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 234,
+    "op": "conv",
+    "output": "conv2d_46",
+    "plan_ordinals": [
+      675
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 235,
+    "op": "conv",
+    "output": "conv2d_47",
+    "plan_ordinals": [
+      681
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 236,
+    "op": "relu",
+    "output": "relu_11",
+    "plan_ordinals": [
+      682
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 237,
+    "op": "sub",
+    "output": "rsub_23",
+    "plan_ordinals": [
+      684
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 238,
+    "op": "mul",
+    "output": "mul_22",
+    "plan_ordinals": [
+      685
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 239,
+    "op": "mul",
+    "output": "mul_23",
+    "plan_ordinals": [
+      686
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 240,
+    "op": "slice_by_index",
+    "output": "slice_25",
+    "plan_ordinals": [
+      690
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 241,
+    "op": "concat",
+    "output": "cat_24",
+    "plan_ordinals": [
+      693
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 242,
+    "op": "conv",
+    "output": "conv2d_48",
+    "plan_ordinals": [
+      699
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 243,
+    "op": "abs",
+    "output": "abs_49",
+    "plan_ordinals": [
+      700
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 244,
+    "op": "sub",
+    "output": "sub_36",
+    "plan_ordinals": [
+      702
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 245,
+    "op": "abs",
+    "output": "abs_50",
+    "plan_ordinals": [
+      703
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 246,
+    "op": "sub",
+    "output": "sub_37",
+    "plan_ordinals": [
+      705
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 247,
+    "op": "abs",
+    "output": "abs_51",
+    "plan_ordinals": [
+      706
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 248,
+    "op": "sub",
+    "output": "sub_38",
+    "plan_ordinals": [
+      708
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 249,
+    "op": "abs",
+    "output": "abs_52",
+    "plan_ordinals": [
+      709
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 250,
+    "op": "sub",
+    "output": "rsub_24",
+    "plan_ordinals": [
+      711
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 251,
+    "op": "slice_by_index",
+    "output": "slice_26",
+    "plan_ordinals": [
+      715
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 252,
+    "op": "concat",
+    "output": "cat_25",
+    "plan_ordinals": [
+      718
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 253,
+    "op": "conv",
+    "output": "conv2d_49",
+    "plan_ordinals": [
+      724
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 254,
+    "op": "conv",
+    "output": "conv2d_50",
+    "plan_ordinals": [
+      730
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 255,
+    "op": "conv",
+    "output": "conv2d_51",
+    "plan_ordinals": [
+      736
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 256,
+    "op": "relu",
+    "output": "relu_12",
+    "plan_ordinals": [
+      737
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 257,
+    "op": "sub",
+    "output": "rsub_25",
+    "plan_ordinals": [
+      739
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 258,
+    "op": "mul",
+    "output": "mul_24",
+    "plan_ordinals": [
+      740
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 259,
+    "op": "mul",
+    "output": "mul_25",
+    "plan_ordinals": [
+      741
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 260,
+    "op": "slice_by_index",
+    "output": "slice_27",
+    "plan_ordinals": [
+      745
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 261,
+    "op": "concat",
+    "output": "cat_26",
+    "plan_ordinals": [
+      748
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 262,
+    "op": "conv",
+    "output": "conv2d_52",
+    "plan_ordinals": [
+      754
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 263,
+    "op": "abs",
+    "output": "abs_53",
+    "plan_ordinals": [
+      755
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 264,
+    "op": "sub",
+    "output": "sub_39",
+    "plan_ordinals": [
+      757
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 265,
+    "op": "abs",
+    "output": "abs_54",
+    "plan_ordinals": [
+      758
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 266,
+    "op": "sub",
+    "output": "sub_40",
+    "plan_ordinals": [
+      760
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 267,
+    "op": "abs",
+    "output": "abs_55",
+    "plan_ordinals": [
+      761
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 268,
+    "op": "sub",
+    "output": "sub_41",
+    "plan_ordinals": [
+      763
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 269,
+    "op": "abs",
+    "output": "abs_56",
+    "plan_ordinals": [
+      764
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 270,
+    "op": "sub",
+    "output": "rsub_26",
+    "plan_ordinals": [
+      766
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 271,
+    "op": "slice_by_index",
+    "output": "slice_28",
+    "plan_ordinals": [
+      770
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 272,
+    "op": "concat",
+    "output": "cat_27",
+    "plan_ordinals": [
+      773
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 273,
+    "op": "conv",
+    "output": "conv2d_53",
+    "plan_ordinals": [
+      779
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 274,
+    "op": "conv",
+    "output": "conv2d_54",
+    "plan_ordinals": [
+      785
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 275,
+    "op": "conv",
+    "output": "conv2d_55",
+    "plan_ordinals": [
+      791
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 276,
+    "op": "relu",
+    "output": "relu_13",
+    "plan_ordinals": [
+      792
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 277,
+    "op": "sub",
+    "output": "rsub_27",
+    "plan_ordinals": [
+      794
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 278,
+    "op": "mul",
+    "output": "mul_26",
+    "plan_ordinals": [
+      795
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 279,
+    "op": "mul",
+    "output": "mul_27",
+    "plan_ordinals": [
+      796
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 280,
+    "op": "slice_by_index",
+    "output": "slice_29",
+    "plan_ordinals": [
+      800
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 281,
+    "op": "concat",
+    "output": "cat_28",
+    "plan_ordinals": [
+      803
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 282,
+    "op": "conv",
+    "output": "conv2d_56",
+    "plan_ordinals": [
+      809
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 283,
+    "op": "abs",
+    "output": "abs_57",
+    "plan_ordinals": [
+      810
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 284,
+    "op": "sub",
+    "output": "sub_42",
+    "plan_ordinals": [
+      812
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 285,
+    "op": "abs",
+    "output": "abs_58",
+    "plan_ordinals": [
+      813
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 286,
+    "op": "sub",
+    "output": "sub_43",
+    "plan_ordinals": [
+      815
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 287,
+    "op": "abs",
+    "output": "abs_59",
+    "plan_ordinals": [
+      816
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 288,
+    "op": "sub",
+    "output": "sub_44",
+    "plan_ordinals": [
+      818
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 289,
+    "op": "abs",
+    "output": "abs_60",
+    "plan_ordinals": [
+      819
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 290,
+    "op": "sub",
+    "output": "rsub_28",
+    "plan_ordinals": [
+      821
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 291,
+    "op": "slice_by_index",
+    "output": "slice_30",
+    "plan_ordinals": [
+      825
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 292,
+    "op": "concat",
+    "output": "cat_29",
+    "plan_ordinals": [
+      828
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 293,
+    "op": "conv",
+    "output": "conv2d_57",
+    "plan_ordinals": [
+      834
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 294,
+    "op": "conv",
+    "output": "conv2d_58",
+    "plan_ordinals": [
+      840
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 295,
+    "op": "conv",
+    "output": "conv2d_59",
+    "plan_ordinals": [
+      846
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 296,
+    "op": "relu",
+    "output": "relu_14",
+    "plan_ordinals": [
+      847
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 297,
+    "op": "sub",
+    "output": "rsub_29",
+    "plan_ordinals": [
+      849
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 298,
+    "op": "mul",
+    "output": "mul_28",
+    "plan_ordinals": [
+      850
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 299,
+    "op": "mul",
+    "output": "mul_29",
+    "plan_ordinals": [
+      851
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 300,
+    "op": "slice_by_index",
+    "output": "slice_31",
+    "plan_ordinals": [
+      855
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 301,
+    "op": "concat",
+    "output": "cat_30",
+    "plan_ordinals": [
+      858
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 302,
+    "op": "conv",
+    "output": "conv2d_60",
+    "plan_ordinals": [
+      864
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 303,
+    "op": "abs",
+    "output": "abs_61",
+    "plan_ordinals": [
+      865
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 304,
+    "op": "sub",
+    "output": "sub_45",
+    "plan_ordinals": [
+      867
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 305,
+    "op": "abs",
+    "output": "abs_62",
+    "plan_ordinals": [
+      868
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 306,
+    "op": "sub",
+    "output": "sub_46",
+    "plan_ordinals": [
+      870
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 307,
+    "op": "abs",
+    "output": "abs_63",
+    "plan_ordinals": [
+      871
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 308,
+    "op": "sub",
+    "output": "sub_47",
+    "plan_ordinals": [
+      873
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 309,
+    "op": "abs",
+    "output": "abs_64",
+    "plan_ordinals": [
+      874
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 310,
+    "op": "sub",
+    "output": "rsub_30",
+    "plan_ordinals": [
+      876
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 311,
+    "op": "slice_by_index",
+    "output": "slice_32",
+    "plan_ordinals": [
+      880
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 312,
+    "op": "concat",
+    "output": "cat_31",
+    "plan_ordinals": [
+      883
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 313,
+    "op": "conv",
+    "output": "conv2d_61",
+    "plan_ordinals": [
+      889
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 314,
+    "op": "conv",
+    "output": "conv2d_62",
+    "plan_ordinals": [
+      895
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 315,
+    "op": "conv",
+    "output": "conv2d_63",
+    "plan_ordinals": [
+      901
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 316,
+    "op": "relu",
+    "output": "relu_15",
+    "plan_ordinals": [
+      902
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 317,
+    "op": "sub",
+    "output": "rsub_31",
+    "plan_ordinals": [
+      904
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 318,
+    "op": "mul",
+    "output": "mul_30",
+    "plan_ordinals": [
+      905
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 319,
+    "op": "mul",
+    "output": "mul_31",
+    "plan_ordinals": [
+      906
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 320,
+    "op": "slice_by_index",
+    "output": "slice_33",
+    "plan_ordinals": [
+      910
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 321,
+    "op": "concat",
+    "output": "cat_32",
+    "plan_ordinals": [
+      913
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 322,
+    "op": "conv",
+    "output": "conv2d_64",
+    "plan_ordinals": [
+      919
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 323,
+    "op": "abs",
+    "output": "abs_65",
+    "plan_ordinals": [
+      920
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 324,
+    "op": "sub",
+    "output": "sub_48",
+    "plan_ordinals": [
+      922
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 325,
+    "op": "abs",
+    "output": "abs_66",
+    "plan_ordinals": [
+      923
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 326,
+    "op": "sub",
+    "output": "sub_49",
+    "plan_ordinals": [
+      925
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 327,
+    "op": "abs",
+    "output": "abs_67",
+    "plan_ordinals": [
+      926
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 328,
+    "op": "sub",
+    "output": "sub_50",
+    "plan_ordinals": [
+      928
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 329,
+    "op": "abs",
+    "output": "abs_68",
+    "plan_ordinals": [
+      929
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 330,
+    "op": "sub",
+    "output": "rsub_32",
+    "plan_ordinals": [
+      931
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 331,
+    "op": "slice_by_index",
+    "output": "slice_34",
+    "plan_ordinals": [
+      935
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 332,
+    "op": "concat",
+    "output": "cat_33",
+    "plan_ordinals": [
+      938
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 333,
+    "op": "conv",
+    "output": "conv2d_65",
+    "plan_ordinals": [
+      944
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 334,
+    "op": "conv",
+    "output": "conv2d_66",
+    "plan_ordinals": [
+      950
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 335,
+    "op": "conv",
+    "output": "conv2d_67",
+    "plan_ordinals": [
+      956
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 336,
+    "op": "relu",
+    "output": "relu_16",
+    "plan_ordinals": [
+      957
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 337,
+    "op": "sub",
+    "output": "rsub_33",
+    "plan_ordinals": [
+      959
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 338,
+    "op": "mul",
+    "output": "mul_32",
+    "plan_ordinals": [
+      960
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 339,
+    "op": "mul",
+    "output": "mul_33",
+    "plan_ordinals": [
+      961
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 340,
+    "op": "slice_by_index",
+    "output": "slice_35",
+    "plan_ordinals": [
+      965
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 341,
+    "op": "concat",
+    "output": "cat_34",
+    "plan_ordinals": [
+      968
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 342,
+    "op": "conv",
+    "output": "conv2d_68",
+    "plan_ordinals": [
+      974
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 343,
+    "op": "abs",
+    "output": "abs_69",
+    "plan_ordinals": [
+      975
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 344,
+    "op": "sub",
+    "output": "sub_51",
+    "plan_ordinals": [
+      977
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 345,
+    "op": "abs",
+    "output": "abs_70",
+    "plan_ordinals": [
+      978
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 346,
+    "op": "sub",
+    "output": "sub_52",
+    "plan_ordinals": [
+      980
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 347,
+    "op": "abs",
+    "output": "abs_71",
+    "plan_ordinals": [
+      981
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 348,
+    "op": "sub",
+    "output": "sub_53",
+    "plan_ordinals": [
+      983
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 349,
+    "op": "abs",
+    "output": "abs_72",
+    "plan_ordinals": [
+      984
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 350,
+    "op": "sub",
+    "output": "rsub_34",
+    "plan_ordinals": [
+      986
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 351,
+    "op": "slice_by_index",
+    "output": "slice_36",
+    "plan_ordinals": [
+      990
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 352,
+    "op": "concat",
+    "output": "cat_35",
+    "plan_ordinals": [
+      993
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 353,
+    "op": "conv",
+    "output": "conv2d_69",
+    "plan_ordinals": [
+      999
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 354,
+    "op": "conv",
+    "output": "conv2d_70",
+    "plan_ordinals": [
+      1005
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 355,
+    "op": "conv",
+    "output": "conv2d_71",
+    "plan_ordinals": [
+      1011
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 356,
+    "op": "relu",
+    "output": "relu_17",
+    "plan_ordinals": [
+      1012
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 357,
+    "op": "sub",
+    "output": "rsub_35",
+    "plan_ordinals": [
+      1014
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 358,
+    "op": "mul",
+    "output": "mul_34",
+    "plan_ordinals": [
+      1015
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 359,
+    "op": "mul",
+    "output": "mul_35",
+    "plan_ordinals": [
+      1016
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 360,
+    "op": "slice_by_index",
+    "output": "slice_37",
+    "plan_ordinals": [
+      1020
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 361,
+    "op": "concat",
+    "output": "cat_36",
+    "plan_ordinals": [
+      1023
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 362,
+    "op": "conv",
+    "output": "conv2d_72",
+    "plan_ordinals": [
+      1029
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 363,
+    "op": "abs",
+    "output": "abs_73",
+    "plan_ordinals": [
+      1030
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 364,
+    "op": "sub",
+    "output": "sub_54",
+    "plan_ordinals": [
+      1032
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 365,
+    "op": "abs",
+    "output": "abs_74",
+    "plan_ordinals": [
+      1033
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 366,
+    "op": "sub",
+    "output": "sub_55",
+    "plan_ordinals": [
+      1035
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 367,
+    "op": "abs",
+    "output": "abs_75",
+    "plan_ordinals": [
+      1036
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 368,
+    "op": "sub",
+    "output": "sub_56",
+    "plan_ordinals": [
+      1038
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 369,
+    "op": "abs",
+    "output": "abs_76",
+    "plan_ordinals": [
+      1039
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 370,
+    "op": "sub",
+    "output": "rsub_36",
+    "plan_ordinals": [
+      1041
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 371,
+    "op": "slice_by_index",
+    "output": "slice_38",
+    "plan_ordinals": [
+      1045
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 372,
+    "op": "concat",
+    "output": "cat_37",
+    "plan_ordinals": [
+      1048
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 373,
+    "op": "conv",
+    "output": "conv2d_73",
+    "plan_ordinals": [
+      1054
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 374,
+    "op": "conv",
+    "output": "conv2d_74",
+    "plan_ordinals": [
+      1060
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 375,
+    "op": "conv",
+    "output": "conv2d_75",
+    "plan_ordinals": [
+      1066
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 376,
+    "op": "relu",
+    "output": "relu_18",
+    "plan_ordinals": [
+      1067
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 377,
+    "op": "sub",
+    "output": "rsub_37",
+    "plan_ordinals": [
+      1069
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 378,
+    "op": "mul",
+    "output": "mul_36",
+    "plan_ordinals": [
+      1070
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 379,
+    "op": "mul",
+    "output": "mul_37",
+    "plan_ordinals": [
+      1071
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 380,
+    "op": "slice_by_index",
+    "output": "slice_39",
+    "plan_ordinals": [
+      1075
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 381,
+    "op": "concat",
+    "output": "cat_38",
+    "plan_ordinals": [
+      1078
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 382,
+    "op": "conv",
+    "output": "conv2d_76",
+    "plan_ordinals": [
+      1084
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 383,
+    "op": "abs",
+    "output": "abs_77",
+    "plan_ordinals": [
+      1085
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 384,
+    "op": "sub",
+    "output": "sub_57",
+    "plan_ordinals": [
+      1087
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 385,
+    "op": "abs",
+    "output": "abs_78",
+    "plan_ordinals": [
+      1088
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 386,
+    "op": "sub",
+    "output": "sub_58",
+    "plan_ordinals": [
+      1090
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 387,
+    "op": "abs",
+    "output": "abs_79",
+    "plan_ordinals": [
+      1091
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 388,
+    "op": "sub",
+    "output": "sub_59",
+    "plan_ordinals": [
+      1093
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 389,
+    "op": "abs",
+    "output": "abs_80",
+    "plan_ordinals": [
+      1094
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 390,
+    "op": "sub",
+    "output": "rsub_38",
+    "plan_ordinals": [
+      1096
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 391,
+    "op": "slice_by_index",
+    "output": "slice_40",
+    "plan_ordinals": [
+      1100
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 392,
+    "op": "concat",
+    "output": "cat_39",
+    "plan_ordinals": [
+      1103
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 393,
+    "op": "conv",
+    "output": "conv2d_77",
+    "plan_ordinals": [
+      1109
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 394,
+    "op": "conv",
+    "output": "conv2d_78",
+    "plan_ordinals": [
+      1115
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 395,
+    "op": "conv",
+    "output": "conv2d_79",
+    "plan_ordinals": [
+      1121
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 396,
+    "op": "relu",
+    "output": "relu_19",
+    "plan_ordinals": [
+      1122
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 397,
+    "op": "sub",
+    "output": "rsub_39",
+    "plan_ordinals": [
+      1124
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 398,
+    "op": "mul",
+    "output": "mul_38",
+    "plan_ordinals": [
+      1125
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 399,
+    "op": "mul",
+    "output": "mul_39",
+    "plan_ordinals": [
+      1126
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 400,
+    "op": "slice_by_index",
+    "output": "slice_41",
+    "plan_ordinals": [
+      1130
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 401,
+    "op": "concat",
+    "output": "cat_40",
+    "plan_ordinals": [
+      1133
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 402,
+    "op": "conv",
+    "output": "conv2d_80",
+    "plan_ordinals": [
+      1139
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 403,
+    "op": "abs",
+    "output": "abs_81",
+    "plan_ordinals": [
+      1140
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 404,
+    "op": "sub",
+    "output": "sub_60",
+    "plan_ordinals": [
+      1142
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 405,
+    "op": "abs",
+    "output": "abs_82",
+    "plan_ordinals": [
+      1143
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 406,
+    "op": "sub",
+    "output": "sub_61",
+    "plan_ordinals": [
+      1145
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 407,
+    "op": "abs",
+    "output": "abs_83",
+    "plan_ordinals": [
+      1146
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 408,
+    "op": "sub",
+    "output": "sub_62",
+    "plan_ordinals": [
+      1148
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 409,
+    "op": "abs",
+    "output": "abs_84",
+    "plan_ordinals": [
+      1149
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 410,
+    "op": "sub",
+    "output": "rsub_40",
+    "plan_ordinals": [
+      1151
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 411,
+    "op": "slice_by_index",
+    "output": "slice_42",
+    "plan_ordinals": [
+      1155
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 412,
+    "op": "concat",
+    "output": "cat_41",
+    "plan_ordinals": [
+      1158
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 413,
+    "op": "conv",
+    "output": "conv2d_81",
+    "plan_ordinals": [
+      1164
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 414,
+    "op": "conv",
+    "output": "conv2d_82",
+    "plan_ordinals": [
+      1170
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 415,
+    "op": "conv",
+    "output": "conv2d_83",
+    "plan_ordinals": [
+      1176
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 416,
+    "op": "relu",
+    "output": "relu_20",
+    "plan_ordinals": [
+      1177
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 417,
+    "op": "sub",
+    "output": "rsub_41",
+    "plan_ordinals": [
+      1179
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 418,
+    "op": "mul",
+    "output": "mul_40",
+    "plan_ordinals": [
+      1180
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 419,
+    "op": "mul",
+    "output": "mul_41",
+    "plan_ordinals": [
+      1181
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 420,
+    "op": "slice_by_index",
+    "output": "slice_43",
+    "plan_ordinals": [
+      1185
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 421,
+    "op": "concat",
+    "output": "cat_42",
+    "plan_ordinals": [
+      1188
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 422,
+    "op": "conv",
+    "output": "conv2d_84",
+    "plan_ordinals": [
+      1194
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 423,
+    "op": "abs",
+    "output": "abs_85",
+    "plan_ordinals": [
+      1195
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 424,
+    "op": "sub",
+    "output": "sub_63",
+    "plan_ordinals": [
+      1197
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 425,
+    "op": "abs",
+    "output": "abs_86",
+    "plan_ordinals": [
+      1198
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 426,
+    "op": "sub",
+    "output": "sub_64",
+    "plan_ordinals": [
+      1200
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 427,
+    "op": "abs",
+    "output": "abs_87",
+    "plan_ordinals": [
+      1201
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 428,
+    "op": "sub",
+    "output": "sub_65",
+    "plan_ordinals": [
+      1203
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 429,
+    "op": "abs",
+    "output": "abs_88",
+    "plan_ordinals": [
+      1204
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 430,
+    "op": "sub",
+    "output": "rsub_42",
+    "plan_ordinals": [
+      1206
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 431,
+    "op": "slice_by_index",
+    "output": "slice_44",
+    "plan_ordinals": [
+      1210
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 432,
+    "op": "concat",
+    "output": "cat_43",
+    "plan_ordinals": [
+      1213
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 433,
+    "op": "conv",
+    "output": "conv2d_85",
+    "plan_ordinals": [
+      1219
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 434,
+    "op": "conv",
+    "output": "conv2d_86",
+    "plan_ordinals": [
+      1225
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 435,
+    "op": "conv",
+    "output": "conv2d_87",
+    "plan_ordinals": [
+      1231
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 436,
+    "op": "relu",
+    "output": "relu_21",
+    "plan_ordinals": [
+      1232
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 437,
+    "op": "sub",
+    "output": "rsub_43",
+    "plan_ordinals": [
+      1234
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 438,
+    "op": "mul",
+    "output": "mul_42",
+    "plan_ordinals": [
+      1235
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 439,
+    "op": "mul",
+    "output": "mul_43",
+    "plan_ordinals": [
+      1236
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 440,
+    "op": "slice_by_index",
+    "output": "slice_45",
+    "plan_ordinals": [
+      1240
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 441,
+    "op": "concat",
+    "output": "cat_44",
+    "plan_ordinals": [
+      1243
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 442,
+    "op": "conv",
+    "output": "conv2d_88",
+    "plan_ordinals": [
+      1249
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 443,
+    "op": "abs",
+    "output": "abs_89",
+    "plan_ordinals": [
+      1250
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 444,
+    "op": "sub",
+    "output": "sub_66",
+    "plan_ordinals": [
+      1252
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 445,
+    "op": "abs",
+    "output": "abs_90",
+    "plan_ordinals": [
+      1253
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 446,
+    "op": "sub",
+    "output": "sub_67",
+    "plan_ordinals": [
+      1255
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 447,
+    "op": "abs",
+    "output": "abs_91",
+    "plan_ordinals": [
+      1256
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 448,
+    "op": "sub",
+    "output": "sub_68",
+    "plan_ordinals": [
+      1258
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 449,
+    "op": "abs",
+    "output": "abs_92",
+    "plan_ordinals": [
+      1259
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 450,
+    "op": "sub",
+    "output": "rsub_44",
+    "plan_ordinals": [
+      1261
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 451,
+    "op": "slice_by_index",
+    "output": "slice_46",
+    "plan_ordinals": [
+      1265
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 452,
+    "op": "concat",
+    "output": "cat_45",
+    "plan_ordinals": [
+      1268
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 453,
+    "op": "conv",
+    "output": "conv2d_89",
+    "plan_ordinals": [
+      1274
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 454,
+    "op": "conv",
+    "output": "conv2d_90",
+    "plan_ordinals": [
+      1280
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 455,
+    "op": "conv",
+    "output": "conv2d_91",
+    "plan_ordinals": [
+      1286
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 456,
+    "op": "relu",
+    "output": "relu_22",
+    "plan_ordinals": [
+      1287
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 457,
+    "op": "sub",
+    "output": "rsub_45",
+    "plan_ordinals": [
+      1289
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 458,
+    "op": "mul",
+    "output": "mul_44",
+    "plan_ordinals": [
+      1290
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 459,
+    "op": "mul",
+    "output": "mul_45",
+    "plan_ordinals": [
+      1291
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 460,
+    "op": "slice_by_index",
+    "output": "slice_47",
+    "plan_ordinals": [
+      1295
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 461,
+    "op": "concat",
+    "output": "cat_46",
+    "plan_ordinals": [
+      1298
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 462,
+    "op": "conv",
+    "output": "conv2d_92",
+    "plan_ordinals": [
+      1304
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 463,
+    "op": "abs",
+    "output": "abs_93",
+    "plan_ordinals": [
+      1305
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 464,
+    "op": "sub",
+    "output": "sub_69",
+    "plan_ordinals": [
+      1307
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 465,
+    "op": "abs",
+    "output": "abs_94",
+    "plan_ordinals": [
+      1308
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 466,
+    "op": "sub",
+    "output": "sub_70",
+    "plan_ordinals": [
+      1310
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 467,
+    "op": "abs",
+    "output": "abs_95",
+    "plan_ordinals": [
+      1311
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 468,
+    "op": "sub",
+    "output": "sub_71",
+    "plan_ordinals": [
+      1313
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 469,
+    "op": "abs",
+    "output": "abs_96",
+    "plan_ordinals": [
+      1314
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 470,
+    "op": "sub",
+    "output": "rsub_46",
+    "plan_ordinals": [
+      1316
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 471,
+    "op": "slice_by_index",
+    "output": "slice_48",
+    "plan_ordinals": [
+      1320
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 472,
+    "op": "concat",
+    "output": "cat_47",
+    "plan_ordinals": [
+      1323
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 473,
+    "op": "conv",
+    "output": "conv2d_93",
+    "plan_ordinals": [
+      1329
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 474,
+    "op": "conv",
+    "output": "conv2d_94",
+    "plan_ordinals": [
+      1335
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 475,
+    "op": "conv",
+    "output": "conv2d_95",
+    "plan_ordinals": [
+      1341
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 476,
+    "op": "relu",
+    "output": "relu_23",
+    "plan_ordinals": [
+      1342
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 477,
+    "op": "sub",
+    "output": "rsub_47",
+    "plan_ordinals": [
+      1344
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 478,
+    "op": "mul",
+    "output": "mul_46",
+    "plan_ordinals": [
+      1345
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 479,
+    "op": "mul",
+    "output": "mul_47",
+    "plan_ordinals": [
+      1346
+    ],
+    "preferred": [
+      "MLCPUComputeDevice"
+    ]
+  }
+]

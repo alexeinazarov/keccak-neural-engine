@@ -8,6 +8,7 @@ from validate import verify_raw,verify_sponge,states
 from oracle import permutation
 from core_candidates import encode as candidate_encode,decode as candidate_decode
 from variant_study import encode as baseline_encode,decode as baseline_decode
+from native_boundary import BoundaryError,signed_bits
 def encode(k,x):
     return candidate_encode(k,x) if k in "WV" else baseline_encode(k,x)
 def decode(k,y,b):
@@ -57,9 +58,9 @@ def exact(label,call):
     def f(x):
         arr=encode(k,x).numpy().copy()
         t=time.perf_counter_ns();y=call(arr);delta=time.perf_counter_ns()-t
-        if not (y.shape==arr.shape and y.dtype==np.float16 and np.all((y==1)|(y==-1))):raise ValueError('output boundary')
-        result=decode(k,torch.from_numpy(y),b)
-        events.append(dict(x=sha(arr.tobytes()),y=sha(y.tobytes()),bridge_wall_ns=delta))
+        normalized,observed=signed_bits(y,arr.shape)
+        result=decode(k,torch.from_numpy(normalized),b)
+        events.append(dict(x=sha(arr.tobytes()),y=sha(normalized.tobytes()),bridge_wall_ns=delta,bridge_output_dtype=observed['dtype']))
         return result
     raw=verify_raw(f,b,128);domains=verify_sponge(f,b)
     src=pack(b''.join(states(b)[:b]));want=pack(b''.join(map(permutation,states(b)[:b])))
@@ -105,10 +106,25 @@ def crosswalk(ops,orig):
              name_unique_type_equal=len(hits)==1 and hits[0]['op']==op['op']))
     return result
 def main(label,policy,where):
+    stage='initialization'; out=Path(where)
+    def progress(name):
+        nonlocal stage
+        stage=name
+    try:
+        run_device(label,policy,where,progress)
+    except (Exception,SystemExit) as exc:
+        # Do not publish arbitrary exception text (it may contain local paths).
+        failure=dict(label=label,policy=policy,stage=stage,exception=type(exc).__name__)
+        if isinstance(exc,BoundaryError):failure.update(code=exc.code,details=exc.details)
+        dump(out/'failure.json',failure)
+        raise
+
+def run_device(label,policy,where,progress):
     reset_host()
     if sys.platform!='darwin' or platform.machine()!='arm64':raise SystemExit('Native arm64 macOS required')
     import coremltools as ct
     if ct.__version__!='9.0':raise RuntimeError('Use locked environment')
+    progress('package_and_environment')
     folder=Path(__file__).resolve().parents[1]/'artifacts'/label
     out=Path(where);pkg=folder/'model.mlpackage';build=read(folder/'build.json')
     assert tree(pkg)[0]==build['package_sha256']==read(folder/'tests.json')['package_sha256']
@@ -120,6 +136,7 @@ def main(label,policy,where):
         if md.version(name)!=version:raise ValueError('wrong pinned version '+name)
     mode=getattr(ct.ComputeUnit,policy)
     env=host(ct);env.update(lock=sha(lock),python=platform.python_version(),torch=torch.__version__,numpy=np.__version__,probe=sha(out/'probe'));dump(out/'host.json',env)
+    progress('coreml_compile')
     t=time.perf_counter_ns()
     run=sp.run(['xcrun','coremlcompiler','compile',str(pkg),str(out)],timeout=240)
     compile_ns=time.perf_counter_ns()-t
@@ -128,16 +145,20 @@ def main(label,policy,where):
     digest,files=tree(compiled)
     binding=dict(label=label,package_sha256=build['package_sha256'],compiled_sha256=digest,compile_ns=compile_ns,compiled_files=files,policy=policy,host=env,compiler_command='xcrun coremlcompiler compile model.mlpackage OUTPUT',compiler_exit=0,compile_target=build['target'],program=build['stats'],ops_sha256=sha(folder/'ops.json'))
     dump(out/'binding.json',binding)
+    progress('oracle_vectors')
     vectors(label,out)
     try:ops=plan(compiled,mode)
     except Exception as e:ops=[dict(query_error=type(e).__name__)]
     dump(out/'plan.json',ops)
     dump(out/'name-hints.json',crosswalk(ops,read(folder/'ops.json')))
+    progress('native_model_load')
     t=time.perf_counter_ns()
     model=ct.models.CompiledMLModel(str(compiled),compute_units=mode)
     load_ns=time.perf_counter_ns()-t
     s=build['stats']
+    progress('native_exactness')
     check=exact(label,lambda a:model.predict({s['input']:a})[s['output']])
+    progress('compiled_identity_recheck')
     assert tree(compiled)[0]==digest
     dump(out/'exact.json',dict(binding=sha(out/'binding.json'),load_ns=load_ns,**check))
 if __name__=='__main__':main(*sys.argv[1:])

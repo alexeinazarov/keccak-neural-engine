@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parent
 
 def safe_archive(run, archive):
     # Raw traces, XML, logs, local executable or compiled cache are private by default.
-    allowed={'host.json','binding.json','plan.json','name-hints.json','exact.json','untraced.json','report.json','strict.json','expected.json','cpu-plain.json','gpu-plain.json','index.json','traced.json','run.json','BUILD.json','summary.json'}
+    allowed={'host.json','binding.json','plan.json','name-hints.json','exact.json','failure.json','untraced.json','report.json','strict.json','expected.json','cpu-plain.json','gpu-plain.json','index.json','traced.json','run.json','BUILD.json','summary.json'}
     files={}
     paths=[p for p in run.iterdir() if p.is_file()]
     for cell in run.iterdir():

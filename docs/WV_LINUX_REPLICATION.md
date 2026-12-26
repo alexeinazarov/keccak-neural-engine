@@ -49,3 +49,9 @@ For each of 12 configurations, take its four independent process medians and cal
 ## Hosted macOS allocation (not a code test)
 
 [Experimental macOS run 51937663366](https://github.com/alexeinazarov/keccak-neural-engine/actions/runs/51937663366), attempt 1, same unchanged computational source; tested revision `14c651bf642d820a257e9b6e539d127dd28e4ff7` contains only the preceding Linux publication after `28f08d2`. GitHub reported terminal workflow failure, experiment job 160580822111 cancelled after exactly 15 minutes (10:55:59–11:10:59 UTC), empty runner name and no execution steps; publisher 160585974125 skipped. Check-run annotations: “The job was not acquired by Runner of type hosted even after multiple attempts” and “Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.” No dependency installation, test, compilation, timing or result file occurred. The publisher's skip guard avoided the earlier unrelated missing-artifact cascade. One owner-authorized retry of the same run/source, attempt 2, was confirmed queued; its outcome will be reported independently. Queue length is not algorithm latency or macOS/ANE performance.
+
+Automated read-only cross-check (standard library only, no Torch or Core ML runtime needed):
+
+```sh
+python docs/compare_experimental_receipts.py results/independent/astra-2026-12-26-61100c6-core results/runs/51936250389-1
+```

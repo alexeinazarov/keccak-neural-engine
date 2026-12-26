@@ -1,0 +1,19 @@
+Failed to load _MLModelProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLCPUComputeDeviceProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLGPUComputeDeviceProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLNeuralEngineComputeDeviceProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLModelProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLComputePlanProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLModelProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLModelAssetProxy: No module named 'coremltools.libcoremlpython'
+W8 480 [1, 25, 8, 64] CoreML8 PASS
+Control 30 [1, 128, 1, 128] CoreML8 PASS
+R8 792 [8, 5, 5, 64] CoreML8 PASS
+C8 936 [8, 5, 5, 64] CoreML8 PASS
+W1 480 [1, 25, 1, 64] CoreML8 PASS
+W32 480 [1, 25, 32, 64] CoreML8 PASS
+V8 480 [1, 25, 64, 8] CoreML8 PASS
+V32 480 [1, 25, 64, 32] CoreML8 PASS
+R32 792 [32, 5, 5, 64] CoreML8 PASS
+C32 936 [32, 5, 5, 64] CoreML8 PASS
+all serialized package checks complete

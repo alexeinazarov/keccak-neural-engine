@@ -1,0 +1,74 @@
+{
+  "build_sha256": "05f569c2574e9101deff2f918ee9b7b7048cffb944ea79a6f1d23e43be59dbec",
+  "lock_sha256": "7265dc9e833d5025ce34284d42669c61299cfe0d2ef76b03bcf2e99761b7601d",
+  "models": {
+    "C32": {
+      "event_count": 131,
+      "events_sha256": "e356e0c90817f23b43d2c8c0807fea10ff6093bf79128bd7e50ccde2cdc17bef",
+      "ops_sha256": "c7713b99e0fecefc4531548c5bf37d12cfbcefdec20f8d0b13dab8061e991b1e",
+      "program_sha256": "aa4914ed69a66e90bf9fd6972e2cb6a221e67bb2de6f694f24615f7928d1f0a1",
+      "vectors_sha256": "ee786a0c8ceff1b2374a41afd2a882000a4ecbb1b0f6ee4635cfb7ccaa6af369"
+    },
+    "C8": {
+      "event_count": 207,
+      "events_sha256": "31d7745aac1c508b17364655af83cc4b1b4645e12964146cdd8bc4042232d4f3",
+      "ops_sha256": "b4611912871dfe87317a09cc043d91780b9705d124d428cfbeabd8dcd3365634",
+      "program_sha256": "a88d131073c79145fd7d8cba505f11da515f588670cdce78574faa67cb93ae6c",
+      "vectors_sha256": "2a9b105af3f490ee8c2ac018534ac1533fc9119ab08527d4d2422bab373cdea5"
+    },
+    "Control": {
+      "ops_sha256": "374aa313d224ac54c7b2dd61a23d2caec4cb430bd1b3930c0d62b655928f784a",
+      "program_sha256": "521a697ce641ce90beb079fd5bc77e238d3c281d3f014a34ace72b1436b18bbd",
+      "vectors_sha256": "88b824acd997dbd73a84006af37e535efe50d085704941af10295807e1f634df"
+    },
+    "R32": {
+      "event_count": 131,
+      "events_sha256": "e356e0c90817f23b43d2c8c0807fea10ff6093bf79128bd7e50ccde2cdc17bef",
+      "ops_sha256": "80e37913316d1ba144521e7b590ba0af9824768bca6585a1bba2c3ce52635aef",
+      "program_sha256": "06b65d0b6790ab6e28a1419f256013740d2ce733fef59a2bd5bcc9faf5386b84",
+      "vectors_sha256": "ee786a0c8ceff1b2374a41afd2a882000a4ecbb1b0f6ee4635cfb7ccaa6af369"
+    },
+    "R8": {
+      "event_count": 207,
+      "events_sha256": "31d7745aac1c508b17364655af83cc4b1b4645e12964146cdd8bc4042232d4f3",
+      "ops_sha256": "11364a02aab7948f4e968eb7619c47bf5b80858076176d13674e8d5d0c92a69a",
+      "program_sha256": "17beddc9c4da0c960c0794d546b57e995799e0abc0d7d18fc98c14c2745be2cf",
+      "vectors_sha256": "2a9b105af3f490ee8c2ac018534ac1533fc9119ab08527d4d2422bab373cdea5"
+    },
+    "V32": {
+      "event_count": 131,
+      "events_sha256": "3b3f82b8d6384c7d826b587bc0e7aeff32bb754d3866b68ac3503ec5f8d73f74",
+      "ops_sha256": "6ab1432d13a53b895c600868c196e09d116b06d16ebe8b58457fb7ad81a37b7e",
+      "program_sha256": "c6c7fa6f5e44b76f5e298368c797aa43f4bfbdcb1d34190576f11af27ddd54b0",
+      "vectors_sha256": "261b4a1c1c194bc5a09960c8292e0d1d1cb93a12d0409d0fd444e66d614ba8ca"
+    },
+    "V8": {
+      "event_count": 207,
+      "events_sha256": "cb30cb13f206d9a92cb04fc1a012eca0ac3a952a5a328b71ba0815ff95732f03",
+      "ops_sha256": "2e05db8c931a2805b06806bd4ed540ec9666e6f43eff3e9fbed9d3e71b3c5326",
+      "program_sha256": "2613d97fe915304f0c91ab3a5beea61828284ea0306c4ab3c9da1f6887b20a90",
+      "vectors_sha256": "306041c32616f64bacf29c2907bc8750f3d212dfe2eb1cea68a4c3d540e03de2"
+    },
+    "W1": {
+      "event_count": 750,
+      "events_sha256": "6fd49831ab5227b06af15cdd6ecb7549c2cbba7ba10f10b2f7bf9b7f58a85478",
+      "ops_sha256": "386a74193871c76bb8f43098a6b4b8632176301f7472ed422c9543c64f3a451a",
+      "program_sha256": "382c0adef8d588819d0076d1443df1d94e4da465fbb93da1a1613675dbb9f0c3",
+      "vectors_sha256": "099eb97cc71fa1128936fc4213f2d1797dd905725b5a1cc948b36fddadcdbea1"
+    },
+    "W32": {
+      "event_count": 131,
+      "events_sha256": "6e39d54cc1c7638ad45690aab1d9d1d9ca68b3d9b2ec108f9500a0408329e4d0",
+      "ops_sha256": "f4ca15cd9f9f1f888b3528350c733d8873fd701389d313a6f6a2d24a198df3ff",
+      "program_sha256": "91c00e7fca12def1e095c76b3a8b058a863e8b654f60e32b6199204704f468b6",
+      "vectors_sha256": "8609499a77e5e66344cc23f014d7f44c2620c19355b780e39749f7d9a568a840"
+    },
+    "W8": {
+      "event_count": 207,
+      "events_sha256": "ae1abc7d409214a1a9880c1a73899916ee43028e82843017f79b06c30a501a6e",
+      "ops_sha256": "3dd7a06f1ab2a0caded566534c32cb5018f16be719106250235ffa4496868bd7",
+      "program_sha256": "3cc28a3be871c14ca99d9d775086d1c9aea983ffe9fa130431d6eac6bd8b4e05",
+      "vectors_sha256": "a0d8e96ebdaafbde02b1e492b92de6a832ba91557cc61782cd28faab1ae1e868"
+    }
+  }
+}

@@ -1,0 +1,516 @@
+{
+  "51945156576": [
+    {
+      "completed_at": "2026-12-26T12:20:16Z",
+      "conclusion": "cancelled",
+      "head_sha": "8c9b60b72a001870bfaf67451fdb2c249a9a809d",
+      "name": "build",
+      "started_at": "2026-12-26T12:05:16Z",
+      "steps": []
+    },
+    {
+      "completed_at": "2026-12-26T12:20:17Z",
+      "conclusion": "skipped",
+      "head_sha": "8c9b60b72a001870bfaf67451fdb2c249a9a809d",
+      "name": "publish-evidence",
+      "started_at": "2026-12-26T12:20:17Z",
+      "steps": []
+    }
+  ],
+  "51947340323": [
+    {
+      "completed_at": "2026-12-26T12:27:39Z",
+      "conclusion": "failure",
+      "head_sha": "8c9b60b72a001870bfaf67451fdb2c249a9a809d",
+      "name": "build",
+      "started_at": "2026-12-26T12:24:58Z",
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "success"
+        ],
+        [
+          "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "success"
+        ],
+        [
+          "Pinned environment and portable integrity tests",
+          "success"
+        ],
+        [
+          "Build native CLI and bind model packages",
+          "success"
+        ],
+        [
+          "Verify the portable launcher with CPU-only VM smoke (not physical ANE)",
+          "failure"
+        ],
+        [
+          "Transfer build artifact and VM smoke receipt",
+          "success"
+        ],
+        [
+          "Preserve ordinary build and smoke evidence",
+          "success"
+        ],
+        [
+          "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "success"
+        ],
+        [
+          "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "skipped"
+        ],
+        [
+          "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "success"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ]
+    },
+    {
+      "completed_at": "2026-12-26T12:27:55Z",
+      "conclusion": "success",
+      "head_sha": "8c9b60b72a001870bfaf67451fdb2c249a9a809d",
+      "name": "publish-evidence",
+      "started_at": "2026-12-26T12:27:41Z",
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "success"
+        ],
+        [
+          "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "success"
+        ],
+        [
+          "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+          "success"
+        ],
+        [
+          "Validate and commit ordinary evidence",
+          "success"
+        ],
+        [
+          "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "success"
+        ],
+        [
+          "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "success"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ]
+    }
+  ],
+  "51951344621": [
+    {
+      "completed_at": "2026-12-26T13:08:51Z",
+      "conclusion": "success",
+      "head_sha": "e551ea803aaf0ca9c938b4675d857e4a3181973e",
+      "name": "build",
+      "started_at": "2026-12-26T13:06:13Z",
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "success"
+        ],
+        [
+          "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "success"
+        ],
+        [
+          "Pinned environment and portable integrity tests",
+          "success"
+        ],
+        [
+          "Build native CLI and bind model packages",
+          "success"
+        ],
+        [
+          "Verify the portable launcher with CPU-only VM smoke (not physical ANE)",
+          "success"
+        ],
+        [
+          "Transfer build artifact and VM smoke receipt",
+          "success"
+        ],
+        [
+          "Preserve ordinary build and smoke evidence",
+          "success"
+        ],
+        [
+          "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "success"
+        ],
+        [
+          "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "success"
+        ],
+        [
+          "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "success"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ]
+    },
+    {
+      "completed_at": "2026-12-26T13:09:06Z",
+      "conclusion": "success",
+      "head_sha": "e551ea803aaf0ca9c938b4675d857e4a3181973e",
+      "name": "publish-evidence",
+      "started_at": "2026-12-26T13:08:54Z",
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "success"
+        ],
+        [
+          "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "success"
+        ],
+        [
+          "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+          "success"
+        ],
+        [
+          "Validate and commit ordinary evidence",
+          "success"
+        ],
+        [
+          "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "success"
+        ],
+        [
+          "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "success"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ]
+    }
+  ],
+  "actions_artifacts_metadata_only": [
+    {
+      "created_at": "2026-12-26T13:08:46Z",
+      "digest": "sha256:9db40254e70b2183ce578f0252b541ab1ef2ddb10681954dbefb2a8187143336",
+      "expires_at": "2027-01-02T13:08:45Z",
+      "id": 17913456963,
+      "name": "research-evidence-51951344621-1",
+      "size_in_bytes": 55703
+    },
+    {
+      "created_at": "2026-12-26T13:08:45Z",
+      "digest": "sha256:cf17237359b66b2bab4ec92ec1484854f98ced81d48327ef0ad32904636ce3e3",
+      "expires_at": "2027-01-02T13:08:44Z",
+      "id": 17913118096,
+      "name": "keccak-mac-kit-51951344621-1",
+      "size_in_bytes": 1228184
+    }
+  ],
+  "arch": "x86_64",
+  "artifacts/C32/graph.pt2": {
+    "absolute_home_path_tokens": 2736,
+    "json_size": 1231950,
+    "loaded_as_export": false
+  },
+  "artifacts/R32/graph.pt2": {
+    "absolute_home_path_tokens": 2256,
+    "json_size": 1039324,
+    "loaded_as_export": false
+  },
+  "assets": [
+    {
+      "created_at": "2026-12-26T13:12:12Z",
+      "digest": "sha256:2697347bc5c2b371a3c4f2364a17865a05560307f940179f7f9c09c4d065467d",
+      "id": 946538408,
+      "name": "keccak-mac-kit.zip",
+      "size": 1245799
+    },
+    {
+      "created_at": "2026-12-26T13:12:12Z",
+      "digest": "sha256:e38bedb524acd33aa2b492464edcb767ff1fc16516b743067fec4f0f0da4826e",
+      "id": 946538411,
+      "name": "keccak-mac-kit.zip.sha256",
+      "size": 85
+    }
+  ],
+  "binary": {
+    "ad_hoc": true,
+    "build_tools": [
+      [
+        3,
+        "1267.0.0"
+      ]
+    ],
+    "bytes": 121000,
+    "cd_sha256": "b548dafbb887fa38540de3107f1334d44c017df9acb9c3679497a03c1327a2f2",
+    "cms": false,
+    "code_slots": 30,
+    "cover_bytes": 119920,
+    "flags": "0x20002",
+    "load": [
+      [
+        "0xc",
+        "/System/Library/Frameworks/CoreML.framework/Versions/A/CoreML"
+      ],
+      [
+        "0xc",
+        "/System/Library/Frameworks/Metal.framework/Versions/A/Metal"
+      ],
+      [
+        "0xc",
+        "/System/Library/Frameworks/CryptoKit.framework/Versions/A/CryptoKit"
+      ],
+      [
+        "0xc",
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      [
+        "0xc",
+        "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation"
+      ],
+      [
+        "0xc",
+        "/usr/lib/libobjc.A.dylib"
+      ],
+      [
+        "0xc",
+        "/usr/lib/swift/libswiftCore.dylib"
+      ],
+      [
+        "0x80000018",
+        "/usr/lib/swift/libswiftCoreFoundation.dylib"
+      ],
+      [
+        "0xc",
+        "/usr/lib/swift/libswiftDispatch.dylib"
+      ],
+      [
+        "0x80000018",
+        "/usr/lib/swift/libswiftIOKit.dylib"
+      ],
+      [
+        "0x80000018",
+        "/usr/lib/swift/libswiftMetal.dylib"
+      ],
+      [
+        "0x80000018",
+        "/usr/lib/swift/libswiftObjectiveC.dylib"
+      ],
+      [
+        "0x80000018",
+        "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib"
+      ],
+      [
+        "0x80000018",
+        "/usr/lib/swift/libswiftXPC.dylib"
+      ],
+      [
+        "0x80000018",
+        "/usr/lib/swift/libswift_Builtin_float.dylib"
+      ],
+      [
+        "0xc",
+        "/usr/lib/swift/libswiftos.dylib"
+      ],
+      [
+        "0xc",
+        "/usr/lib/swift/libswift_stdio.dylib"
+      ],
+      [
+        "0x8000001c",
+        "/usr/lib/swift"
+      ]
+    ],
+    "min_os": "15.0.0",
+    "page_bytes": 4096,
+    "platform": "macOS",
+    "sdk": "26.5.0",
+    "sha256": "2e17cc71de0f94bf4b22d5ed6f6ad1ddb08d20b480e41db1cb0f0fb28ed001c3",
+    "special_slots": 0,
+    "type": "MH_EXECUTE thin arm64"
+  },
+  "bridge_diff": [
+    "README.md",
+    "docs/PHYSICAL_KIT_VALIDATION.md",
+    "physical-mac/README.md",
+    "physical-mac/build_bundle.py",
+    "physical-mac/build_local.sh",
+    "physical-mac/import_result.py",
+    "physical-mac/launch.py",
+    "physical-mac/publish_smoke.py",
+    "physical-mac/receipt.py",
+    "physical-mac/runtime/mac/Probe.swift",
+    "physical-mac/runtime/mac/device.py",
+    "physical-mac/runtime/mac/native_boundary.py",
+    "physical-mac/tests/test_import_result.py",
+    "physical-mac/tests/test_native_boundary.py"
+  ],
+  "build": {
+    "astra_source": "61100c69e71ebc8183a352b94091de1c9d78f8b6",
+    "baseline_run": "51868244695-1",
+    "baseline_source": "8ac9cacffa6b6932f8d0472a7bdbee943b606bbe",
+    "binary_sha256": "2e17cc71de0f94bf4b22d5ed6f6ad1ddb08d20b480e41db1cb0f0fb28ed001c3",
+    "build_host": "26.7.3",
+    "compiler": "Apple Swift version 6.3.3 (swiftlang-6.3.3.1.3 clang-2100.1.1.101)\nTarget: arm64-apple-macosx26.0",
+    "packages": {
+      "C32": "7f304adaae515ef565bbff3884490159528b5e8fe1b9fe9668b2e6f7ca268013",
+      "C8": "f53a430819513289c37e47e0a6db0f34960eb132b81692a9b966c441bc9eacfc",
+      "Control": "e23f362c1df9ab3ef9abcd1f3bb17f258c59fc5ee5313fa03efb5848a5e7cfd5",
+      "R32": "37dffa9f4613ff0fa4c61f74c6d06dfe2bb50d7643f4febee2b5ca134081d5f4",
+      "R8": "2864c126b5ea24a8d4364beadb44e2c9eff3d02853da3ce9096d3420e4bc3266",
+      "V32": "ea67ea4524c381f83ed6703bd974ee94a444691dcb99b441704317db12418991",
+      "V8": "724d1f9a68d4c3c1f24a37f094ef0dd6102c2c72dc8b3b7ec9adcb940a5fa681",
+      "W1": "e643af22b3fc7ee5043b95aa4932ed598df104268c283e6c50eeda985269beeb",
+      "W32": "a6d608ae5bc8eb21ac1fef2695570b728e6b204f9b380cc46e85f079f29306d7",
+      "W8": "044e37ffbb7ead58b514eb0c45c19d8fbf2b80ac953d3b77488aea75649755cf"
+    },
+    "schema": 1,
+    "sdk": "26.5",
+    "source_commit": "e551ea803aaf0ca9c938b4675d857e4a3181973e"
+  },
+  "commands": {
+    "codesign": false,
+    "pdftotext": true,
+    "swiftc": false,
+    "xcrun": false,
+    "xctrace": false
+  },
+  "commits": {
+    "280f4685ff08c9a9b7fb61dc19e16f1c728b5074": {
+      "committed": "2026-12-26T13:09:03Z",
+      "parent": "e551ea803aaf0ca9c938b4675d857e4a3181973e",
+      "tree": "d034dc9dc42ecc466a963da16a418ab903f2e80c"
+    },
+    "946217acdd940f46a6f3f8a237cc46caf0481169": {
+      "committed": "2026-12-26T14:12:38+01:00",
+      "parent": "280f4685ff08c9a9b7fb61dc19e16f1c728b5074",
+      "tree": "491e6c7cd44610c0d7dee282c6853b4332d78fea"
+    },
+    "9ad645a4e11b6319aab828971321bb4546326bb1": {
+      "committed": "2026-12-26T12:27:51Z",
+      "parent": "8c9b60b72a001870bfaf67451fdb2c249a9a809d",
+      "tree": "a69e08730adf01d9be7784d19f112a1bbe9d90fd"
+    },
+    "e551ea803aaf0ca9c938b4675d857e4a3181973e": {
+      "committed": "2026-12-26T13:38:10+01:00",
+      "parent": "fb5c8c8a3de3841204e764e7d9bcc2ec483dc8ee",
+      "tree": "ad89e65268cd3c16a26c10ffe28193bb8459a876"
+    }
+  },
+  "ct_device_source_sha256": "0628565a45e660280b439e9265fc756667a7553ac3835c0f5c4895e7f5519fc3",
+  "detached": true,
+  "dir_count": 57,
+  "dir_modes": {
+    "0o700": 2,
+    "0o755": 55
+  },
+  "docs": [
+    "README.md",
+    "docs/PHYSICAL_KIT_VALIDATION.md",
+    "physical-mac/README.md"
+  ],
+  "file_count": 118,
+  "file_modes": {
+    "0o600": 2,
+    "0o644": 114,
+    "0o755": 2
+  },
+  "git": "git version 2.56.1",
+  "head": "e551ea803aaf0ca9c938b4675d857e4a3181973e",
+  "http": {
+    "api-release": "200",
+    "artifact-17913118096": "401",
+    "artifact-17913456963": "401",
+    "assetlist": "200",
+    "build": "200",
+    "docs": "200",
+    "failure": "200",
+    "keccak-mac-kit.zip": "200",
+    "keccak-mac-kit.zip.sha256": "200",
+    "nist": "200",
+    "oldbuild": "200",
+    "release": "200",
+    "runs-51945156576-jobs": "200",
+    "runs-51947340323-jobs": "200",
+    "runs-51951344621-artifacts": "200",
+    "runs-51951344621-jobs": "200",
+    "source": "200",
+    "success": "200"
+  },
+  "installed": {
+    "Jinja2": "3.1.6",
+    "MarkupSafe": "3.0.4",
+    "PyYAML": "6.0.5",
+    "attrs": "26.1.0",
+    "cattrs": "26.2.1",
+    "coremltools": "9.0",
+    "filelock": "4.7.0",
+    "fsspec": "2026.9.0",
+    "mpmath": "1.3.0",
+    "networkx": "3.7",
+    "numpy": "2.3.5",
+    "packaging": "26.4",
+    "protobuf": "5.29.5",
+    "psutil": "7.1.3",
+    "pyaml": "26.7.0",
+    "pycryptodome": "3.23.0",
+    "setuptools": "84.2.1",
+    "sympy": "1.14.0",
+    "torch": "2.7.0+cpu",
+    "tqdm": "4.70.2",
+    "typing_extensions": "4.16.0"
+  },
+  "kernel": "6.18.64",
+  "linux_lock_sha256": "f86653e65b20e501c24f5a326e87abdece33c34e31c8efe3de825d99c8e0c6d5",
+  "mac_lock_sha256": "7265dc9e833d5025ce34284d42669c61299cfe0d2ef76b03bcf2e99761b7601d",
+  "n_pkg_files": 40,
+  "openssl": "OpenSSL 3.5.10 1 Dec 2026",
+  "origins": {
+    "built": 29,
+    "tracked": 34,
+    "tracked + prior manifest": 55
+  },
+  "platform": "Linux",
+  "python": "3.12.16",
+  "release": {
+    "id": 498429036,
+    "immutable": false,
+    "prerelease": true,
+    "published_at": "2026-12-26T13:12:14Z",
+    "tag_name": "mac-kit-v0.1.0"
+  },
+  "release_zip": "2697347bc5c2b371a3c4f2364a17865a05560307f940179f7f9c09c4d065467d",
+  "status": "",
+  "tag": "mac-kit-v0.1.0",
+  "time_utc": "2026-12-26T13:51:16.749427+00:00",
+  "unpacked": 12756486
+}

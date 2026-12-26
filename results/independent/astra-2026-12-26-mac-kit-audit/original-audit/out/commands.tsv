@@ -1,0 +1,19 @@
+start_utc	finish_utc	exit	command
+2026-12-26T14:04:33Z	2026-12-26T14:04:35Z	0	git -C repo fsck --full --no-dangling
+2026-12-26T14:04:35Z	2026-12-26T14:04:35Z	0	git -C repo status --porcelain=v1 --untracked-files=all
+2026-12-26T14:04:35Z	2026-12-26T14:04:35Z	0	git -C repo apply --check ../out/hardening.patch
+2026-12-26T14:04:35Z	2026-12-26T14:04:36Z	0	git -c advice.detachedHead=false clone --quiet --local repo private-work/replay-copy
+2026-12-26T14:04:36Z	2026-12-26T14:04:36Z	0	git -C private-work/replay-copy apply ../../out/hardening.patch
+2026-12-26T14:04:36Z	2026-12-26T14:04:37Z	0	python out/integrity.py
+2026-12-26T14:04:37Z	2026-12-26T14:04:38Z	0	python out/reference.py
+2026-12-26T14:04:38Z	2026-12-26T14:04:40Z	0	python out/vm.py
+2026-12-26T14:04:40Z	2026-12-26T14:05:18Z	0	python out/models.py
+2026-12-26T14:05:18Z	2026-12-26T14:05:44Z	0	python out/suites.py
+2026-12-26T14:05:44Z	2026-12-26T14:05:53Z	0	python out/challenge.py --screen
+2026-12-26T14:05:53Z	2026-12-26T14:06:02Z	0	python out/challenge.py --patched --screen
+2026-12-26T14:06:02Z	2026-12-26T14:06:09Z	0	python out/integration.py --patched
+2026-12-26T14:06:09Z	2026-12-26T14:06:09Z	0	git -C repo status --porcelain=v1 --untracked-files=all
+2026-12-26T14:06:09Z	2026-12-26T14:06:14Z	0	python out/wiring.py
+2026-12-26T14:06:14Z	2026-12-26T14:06:14Z	0	python out/differences.py
+2026-12-26T14:06:14Z	2026-12-26T14:06:19Z	0	python out/diagnostics.py
+2026-12-26T14:06:19Z	2026-12-26T14:06:19Z	0	git -C repo status --porcelain=v1 --untracked-files=all

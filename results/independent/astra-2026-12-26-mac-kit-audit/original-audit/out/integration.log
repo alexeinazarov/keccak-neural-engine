@@ -1,0 +1,9 @@
+Failed to load _MLModelProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLCPUComputeDeviceProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLGPUComputeDeviceProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLNeuralEngineComputeDeviceProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLModelProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLComputePlanProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLModelProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLModelAssetProxy: No module named 'coremltools.libcoremlpython'
+{'publish_smoke_hash_and_stage_exit': [0, 0, 0], 'published_tree_equal_files': 28, 'refuse_existing_stage_exit': 1, 'refuse_corrupt_stage_exit': 1, 'candidate_operator_kit_branch': {'published': True, 'mode_simulation': 'owner execute from validated ZIP only', 'rebound-program': 'rejected:ValueError', 'rebound-package': 'rejected:ValueError', 'rebound-cli': 'rejected:ValueError', 'wrong-events': 'rejected:ValueError', 'foreign-source': 'rejected:ValueError', 'replaced-pair': 'rejected:ValueError'}, 'Control_qualified_unique_hints': 30, 'W8_qualified_unique_hints': 480, 'synthetic_rows': {'control_was_mixed': 'rejected:ValueError', 'target_was_mixed': 'rejected:ObservedTargetFallback', 'no_row': 'rejected:ValueError', 'ambiguous': 'rejected:ValueError', 'malformed_clock': 'rejected:ValueError'}, 'verified_copy_results/artifact_sha256.json': 2, 'verified_copy_publication-manifest.json': 6}

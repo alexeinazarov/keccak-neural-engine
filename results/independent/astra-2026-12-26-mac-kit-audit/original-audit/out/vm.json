@@ -1,0 +1,862 @@
+{
+  "51947340323": {
+    "Control": {
+      "binding_sha256": "bf92856fc69fdbbca43dee7346ef0fdeb8a40ebebef8874c59643d13c8e8a498",
+      "bridge_load_ns": 51966250,
+      "compile_ns": 323248500,
+      "compiled_file_count": 5,
+      "compiled_list_digest": "f589dfe6ff1cc442c3994c94ddff8493cabd050f8ddf4585d92ebfd173a466c5",
+      "cpu_plain_checks": 8,
+      "gpu_plain_checks": 8,
+      "hints": 30,
+      "host": {
+        "all": [
+          "MLGPUComputeDevice",
+          "MLCPUComputeDevice"
+        ],
+        "available": [
+          "MLGPUComputeDevice",
+          "MLCPUComputeDevice"
+        ],
+        "build": "25G342",
+        "compiler": "2026aa25897772b5e637b93d79ce9e63ed4db8b01fbbc8a31b3435f36a841114",
+        "ct": "9.0",
+        "hw.logicalcpu": "3",
+        "hw.memsize": "7516192768",
+        "hw.model": "VirtualMac2,1",
+        "kern.hv_vmm_present": "1",
+        "lock": "7265dc9e833d5025ce34284d42669c61299cfe0d2ef76b03bcf2e99761b7601d",
+        "machdep.cpu.brand_string": "Apple M1 (Virtual)",
+        "machine": "arm64",
+        "numpy": "2.3.5",
+        "os": "26.7.3",
+        "probe": "b5fd5c76689f404f15f75872d4ca7e075fbd0d25b793b2e4a04758095fcea8a4",
+        "python": "3.12.10",
+        "sdk": "26.5",
+        "swift": "Apple Swift version 6.3.3 (swiftlang-6.3.3.1.3 clang-2100.1.1.101)\nTarget: arm64-apple-macosx26.0",
+        "torch": "2.7.0",
+        "xcode": "Xcode 26.6\nBuild version 17F113"
+      },
+      "nonconst_preferred": {
+        "MLCPUComputeDevice": 30
+      },
+      "package": "e23f362c1df9ab3ef9abcd1f3bb17f258c59fc5ee5313fa03efb5848a5e7cfd5",
+      "plan_rows": 90,
+      "plan_types": {
+        "const": 60,
+        "ios18.add": 10,
+        "ios18.conv": 10,
+        "ios18.relu": 10
+      },
+      "preferred": {
+        "MLCPUComputeDevice": 30,
+        "unknown": 60
+      },
+      "scope": "compiled bytes unavailable",
+      "supported": {
+        "MLCPUComputeDevice": 30,
+        "none": 60
+      },
+      "timing": {
+        "first_ns": 9226584,
+        "load_ns": 49566208,
+        "max_ns": 353792,
+        "median_first32_ns": 87395.5,
+        "median_last32_ns": 82146.0,
+        "median_prediction_ns": 85187.5,
+        "min_ns": 74000,
+        "p05_p95_linear_ns": [
+          76166.15,
+          223629.44999999992
+        ],
+        "timed_n": 64,
+        "verified": 72,
+        "warmup_including_first": 8
+      },
+      "unique_ios_base_type": 30,
+      "unique_name": 30,
+      "unique_name_and_type": 0,
+      "vectors": [
+        {
+          "expected": "366d2d676c18569b6826fe0ad924dd6a3a536e4ddb23bcecaa8d94dae1f80d27",
+          "index": 0,
+          "input": "be9015633e4478b96ea359f471eea20540dfe7e5899ee0037c64d0960a1cc3ea",
+          "shape": [
+            1,
+            128,
+            1,
+            128
+          ]
+        },
+        {
+          "expected": "8ead549490f72d6e20587e1c30a7492b05cba40901a4625542cdd993ec2e3793",
+          "index": 1,
+          "input": "fad8bf43b5db53d616242dbb04ad622107a2772b0d367f00489ec24ba1f70e00",
+          "shape": [
+            1,
+            128,
+            1,
+            128
+          ]
+        },
+        {
+          "expected": "148a9f93cad151c908d1f6bcb9f6a02c5be976deb064c2ddf3f5406a725e7689",
+          "index": 2,
+          "input": "7964c054a80bdf52eb97b0c43e39113abae6a846d99758b10f7865d14ac2775a",
+          "shape": [
+            1,
+            128,
+            1,
+            128
+          ]
+        },
+        {
+          "expected": "e73c40e38dcc22117b5cd718c106ffbed3de13f2729bec2be21ea5aca664ed9f",
+          "index": 3,
+          "input": "3d76848311a77938e94ab0f28ff849dc0477c6bb72bb463a91640306b3a196d8",
+          "shape": [
+            1,
+            128,
+            1,
+            128
+          ]
+        },
+        {
+          "expected": "7cac06094261f81c142b3a5e2dd8453b2442cff7626270cfd8d439172fa2aeeb",
+          "index": 4,
+          "input": "7937e85fc6abf7029a727b3e5ce0effc6a75c27cd5b318361d911d985701fa27",
+          "shape": [
+            1,
+            128,
+            1,
+            128
+          ]
+        },
+        {
+          "expected": "283b322ee7e2b2c529438008d104610758f738f003994444130ad579ad2dc840",
+          "index": 5,
+          "input": "9ec15378cca76456eca48d3008d7953827afa93d6950f2b597c33d6279c93bb8",
+          "shape": [
+            1,
+            128,
+            1,
+            128
+          ]
+        },
+        {
+          "expected": "9fc60224ee637701e25ca3a9dc2db7e1b8afaff0da66ba9fb44229a9b2a84d99",
+          "index": 6,
+          "input": "7dad25a32d93341ef88c9c263de10b7edc2010eccf7bbe752a9d2f1b8ecf57bd",
+          "shape": [
+            1,
+            128,
+            1,
+            128
+          ]
+        },
+        {
+          "expected": "0390785fdc1d33bd51592022abf95bb9f7b181a7f3ef02a79249883469fe15ac",
+          "index": 7,
+          "input": "1506de6ef91a64cdf8593b525daf46d7d717f52527d23b26ad8999d781b166ff",
+          "shape": [
+            1,
+            128,
+            1,
+            128
+          ]
+        }
+      ]
+    },
+    "W8": {
+      "binding_sha256": "dd6d93218439bb1844e68916f9ffc37cdad9e972dfd22f7f85e41e8cea43b1ec",
+      "compile_ns": 277213584,
+      "compiled_file_count": 5,
+      "compiled_list_digest": "82d9c48e694f4c851b303051249828823f688883c5cb2f1affb7794f15e8f898",
+      "hints": 480,
+      "host": {
+        "all": [
+          "MLGPUComputeDevice",
+          "MLCPUComputeDevice"
+        ],
+        "available": [
+          "MLGPUComputeDevice",
+          "MLCPUComputeDevice"
+        ],
+        "build": "25G342",
+        "compiler": "2026aa25897772b5e637b93d79ce9e63ed4db8b01fbbc8a31b3435f36a841114",
+        "ct": "9.0",
+        "hw.logicalcpu": "3",
+        "hw.memsize": "7516192768",
+        "hw.model": "VirtualMac2,1",
+        "kern.hv_vmm_present": "1",
+        "lock": "7265dc9e833d5025ce34284d42669c61299cfe0d2ef76b03bcf2e99761b7601d",
+        "machdep.cpu.brand_string": "Apple M1 (Virtual)",
+        "machine": "arm64",
+        "numpy": "2.3.5",
+        "os": "26.7.3",
+        "probe": "b5fd5c76689f404f15f75872d4ca7e075fbd0d25b793b2e4a04758095fcea8a4",
+        "python": "3.12.10",
+        "sdk": "26.5",
+        "swift": "Apple Swift version 6.3.3 (swiftlang-6.3.3.1.3 clang-2100.1.1.101)\nTarget: arm64-apple-macosx26.0",
+        "torch": "2.7.0",
+        "xcode": "Xcode 26.6\nBuild version 17F113"
+      },
+      "nonconst_preferred": {
+        "MLCPUComputeDevice": 480
+      },
+      "package": "044e37ffbb7ead58b514eb0c45c19d8fbf2b80ac953d3b77488aea75649755cf",
+      "plan_rows": 1347,
+      "plan_types": {
+        "const": 867,
+        "ios18.abs": 96,
+        "ios18.concat": 48,
+        "ios18.conv": 96,
+        "ios18.mul": 48,
+        "ios18.relu": 24,
+        "ios18.slice_by_index": 48,
+        "ios18.sub": 120
+      },
+      "preferred": {
+        "MLCPUComputeDevice": 480,
+        "unknown": 867
+      },
+      "scope": "compiled bytes unavailable",
+      "supported": {
+        "MLCPUComputeDevice": 480,
+        "none": 867
+      },
+      "timing": "absent",
+      "unique_ios_base_type": 480,
+      "unique_name": 480,
+      "unique_name_and_type": 0,
+      "vectors": [
+        {
+          "expected": "88bc8cfcc13dc289de50ee4543deb2dfbd0982df797c67946a97d2918a3bee2f",
+          "index": 0,
+          "input": "dae2542289b443f545afcf70f3d1306ef6908934c34669dafac8a65efb1eeb22",
+          "shape": [
+            1,
+            25,
+            8,
+            64
+          ]
+        },
+        {
+          "expected": "00781b2ab2a57b51c0eb87a8ba330cfceff449d1e70ef0029ae38fc47b9c08d6",
+          "index": 1,
+          "input": "1ed689cd9074124de31ec4ee06d3564f462bbf950e1889de167ca3f16b40f64c",
+          "shape": [
+            1,
+            25,
+            8,
+            64
+          ]
+        },
+        {
+          "expected": "d98502b024f8473095ffdbbed076e71b4ad12b8fc419d03a0073365941fea2ac",
+          "index": 2,
+          "input": "ab880f438a556adce97c124e82d525ebec8510cfde5c75ed3521ff68105f94c3",
+          "shape": [
+            1,
+            25,
+            8,
+            64
+          ]
+        },
+        {
+          "expected": "3f406cb1634e00861e14b9d3024bb3010df9619dca6a9bdd95c25b53fbede593",
+          "index": 3,
+          "input": "3908d600a415606881e972165eef68507a48afac582aca7b71d7737edec98700",
+          "shape": [
+            1,
+            25,
+            8,
+            64
+          ]
+        },
+        {
+          "expected": "5da30f3a1ba67c71143caae80397ae513f7f9f8e27dffee101bbd117eee07d93",
+          "index": 4,
+          "input": "8c1ff53d989f4e1c13db18555658288da422eb220bb74e46906704be2c003d30",
+          "shape": [
+            1,
+            25,
+            8,
+            64
+          ]
+        },
+        {
+          "expected": "007b24a65fcb8af1c7ece59f6f4205377aa20e9882b6dfa6c66fe3d251ce24dd",
+          "index": 5,
+          "input": "591b10814600a1d214abc8cf60809cc0a1f76313bc39105478dcc64d941dcecf",
+          "shape": [
+            1,
+            25,
+            8,
+            64
+          ]
+        },
+        {
+          "expected": "bb505369d53ed42e04d2467545a00451bb20e90284af2ebd3a6e1b4bd9daf01a",
+          "index": 6,
+          "input": "35bb41ea5792f668ca34da0462349f7aa42edbded6846a49a32fe08378ce4552",
+          "shape": [
+            1,
+            25,
+            8,
+            64
+          ]
+        },
+        {
+          "expected": "165027509fa85f9f9ba21b5dd532e785cfb874a40bf4d9b4de41772fbfaab7dc",
+          "index": 7,
+          "input": "1f2f1f1baf825b9bba590e96e7a1496ba08952277133a325b55389a543e0cd7b",
+          "shape": [
+            1,
+            25,
+            8,
+            64
+          ]
+        }
+      ]
+    },
+    "build_cli": "b5fd5c76689f404f15f75872d4ca7e075fbd0d25b793b2e4a04758095fcea8a4",
+    "cells": [
+      {
+        "compile_and_exact_exit": 0,
+        "cpu_exit": 0,
+        "directory": "00-Control-CPU_ONLY",
+        "gpu_exit": 0,
+        "label": "Control",
+        "order": 0,
+        "policy": "CPU_ONLY",
+        "prediction_exit": 0,
+        "report_exit": 0
+      },
+      {
+        "compile_and_exact_exit": 1,
+        "directory": "01-W8-CPU_ONLY",
+        "label": "W8",
+        "order": 1,
+        "policy": "CPU_ONLY"
+      }
+    ],
+    "commit": "9ad645a4e11b6319aab828971321bb4546326bb1",
+    "inner": 18,
+    "inner_B": 447543,
+    "job": "failure",
+    "n_outer": 22,
+    "outer_B": 453278,
+    "tested": "8c9b60b72a001870bfaf67451fdb2c249a9a809d",
+    "zip_manifest_value": {
+      "keccak-mac-kit.zip": "1da3b9af41824778f7078f98c05630bcc36fed7df4219fbce06ab9d44526f1f2"
+    }
+  },
+  "51951344621": {
+    "Control": {
+      "binding_sha256": "dd3ac71471f193dabb7025408a4cc41d3c72815eb11481c5c59739143613aa55",
+      "bridge_load_ns": 44136042,
+      "compile_ns": 280873667,
+      "compiled_file_count": 5,
+      "compiled_list_digest": "c3b0562f65005e60b5d549a63a4b9a6d8f210a5f36ccf620b4175ccc2014531e",
+      "cpu_plain_checks": 8,
+      "gpu_plain_checks": 8,
+      "hints": 30,
+      "host": {
+        "all": [
+          "MLGPUComputeDevice",
+          "MLCPUComputeDevice"
+        ],
+        "all_device_details": [
+          {
+            "class": "MLGPUComputeDevice"
+          },
+          {
+            "class": "MLCPUComputeDevice"
+          }
+        ],
+        "available": [
+          "MLGPUComputeDevice",
+          "MLCPUComputeDevice"
+        ],
+        "available_device_details": [
+          {
+            "class": "MLGPUComputeDevice"
+          },
+          {
+            "class": "MLCPUComputeDevice"
+          }
+        ],
+        "build": "25G342",
+        "compiler": "2026aa25897772b5e637b93d79ce9e63ed4db8b01fbbc8a31b3435f36a841114",
+        "ct": "9.0",
+        "hardware_inventory": {
+          "gpu": [],
+          "hardware": [
+            {
+              "chip_type": "Apple M1 (Virtual)",
+              "machine_model": "VirtualMac2,1",
+              "number_processors": 3,
+              "physical_memory": "7 GB"
+            }
+          ],
+          "status": "allowlisted"
+        },
+        "hw.byteorder": "1234",
+        "hw.cachelinesize": "128",
+        "hw.cpufamily": "0",
+        "hw.cpusubtype": "2",
+        "hw.cputype": "16777228",
+        "hw.l1dcachesize": "131072",
+        "hw.l1icachesize": "196608",
+        "hw.l2cachesize": "12582912",
+        "hw.l3cachesize": "",
+        "hw.logicalcpu": "3",
+        "hw.memsize": "7516192768",
+        "hw.model": "VirtualMac2,1",
+        "hw.ncpu": "3",
+        "hw.nperflevels": "1",
+        "hw.optional.arm.FEAT_SHA256": "1",
+        "hw.optional.arm.FEAT_SHA3": "1",
+        "hw.optional.neon": "1",
+        "hw.pagesize": "16384",
+        "hw.perflevel0.cpusperl2": "3",
+        "hw.perflevel0.cpusperl3": "",
+        "hw.perflevel0.l1dcachesize": "131072",
+        "hw.perflevel0.l1icachesize": "196608",
+        "hw.perflevel0.l2cachesize": "12582912",
+        "hw.perflevel0.l3cachesize": "",
+        "hw.perflevel0.logicalcpu": "3",
+        "hw.perflevel0.physicalcpu": "3",
+        "hw.perflevel1.logicalcpu": "",
+        "hw.perflevel1.physicalcpu": "",
+        "hw.physicalcpu": "3",
+        "kern.hv_vmm_present": "1",
+        "lock": "7265dc9e833d5025ce34284d42669c61299cfe0d2ef76b03bcf2e99761b7601d",
+        "machdep.cpu.brand_string": "Apple M1 (Virtual)",
+        "machine": "arm64",
+        "numpy": "2.3.5",
+        "os": "26.7.3",
+        "probe": "2e17cc71de0f94bf4b22d5ed6f6ad1ddb08d20b480e41db1cb0f0fb28ed001c3",
+        "python": "3.12.10",
+        "sdk": "26.5",
+        "swift": "Apple Swift version 6.3.3 (swiftlang-6.3.3.1.3 clang-2100.1.1.101)\nTarget: arm64-apple-macosx26.0",
+        "torch": "2.7.0",
+        "xcode": "Xcode 26.6\nBuild version 17F113"
+      },
+      "nonconst_preferred": {
+        "MLCPUComputeDevice": 30
+      },
+      "package": "e23f362c1df9ab3ef9abcd1f3bb17f258c59fc5ee5313fa03efb5848a5e7cfd5",
+      "plan_rows": 90,
+      "plan_types": {
+        "const": 60,
+        "ios18.add": 10,
+        "ios18.conv": 10,
+        "ios18.relu": 10
+      },
+      "preferred": {
+        "MLCPUComputeDevice": 30,
+        "unknown": 60
+      },
+      "scope": "compiled bytes unavailable",
+      "supported": {
+        "MLCPUComputeDevice": 30,
+        "none": 60
+      },
+      "timing": {
+        "first_ns": 4624083,
+        "load_ns": 37624458,
+        "max_ns": 134792,
+        "median_first32_ns": 67937.5,
+        "median_last32_ns": 66292.0,
+        "median_prediction_ns": 66771.0,
+        "min_ns": 65750,
+        "p05_p95_linear_ns": [
+          65958.15,
+          98941.89999999998
+        ],
+        "timed_n": 64,
+        "verified": 72,
+        "warmup_including_first": 8
+      },
+      "unique_ios_base_type": 30,
+      "unique_name": 30,
+      "unique_name_and_type": 0,
+      "vectors": [
+        {
+          "expected": "366d2d676c18569b6826fe0ad924dd6a3a536e4ddb23bcecaa8d94dae1f80d27",
+          "index": 0,
+          "input": "be9015633e4478b96ea359f471eea20540dfe7e5899ee0037c64d0960a1cc3ea",
+          "shape": [
+            1,
+            128,
+            1,
+            128
+          ]
+        },
+        {
+          "expected": "8ead549490f72d6e20587e1c30a7492b05cba40901a4625542cdd993ec2e3793",
+          "index": 1,
+          "input": "fad8bf43b5db53d616242dbb04ad622107a2772b0d367f00489ec24ba1f70e00",
+          "shape": [
+            1,
+            128,
+            1,
+            128
+          ]
+        },
+        {
+          "expected": "148a9f93cad151c908d1f6bcb9f6a02c5be976deb064c2ddf3f5406a725e7689",
+          "index": 2,
+          "input": "7964c054a80bdf52eb97b0c43e39113abae6a846d99758b10f7865d14ac2775a",
+          "shape": [
+            1,
+            128,
+            1,
+            128
+          ]
+        },
+        {
+          "expected": "e73c40e38dcc22117b5cd718c106ffbed3de13f2729bec2be21ea5aca664ed9f",
+          "index": 3,
+          "input": "3d76848311a77938e94ab0f28ff849dc0477c6bb72bb463a91640306b3a196d8",
+          "shape": [
+            1,
+            128,
+            1,
+            128
+          ]
+        },
+        {
+          "expected": "7cac06094261f81c142b3a5e2dd8453b2442cff7626270cfd8d439172fa2aeeb",
+          "index": 4,
+          "input": "7937e85fc6abf7029a727b3e5ce0effc6a75c27cd5b318361d911d985701fa27",
+          "shape": [
+            1,
+            128,
+            1,
+            128
+          ]
+        },
+        {
+          "expected": "283b322ee7e2b2c529438008d104610758f738f003994444130ad579ad2dc840",
+          "index": 5,
+          "input": "9ec15378cca76456eca48d3008d7953827afa93d6950f2b597c33d6279c93bb8",
+          "shape": [
+            1,
+            128,
+            1,
+            128
+          ]
+        },
+        {
+          "expected": "9fc60224ee637701e25ca3a9dc2db7e1b8afaff0da66ba9fb44229a9b2a84d99",
+          "index": 6,
+          "input": "7dad25a32d93341ef88c9c263de10b7edc2010eccf7bbe752a9d2f1b8ecf57bd",
+          "shape": [
+            1,
+            128,
+            1,
+            128
+          ]
+        },
+        {
+          "expected": "0390785fdc1d33bd51592022abf95bb9f7b181a7f3ef02a79249883469fe15ac",
+          "index": 7,
+          "input": "1506de6ef91a64cdf8593b525daf46d7d717f52527d23b26ad8999d781b166ff",
+          "shape": [
+            1,
+            128,
+            1,
+            128
+          ]
+        }
+      ]
+    },
+    "W8": {
+      "binding_sha256": "48d1ca895453f51fa554d29c4ee7ad7296227eafeefc175240a654495be87824",
+      "bridge_load_ns": 185318750,
+      "bridge_types": {
+        "float32": 207
+      },
+      "compile_ns": 341466959,
+      "compiled_file_count": 5,
+      "compiled_list_digest": "8a27cf4b1f5e6bb7c1ddc6d4bb61c41cc12ee39041ad275c7bfc49c77807db5a",
+      "domains": {
+        "1": {
+          "filler_messages": 1,
+          "messages": 87
+        },
+        "6": {
+          "filler_messages": 1,
+          "messages": 87
+        }
+      },
+      "hints": 480,
+      "host": {
+        "all": [
+          "MLGPUComputeDevice",
+          "MLCPUComputeDevice"
+        ],
+        "all_device_details": [
+          {
+            "class": "MLGPUComputeDevice"
+          },
+          {
+            "class": "MLCPUComputeDevice"
+          }
+        ],
+        "available": [
+          "MLGPUComputeDevice",
+          "MLCPUComputeDevice"
+        ],
+        "available_device_details": [
+          {
+            "class": "MLGPUComputeDevice"
+          },
+          {
+            "class": "MLCPUComputeDevice"
+          }
+        ],
+        "build": "25G342",
+        "compiler": "2026aa25897772b5e637b93d79ce9e63ed4db8b01fbbc8a31b3435f36a841114",
+        "ct": "9.0",
+        "hardware_inventory": {
+          "gpu": [],
+          "hardware": [
+            {
+              "chip_type": "Apple M1 (Virtual)",
+              "machine_model": "VirtualMac2,1",
+              "number_processors": 3,
+              "physical_memory": "7 GB"
+            }
+          ],
+          "status": "allowlisted"
+        },
+        "hw.byteorder": "1234",
+        "hw.cachelinesize": "128",
+        "hw.cpufamily": "0",
+        "hw.cpusubtype": "2",
+        "hw.cputype": "16777228",
+        "hw.l1dcachesize": "131072",
+        "hw.l1icachesize": "196608",
+        "hw.l2cachesize": "12582912",
+        "hw.l3cachesize": "",
+        "hw.logicalcpu": "3",
+        "hw.memsize": "7516192768",
+        "hw.model": "VirtualMac2,1",
+        "hw.ncpu": "3",
+        "hw.nperflevels": "1",
+        "hw.optional.arm.FEAT_SHA256": "1",
+        "hw.optional.arm.FEAT_SHA3": "1",
+        "hw.optional.neon": "1",
+        "hw.pagesize": "16384",
+        "hw.perflevel0.cpusperl2": "3",
+        "hw.perflevel0.cpusperl3": "",
+        "hw.perflevel0.l1dcachesize": "131072",
+        "hw.perflevel0.l1icachesize": "196608",
+        "hw.perflevel0.l2cachesize": "12582912",
+        "hw.perflevel0.l3cachesize": "",
+        "hw.perflevel0.logicalcpu": "3",
+        "hw.perflevel0.physicalcpu": "3",
+        "hw.perflevel1.logicalcpu": "",
+        "hw.perflevel1.physicalcpu": "",
+        "hw.physicalcpu": "3",
+        "kern.hv_vmm_present": "1",
+        "lock": "7265dc9e833d5025ce34284d42669c61299cfe0d2ef76b03bcf2e99761b7601d",
+        "machdep.cpu.brand_string": "Apple M1 (Virtual)",
+        "machine": "arm64",
+        "numpy": "2.3.5",
+        "os": "26.7.3",
+        "probe": "2e17cc71de0f94bf4b22d5ed6f6ad1ddb08d20b480e41db1cb0f0fb28ed001c3",
+        "python": "3.12.10",
+        "sdk": "26.5",
+        "swift": "Apple Swift version 6.3.3 (swiftlang-6.3.3.1.3 clang-2100.1.1.101)\nTarget: arm64-apple-macosx26.0",
+        "torch": "2.7.0",
+        "xcode": "Xcode 26.6\nBuild version 17F113"
+      },
+      "mutations": 8,
+      "nonconst_preferred": {
+        "MLCPUComputeDevice": 480
+      },
+      "oracle_calls": {
+        "Keccak-256": 91,
+        "SHA3-256": 91,
+        "raw": 16,
+        "reverse": 1,
+        "row mutation": 8
+      },
+      "package": "044e37ffbb7ead58b514eb0c45c19d8fbf2b80ac953d3b77488aea75649755cf",
+      "plan_rows": 1347,
+      "plan_types": {
+        "const": 867,
+        "ios18.abs": 96,
+        "ios18.concat": 48,
+        "ios18.conv": 96,
+        "ios18.mul": 48,
+        "ios18.relu": 24,
+        "ios18.slice_by_index": 48,
+        "ios18.sub": 120
+      },
+      "preferred": {
+        "MLCPUComputeDevice": 480,
+        "unknown": 867
+      },
+      "raw": 128,
+      "reversal": true,
+      "scope": "compiled bytes unavailable",
+      "supported": {
+        "MLCPUComputeDevice": 480,
+        "none": 867
+      },
+      "timing": {
+        "first_ns": 3020375,
+        "load_ns": 174148958,
+        "max_ns": 2318709,
+        "median_first32_ns": 1083937.5,
+        "median_last32_ns": 1004875.5,
+        "median_prediction_ns": 1030479.0,
+        "min_ns": 962333,
+        "p05_p95_linear_ns": [
+          970976.7,
+          1549156.2499999998
+        ],
+        "timed_n": 64,
+        "verified": 72,
+        "warmup_including_first": 8
+      },
+      "unique_ios_base_type": 480,
+      "unique_name": 480,
+      "unique_name_and_type": 0,
+      "vectors": [
+        {
+          "expected": "88bc8cfcc13dc289de50ee4543deb2dfbd0982df797c67946a97d2918a3bee2f",
+          "index": 0,
+          "input": "dae2542289b443f545afcf70f3d1306ef6908934c34669dafac8a65efb1eeb22",
+          "shape": [
+            1,
+            25,
+            8,
+            64
+          ]
+        },
+        {
+          "expected": "00781b2ab2a57b51c0eb87a8ba330cfceff449d1e70ef0029ae38fc47b9c08d6",
+          "index": 1,
+          "input": "1ed689cd9074124de31ec4ee06d3564f462bbf950e1889de167ca3f16b40f64c",
+          "shape": [
+            1,
+            25,
+            8,
+            64
+          ]
+        },
+        {
+          "expected": "d98502b024f8473095ffdbbed076e71b4ad12b8fc419d03a0073365941fea2ac",
+          "index": 2,
+          "input": "ab880f438a556adce97c124e82d525ebec8510cfde5c75ed3521ff68105f94c3",
+          "shape": [
+            1,
+            25,
+            8,
+            64
+          ]
+        },
+        {
+          "expected": "3f406cb1634e00861e14b9d3024bb3010df9619dca6a9bdd95c25b53fbede593",
+          "index": 3,
+          "input": "3908d600a415606881e972165eef68507a48afac582aca7b71d7737edec98700",
+          "shape": [
+            1,
+            25,
+            8,
+            64
+          ]
+        },
+        {
+          "expected": "5da30f3a1ba67c71143caae80397ae513f7f9f8e27dffee101bbd117eee07d93",
+          "index": 4,
+          "input": "8c1ff53d989f4e1c13db18555658288da422eb220bb74e46906704be2c003d30",
+          "shape": [
+            1,
+            25,
+            8,
+            64
+          ]
+        },
+        {
+          "expected": "007b24a65fcb8af1c7ece59f6f4205377aa20e9882b6dfa6c66fe3d251ce24dd",
+          "index": 5,
+          "input": "591b10814600a1d214abc8cf60809cc0a1f76313bc39105478dcc64d941dcecf",
+          "shape": [
+            1,
+            25,
+            8,
+            64
+          ]
+        },
+        {
+          "expected": "bb505369d53ed42e04d2467545a00451bb20e90284af2ebd3a6e1b4bd9daf01a",
+          "index": 6,
+          "input": "35bb41ea5792f668ca34da0462349f7aa42edbded6846a49a32fe08378ce4552",
+          "shape": [
+            1,
+            25,
+            8,
+            64
+          ]
+        },
+        {
+          "expected": "165027509fa85f9f9ba21b5dd532e785cfb874a40bf4d9b4de41772fbfaab7dc",
+          "index": 7,
+          "input": "1f2f1f1baf825b9bba590e96e7a1496ba08952277133a325b55389a543e0cd7b",
+          "shape": [
+            1,
+            25,
+            8,
+            64
+          ]
+        }
+      ]
+    },
+    "build_cli": "2e17cc71de0f94bf4b22d5ed6f6ad1ddb08d20b480e41db1cb0f0fb28ed001c3",
+    "cells": [
+      {
+        "compile_and_exact_exit": 0,
+        "cpu_exit": 0,
+        "directory": "00-Control-CPU_ONLY",
+        "gpu_exit": 0,
+        "label": "Control",
+        "order": 0,
+        "policy": "CPU_ONLY",
+        "prediction_exit": 0,
+        "report_exit": 0
+      },
+      {
+        "compile_and_exact_exit": 0,
+        "directory": "01-W8-CPU_ONLY",
+        "label": "W8",
+        "order": 1,
+        "policy": "CPU_ONLY",
+        "prediction_exit": 0,
+        "report_exit": 0
+      }
+    ],
+    "commit": "280f4685ff08c9a9b7fb61dc19e16f1c728b5074",
+    "inner": 21,
+    "inner_B": 528783,
+    "job": "success",
+    "n_outer": 25,
+    "outer_B": 534798,
+    "tested": "e551ea803aaf0ca9c938b4675d857e4a3181973e",
+    "zip_manifest_value": {
+      "keccak-mac-kit.zip": "2697347bc5c2b371a3c4f2364a17865a05560307f940179f7f9c09c4d065467d"
+    }
+  },
+  "nist": {
+    "pdf": "72c5a5d37ed639058421b0a292775605a6be1631cfc4c156a2fb4739e68f8e9c",
+    "states_hash": "151d92fc705aca0546a17fa1712a46e9221eba5ddcf459a787737ca3dfdab3a5",
+    "steps": 120
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "checked": [
+    {
+      "batch": 8,
+      "checked_ops": 480,
+      "convolutions": 96,
+      "nonzero_by_conv": [
+        275,
+        25,
+        25,
+        50
+      ],
+      "round_masks": 24,
+      "rounds": 24
+    },
+    {
+      "batch": 1,
+      "checked_ops": 480,
+      "convolutions": 96,
+      "nonzero_by_conv": [
+        275,
+        25,
+        25,
+        50
+      ],
+      "round_masks": 24,
+      "rounds": 24
+    },
+    {
+      "batch": 32,
+      "checked_ops": 480,
+      "convolutions": 96,
+      "nonzero_by_conv": [
+        275,
+        25,
+        25,
+        50
+      ],
+      "round_masks": 24,
+      "rounds": 24
+    }
+  ],
+  "chi_truth_rows": 8,
+  "rejected_in_memory_changes": 5,
+  "theta_weights": 12
+}

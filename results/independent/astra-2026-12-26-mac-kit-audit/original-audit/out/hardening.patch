@@ -1,0 +1,491 @@
+diff --git a/physical-mac/README.md b/physical-mac/README.md
+index 6cebe94..3474461 100644
+--- a/physical-mac/README.md
++++ b/physical-mac/README.md
+@@ -40,17 +40,17 @@ Choose either a locally built kit (preferred for auditability) or the checksum-i
+ 
+ ```sh
+ bash "$HOME/keccak-kit-01/run.sh" --out "$HOME/keccak-run-01" \
+-    --venv "$HOME/keccak-kit-01.env" --device-tag mac-0123456789ab
++    --venv "$HOME/keccak-kit-01.env"
+ bash "$HOME/keccak-kit-01/run.sh" --out "$HOME/keccak-run-02" \
+-    --venv "$HOME/keccak-kit-01.env" --device-tag mac-0123456789ab --seed 20261227
++    --venv "$HOME/keccak-kit-01.env" --seed 20261227
+ ```
+ 
+ A different Mac automatically generates a different tag; if you copy a local configuration to another machine, generate a fresh random tag or use `--device-tag` with a different random twelve-hex-digit value. Keep the same tag for repeated measurements of one device, and a different predeclared seed for intended independent process repetitions. The tool does not generate tags from a hardware fingerprint or inspect an account identifier.
+ 
+-4. Review the produced ZIP. Import it from your clone with the standard-library verifier; it checks every manifest digest, safe path, source identity, model/CLI/host bindings and exact timing-vector receipts before writing ordinary files. It does **not** make a network request or commit/push for you.
++4. Keep incoming ZIPs private. Stage in a disposable local clone with the independently authenticated matching kit. Matching hashes do not authenticate the submitter or prove device execution. Check every field and the complete schedule before considering publication. Import it from your clone with the standard-library verifier; it checks every manifest digest, safe path, source identity, model/CLI/host bindings and exact timing-vector receipts before writing ordinary files. It does **not** make a network request or commit/push for you.
+ 
+ ```sh
+-python3 physical-mac/import_result.py "$HOME/keccak-run-01.zip" --repo .
++python3 physical-mac/import_result.py "$HOME/keccak-run-01.zip" --repo . --trusted-kit "$HOME/keccak-kit-01"
+ # Use the exact path printed by the importer, then review and publish deliberately:
+ git add results/physical/<source-commit>/<device-tag>/<run-id>
+ git commit -m "Record physical Mac research run"
+diff --git a/physical-mac/build_bundle.py b/physical-mac/build_bundle.py
+index 928a2d2..d1286b2 100644
+--- a/physical-mac/build_bundle.py
++++ b/physical-mac/build_bundle.py
+@@ -17,6 +17,14 @@ def tree(p):
+ def digest(d): return hashlib.sha256(''.join(f'{v}  {k}\n' for k,v in sorted(d.items())).encode()).hexdigest()
+ 
+ def checked_copy(artifact, target, manifest, relative):
++    prefix=artifact.relative_to(relative).as_posix()+'/'
++    needed={name for name in manifest if name.startswith(prefix)}
++    if artifact.is_symlink() or not needed:raise ValueError('Bad artifact root or empty manifest')
++    found=set()
++    for f in artifact.rglob('*'):
++        if f.is_symlink() or not (f.is_file() or f.is_dir()):raise ValueError('Unsafe source member')
++        if f.is_file():found.add(f.relative_to(relative).as_posix())
++    if found!=needed:raise ValueError('Artifact inventory mismatch')
+     for f in artifact.rglob('*'):
+         if f.is_file():
+             name=f.relative_to(relative).as_posix()
+@@ -29,6 +37,14 @@ def build(out,source_commit):
+     if subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip()!=source_commit:raise ValueError('Source commit mismatch')
+     if subprocess.check_output(['git','-C',str(ROOT),'status','--porcelain','--untracked-files=normal'],text=True).strip():raise ValueError('Build requires clean source checkout')
+     if platform.system()!='Darwin' or platform.machine()!='arm64':raise RuntimeError('Native arm64 macOS build host required')
++    # Ignore rules are not a build input policy. Refuse ignored extras in copied trees.
++    extra=subprocess.check_output(['git','-C',str(ROOT),'ls-files','-o','-i','--exclude-standard','-z','--','study','physical-mac/runtime/mac'])
++    for name in os.fsdecode(extra).split('\0'):
++        if not name:continue
++        rel=Path(name)
++        if '__pycache__' in rel.parts or rel.suffix=='.pyc':continue
++        if rel.parts[0]=='study' and set(rel.parts[1:-1])&{'graphs','results','logs','.venv'}:continue
++        raise ValueError('Ignored file would enter kit. Build from a fresh checkout')
+     sys.path[:0]=[str(EXP), str(ROOT/'study'), str(ROOT/'ci'),str(ROOT/'physical-mac/runtime/mac')]
+     import torch
+     from export_models import structure
+diff --git a/physical-mac/build_local.sh b/physical-mac/build_local.sh
+index 6da5a7a..3852a15 100755
+--- a/physical-mac/build_local.sh
++++ b/physical-mac/build_local.sh
+@@ -6,7 +6,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+ [[ "$#" == 1 ]] || { echo 'Usage: bash physical-mac/build_local.sh /absolute/path/to/new-kit'; exit 2; }
+ [[ "$(uname -s)" == Darwin && "$(uname -m)" == arm64 && "$(id -u)" != 0 ]] || { echo 'Use a non-root session on a native Apple Silicon Mac'; exit 2; }
+ PYTHON=${KECCAK_PYTHON:-python3.12}
+-"$PYTHON" -c 'import sys; assert sys.version_info[:2]==(3,12)' || { echo 'Install trusted native arm64 Python 3.12'; exit 2; }
++"$PYTHON" -I -c 'import platform,sys; sys.exit(0 if sys.version_info[:2]==(3,12) and platform.machine()=="arm64" else 2)' || { echo 'Install trusted native arm64 Python 3.12'; exit 2; }
+ OUT="$("$PYTHON" -c 'from pathlib import Path; import sys; print(Path(sys.argv[1]).expanduser().resolve())' "$1")"
+ case "$OUT/" in "$ROOT/"*) echo 'Choose an output path outside the source checkout';exit 2;; esac
+ [[ ! -e "$OUT" && ! -e "$OUT.env" ]] || { echo 'Choose a new output directory';exit 2; }
+diff --git a/physical-mac/import_result.py b/physical-mac/import_result.py
+index f39950d..0ecf5bd 100644
+--- a/physical-mac/import_result.py
++++ b/physical-mac/import_result.py
+@@ -1,25 +1,40 @@
+ """Import an owner-reviewed result into a fork as an immutable directory.
+ No network calls, Git push, or executable extraction. Uses stdlib only.
+ """
+-import argparse,hashlib,json,subprocess,tempfile
++import argparse,csv,hashlib,io,json,statistics,subprocess,tempfile
+ from pathlib import Path
+ from receipt import read_archive,require,hardware_provenance,DEVICE_TAG,RUN_ID,SHA,COMMIT,LABELS,POLICIES
+ 
+ 
++# Fingerprints of the deterministic v1 vector corpus. Reproduce from device.vectors
++# using SHA256(json.dumps(specs,sort_keys=True,separators=(',',':')).encode()).
++# Vector changes need an independent recheck and versioned anchors.
++VECTOR_SHA256 = {
++    "C32": "ee786a0c8ceff1b2374a41afd2a882000a4ecbb1b0f6ee4635cfb7ccaa6af369",
++    "C8": "2a9b105af3f490ee8c2ac018534ac1533fc9119ab08527d4d2422bab373cdea5",
++    "Control": "88b824acd997dbd73a84006af37e535efe50d085704941af10295807e1f634df",
++    "R32": "ee786a0c8ceff1b2374a41afd2a882000a4ecbb1b0f6ee4635cfb7ccaa6af369",
++    "R8": "2a9b105af3f490ee8c2ac018534ac1533fc9119ab08527d4d2422bab373cdea5",
++    "V32": "261b4a1c1c194bc5a09960c8292e0d1d1cb93a12d0409d0fd444e66d614ba8ca",
++    "V8": "306041c32616f64bacf29c2907bc8750f3d212dfe2eb1cea68a4c3d540e03de2",
++    "W1": "099eb97cc71fa1128936fc4213f2d1797dd905725b5a1cc948b36fddadcdbea1",
++    "W32": "8609499a77e5e66344cc23f014d7f44c2620c19355b780e39749f7d9a568a840",
++    "W8": "a0d8e96ebdaafbde02b1e492b92de6a832ba91557cc61782cd28faab1ae1e868"
++}
++
+ def inspect(objects,data):
+     for key in ('BUILD.json','run.json','summary.json'):require(key in objects,'Missing '+key)
+     build,run,summary=[objects[k] for k in ('BUILD.json','run.json','summary.json')]
+     require(isinstance(run,dict) and run.get('schema')==1,'Unsupported receipt schema')
+     source=run.get('source_commit','');require(COMMIT.fullmatch(source) and build.get('source_commit')==source,'Source mismatch')
+-    tag=run.get('device_tag','unlabeled');require(DEVICE_TAG.fullmatch(tag),'Invalid anonymous device tag')
+-    # Older kit receipts did not carry random IDs. Deterministic identity for imports;
+-    # new physical repetitions always use the generated random ID.
+-    runid=run.get('run_id') or hashlib.sha256(data['run.json']+data['BUILD.json']).hexdigest()[:32]
++    tag=run['device_tag'];require(DEVICE_TAG.fullmatch(tag) and tag!='unlabeled','Current random installation tag required')
++    runid=run['run_id']
+     require(RUN_ID.fullmatch(runid),'Invalid run ID')
+     require(SHA.fullmatch(build.get('binary_sha256','')),'Invalid compiled CLI identity')
+     packages=build.get('packages',{});require(set(packages)==LABELS and all(SHA.fullmatch(v) for v in packages.values()),'Invalid model identity map')
+     if 'hardware_provenance' in run:require(hardware_provenance(run['hardware_provenance'])==run['hardware_provenance'],'Invalid hardware provenance')
+     cells=run.get('cells',[]);require(isinstance(cells,list) and len(cells)<=50,'Invalid cell list')
++    require(cells and set(summary)=={'placement','cells'},'Empty or extended summary')
+     seen=set();statuses=[]
+     for i,c in enumerate(cells):
+         label,policy=c.get('label'),c.get('policy');require(label in LABELS and policy in POLICIES,'Unknown experiment cell')
+@@ -32,23 +47,73 @@ def inspect(objects,data):
+         if exact is not None:require(key is not None and exact.get('binding')==key,'Exact result binding mismatch')
+         if report is not None:require(key is not None and report.get('binding')==key and report.get('package_sha256')==packages[label] and report.get('compiled_sha256')==bound.get('compiled_sha256') and report.get('label')==label and report.get('policy')==policy and report.get('host')==host,'Report binding mismatch')
+         if plain is not None:require(key is not None and plain.get('binding')==key and plain.get('mode')=='predict' and plain.get('traced') is False,'Timing binding mismatch')
++        stages=('compile_and_exact_exit','prediction_exit','report_exit')
++        require(all(type(c[k]) is int for k in stages if k in c),'Invalid exit type')
+         passed=all(c.get(k)==0 for k in ('compile_and_exact_exit','prediction_exit','report_exit'))
+         if passed:
+             require(all(x is not None for x in (bound,host,exact,plain,report)),'Passing cell missing evidence')
++            require(report.get('placement')=='NOT DEMONSTRATED','Unexpected claim')
++            fs=bound.get('compiled_files',{})
++            require(fs and all(SHA.fullmatch(v) for v in fs.values()),'Compiled inventory')
++            payload=''.join(f'{v}  {k}\n' for k,v in sorted(fs.items())).encode()
++            require(hashlib.sha256(payload).hexdigest()==bound['compiled_sha256'],'Compiled digest')
++            if label!='Control':
++                b=int(label[1:])
++                require(exact.get('raw')==128 and exact.get('mutations')==b and exact.get('reversal_nontrivial') is (b>1),'Raw or batch tests')
++                require(exact.get('domains')=={d:dict(messages=87,filler_messages=(-87)%b) for d in ('1','6')},'Domains')
++                events=exact.get('events',[])
++                require(events and all(e.get('bridge_output_dtype') in ('float16','float32','float64') and e.get('bridge_wall_ns',0)>0 for e in events),'Bridge events')
+             calls=plain.get('calls',[]);expected=objects.get(prefix+'/vectors/expected.json',[])
+             require(len(calls)==72 and len(expected)==8,'Missing timing or test-vector receipts')
++            require(hashlib.sha256(json.dumps(expected,sort_keys=True,separators=(',',':')).encode()).hexdigest()==VECTOR_SHA256[label],'Vector fingerprint')
++            require(objects.get(prefix+'/plan.json') and objects.get(prefix+'/name-hints.json'),'Missing plan or query status')
++            require(not any(prefix+'/'+n in objects for n in ('failure.json','predict-failure.json')),'Conflicting result')
++            require(all(e.get('index')==j and e.get('shape')==bound['program']['shape'] for j,e in enumerate(expected)),'Vector schema')
+             last=0
+             for j,row in enumerate(calls):
+                 e=expected[j%8];require(row.get('iteration')==j and row.get('vector')==j%8 and row.get('exact') is True and row.get('input')==e['input'] and row.get('actual')==e['expected'],'Call vector or correctness mismatch')
+                 start,end=row['start_ns'],row['end_ns'];require(last<=start<end and row.get('predict_ns')==end-start,'Invalid timing sequence');last=end
++            require(all(v['load_ns']==calls[0]['load_ns']>0 for v in calls),'Model load')
++            require(report['plain']==dict(first_ns=calls[0]['predict_ns'],load_ns=calls[0]['load_ns'],verified=72,warmup_including_first=8,median_prediction_ns=statistics.median(c['predict_ns'] for c in calls[8:])),'Untraced statistics')
++            if label=='Control':
++                for mode in ('cpu','gpu'):
++                    require(type(c.get(mode+'_exit')) is int,'Missing control exit')
++                    if c.get(mode+'_exit')!=0:continue # preserve failed control evidence
++                    a=objects[prefix+'/'+mode+'-plain.json']
++                    require(a['binding']==key and a['mode']==mode and a['traced'] is False and len(a['calls'])==8,'Control record')
++                    require(all(z['iteration']==j and z['exact'] is True and z['route']==mode and z['start_ns']<z['end_ns'] for j,z in enumerate(a['calls'])),'Control calls')
+         statuses.append({'label':label,'policy':policy,'passed':passed})
++    if all(z['passed'] for z in statuses):
++        require('error' not in run,'Interrupted run, review partial data privately')
++        expected={'smoke':2,'pilot':16,'full':38}
++        require(len(statuses)==expected.get(run.get('profile')),'Incomplete profile')
+     require(summary.get('cells')==statuses and summary.get('placement')=='NOT DEMONSTRATED' and run.get('placement')=='NOT DEMONSTRATED','Default receipt cannot certify exclusive ANE placement')
+     roots={x.split('/')[0] for x in objects if '/' in x};require(roots<={c['directory'] for c in cells},'Unreferenced cell data')
+     return source,tag,runid,statuses
+ 
+ 
+-def import_receipt(archive,repo):
+-    repo=Path(repo).resolve();data,objects,manifest=read_archive(archive);source,tag,runid,status=inspect(objects,data)
++def compare_kit(objects,data,kit):
++    # The operator must authenticate this kit independently. Never accept a kit from the receipt.
++    from verify_bundle import verify
++    verify(kit)
++    require(data['BUILD.json']==(kit/'BUILD.json').read_bytes(),'Different build')
++    for cell in objects['run.json']['cells']:
++        key=cell['directory']+'/'
++        if key+'binding.json' not in objects:continue
++        d=kit/'artifacts'/cell['label']
++        v=objects[key+'binding.json']
++        require(v['program']==json.loads((d/'build.json').read_bytes())['stats'] and v['ops_sha256']==hashlib.sha256((d/'ops.json').read_bytes()).hexdigest(),'Different graph')
++        if cell['label']=='Control' or key+'exact.json' not in objects:continue
++        route='scalar_reference' if json.loads((d/'tests.json').read_bytes()).get('reference_only') else 'eager'
++        with (d/'case-hashes.csv').open() as fp:
++            expected=[(r['tensor_in'],r['tensor_out']) for r in csv.DictReader(fp) if r['path']==route]
++        require(expected and expected==[(e['x'],e['y']) for e in objects[key+'exact.json']['events']],'Different corpus')
++
++def import_receipt(archive,repo,*,trusted_kit=None):
++    with Path(archive).open('rb') as fp:raw=fp.read(129*1024**2+1)
++    require(len(raw)<=129*1024**2,'Archive container too large')
++    repo=Path(repo).resolve();data,objects,manifest=read_archive(io.BytesIO(raw));source,tag,runid,status=inspect(objects,data)
++    if trusted_kit is not None:compare_kit(objects,data,Path(trusted_kit))
+     # Local object existence, not external signature or independently proven hardware provenance.
+     subprocess.run(['git','-C',str(repo),'cat-file','-e',source+'^{commit}'],check=True,capture_output=True)
+     destination=repo/'results/physical'/source/tag/runid
+@@ -62,8 +127,8 @@ def import_receipt(archive,repo):
+         for name,b in data.items():
+             p=temp/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b)
+         (temp/'SHA256SUMS.txt').write_bytes(manifest)
+-        with Path(archive).open('rb') as f:archive_sha256=hashlib.file_digest(f,'sha256').hexdigest()
+-        report={'archive_sha256':archive_sha256,'source_commit':source,'device_tag':tag,'run_id':runid,'files':len(data),'cells':status,'placement':'NOT DEMONSTRATED','verification':'Manifest, structural binding and available local source commit; not proof of hardware placement or external attestation.'}
++        archive_sha256=hashlib.sha256(raw).hexdigest()
++        report={'private_review_required':True,'compared_to_operator_kit':trusted_kit is not None,'archive_sha256':archive_sha256,'source_commit':source,'device_tag':tag,'run_id':runid,'files':len(data),'cells':status,'placement':'NOT DEMONSTRATED','verification':'Manifest, structural binding and available local source commit; not proof of hardware placement or external attestation.'}
+         (temp/'IMPORT.json').write_text(json.dumps(report,indent=2,sort_keys=True)+'\n')
+         # Reserve the final unique path before moving any file; never replace an existing run.
+         destination.mkdir(exist_ok=False)
+@@ -76,6 +141,6 @@ def import_receipt(archive,repo):
+ 
+ 
+ def main():
+-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('archive',type=Path);p.add_argument('--repo',type=Path,required=True,help='Local clone of your fork; no network upload');a=p.parse_args()
+-    dest=import_receipt(a.archive,a.repo);print('Verified and imported:',dest.relative_to(a.repo.resolve()));print('Review these ordinary files, then git add, commit, and push to your own fork if desired.')
++    p=argparse.ArgumentParser(description=__doc__);p.add_argument('archive',type=Path);p.add_argument('--repo',type=Path,required=True,help='Local clone of your fork; no network upload');p.add_argument('--trusted-kit',required=True,type=Path,help='Independently authenticated matching kit folder');a=p.parse_args()
++    dest=import_receipt(a.archive,a.repo,trusted_kit=a.trusted_kit);print('Private staging only. Check personal data, vectors and cohort completeness manually:',dest.relative_to(a.repo.resolve()))
+ if __name__=='__main__':main()
+diff --git a/physical-mac/launch.py b/physical-mac/launch.py
+index fdca4b2..9b30900 100644
+--- a/physical-mac/launch.py
++++ b/physical-mac/launch.py
+@@ -44,7 +44,7 @@ def main():
+     if not DEVICE_TAG.fullmatch(a.device_tag) or a.device_tag=='unlabeled':raise ValueError('Use a generated mac-<12 hex digits> tag')
+     provenance=hardware_provenance(json.loads(a.hardware_provenance.read_text()) if a.hardware_provenance else {})
+     out=a.out.expanduser().resolve();archive=Path(str(out)+".zip")
+-    assert not out.exists() and not archive.exists() and not out.is_relative_to(ROOT)
++    if out.exists() or archive.exists() or out.is_relative_to(ROOT):raise ValueError('Use a new output outside the kit')
+     template=a.trace_template.expanduser().resolve() if a.trace_template else None
+     if template and not template.is_file():raise ValueError('Template not a readable file')
+     out.mkdir(parents=True);os.chmod(out,0o700)
+@@ -52,10 +52,13 @@ def main():
+     shutil.copyfile(ROOT/'BUILD.json',out/'BUILD.json')
+     venv=a.venv.expanduser().resolve() if a.venv else out/'venv';python=venv/'bin/python'
+     results=[];run={'schema':1,'run_id':uuid.uuid4().hex,'device_tag':a.device_tag,'hardware_provenance':provenance,'profile':a.profile,'seed':a.seed,'trace_scope':a.trace_scope,'start':datetime.datetime.now(datetime.timezone.utc).isoformat(),'source_commit':json.loads((ROOT/'BUILD.json').read_text())['source_commit'],'cells':results,'placement':'NOT DEMONSTRATED','raw_trace_sharing':'Local private files excluded from default archive; independent attribution required.'}
++    cells=[]
+     try:
+         if not a.venv:
+             rc=invoke([sys.executable,'-m','venv',str(venv)],out/'venv.log',env);assert rc==0,'virtual environment failed'
+             rc=invoke([str(python),'-m','pip','install','--only-binary=:all:','-r',str(ROOT/'study/requirements-mac.lock')],out/'dependencies.log',env);assert rc==0,'dependency installation failed'
++        rc=invoke([str(python),'-I','-c','import sys,platform; sys.exit(0 if sys.version_info[:2]==(3,12) and platform.machine()=="arm64" else 2)'],out/'runtime-check.log',env)
++        if rc:raise RuntimeError('Native arm64 Python 3.12 required in environment')
+         rc=invoke([str(python),'-m','pip','check'],out/'dependency-check.log',env);assert rc==0,'dependency check failed'
+         cells=[('Control','CPU_AND_NE'),('Control','CPU_ONLY')]
+         if a.profile=='smoke':cells=[('Control','CPU_ONLY'),('W8','CPU_ONLY')]
+@@ -93,6 +96,10 @@ def main():
+         run['end']=datetime.datetime.now(datetime.timezone.utc).isoformat();(out/'run.json').write_text(json.dumps(run,indent=2)+'\n')
+         summary={'placement':'NOT DEMONSTRATED','cells':[{'label':r['label'],'policy':r['policy'],'passed':all(r.get(k)==0 for k in ('compile_and_exact_exit','prediction_exit','report_exit'))} for r in results]}
+         (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+-        n=safe_archive(out,archive);print(f'Return {archive} ({n} evidence files). Private local traces remain in {out}.')
+-    return 0 if results and all(r['passed'] for r in summary['cells']) else 2
++        n=safe_archive(out,archive);print(f'Private review required before sharing {archive} ({n} files). Keep {out} private.')
++    complete='error' not in run and results and len(results)==len(cells)
++    controls=all(r.get('cpu_exit')==r.get('gpu_exit')==0 for r in results if r['label']=='Control')
++    if any(v!=0 for r in results for v in r.get('diagnostics',{}).values()):
++        print('Incomplete diagnostics. Retain private files for review. No placement verdict.',file=sys.stderr)
++    return 0 if complete and controls and all(r['passed'] for r in summary['cells']) else 2
+ if __name__=='__main__':sys.exit(main())
+diff --git a/physical-mac/receipt.py b/physical-mac/receipt.py
+index 615e8e9..0700cdb 100644
+--- a/physical-mac/receipt.py
++++ b/physical-mac/receipt.py
+@@ -1,5 +1,5 @@
+ """Shared, standard-library result archive rules; no arbitrary extraction."""
+-import hashlib,json,re,stat,zipfile
++import hashlib,json,re,stat,zipfile,math
+ from pathlib import PurePosixPath
+ 
+ ROOT_FILES={'BUILD.json','run.json','summary.json'}
+@@ -43,7 +43,15 @@ def no_private_fields(v):
+ 
+ 
+ def decode_public(data):
+-    value=json.loads(data)
++    def unique(pairs):
++        values=dict(pairs)
++        require(len(values)==len(pairs),'Duplicate JSON key')
++        return values
++    def finite(token):
++        x=float(token)
++        require(math.isfinite(x),'Non-finite JSON number')
++        return x
++    value=json.loads(data.decode('utf-8'),object_pairs_hook=unique,parse_float=finite,parse_constant=finite)
+     no_private_fields(value)
+     return value
+ 
+@@ -53,7 +61,8 @@ def read_archive(archive,max_total=128*1024**2):
+         names=z.namelist();require(len(names)==len(set(names)) and 'SHA256SUMS' in names,'Duplicate or missing manifest')
+         require(len(names)<=500,'Unexpected archive membership count')
+         for inf in z.infolist():
+-            require(not inf.is_dir() and not stat.S_ISLNK(inf.external_attr>>16),'Directory/link in receipt')
++            require(inf.filename==inf.orig_filename and not inf.is_dir() and stat.S_IFMT(inf.external_attr>>16) in (0,stat.S_IFREG),'Unsafe receipt member')
++            require(not (inf.flag_bits&1) and inf.compress_type in (zipfile.ZIP_STORED,zipfile.ZIP_DEFLATED),'Unsupported compression or encryption')
+             require(inf.file_size<=40_000_000,'Receipt member exceeds Git file budget')
+         require(sum(x.file_size for x in z.infolist())<=max_total,'Receipt exceeds total budget')
+         manifest={};raw=z.read('SHA256SUMS')
+diff --git a/physical-mac/run.sh b/physical-mac/run.sh
+index e04a7a0..ab5461b 100755
+--- a/physical-mac/run.sh
++++ b/physical-mac/run.sh
+@@ -6,7 +6,7 @@ ROOT="$(cd "$(dirname "$0")" && pwd)"
+ [[ "$(uname -s)" == Darwin && "$(uname -m)" == arm64 ]] || { echo 'Native Apple Silicon Mac required'; exit 2; }
+ [[ "$(id -u)" != 0 ]] || { echo 'Do not run the entire research kit as root'; exit 2; }
+ PYTHON=${KECCAK_PYTHON:-python3.12}
+-"$PYTHON" -c 'import sys; assert sys.version_info[:2]==(3,12)' || { echo 'Install trusted native arm64 Python 3.12 and Xcode before proceeding'; exit 2; }
++"$PYTHON" -I -c 'import platform,sys; sys.exit(0 if sys.version_info[:2]==(3,12) and platform.machine()=="arm64" else 2)' || { echo 'Install trusted native arm64 Python 3.12 and Xcode before proceeding'; exit 2; }
+ "$PYTHON" "$ROOT/verify_bundle.py" "$ROOT"
+ export PYTHONDONTWRITEBYTECODE=1 PYTHONOPTIMIZE= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONHASHSEED=0
+ exec "$PYTHON" "$ROOT/launch.py" "$@"
+diff --git a/physical-mac/runtime/mac/device.py b/physical-mac/runtime/mac/device.py
+index ce449a8..bd1c3fe 100644
+--- a/physical-mac/runtime/mac/device.py
++++ b/physical-mac/runtime/mac/device.py
+@@ -32,7 +32,7 @@ def reset_host():
+ def cmd(*args):
+     try:p=sp.run(args,capture_output=True,text=True,timeout=30)
+     except (OSError,sp.TimeoutExpired):return None
+-    return p.stdout.strip() if p.returncode==0 else None
++    return (p.stdout.strip() or None) if p.returncode==0 else None
+ def vectors(label,out):
+     dst=out/'vectors';dst.mkdir(exist_ok=False)
+     specs=[]
+@@ -88,7 +88,7 @@ def host(ct):
+             j=json.loads(raw);safe_hw=('chip_type','machine_model','number_processors','physical_memory','processor_name','processor_speed','cores')
+             safe_gpu=('sppci_model','sppci_cores','sppci_vendor','sppci_bus','spdisplays_metal','spdisplays_vram','spdisplays_vram_shared')
+             for source,fields,dest in [('SPHardwareDataType',safe_hw,'hardware'),('SPDisplaysDataType',safe_gpu,'gpu')]:
+-                for item in j.get(source,[]):inventory[dest].append({k:item[k] for k in fields if k in item and isinstance(item[k],(str,int,float))})
++                for item in j.get(source,[]):inventory[dest].append({k:item[k] if isinstance(item.get(k),(str,int,float)) and item[k]!='' else None for k in fields})
+             inventory['status']='allowlisted'
+         except (ValueError,TypeError):inventory['status']='parse_failed'
+     vals['hardware_inventory']=inventory
+@@ -125,6 +125,8 @@ def plan(model,mode):
+         a.append(x)
+     return a
+ def crosswalk(ops,orig):
++    # Preserve exact raw equality. A namespaced match is only a separate diagnostic.
++    import re
+     # Names can disappear under fusion. Never convert these hints into execution evidence.
+     ref={}
+     for o in ops:
+@@ -135,6 +137,7 @@ def crosswalk(ops,orig):
+         result.append(dict(nonconstant=i,op=op['op'],output=op['output'],
+              plan_ordinals=[o['ordinal'] for o in hits],
+              preferred=[o.get('preferred') for o in hits],
++             unique_ios_base_type_equal=len(hits)==1 and re.sub(r'^ios[0-9]+\.', '', hits[0]['op'])==op['op'],
+              name_unique_type_equal=len(hits)==1 and hits[0]['op']==op['op']))
+     return result
+ def main(label,policy,where):
+diff --git a/physical-mac/runtime/mac/record.py b/physical-mac/runtime/mac/record.py
+index 846ec19..07fd5fc 100644
+--- a/physical-mac/runtime/mac/record.py
++++ b/physical-mac/runtime/mac/record.py
+@@ -66,7 +66,7 @@ def record(run,mode,template,key):
+     d=run/key;d.mkdir()
+     target=run/'probe'
+     trace=d/'activity.trace';calls=d/'traced.json'
+-    r=dict(mode=mode,template='custom (hash recorded)' if Path(template).is_file() else template,requested=32,binding=sha(run/'binding.json'),binary=sha(target))
++    r=dict(mode=mode,template=template if template in ('Core ML','Metal System Trace','Time Profiler') else 'custom',requested=32,binding=sha(run/'binding.json'),binary=sha(target))
+     if Path(template).is_file():r['template_sha256']=filedigest(Path(template))
+     r['record']=invoke(['xcrun','xctrace','record','--template',template,'--output',str(trace),'--time-limit','60s','--launch','--',str(target),mode,str(run),str(calls),'trace','32'],d/'record.log',100)
+     r['trace_present']=trace.exists();r['workload_receipt']=sha(calls) if calls.exists() else None
+diff --git a/physical-mac/runtime/mac/report.py b/physical-mac/runtime/mac/report.py
+index 26afbdc..10bec1d 100644
+--- a/physical-mac/runtime/mac/report.py
++++ b/physical-mac/runtime/mac/report.py
+@@ -47,6 +47,7 @@ def report(run):
+     print(scope['label'],scope['plain'],scope['placement'])
+ def evidence(run,sub,key,mode):
+     folder=run/sub;t=read(folder/'index.json')
++    need(t.get('mode')==mode and t.get('requested')==32,'recorder identity')
+     need(t['binding']==key and t['binary']==sha(run/'probe') and t['record']['exit']==0 and t['valid_record'] and t.get('status')=='enumerated','trace missing/failed')
+     p=folder/'traced.json';need(t['workload_receipt']==sha(p),'receipt mismatch')
+     calls=check_calls(run,p,key,32,True,mode)
+@@ -56,28 +57,33 @@ def evidence(run,sub,key,mode):
+         f=folder/tab['file'];need(filedigest(f)==tab['sha256'],'trace table digest');xml[tab['file']]=tab['rows']
+     need(xml,'no rows')
+     return t,xml,calls
+-def coverage(nops,calls,ranges,xml,device):
++class ObservedTargetFallback(Exception):pass
++
++def coverage(nops,calls,ranges,xml,device,*,target=False):
+     """Check normalized independent event annotations. Only traced calls are in scope."""
+     need(nops>0 and calls,'empty coverage')
+     expected=set(range(nops));seen=[set() for _ in calls]
+     origin={}
+-    for e in ranges:
+-        if e['device'] in ('CPU','GPU') and device=='ANE':raise ArithmeticError('observed computational '+e['device'])
+     for e in ranges:
+         i=int(e['iteration']);need(0<=i<len(calls),'call')
+         for role in ['execution','signpost']:
+             need(origin.setdefault((role,e[role]),i)==i,'event claimed for two calls')
+-        need(e['device']==device,'unknown placement')
++        mixed=e['device'] in ('CPU','GPU') and device=='ANE'
+         lo=int(e['first_op']);hi=int(e['last_op'])
+         need(0<=lo<=hi<nops and seen[i].isdisjoint(range(lo,hi+1)),'ambiguous map')
++        roles=set()
+         for field in ('signpost','execution','mapping'):
+             file,row=e[field].rsplit('#',1)
+-            need(file in xml and 1<=int(row)<=xml[file],'unverifiable event locator')
++            need(file in xml and str(int(row))==row and 1<=int(row)<=xml[file],'unverifiable event locator')
++            roles.add(e[field])
++        need(len(roles)==3,'distinct evidence locators required by this protocol')
+         start,end=int(e['start_ns']),int(e['end_ns'])
+         need(calls[i]['start_ns']<=start<end<=calls[i]['end_ns'],'unmatched execution time')
++        if mixed and target:raise ObservedTargetFallback('reviewed target computation on '+e['device'])
++        need(e['device']==device,'unknown or mismatched placement')
+         seen[i].update(range(lo,hi+1))
+     need(all(s==expected for s in seen),'partial call or operation coverage')
+-def manual(run,sub,key,mode,device,nops):
++def manual(run,sub,key,mode,device,nops,*,target=False):
+     tr,xml,calls=evidence(run,sub,key,mode)
+     path=run/sub
+     q=read(path/'review.json')
+@@ -85,23 +91,30 @@ def manual(run,sub,key,mode,device,nops):
+     need(q.get('method') and q.get('clock_alignment') and q.get('auditor_role'),'review must explain evidence')
+     need(q.get('raw_trace')==tree(path/'activity.trace')[0],'raw trace changed')
+     with (path/'intervals.csv').open() as f:raw=list(csv.DictReader(f))
+-    if device=='ANE' and q.get('independent_review') is True:
+-        if any(e['device'] in ('CPU','GPU') for e in raw):
+-            raise ArithmeticError('independently reported computational fallback in '+sub)
+-    need(all(q.get(k) is True for k in ('independent_review','physical_mac_confirmed','complete_computational_coverage','same_process_and_clock','no_event_loss','controls_identifiable','no_unresolved_partitions')),'review incomplete')
+-    coverage(nops,calls,raw,xml,device)
++    need(all(q.get(k) is True for k in ('independent_review','physical_mac_confirmed','same_process_and_clock','controls_identifiable')),'review incomplete')
+     need(tr.get('template_sha256'),'need an explicit combined template file')
++    coverage(nops,calls,raw,xml,device,target=target)
++    need(all(q.get(k) is True for k in ('complete_computational_coverage','no_event_loss','no_unresolved_partitions')),'review incomplete')
+     return tr['template_sha256']
+ def strict(run,control):
+     v,k=binding(run)
+-    identity=lambda z:{k:v for k,v in z['host'].items() if k!='probe'}
+     need(v['label']!='Control' and v['policy'] in ['CPU_AND_NE','ALL'],'policy')
+     h=v['host']
+     need(h['machine']=='arm64' and 'Virtual' not in str(h) and h['kern.hv_vmm_present']!='1' and 'MLNeuralEngineComputeDevice' in h['available'],'physical device unestablished')
+     need(all(h[f] for f in ('os','build','sdk','compiler','xcode','hw.model','machdep.cpu.brand_string')),'unidentified host')
+-    t=manual(run,'Combined',k,'predict','ANE',v['program']['ops'])
++    need(run.resolve().parent==control.resolve().parent,'different sessions')
++    session=read(run.parent/'run.json')
++    build=read(run.parent/'BUILD.json')
++    need(session['source_commit']==build['source_commit'] and session['run_id'],'source or session')
++    need(build==read(Path(__file__).resolve().parents[1]/'BUILD.json'),'wrong review kit')
++    def in_session(folder,b):
++        need(b['host']['probe']==build['binary_sha256'] and b['package_sha256']==build['packages'][b['label']],'session build')
++        need(any(z['directory']==folder.name and z['label']==b['label'] and z['policy']==b['policy'] for z in session['cells']),'session cell')
++    in_session(run,v)
++    t=manual(run,'Combined',k,'predict','ANE',v['program']['ops'],target=True)
+     a,j=binding(control)
+-    need(a['label']=='Control' and identity(v)==identity(a) and a['policy']=='CPU_AND_NE','control binding')
++    in_session(control,a)
++    need(a['label']=='Control' and v['host']==a['host'] and a['policy']=='CPU_AND_NE','control binding')
+     need(t==manual(control,'Combined',j,'predict','ANE',a['program']['ops']),'ANE control mismatch')
+     for name in ['CPU','GPU']:
+         need(t==manual(control,name+'Combined',j,name.lower(),name,1),'control template mismatch')
+@@ -112,7 +125,7 @@ if __name__=='__main__':
+     if len(sys.argv)==2:report(run)
+     elif sys.argv[2]=='strict':
+         try:res=strict(run,Path(sys.argv[3]));code=0
+-        except ArithmeticError as e:res=dict(result='FAIL',reason=str(e));code=3
++        except ObservedTargetFallback as e:res=dict(result='FAIL',reason=str(e));code=3
+         except Exception as e:res=dict(result='NOT DEMONSTRATED',reason=str(e));code=2
+         print(res)
+         if run.is_dir():dump(run/'strict.json',res)
+diff --git a/physical-mac/verify_bundle.py b/physical-mac/verify_bundle.py
+index ab5d414..a11f17b 100644
+--- a/physical-mac/verify_bundle.py
++++ b/physical-mac/verify_bundle.py
+@@ -1,9 +1,12 @@
+ """Read-only verification: exact inventory, SHA256, reject unsafe paths and symlinks."""
+ from pathlib import Path,PurePosixPath
+-import hashlib,re,sys
++import hashlib,re,sys,stat
+ 
+ def verify(root):
+     root=Path(root);expected={}
++    if root.is_symlink() or not root.is_dir():raise ValueError('Unsafe bundle root')
++    manifest=root/'SHA256SUMS'
++    if manifest.is_symlink() or not manifest.is_file():raise ValueError('Unsafe manifest file')
+     for line in (root/'SHA256SUMS').read_text().splitlines():
+         h,name=line.split('  ',1);p=PurePosixPath(name)
+         if not re.fullmatch('[a-f0-9]{64}',h) or p.is_absolute() or '..' in p.parts or name in expected or name=='SHA256SUMS':raise ValueError('Unsafe manifest')
+@@ -11,6 +14,10 @@ def verify(root):
+     actual={}
+     for f in root.rglob('*'):
+         if f.is_symlink():raise ValueError('Symlink forbidden in bundle')
++        mode=f.stat().st_mode
++        if not (stat.S_ISDIR(mode) or stat.S_ISREG(mode)):raise ValueError('Non-regular bundle member')
++        if f.relative_to(root).as_posix() in ('bin/probe','run.sh') and not mode&stat.S_IXUSR:
++            raise ValueError('Missing owner execute bit')
+         if f.is_file() and f.relative_to(root).as_posix()!='SHA256SUMS':
+             with f.open('rb') as h:actual[f.relative_to(root).as_posix()]=hashlib.file_digest(h,'sha256').hexdigest()
+     if actual!=expected:raise ValueError('Bundle inventory or hash differs')

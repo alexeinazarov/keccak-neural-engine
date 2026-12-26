@@ -1,0 +1,199 @@
+{
+  "absent_manifested_source": "accepted",
+  "abstract_coverage": "accepted",
+  "accepted_inert_fixtures": [
+    "empty",
+    "missing-id",
+    "missing-control",
+    "bad-control",
+    "replaced-pair",
+    "bad-shape",
+    "missing-events",
+    "wrong-events",
+    "bad-dtype",
+    "bad-summary",
+    "bad-placement",
+    "fake-plan",
+    "no-reversal",
+    "rebound-package",
+    "rebound-cli",
+    "rebound-program",
+    "bad-compiled-list",
+    "foreign-source",
+    "boolean-exit",
+    "extra-field",
+    "address",
+    "opaque",
+    "future",
+    "process-text",
+    "not-finite",
+    "orphan",
+    "zero-cells-error",
+    "duplicate-key",
+    "fifo",
+    "device"
+  ],
+  "copytree_pattern_would_copy_fixture": true,
+  "different_control_cli_and_session_mock": "accepted",
+  "distinct_uuid4": true,
+  "duplicate_import": "rejected:ValueError",
+  "fixture_count": 49,
+  "ignored_fixture": true,
+  "missing_call": "rejected:ValueError",
+  "missing_exec_permission": "accepted",
+  "mock_profiles": [
+    {
+      "diagnostic_launches": 0,
+      "fixture": "mock-smoke",
+      "ordered_cells": [
+        "Control-CPU_ONLY",
+        "W8-CPU_ONLY"
+      ],
+      "rc": 0,
+      "run_error": null
+    },
+    {
+      "diagnostic_launches": 12,
+      "fixture": "mock-pilot",
+      "ordered_cells": [
+        "Control-CPU_AND_NE",
+        "Control-CPU_ONLY",
+        "W8-CPU_AND_NE",
+        "R32-CPU_ONLY",
+        "V32-CPU_AND_NE",
+        "C8-CPU_AND_NE",
+        "V8-CPU_AND_NE",
+        "V32-CPU_ONLY",
+        "R8-CPU_ONLY",
+        "R32-CPU_AND_NE",
+        "W8-CPU_ONLY",
+        "V8-CPU_ONLY",
+        "R8-CPU_AND_NE",
+        "C32-CPU_AND_NE",
+        "C32-CPU_ONLY",
+        "C8-CPU_ONLY"
+      ],
+      "rc": 0,
+      "run_error": null
+    },
+    {
+      "diagnostic_launches": 34,
+      "fixture": "mock-full",
+      "ordered_cells": [
+        "Control-CPU_AND_NE",
+        "Control-CPU_ONLY",
+        "W8-CPU_AND_NE",
+        "R32-CPU_ONLY",
+        "V32-CPU_AND_NE",
+        "C8-CPU_AND_NE",
+        "V8-CPU_AND_NE",
+        "V32-CPU_ONLY",
+        "R8-CPU_ONLY",
+        "R32-CPU_AND_NE",
+        "W8-CPU_ONLY",
+        "V8-CPU_ONLY",
+        "R8-CPU_AND_NE",
+        "C32-CPU_AND_NE",
+        "C32-CPU_ONLY",
+        "C8-CPU_ONLY",
+        "W32-CPU_ONLY",
+        "W32-CPU_AND_NE",
+        "W1-CPU_ONLY",
+        "W1-CPU_AND_NE",
+        "R8-CPU_AND_GPU",
+        "R32-ALL",
+        "C32-CPU_AND_GPU",
+        "R32-CPU_AND_GPU",
+        "V8-ALL",
+        "W1-CPU_AND_GPU",
+        "W8-ALL",
+        "V32-CPU_AND_GPU",
+        "W32-CPU_AND_GPU",
+        "W32-ALL",
+        "V8-CPU_AND_GPU",
+        "W8-CPU_AND_GPU",
+        "W1-ALL",
+        "V32-ALL",
+        "R8-ALL",
+        "C32-ALL",
+        "C8-CPU_AND_GPU",
+        "C8-ALL"
+      ],
+      "rc": 0,
+      "run_error": null
+    },
+    {
+      "diagnostic_launches": 0,
+      "fixture": "interrupted",
+      "ordered_cells": [
+        "Control-CPU_ONLY"
+      ],
+      "rc": 0,
+      "run_error": "OSError"
+    },
+    {
+      "diagnostic_launches": 0,
+      "fixture": "bad-control",
+      "ordered_cells": [
+        "Control-CPU_ONLY",
+        "W8-CPU_ONLY"
+      ],
+      "rc": 0,
+      "run_error": null
+    },
+    {
+      "diagnostic_launches": 12,
+      "fixture": "trace-fail",
+      "ordered_cells": [
+        "Control-CPU_AND_NE",
+        "Control-CPU_ONLY",
+        "W8-CPU_AND_NE",
+        "R32-CPU_ONLY",
+        "V32-CPU_AND_NE",
+        "C8-CPU_AND_NE",
+        "V8-CPU_AND_NE",
+        "V32-CPU_ONLY",
+        "R8-CPU_ONLY",
+        "R32-CPU_AND_NE",
+        "W8-CPU_ONLY",
+        "V8-CPU_ONLY",
+        "R8-CPU_AND_NE",
+        "C32-CPU_AND_NE",
+        "C32-CPU_ONLY",
+        "C8-CPU_ONLY"
+      ],
+      "rc": 0,
+      "run_error": null
+    }
+  ],
+  "one_row_three_roles": "accepted",
+  "other-installation": "accepted",
+  "partial": "rejected:ValueError",
+  "real_payload_bytes_identical": true,
+  "repeat": "accepted",
+  "small_size_budget": "rejected:ValueError",
+  "stable_tag": true,
+  "symlink-parent": "rejected:ValueError",
+  "symlink_source": "accepted",
+  "unknown_device": "rejected:ValueError",
+  "unlocated_cpu": "rejected:ArithmeticError",
+  "xml_broken": "rejected:ParseError",
+  "xml_empty": {
+    "bytes": 4,
+    "columns": {},
+    "rows": 0,
+    "status": "empty"
+  },
+  "xml_oversize": {
+    "bytes": 3,
+    "status": "oversize"
+  },
+  "xml_rows": {
+    "bytes": 23,
+    "columns": {
+      "id": 1
+    },
+    "rows": 1,
+    "status": "rows"
+  }
+}

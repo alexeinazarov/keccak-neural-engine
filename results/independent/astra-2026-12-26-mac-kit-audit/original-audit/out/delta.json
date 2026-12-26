@@ -1,0 +1,305 @@
+{
+  "00-Control-CPU_ONLY": {
+    "analytics/coremldata.bin": {
+      "prior": "17d769be35c86c234d386a5b17c2a7af2ba8ebae60b55133c518c758c8d7c59a",
+      "same": true,
+      "success": "17d769be35c86c234d386a5b17c2a7af2ba8ebae60b55133c518c758c8d7c59a"
+    },
+    "coremldata.bin": {
+      "prior": "383b03bfe042c8b6c3c9af0abd5be887e083fc132c0667ee5ceca6c39ffb1c50",
+      "same": false,
+      "success": "96cd869358cf60d4475a04d1be6719118de73dc0b314cd8302a33547dd71da5c"
+    },
+    "metadata.json": {
+      "prior": "92d6b6e58091587c395163d9de425011533b27e39131784c89117f22e4a45ba6",
+      "same": true,
+      "success": "92d6b6e58091587c395163d9de425011533b27e39131784c89117f22e4a45ba6"
+    },
+    "model.mil": {
+      "prior": "97109737a752e3d139f608b4c6d592f6d3c639745d53d02491b3d99490ae6cb9",
+      "same": true,
+      "success": "97109737a752e3d139f608b4c6d592f6d3c639745d53d02491b3d99490ae6cb9"
+    },
+    "weights/weight.bin": {
+      "prior": "5865d7111756646af766b19c79fb2be76c511a85ca952f3723b48e7343459056",
+      "same": true,
+      "success": "5865d7111756646af766b19c79fb2be76c511a85ca952f3723b48e7343459056"
+    }
+  },
+  "01-W8-CPU_ONLY": {
+    "analytics/coremldata.bin": {
+      "prior": "1aa50c79aa765cfec44eb3af05f8c336c4f12a1f36d00cfa3deed9b7c167395e",
+      "same": true,
+      "success": "1aa50c79aa765cfec44eb3af05f8c336c4f12a1f36d00cfa3deed9b7c167395e"
+    },
+    "coremldata.bin": {
+      "prior": "fdd77f2f30084c97f156efb73112094ee2c3b40a4e066ea87187982ff210e7d5",
+      "same": false,
+      "success": "4fd053177bf1a07f7f28bbcc2837c7aacb37dad1bee558c84b986a47e040665d"
+    },
+    "metadata.json": {
+      "prior": "4c1e0834e81bd655ca61c2a5be888959e080a06a62de24cdf3a2616644ee17ac",
+      "same": true,
+      "success": "4c1e0834e81bd655ca61c2a5be888959e080a06a62de24cdf3a2616644ee17ac"
+    },
+    "model.mil": {
+      "prior": "1ffe54c33eebaa35c0a4bbb59d5f1ffd4e68ec2c643c48614c923fcfd2b43d90",
+      "same": true,
+      "success": "1ffe54c33eebaa35c0a4bbb59d5f1ffd4e68ec2c643c48614c923fcfd2b43d90"
+    },
+    "weights/weight.bin": {
+      "prior": "137e3260a1454c460a6200092d0b29ef58e9ad92ad11a9bc0f9684675f03979a",
+      "same": true,
+      "success": "137e3260a1454c460a6200092d0b29ef58e9ad92ad11a9bc0f9684675f03979a"
+    }
+  },
+  "agent_checks": {
+    "detached": "e551ea803aaf0ca9c938b4675d857e4a3181973e",
+    "patch": "63e5db4e8de6cba5c4a368484ece0c7ed3bd6091c78138fff4a04297dc133db3",
+    "status": ""
+  },
+  "candidate": {
+    "bad-control": {
+      "cells": 2,
+      "diagnostic_invocations": 0,
+      "rc": 2
+    },
+    "fixtures": 49,
+    "interrupted": {
+      "cells": 1,
+      "diagnostic_invocations": 0,
+      "rc": 2
+    },
+    "mock-full": {
+      "cells": 38,
+      "diagnostic_invocations": 34,
+      "rc": 0
+    },
+    "mock-pilot": {
+      "cells": 16,
+      "diagnostic_invocations": 12,
+      "rc": 0
+    },
+    "mock-smoke": {
+      "cells": 2,
+      "diagnostic_invocations": 0,
+      "rc": 0
+    },
+    "release_screen_acceptance": 0,
+    "structural_acceptance": 7,
+    "trace-fail": {
+      "cells": 16,
+      "diagnostic_invocations": 12,
+      "rc": 0
+    }
+  },
+  "converted_refs": {
+    "artifacts/C32/tests.json": {
+      "eager_paths": {
+        "eager": {
+          "calls": 131,
+          "domains": {
+            "1": {
+              "filler_messages": 9,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 9,
+              "messages": 87
+            }
+          },
+          "mutations": 32,
+          "raw": 128
+        },
+        "offline_mil": {
+          "calls": 131,
+          "domains": {
+            "1": {
+              "filler_messages": 9,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 9,
+              "messages": 87
+            }
+          },
+          "mutations": 32,
+          "raw": 128
+        },
+        "reloaded_export": {
+          "calls": 131,
+          "domains": {
+            "1": {
+              "filler_messages": 9,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 9,
+              "messages": 87
+            }
+          },
+          "mutations": 32,
+          "raw": 128
+        }
+      }
+    },
+    "artifacts/R32/tests.json": {
+      "eager_paths": {
+        "eager": {
+          "calls": 131,
+          "domains": {
+            "1": {
+              "filler_messages": 9,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 9,
+              "messages": 87
+            }
+          },
+          "mutations": 32,
+          "raw": 128
+        },
+        "offline_mil": {
+          "calls": 131,
+          "domains": {
+            "1": {
+              "filler_messages": 9,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 9,
+              "messages": 87
+            }
+          },
+          "mutations": 32,
+          "raw": 128
+        },
+        "reloaded_export": {
+          "calls": 131,
+          "domains": {
+            "1": {
+              "filler_messages": 9,
+              "messages": 87
+            },
+            "6": {
+              "filler_messages": 9,
+              "messages": 87
+            }
+          },
+          "mutations": 32,
+          "raw": 128
+        }
+      }
+    },
+    "artifacts/V32/tests.json": {
+      "eager_paths": {}
+    },
+    "artifacts/W32/tests.json": {
+      "eager_paths": {}
+    }
+  },
+  "linux_pin_mismatches": [],
+  "models": {
+    "C32": {
+      "prior": "3047d7f767f1a80f42435d462f8b41b3c8aeb53d61447b9dd3873bde2defee86",
+      "same": false,
+      "success": "7f304adaae515ef565bbff3884490159528b5e8fe1b9fe9668b2e6f7ca268013"
+    },
+    "C8": {
+      "prior": "f53a430819513289c37e47e0a6db0f34960eb132b81692a9b966c441bc9eacfc",
+      "same": true,
+      "success": "f53a430819513289c37e47e0a6db0f34960eb132b81692a9b966c441bc9eacfc"
+    },
+    "Control": {
+      "prior": "e23f362c1df9ab3ef9abcd1f3bb17f258c59fc5ee5313fa03efb5848a5e7cfd5",
+      "same": true,
+      "success": "e23f362c1df9ab3ef9abcd1f3bb17f258c59fc5ee5313fa03efb5848a5e7cfd5"
+    },
+    "R32": {
+      "prior": "2f9110aebd7637b9982cbdb9b951b9cad66e13fc948561d12d75077a83c56b1d",
+      "same": false,
+      "success": "37dffa9f4613ff0fa4c61f74c6d06dfe2bb50d7643f4febee2b5ca134081d5f4"
+    },
+    "R8": {
+      "prior": "2864c126b5ea24a8d4364beadb44e2c9eff3d02853da3ce9096d3420e4bc3266",
+      "same": true,
+      "success": "2864c126b5ea24a8d4364beadb44e2c9eff3d02853da3ce9096d3420e4bc3266"
+    },
+    "V32": {
+      "prior": "ea67ea4524c381f83ed6703bd974ee94a444691dcb99b441704317db12418991",
+      "same": true,
+      "success": "ea67ea4524c381f83ed6703bd974ee94a444691dcb99b441704317db12418991"
+    },
+    "V8": {
+      "prior": "724d1f9a68d4c3c1f24a37f094ef0dd6102c2c72dc8b3b7ec9adcb940a5fa681",
+      "same": true,
+      "success": "724d1f9a68d4c3c1f24a37f094ef0dd6102c2c72dc8b3b7ec9adcb940a5fa681"
+    },
+    "W1": {
+      "prior": "e643af22b3fc7ee5043b95aa4932ed598df104268c283e6c50eeda985269beeb",
+      "same": true,
+      "success": "e643af22b3fc7ee5043b95aa4932ed598df104268c283e6c50eeda985269beeb"
+    },
+    "W32": {
+      "prior": "a6d608ae5bc8eb21ac1fef2695570b728e6b204f9b380cc46e85f079f29306d7",
+      "same": true,
+      "success": "a6d608ae5bc8eb21ac1fef2695570b728e6b204f9b380cc46e85f079f29306d7"
+    },
+    "W8": {
+      "prior": "044e37ffbb7ead58b514eb0c45c19d8fbf2b80ac953d3b77488aea75649755cf",
+      "same": true,
+      "success": "044e37ffbb7ead58b514eb0c45c19d8fbf2b80ac953d3b77488aea75649755cf"
+    }
+  },
+  "original": {
+    "bad-control": {
+      "cells": 2,
+      "diagnostic_invocations": 0,
+      "rc": 0
+    },
+    "fixtures": 49,
+    "interrupted": {
+      "cells": 1,
+      "diagnostic_invocations": 0,
+      "rc": 0
+    },
+    "mock-full": {
+      "cells": 38,
+      "diagnostic_invocations": 34,
+      "rc": 0
+    },
+    "mock-pilot": {
+      "cells": 16,
+      "diagnostic_invocations": 12,
+      "rc": 0
+    },
+    "mock-smoke": {
+      "cells": 2,
+      "diagnostic_invocations": 0,
+      "rc": 0
+    },
+    "release_screen_acceptance": 0,
+    "structural_acceptance": 30,
+    "trace-fail": {
+      "cells": 16,
+      "diagnostic_invocations": 12,
+      "rc": 0
+    }
+  },
+  "os": "Debian GNU/Linux 13 (trixie)",
+  "release_scan": {
+    "artifacts/C32/graph.pt2": {
+      "all_standard_ci_runner": true,
+      "count": 2736
+    },
+    "artifacts/R32/graph.pt2": {
+      "all_standard_ci_runner": true,
+      "count": 2256
+    }
+  },
+  "replay_flags": {
+    "all": 22,
+    "zip_strings_in_smoke": 0
+  }
+}

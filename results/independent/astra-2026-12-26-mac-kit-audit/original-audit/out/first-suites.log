@@ -1,0 +1,101 @@
+original
+$ python -m unittest discover -s physical-mac/tests -v exit 0
+Copied 2 exact smoke evidence files
+test_bad_path_digest_and_link_rejected (test_import_result.ImportTests.test_bad_path_digest_and_link_rejected) ... ok
+test_multiple_devices_and_repeats_are_immutable (test_import_result.ImportTests.test_multiple_devices_and_repeats_are_immutable) ... ok
+test_privacy_and_provenance_rejections (test_import_result.ImportTests.test_privacy_and_provenance_rejections) ... ok
+test_exact_floats_allow_bridge_widening (test_native_boundary.NativeBoundaryTests.test_exact_floats_allow_bridge_widening) ... ok
+test_inexact_wider_float_cannot_round_into_valid_bit (test_native_boundary.NativeBoundaryTests.test_inexact_wider_float_cannot_round_into_valid_bit) ... ok
+test_reject_shape_dtype_nonfinite_and_nonbit (test_native_boundary.NativeBoundaryTests.test_reject_shape_dtype_nonfinite_and_nonbit) ... ok
+test_archive_byte_identity_and_privacy (test_portable.PortableTests.test_archive_byte_identity_and_privacy) ... ok
+test_strict_manifest (test_portable.PortableTests.test_strict_manifest) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.075s
+
+OK
+$ python mac/gate_tests.py exit 0
+Failed to load _MLModelProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLCPUComputeDeviceProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLGPUComputeDeviceProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLNeuralEngineComputeDeviceProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLModelProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLComputePlanProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLModelProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLModelAssetProxy: No module named 'coremltools.libcoremlpython'
+test_native_script_guards (__main__.RefusalTests.test_native_script_guards) ... ok
+test_no_engine (__main__.RefusalTests.test_no_engine) ... ok
+test_no_identity (__main__.RefusalTests.test_no_identity) ... ok
+test_strict_missing_binding (__main__.RefusalTests.test_strict_missing_binding) ... ok
+test_unsupported_policy (__main__.RefusalTests.test_unsupported_policy) ... ok
+test_virtual (__main__.RefusalTests.test_virtual) ... ok
+test_wrong_output_digest (__main__.RefusalTests.test_wrong_output_digest) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 4.061s
+
+OK
+$ python study/test_keccak.py exit 0
+test_default_model (__main__.TensorHashTests.test_default_model) ... ok
+test_independent_libraries (__main__.TensorHashTests.test_independent_libraries) ... ok
+test_invalid_input (__main__.TensorHashTests.test_invalid_input) ... ok
+test_published_empty (__main__.TensorHashTests.test_published_empty) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.424s
+
+OK
+$ bash -n run.sh exit 0
+
+$ bash -n build_local.sh exit 0
+
+$ bash build_local.sh nowhere exit 2
+Use a non-root session on a native Apple Silicon Mac
+AST/compile check for .py files complete
+$ python verify_bundle.py . exit 0
+Verified 117 bundle files
+candidate
+$ python -m unittest discover -s physical-mac/tests -v exit 0
+Copied 2 exact smoke evidence files
+test_bad_path_digest_and_link_rejected (test_import_result.ImportTests.test_bad_path_digest_and_link_rejected) ... ok
+test_multiple_devices_and_repeats_are_immutable (test_import_result.ImportTests.test_multiple_devices_and_repeats_are_immutable) ... ok
+test_privacy_and_provenance_rejections (test_import_result.ImportTests.test_privacy_and_provenance_rejections) ... ok
+test_exact_floats_allow_bridge_widening (test_native_boundary.NativeBoundaryTests.test_exact_floats_allow_bridge_widening) ... ok
+test_inexact_wider_float_cannot_round_into_valid_bit (test_native_boundary.NativeBoundaryTests.test_inexact_wider_float_cannot_round_into_valid_bit) ... ok
+test_reject_shape_dtype_nonfinite_and_nonbit (test_native_boundary.NativeBoundaryTests.test_reject_shape_dtype_nonfinite_and_nonbit) ... ok
+test_archive_byte_identity_and_privacy (test_portable.PortableTests.test_archive_byte_identity_and_privacy) ... ok
+test_strict_manifest (test_portable.PortableTests.test_strict_manifest) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.073s
+
+OK
+$ python mac/gate_tests.py exit 0
+Failed to load _MLModelProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLCPUComputeDeviceProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLGPUComputeDeviceProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLNeuralEngineComputeDeviceProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLModelProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLComputePlanProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLModelProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLModelAssetProxy: No module named 'coremltools.libcoremlpython'
+test_native_script_guards (__main__.RefusalTests.test_native_script_guards) ... ok
+test_no_engine (__main__.RefusalTests.test_no_engine) ... ok
+test_no_identity (__main__.RefusalTests.test_no_identity) ... ok
+test_strict_missing_binding (__main__.RefusalTests.test_strict_missing_binding) ... ok
+test_unsupported_policy (__main__.RefusalTests.test_unsupported_policy) ... ok
+test_virtual (__main__.RefusalTests.test_virtual) ... ok
+test_wrong_output_digest (__main__.RefusalTests.test_wrong_output_digest) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 4.313s
+
+OK
+$ bash -n run.sh exit 0
+
+$ bash -n build_local.sh exit 0
+
+$ bash build_local.sh nowhere exit 2
+Use a non-root session on a native Apple Silicon Mac
+AST/compile check for .py files complete
+Inert owner-mode tests passed

@@ -1,0 +1,61 @@
+{
+  "disk": {
+    "absent": [
+      "ane-",
+      "gpu"
+    ],
+    "by_schema": {
+      "coreml-model": "disk_omitted",
+      "cpu-counter": "disk_omitted",
+      "invalid!": "unrecognized_schema",
+      "memory": "disk_omitted",
+      "metal-application-command-buffer-submissions": "disk_omitted",
+      "neural-activity": "disk_omitted",
+      "os-signpost": "disk_omitted",
+      "other": "outside_filter"
+    },
+    "overall": "enumerated"
+  },
+  "linux_guard": "rejected:ValueError",
+  "mixed": {
+    "absent": [
+      "ane-",
+      "gpu"
+    ],
+    "by_schema": {
+      "coreml-model": "rows",
+      "cpu-counter": "parse_failed",
+      "invalid!": "unrecognized_schema",
+      "memory": "export_failed",
+      "metal-application-command-buffer-submissions": "export_failed",
+      "neural-activity": "empty",
+      "os-signpost": "rows",
+      "other": "outside_filter"
+    },
+    "overall": "enumerated"
+  },
+  "release_copy_missing_exec": "rejected:ValueError",
+  "sentinel_access_token": "accepted",
+  "sentinel_any": "accepted",
+  "sentinel_device_name": "rejected:ValueError",
+  "sentinel_extra_identifier": "accepted",
+  "sentinel_ip_address": "rejected:ValueError",
+  "sentinel_network": "accepted",
+  "time": {
+    "absent": [
+      "ane-",
+      "gpu"
+    ],
+    "by_schema": {
+      "coreml-model": "time_omitted",
+      "cpu-counter": "time_omitted",
+      "invalid!": "unrecognized_schema",
+      "memory": "time_omitted",
+      "metal-application-command-buffer-submissions": "time_omitted",
+      "neural-activity": "time_omitted",
+      "os-signpost": "time_omitted",
+      "other": "outside_filter"
+    },
+    "overall": "enumerated"
+  }
+}

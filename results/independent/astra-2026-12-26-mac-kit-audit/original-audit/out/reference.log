@@ -1,0 +1,3 @@
+{'pdf': '72c5a5d37ed639058421b0a292775605a6be1631cfc4c156a2fb4739e68f8e9c', 'steps': 120, 'states_hash': '151d92fc705aca0546a17fa1712a46e9221eba5ddcf459a787737ca3dfdab3a5'}
+Counter({'SHA3-256': 91, 'Keccak-256': 91, 'raw': 16, 'row mutation': 8, 'reverse': 1})
+Independent reference matches both vector sets and all bridge output hashes.

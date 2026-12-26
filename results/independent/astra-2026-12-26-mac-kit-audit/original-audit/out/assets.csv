@@ -1,0 +1,119 @@
+path,mode,bytes,sha256,origin,git_path
+BUILD.json,0o644,1298,05f569c2574e9101deff2f918ee9b7b7048cffb944ea79a6f1d23e43be59dbec,built,
+README.md,0o644,13579,083b190b7032950adbcbc097693af18a4b77e4e46ec8ba27c953f6d19995f22f,tracked,physical-mac/README.md
+SHA256SUMS,0o644,11858,0fdbe5c8c30fdf8b95067a6a9289aaa0a588acc4368461a641ee26f4fea6fec9,built,
+artifacts/C32/build.json,0o644,1255,9bfef92ab8081afd725c795c2837227c1a72ab54f53b5de60bc8087648659b92,built,
+artifacts/C32/case-hashes.csv,0o644,19415,b0ccec60a7638fc229b24e406a18634736a0ddf6ac9bbe25ca2fd95a7fe82574,built,
+artifacts/C32/graph.pt2,0o644,1666062,537df766d71c6cdf84e2d39759e774db52ad7ead9aa964127fba78fcd65a63bd,built,
+artifacts/C32/model.mlpackage/Data/com.apple.CoreML/model.mlmodel,0o600,367788,78b27ec83bedf3a89c5217f53bbc92103024fbbed11303963ea55929a65fd1dd,built,
+artifacts/C32/model.mlpackage/Data/com.apple.CoreML/weights/weight.bin,0o644,278080,08ed8179d578b120b96246c34b3090d535bbe73dcffc1f744a5defff29167aad,built,
+artifacts/C32/model.mlpackage/Manifest.json,0o644,617,1b115f1f7670329db2819394fdf5f2586f0fb952ec4f91974fbb15ba6e23fdec,built,
+artifacts/C32/model.mlpackage/executorch_debug_handle_mapping.json,0o644,413730,b4c4ae5ccc025e1916471b54e27f352c09e8198baf9500408e73649d1c1ad2a7,built,
+artifacts/C32/ops.json,0o644,244208,c7713b99e0fecefc4531548c5bf37d12cfbcefdec20f8d0b13dab8061e991b1e,built,
+artifacts/C32/tests.json,0o644,1322,539197027184b70c9606b5986c6a6d7762d9c5c980965af9c7c3ec454d6d3109,built,
+artifacts/C8/build.json,0o644,1232,42f31825a64b9a792a46d48457b2a45197c2b8abfa873b17ce6be4f3a60e394c,built,
+artifacts/C8/case-hashes.csv,0o644,30663,5185a7d2300de04b348fe3e18d01581f68ef3665d072672889c26a98ab1dfacc,built,
+artifacts/C8/model.mlpackage/Data/com.apple.CoreML/model.mlmodel,0o644,367796,8c2ec26a785dc120598204e85fa1cb25238a0d3fe4b7be2876bd4ea715daf8d0,tracked + prior manifest,results/runs/51868244695-1/graphs/variant-C8/model.mlpackage/Data/com.apple.CoreML/model.mlmodel
+artifacts/C8/model.mlpackage/Data/com.apple.CoreML/weights/weight.bin,0o644,278080,08ed8179d578b120b96246c34b3090d535bbe73dcffc1f744a5defff29167aad,tracked + prior manifest,results/runs/51868244695-1/graphs/variant-C8/model.mlpackage/Data/com.apple.CoreML/weights/weight.bin
+artifacts/C8/model.mlpackage/Manifest.json,0o644,617,b14217fdd2ed0a6d22fa8e508c91d0269ad6b93d33a522787b31c9d272a584d0,tracked + prior manifest,results/runs/51868244695-1/graphs/variant-C8/model.mlpackage/Manifest.json
+artifacts/C8/model.mlpackage/executorch_debug_handle_mapping.json,0o644,413730,b4c4ae5ccc025e1916471b54e27f352c09e8198baf9500408e73649d1c1ad2a7,tracked + prior manifest,results/runs/51868244695-1/graphs/variant-C8/model.mlpackage/executorch_debug_handle_mapping.json
+artifacts/C8/ops.json,0o644,242528,b4611912871dfe87317a09cc043d91780b9705d124d428cfbeabd8dcd3365634,built,
+artifacts/C8/tests.json,0o644,478,376295f1a482cf52f7783645d5a9832a5d35f594fabb93a22ab46a51e14c0f5f,built,
+artifacts/Control/build.json,0o644,1347,fe4eec40751d5b6562c5f926b9fd6f5c81b5819f6e98a2ce04684756b10983e0,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/Control/build.json
+artifacts/Control/model.mlpackage/Data/com.apple.CoreML/model.mlmodel,0o644,12884,b0b543d1a570c9e03cd35ace2a39e707ec62d85eed84dbd8cd7d19c37ac1885a,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/Control/model.mlpackage/Data/com.apple.CoreML/model.mlmodel
+artifacts/Control/model.mlpackage/Data/com.apple.CoreML/weights/weight.bin,0o644,328384,5865d7111756646af766b19c79fb2be76c511a85ca952f3723b48e7343459056,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/Control/model.mlpackage/Data/com.apple.CoreML/weights/weight.bin
+artifacts/Control/model.mlpackage/Manifest.json,0o644,617,7a201798bebb390bfb2fb947bc811a7c9c5b028fd84dc5a94c2edc9f5d925711,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/Control/model.mlpackage/Manifest.json
+artifacts/Control/model.mlpackage/executorch_debug_handle_mapping.json,0o644,13515,bb8c9629d292753e3c2d998e16572f131197a17d3552d2d9c369a566de054981,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/Control/model.mlpackage/executorch_debug_handle_mapping.json
+artifacts/Control/ops.json,0o644,7627,374aa313d224ac54c7b2dd61a23d2caec4cb430bd1b3930c0d62b655928f784a,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/Control/ops.json
+artifacts/Control/tests.json,0o644,493,b052f9fce7c6075df47cb0e805aed947998ec92816e4e43f110a73fb38486b8d,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/Control/tests.json
+artifacts/R32/build.json,0o644,1222,aeb6e0c40ab913912fd1fa2aafb5981d3730c1be8dc8e5bcdf69660f3be210fe,built,
+artifacts/R32/case-hashes.csv,0o644,19415,b0ccec60a7638fc229b24e406a18634736a0ddf6ac9bbe25ca2fd95a7fe82574,built,
+artifacts/R32/graph.pt2,0o644,1266850,ccdf666e71878405118544da6c1deaf972d6cb95d7d99f4bb0afc4d3c9c70cf8,built,
+artifacts/R32/model.mlpackage/Data/com.apple.CoreML/model.mlmodel,0o600,311936,a3cd5aa35e0ab47069c1d893da09c8b08b1788abdb578da7bb9dbb0a97949e02,built,
+artifacts/R32/model.mlpackage/Data/com.apple.CoreML/weights/weight.bin,0o644,75136,5c164b55833240221fb87b01dca9206c0edf60ab305baf7f3c26ae01ef48beed,built,
+artifacts/R32/model.mlpackage/Manifest.json,0o644,617,fe8e456d2bf3579c21da38e2ad7d217f6419a845f9d5fe7eae509d6d113f746d,built,
+artifacts/R32/model.mlpackage/executorch_debug_handle_mapping.json,0o644,348532,6c53da4a22908d4e11de2901b7b70b3cf5b5b933de0a651f29fec93643d46710,built,
+artifacts/R32/ops.json,0o644,208217,80e37913316d1ba144521e7b590ba0af9824768bca6585a1bba2c3ce52635aef,built,
+artifacts/R32/tests.json,0o644,1322,a1180480cf491b980399efa27052e558c46259327257a11dca792a578a2fe10e,built,
+artifacts/R8/build.json,0o644,1200,75608d61f7365a6bc68f73c0865a4b3d6f957cb124b2f5839cc31d8838b38df6,built,
+artifacts/R8/case-hashes.csv,0o644,30663,5185a7d2300de04b348fe3e18d01581f68ef3665d072672889c26a98ab1dfacc,built,
+artifacts/R8/model.mlpackage/Data/com.apple.CoreML/model.mlmodel,0o644,311944,4074440578619b3db2a5d4fe486d1f2935904053b425dbfd00ca3b0549a670cd,tracked + prior manifest,results/runs/51868244695-1/graphs/variant-R8/model.mlpackage/Data/com.apple.CoreML/model.mlmodel
+artifacts/R8/model.mlpackage/Data/com.apple.CoreML/weights/weight.bin,0o644,75136,5c164b55833240221fb87b01dca9206c0edf60ab305baf7f3c26ae01ef48beed,tracked + prior manifest,results/runs/51868244695-1/graphs/variant-R8/model.mlpackage/Data/com.apple.CoreML/weights/weight.bin
+artifacts/R8/model.mlpackage/Manifest.json,0o644,617,db4a3fee63a686ebf729f3e87d81593e22237d76e773e3753f49580a5ed07069,tracked + prior manifest,results/runs/51868244695-1/graphs/variant-R8/model.mlpackage/Manifest.json
+artifacts/R8/model.mlpackage/executorch_debug_handle_mapping.json,0o644,348532,6c53da4a22908d4e11de2901b7b70b3cf5b5b933de0a651f29fec93643d46710,tracked + prior manifest,results/runs/51868244695-1/graphs/variant-R8/model.mlpackage/executorch_debug_handle_mapping.json
+artifacts/R8/ops.json,0o644,206849,11364a02aab7948f4e968eb7619c47bf5b80858076176d13674e8d5d0c92a69a,built,
+artifacts/R8/tests.json,0o644,478,7125be428a3b41b681a40ae767d81d0ac5eb9343d2e569c3057128e7637933cf,built,
+artifacts/V32/build.json,0o644,1456,2850556537ddbbeb42707120ebc3db09d7f2b13cef310ee87a17eb60e3defdf1,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/V32/build.json
+artifacts/V32/case-hashes.csv,0o644,108939,5d9f793fac1ac6d8e3d55b4da49b870fc960936bdebd165c9a51c716056739b0,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/V32/case-hashes.csv
+artifacts/V32/model.mlpackage/Data/com.apple.CoreML/model.mlmodel,0o644,167743,155a47ca4fc4bf8f9d474a84f25c817e74d0fb8c2ee3110ea51620eab4d67c71,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/V32/model.mlpackage/Data/com.apple.CoreML/model.mlmodel
+artifacts/V32/model.mlpackage/Data/com.apple.CoreML/weights/weight.bin,0o644,282176,0715ed904fa00217ff0a7c27eeea922b7d4167e8f9af9db31b84c2d1362f4e53,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/V32/model.mlpackage/Data/com.apple.CoreML/weights/weight.bin
+artifacts/V32/model.mlpackage/Manifest.json,0o644,617,4e1fd3e582bc66dd54c5892b3976fdf34136d50c7506bab0416677867c9d441a,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/V32/model.mlpackage/Manifest.json
+artifacts/V32/model.mlpackage/executorch_debug_handle_mapping.json,0o644,192320,de7482d1f66382e98c8e4379626626bf51c959d8ee7e1246c413e70530b3f0d3,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/V32/model.mlpackage/executorch_debug_handle_mapping.json
+artifacts/V32/ops.json,0o644,122138,6ab1432d13a53b895c600868c196e09d116b06d16ebe8b58457fb7ad81a37b7e,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/V32/ops.json
+artifacts/V32/tests.json,0o644,2346,3f5ca33bc2a6b03d0760d81039621f1011f6a176070d66f26a3cd659a1c559af,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/V32/tests.json
+artifacts/V8/build.json,0o644,1451,410e576de04061a355025e5f14a4635eb2fb0253bdda6069c34f19240c33d94c,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/V8/build.json
+artifacts/V8/case-hashes.csv,0o644,172171,1d3b5a502c8ed2b06883de75d8be2df1a0b919ca8b649413e267e0200d0142dc,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/V8/case-hashes.csv
+artifacts/V8/model.mlpackage/Data/com.apple.CoreML/model.mlmodel,0o644,167743,e5874ed6ee5ec9b9dd7abafff6b8eb4fd89570de8a1e09640e77b5b7bbae2f90,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/V8/model.mlpackage/Data/com.apple.CoreML/model.mlmodel
+artifacts/V8/model.mlpackage/Data/com.apple.CoreML/weights/weight.bin,0o644,282176,0715ed904fa00217ff0a7c27eeea922b7d4167e8f9af9db31b84c2d1362f4e53,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/V8/model.mlpackage/Data/com.apple.CoreML/weights/weight.bin
+artifacts/V8/model.mlpackage/Manifest.json,0o644,617,eed9c3d04486f2c8ec71e352f69536bbda88d51a4a57f37b1ade73fbfde74bca,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/V8/model.mlpackage/Manifest.json
+artifacts/V8/model.mlpackage/executorch_debug_handle_mapping.json,0o644,192320,de7482d1f66382e98c8e4379626626bf51c959d8ee7e1246c413e70530b3f0d3,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/V8/model.mlpackage/executorch_debug_handle_mapping.json
+artifacts/V8/ops.json,0o644,121106,2e05db8c931a2805b06806bd4ed540ec9666e6f43eff3e9fbed9d3e71b3c5326,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/V8/ops.json
+artifacts/V8/tests.json,0o644,2457,812b8d96ba5463a7b8249378831fa4795f69078daa7eeb5304f43361e3c3f996,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/V8/tests.json
+artifacts/W1/build.json,0o644,1428,b093a588753b9c32169fbf9153c1731a643b96ee8fb1d55800e81384f0e21b67,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/W1/build.json
+artifacts/W1/case-hashes.csv,0o644,625197,1cb70721259db561b54db332e83b9d5668c5f90d60a9d16903646713c1a51556,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/W1/case-hashes.csv
+artifacts/W1/model.mlpackage/Data/com.apple.CoreML/model.mlmodel,0o644,179113,596344671579e67ba6a607365f64ee4764d490a17d5247f64ecd5c5891d2b299,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/W1/model.mlpackage/Data/com.apple.CoreML/model.mlmodel
+artifacts/W1/model.mlpackage/Data/com.apple.CoreML/weights/weight.bin,0o644,104960,137e3260a1454c460a6200092d0b29ef58e9ad92ad11a9bc0f9684675f03979a,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/W1/model.mlpackage/Data/com.apple.CoreML/weights/weight.bin
+artifacts/W1/model.mlpackage/Manifest.json,0o644,617,6a77d4d2114a1630afdbbe90b07efe0b665988258093735b7d4b4d292a1a86de,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/W1/model.mlpackage/Manifest.json
+artifacts/W1/model.mlpackage/executorch_debug_handle_mapping.json,0o644,203841,710e6b1c3df585f4e131243e1a857ccecec0defd603b9f4fd38bd86b49fab507,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/W1/model.mlpackage/executorch_debug_handle_mapping.json
+artifacts/W1/ops.json,0o644,121269,386a74193871c76bb8f43098a6b4b8632176301f7472ed422c9543c64f3a451a,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/W1/ops.json
+artifacts/W1/tests.json,0o644,2334,f6b00a8b530c9b64fc8b228b3fa86e86f193b39e88890c502a6df9d6b76f3727,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/W1/tests.json
+artifacts/W32/build.json,0o644,1435,f8928ee743eea0098a84294c5488e28495903129341e70a11790b5a92cbe32d1,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/W32/build.json
+artifacts/W32/case-hashes.csv,0o644,108939,f152385a2070abbae3356cc2152f2f3bb008e7ce807a705d7e0e77c6aac64ce1,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/W32/case-hashes.csv
+artifacts/W32/model.mlpackage/Data/com.apple.CoreML/model.mlmodel,0o644,179113,3c58378d5a77e297cc8dff1903b1285557fc58cb3e185039f11c6b7c5a7b7c27,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/W32/model.mlpackage/Data/com.apple.CoreML/model.mlmodel
+artifacts/W32/model.mlpackage/Data/com.apple.CoreML/weights/weight.bin,0o644,104960,137e3260a1454c460a6200092d0b29ef58e9ad92ad11a9bc0f9684675f03979a,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/W32/model.mlpackage/Data/com.apple.CoreML/weights/weight.bin
+artifacts/W32/model.mlpackage/Manifest.json,0o644,617,1d5f3441f4b3846871c2c6f480f3908f50922cf4e8c891f348e90b2ed72084dc,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/W32/model.mlpackage/Manifest.json
+artifacts/W32/model.mlpackage/executorch_debug_handle_mapping.json,0o644,203841,710e6b1c3df585f4e131243e1a857ccecec0defd603b9f4fd38bd86b49fab507,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/W32/model.mlpackage/executorch_debug_handle_mapping.json
+artifacts/W32/ops.json,0o644,122805,f4ca15cd9f9f1f888b3528350c733d8873fd701389d313a6f6a2d24a198df3ff,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/W32/ops.json
+artifacts/W32/tests.json,0o644,2336,79ec12e480675b058f8360da33c63856414d8a21f180f28a1f59a1619f5fe032,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/W32/tests.json
+artifacts/W8/build.json,0o644,1432,7427e6030840b09ff8da7996c98442c6a9fd1848b02a889944f11d23155c6810,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/W8/build.json
+artifacts/W8/case-hashes.csv,0o644,172171,aad03254909dc86c90737fe8545ef864056989bea3cccc740df2116c3cf3016b,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/W8/case-hashes.csv
+artifacts/W8/model.mlpackage/Data/com.apple.CoreML/model.mlmodel,0o644,179113,c3fe62887f0449622dfd5221aa1cd2f946647f956909d300a42922b97987411d,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/W8/model.mlpackage/Data/com.apple.CoreML/model.mlmodel
+artifacts/W8/model.mlpackage/Data/com.apple.CoreML/weights/weight.bin,0o644,104960,137e3260a1454c460a6200092d0b29ef58e9ad92ad11a9bc0f9684675f03979a,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/W8/model.mlpackage/Data/com.apple.CoreML/weights/weight.bin
+artifacts/W8/model.mlpackage/Manifest.json,0o644,617,d411e9ecb5b4539045a9a2663cfcbfe3b395ec4a0ee5c87c50df75842113bd0f,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/W8/model.mlpackage/Manifest.json
+artifacts/W8/model.mlpackage/executorch_debug_handle_mapping.json,0o644,203841,710e6b1c3df585f4e131243e1a857ccecec0defd603b9f4fd38bd86b49fab507,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/W8/model.mlpackage/executorch_debug_handle_mapping.json
+artifacts/W8/ops.json,0o644,121773,3dd7a06f1ab2a0caded566534c32cb5018f16be719106250235ffa4496868bd7,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/W8/ops.json
+artifacts/W8/tests.json,0o644,2447,86701dc8556d58e4173b80ef020e9faea969e07653c0f27e9817fdb594cdb2e3,tracked + prior manifest,results/independent/astra-2026-12-26-61100c6-core/artifacts/W8/tests.json
+bin/probe,0o755,121000,2e17cc71de0f94bf4b22d5ed6f6ad1ddb08d20b480e41db1cb0f0fb28ed001c3,built,
+ci/variant_study.py,0o644,6913,1f11479ba7e2e19199691d0feb52ea0fc5093b0f43fe61ff6f90be38c06a8618,tracked,ci/variant_study.py
+core_candidates.py,0o644,2900,67406a55c9a9913d14806fd040b81690d0f164b4551685d1ec5127a3753f0e80,tracked,experiments/ane-core/core_candidates.py
+export_models.py,0o644,3456,e6c75320603ab0c6c8ce0341cdbf69f2e9862939c047133b5ee89056227230bf,tracked,experiments/ane-core/export_models.py
+import_result.py,0o644,7057,19edfbab19b00f0ba69d44169753ec79eeccd7e9880cde978b6a0984e97087d5,tracked,physical-mac/import_result.py
+launch.py,0o644,8538,eba8a12bb54433f72b7d73b89b03c2a4d6eab525767dcf1cf373c2f6d91c6064,tracked,physical-mac/launch.py
+mac/Probe.swift,0o644,8218,79565519167f27cf21e43161d9dc508ad38bf183ae8059027e5acb4677e1a927,tracked,physical-mac/runtime/mac/Probe.swift
+mac/device.py,0o644,11183,4783557d38917f776613a434856dd4314bd375dcff46206323229532ff65b8c4,tracked,physical-mac/runtime/mac/device.py
+mac/gate_tests.py,0o644,2241,6764dc786f4faf2acb8aa24160665e4952066fc6e024458393fb7c966f7395a5,tracked,physical-mac/runtime/mac/gate_tests.py
+mac/native_boundary.py,0o644,1215,9039d739d32ace9bb75897d3811870de1784548f0b54dfdabe34ad30caa0ee86,tracked,physical-mac/runtime/mac/native_boundary.py
+mac/record.py,0o644,5318,092d93fc534cdad49fed6249813c9d6b044b205ae73ebde2f9ee04eb37056479,tracked,physical-mac/runtime/mac/record.py
+mac/report.py,0o644,7992,3422979b0e8871826f9576d957459483db1bc591e3aa58ef12fedc0919498bbf,tracked,physical-mac/runtime/mac/report.py
+mac/review_inputs.py,0o644,1126,f5cef426b9ea7dfac41bb54bf24864825b448842ed68edbcb4b80be333b8ac00,tracked,physical-mac/runtime/mac/review_inputs.py
+offline.py,0o644,2746,7a8f80cddca10378287058f615627057a32d1cdc498c3082c78316652ee20e0d,tracked,experiments/ane-core/offline.py
+receipt.py,0o644,5212,15b5c37f7e6717f55e7bcd9046b1171b9c1bfd3df46e0dc0a2904e3f6ccf6288,tracked,physical-mac/receipt.py
+run.sh,0o755,776,85b97de1505c33ffbba633c96bc1c6ac34b407dc3f2fef488a1f007acd5901da,tracked,physical-mac/run.sh
+study/architecture_milcheck.py,0o644,7382,a396a5d74cf918ce5e0896ba24079d0e956b336d9d3dff079a888db86bc8cf19,tracked,study/architecture_milcheck.py
+study/architecture_variants.py,0o644,4081,ae06adbfa0836440a9474d7f1b4b941aa61e9db0403d00ede68b76471fb2175b,tracked,study/architecture_variants.py
+study/audit.py,0o644,2265,a9140f19d52298ae77176c43041298b7ac4c6c3911fa836575d0c038b20ba40a,tracked,study/audit.py
+study/build.py,0o644,672,5ff2d71a6cd3cb7ab3a9c540ee4dad1f425fc63da6c5d27214b3341274408890,tracked,study/build.py
+study/convert.py,0o644,1306,882c033c97038e173a77457fccd4ced50519f16668144342959fd9948d01c58b,tracked,study/convert.py
+study/diagnose.py,0o644,938,c2db0eb6f7db50ae91d72e1fd4f7e7747c0cc7e7a579303fdab2a5e4d000c403,tracked,study/diagnose.py
+study/graph.py,0o644,2905,59e404fd00e02c05c3cd24f83b14efd56f0223d08cc1039a7860fd8eecc1849e,tracked,study/graph.py
+study/keccak.py,0o644,2266,9641d34d6918e87242b3a30eb4ad811c21b1cc010271f40cc23005ae7bb895d1,tracked,study/keccak.py
+study/milcheck.py,0o644,7914,246560b04b5f2176a2989b0b7ba89b4c658acc9efb4b5c2a71ef6bb781456c2f,tracked,study/milcheck.py
+study/oracle.py,0o644,2461,1dd472a951f02b1107f89512887c90c7a3e16ea0bffde643a996d781733a9122,tracked,study/oracle.py
+study/probes.py,0o644,1755,3962b74e2b6947e87b18c46a0873d328d874b7e533449b544fc55b197f6090e0,tracked,study/probes.py
+study/requirements-linux.lock,0o644,337,f86653e65b20e501c24f5a326e87abdece33c34e31c8efe3de825d99c8e0c6d5,tracked,study/requirements-linux.lock
+study/requirements-mac.lock,0o644,333,7265dc9e833d5025ce34284d42669c61299cfe0d2ef76b03bcf2e99761b7601d,tracked,study/requirements-mac.lock
+study/rho.py,0o644,638,0ce0cb07ae1b397f2a790765999f59affcde9d7960a5359abe8972de59b630c1,tracked,study/rho.py
+study/test_keccak.py,0o644,1509,c40127b675a29dbe54d92263c0a7b7cea61f58d944d9c1097f54a70acdd7a9bc,tracked,study/test_keccak.py
+study/tests/nist0.bin,0o644,24000,151d92fc705aca0546a17fa1712a46e9221eba5ddcf459a787737ca3dfdab3a5,tracked,study/tests/nist0.bin
+study/validate.py,0o644,4037,499b3d46115a682d8c1b07128f9c0baeb7d1796e6fec98d13b99661131c00d28,tracked,study/validate.py
+verify_bundle.py,0o644,992,f2c3d24ba1cc9cae1692b9ddb0b382ebc8c8903bc4eb5eea6c3441d9090d38bd,tracked,physical-mac/verify_bundle.py

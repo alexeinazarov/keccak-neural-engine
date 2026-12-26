@@ -1,0 +1,20 @@
+[
+  {
+    "case": "complete",
+    "error": null,
+    "rc": 0,
+    "rows": 2
+  },
+  {
+    "case": "interrupted",
+    "error": "OSError",
+    "rc": 0,
+    "rows": 1
+  },
+  {
+    "case": "failedgpu",
+    "error": null,
+    "rc": 0,
+    "rows": 2
+  }
+]

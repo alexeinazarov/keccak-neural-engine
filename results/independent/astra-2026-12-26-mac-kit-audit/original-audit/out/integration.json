@@ -1,0 +1,31 @@
+{
+  "Control_qualified_unique_hints": 30,
+  "W8_qualified_unique_hints": 480,
+  "candidate_operator_kit_branch": {
+    "foreign-source": "rejected:ValueError",
+    "mode_simulation": "owner execute from validated ZIP only",
+    "published": true,
+    "rebound-cli": "rejected:ValueError",
+    "rebound-package": "rejected:ValueError",
+    "rebound-program": "rejected:ValueError",
+    "replaced-pair": "rejected:ValueError",
+    "wrong-events": "rejected:ValueError"
+  },
+  "publish_smoke_hash_and_stage_exit": [
+    0,
+    0,
+    0
+  ],
+  "published_tree_equal_files": 28,
+  "refuse_corrupt_stage_exit": 1,
+  "refuse_existing_stage_exit": 1,
+  "synthetic_rows": {
+    "ambiguous": "rejected:ValueError",
+    "control_was_mixed": "rejected:ValueError",
+    "malformed_clock": "rejected:ValueError",
+    "no_row": "rejected:ValueError",
+    "target_was_mixed": "rejected:ObservedTargetFallback"
+  },
+  "verified_copy_publication-manifest.json": 6,
+  "verified_copy_results/artifact_sha256.json": 2
+}

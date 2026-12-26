@@ -1,0 +1,354 @@
+{
+  "boundary": [
+    [
+      "row-swap",
+      "AssertionError",
+      "reference mismatch"
+    ],
+    [
+      "one-sign",
+      "AssertionError",
+      "reference mismatch"
+    ],
+    [
+      "nan",
+      "BoundaryError",
+      "nonfinite_output"
+    ],
+    [
+      "near",
+      "BoundaryError",
+      "nonbinary_signed_output"
+    ],
+    [
+      "int",
+      "BoundaryError",
+      "unexpected_bridge_dtype"
+    ],
+    [
+      "wrong-shape",
+      "BoundaryError",
+      "shape_mismatch"
+    ],
+    [
+      "float16",
+      "accept",
+      "unit"
+    ],
+    [
+      "float32",
+      "accept",
+      "unit"
+    ],
+    [
+      "float64",
+      "accept",
+      "unit"
+    ],
+    [
+      "int8",
+      "reject",
+      "unexpected_bridge_dtype"
+    ],
+    [
+      "bool",
+      "reject",
+      "unexpected_bridge_dtype"
+    ],
+    [
+      "complex64",
+      "reject",
+      "unexpected_bridge_dtype"
+    ],
+    [
+      ">f4",
+      "reject",
+      "unexpected_bridge_dtype"
+    ],
+    [
+      "0.0",
+      "reject",
+      "nonbinary_signed_output"
+    ],
+    [
+      "inf",
+      "reject",
+      "nonfinite_output"
+    ],
+    [
+      "-inf",
+      "reject",
+      "nonfinite_output"
+    ],
+    [
+      "1.0000009536743164",
+      "reject",
+      "nonbinary_signed_output"
+    ],
+    [
+      "-0.9999990463256836",
+      "reject",
+      "nonbinary_signed_output"
+    ]
+  ],
+  "ct": "9.0",
+  "method": "Source evaluator on released ML Program protobuf+weights. No .pt2 execution.",
+  "models": {
+    "C32": {
+      "extra_MIL_replays": 0,
+      "independent_shape_dtype_IO": "FP16",
+      "on_output_path": 936,
+      "ops": 936,
+      "opset": "CoreML8",
+      "oracle_vector_pairs": 8,
+      "package_sha256": "7f304adaae515ef565bbff3884490159528b5e8fe1b9fe9668b2e6f7ca268013",
+      "reference_hash_pairs_checked": 131,
+      "shape": [
+        32,
+        5,
+        5,
+        64
+      ],
+      "spec_version": 9,
+      "types": {
+        "concat": 120,
+        "conv": 48,
+        "maximum": 24,
+        "mul": 216,
+        "reshape": 120,
+        "slice_by_index": 360,
+        "transpose": 48
+      }
+    },
+    "C8": {
+      "extra_MIL_replays": 0,
+      "independent_shape_dtype_IO": "FP16",
+      "on_output_path": 936,
+      "ops": 936,
+      "opset": "CoreML8",
+      "oracle_vector_pairs": 8,
+      "package_sha256": "f53a430819513289c37e47e0a6db0f34960eb132b81692a9b966c441bc9eacfc",
+      "reference_hash_pairs_checked": 207,
+      "shape": [
+        8,
+        5,
+        5,
+        64
+      ],
+      "spec_version": 9,
+      "types": {
+        "concat": 120,
+        "conv": 48,
+        "maximum": 24,
+        "mul": 216,
+        "reshape": 120,
+        "slice_by_index": 360,
+        "transpose": 48
+      }
+    },
+    "Control": {
+      "independent_shape_dtype_IO": "FP16",
+      "on_output_path": 30,
+      "ops": 30,
+      "opset": "CoreML8",
+      "oracle_vector_pairs": 8,
+      "package_sha256": "e23f362c1df9ab3ef9abcd1f3bb17f258c59fc5ee5313fa03efb5848a5e7cfd5",
+      "shape": [
+        1,
+        128,
+        1,
+        128
+      ],
+      "spec_version": 9,
+      "types": {
+        "add": 10,
+        "conv": 10,
+        "relu": 10
+      }
+    },
+    "R32": {
+      "extra_MIL_replays": 0,
+      "independent_shape_dtype_IO": "FP16",
+      "on_output_path": 792,
+      "ops": 792,
+      "opset": "CoreML8",
+      "oracle_vector_pairs": 8,
+      "package_sha256": "37dffa9f4613ff0fa4c61f74c6d06dfe2bb50d7643f4febee2b5ca134081d5f4",
+      "reference_hash_pairs_checked": 131,
+      "shape": [
+        32,
+        5,
+        5,
+        64
+      ],
+      "spec_version": 9,
+      "types": {
+        "concat": 120,
+        "gather": 24,
+        "maximum": 24,
+        "mul": 216,
+        "reshape": 48,
+        "slice_by_index": 360
+      }
+    },
+    "R8": {
+      "extra_MIL_replays": 0,
+      "independent_shape_dtype_IO": "FP16",
+      "on_output_path": 792,
+      "ops": 792,
+      "opset": "CoreML8",
+      "oracle_vector_pairs": 8,
+      "package_sha256": "2864c126b5ea24a8d4364beadb44e2c9eff3d02853da3ce9096d3420e4bc3266",
+      "reference_hash_pairs_checked": 207,
+      "shape": [
+        8,
+        5,
+        5,
+        64
+      ],
+      "spec_version": 9,
+      "types": {
+        "concat": 120,
+        "gather": 24,
+        "maximum": 24,
+        "mul": 216,
+        "reshape": 48,
+        "slice_by_index": 360
+      }
+    },
+    "V32": {
+      "extra_MIL_replays": 0,
+      "independent_shape_dtype_IO": "FP16",
+      "on_output_path": 480,
+      "ops": 480,
+      "opset": "CoreML8",
+      "oracle_vector_pairs": 8,
+      "package_sha256": "ea67ea4524c381f83ed6703bd974ee94a444691dcb99b441704317db12418991",
+      "reference_hash_pairs_checked": 131,
+      "shape": [
+        1,
+        25,
+        64,
+        32
+      ],
+      "spec_version": 9,
+      "types": {
+        "abs": 96,
+        "concat": 24,
+        "conv": 96,
+        "mul": 48,
+        "relu": 24,
+        "reshape": 48,
+        "slice_by_index": 24,
+        "sub": 120
+      }
+    },
+    "V8": {
+      "extra_MIL_replays": 0,
+      "independent_shape_dtype_IO": "FP16",
+      "on_output_path": 480,
+      "ops": 480,
+      "opset": "CoreML8",
+      "oracle_vector_pairs": 8,
+      "package_sha256": "724d1f9a68d4c3c1f24a37f094ef0dd6102c2c72dc8b3b7ec9adcb940a5fa681",
+      "reference_hash_pairs_checked": 207,
+      "shape": [
+        1,
+        25,
+        64,
+        8
+      ],
+      "spec_version": 9,
+      "types": {
+        "abs": 96,
+        "concat": 24,
+        "conv": 96,
+        "mul": 48,
+        "relu": 24,
+        "reshape": 48,
+        "slice_by_index": 24,
+        "sub": 120
+      }
+    },
+    "W1": {
+      "extra_MIL_replays": 0,
+      "independent_shape_dtype_IO": "FP16",
+      "on_output_path": 480,
+      "ops": 480,
+      "opset": "CoreML8",
+      "oracle_vector_pairs": 8,
+      "package_sha256": "e643af22b3fc7ee5043b95aa4932ed598df104268c283e6c50eeda985269beeb",
+      "reference_hash_pairs_checked": 750,
+      "shape": [
+        1,
+        25,
+        1,
+        64
+      ],
+      "spec_version": 9,
+      "types": {
+        "abs": 96,
+        "concat": 48,
+        "conv": 96,
+        "mul": 48,
+        "relu": 24,
+        "slice_by_index": 48,
+        "sub": 120
+      }
+    },
+    "W32": {
+      "extra_MIL_replays": 0,
+      "independent_shape_dtype_IO": "FP16",
+      "on_output_path": 480,
+      "ops": 480,
+      "opset": "CoreML8",
+      "oracle_vector_pairs": 8,
+      "package_sha256": "a6d608ae5bc8eb21ac1fef2695570b728e6b204f9b380cc46e85f079f29306d7",
+      "reference_hash_pairs_checked": 131,
+      "shape": [
+        1,
+        25,
+        32,
+        64
+      ],
+      "spec_version": 9,
+      "types": {
+        "abs": 96,
+        "concat": 48,
+        "conv": 96,
+        "mul": 48,
+        "relu": 24,
+        "slice_by_index": 48,
+        "sub": 120
+      }
+    },
+    "W8": {
+      "extra_MIL_replays": 207,
+      "independent_shape_dtype_IO": "FP16",
+      "on_output_path": 480,
+      "ops": 480,
+      "opset": "CoreML8",
+      "oracle_vector_pairs": 8,
+      "package_sha256": "044e37ffbb7ead58b514eb0c45c19d8fbf2b80ac953d3b77488aea75649755cf",
+      "reference_hash_pairs_checked": 207,
+      "shape": [
+        1,
+        25,
+        8,
+        64
+      ],
+      "spec_version": 9,
+      "types": {
+        "abs": 96,
+        "concat": 48,
+        "conv": 96,
+        "mul": 48,
+        "relu": 24,
+        "slice_by_index": 48,
+        "sub": 120
+      }
+    }
+  },
+  "numpy": "2.3.5",
+  "torch": "2.7.0+cpu"
+}

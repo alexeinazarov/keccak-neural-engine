@@ -91,8 +91,12 @@ jobs:
           set -euo pipefail
           test "$(cat incoming/evidence-root.txt)" = keccak-evidence-v1
           rm incoming/evidence-root.txt
+          # Freeze validation to the tested source, but append evidence to current main.
+          git show "$GITHUB_SHA:ci/publish_results.py" > "$RUNNER_TEMP/publish_results.py"
+          git fetch --no-tags --depth=1 origin main
+          git switch --detach FETCH_HEAD
           destination="results/runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
-          python ci/publish_results.py --incoming incoming --destination "$destination" --gate "$GATE" --tested-commit "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --status "$RESULT"
+          python "$RUNNER_TEMP/publish_results.py" --incoming incoming --destination "$destination" --gate "$GATE" --tested-commit "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --status "$RESULT"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -f -- "$destination" results/latest.json results/latest.md

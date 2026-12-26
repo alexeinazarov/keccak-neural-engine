@@ -84,3 +84,30 @@ The original binary-tensor graph remains the clean implementation; profiling and
 ## Experimental gather-free alternatives (26 December 2026)
 
 [Astra W/V research and replay instructions](experiments/ane-core/README.md), [raw independent evidence and exact model packages](results/independent/astra-2026-12-26-61100c6-core/README.md). W and V reduce input-dependent MIL operations from 936 (C) to 480, but lose on the measured Linux CPU. They remain experimental; the unchanged R/C controls and the physical placement question are distinct. GitHub manual experimental gates publish independent matched measurements with hardware inventories.
+
+### Matched Linux comparison (26 December 2026)
+
+Astra's independent W/V measurements and two GitHub replications use the same frozen numerical code, randomized trial schedule and state corpus. All 576 trial identities and exact input/output hashes agree across all three runs. Five candidate models pass eager Torch, strict reloaded export and offline serialized MIL. All six model specifications, weights, operation lists and normalized package manifests agree; independent package identifier keys differ.
+
+Median warm eager CPU latency, ms per pre-encoded 24-round permutation batch (median of four separately started process medians):
+
+| Batch | Core | Astra EPYC 9V74 | First CI EPYC 9V45 | Repeat CI EPYC 9V45 | Repeat latency reduction |
+|---:|:---|---:|---:|---:|---:|
+| 1 | C | 5.098 | 3.492 | 3.222 | 7.8% |
+| 1 | P | 1.318 | 0.853 | 0.776 | 9.0% |
+| 1 | R | 1.618 | 1.104 | 1.012 | 8.3% |
+| 1 | W | 17.376 | 11.405 | 10.499 | 7.9% |
+| 8 | C | 22.136 | 13.760 | 12.577 | 8.6% |
+| 8 | R | 2.874 | 1.796 | 1.608 | 10.5% |
+| 8 | V | 46.271 | 22.923 | 21.068 | 8.1% |
+| 8 | W | 175.415 | 125.835 | 116.493 | 7.4% |
+| 32 | C | 77.084 | 48.030 | 43.879 | 8.6% |
+| 32 | R | 7.626 | 3.860 | 3.453 | 10.5% |
+| 32 | V | 429.095 | 215.882 | 198.148 | 8.2% |
+| 32 | W | 2172.314 | 1167.524 | 1079.471 | 7.5% |
+
+Astra uses EPYC 9V74; both GitHub guests report EPYC 9V45 with identical OS, runner image, guest resources and library versions. The repeat is 7.4–10.5% faster without changing the numerical code; W32 also has one markedly slower process. All ranks are stable, and the dense gather-free W/V implementations are slower on these CPUs. Neither a platform-wide performance claim nor physical ANE placement follows. Full results: [first GitHub run](results/runs/51936250389-1/README.md), [repeat](results/runs/51941232784-1/README.md), [technical replication audit](docs/WV_LINUX_REPLICATION.md). The audit includes source identities, all timing/allocator warnings, profile limitations, normalized model comparisons and exact reproducible checks.
+
+### Physical-device study (next stage)
+
+The [portable Mac research kit](physical-mac/README.md) is designed to build an auditable set of model packages and a native benchmark runner, validate exact outputs, collect compute-plan and trace evidence and return one checksummed results archive. The strict acceptance criteria distinguish actual ANE-exclusive computation from host-side framing and any CPU/GPU fallback. The virtual macOS CI gates verify build/runtime compatibility, not physical ANE placement.

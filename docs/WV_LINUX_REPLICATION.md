@@ -55,3 +55,38 @@ Automated read-only cross-check (standard library only, no Torch or Core ML runt
 ```sh
 python docs/compare_experimental_receipts.py results/independent/astra-2026-12-26-61100c6-core results/runs/51936250389-1
 ```
+
+## Independent repeat on GitHub (26 December 2026 UTC)
+
+[Run 51941232784-1](../results/runs/51941232784-1/README.md), tested `14c651bf642d820a257e9b6e539d127dd28e4ff7` and published as `7aceb08647f30d60e5983526b708e464466d887e`. Job 160592062259 completed in 10m55s; publisher 160595765173 in 10s. No computational, benchmark, historical or workflow changes relative to `28f08d2`; exact source-hash list, dependency inventory and hardware inventory byte-identical to the first GitHub experiment. Same guest-reported AMD EPYC 9V45, 4 logical CPUs, 16,760,320,000 B, Ubuntu 24, Linux 7.0.0-1020-azure, runner image 20261129.29.1. This does not establish that the physical host is identical.
+
+64/64 evidence files passed size and SHA-256 checks (5,127,745 B); 15/15 infrastructure tests passed. All 576 trial rows, including 192 warmups, match both previous experiments in session, trial, seed, order, exact state hashes and verification. Five candidate correctness CSVs match all three environments; all six package spec/weight/debug files and operation lists agree with Astra, and normalized manifest identity and static counts agree. Only randomly assigned package manifest IDs differ. No new correctness or model discrepancy.
+
+Median of four independent process medians, milliseconds per pre-encoded full 24-round permutation batch; comparison includes all configurations and both runs, unchanged protocol:
+
+| Batch | Core | Astra EPYC 9V74 | First CI EPYC 9V45 | Repeat CI EPYC 9V45 | Repeat latency reduction |
+|---:|:---|---:|---:|---:|---:|
+| 1 | C | 5.098 | 3.492 | 3.222 | 7.8% |
+| 1 | P | 1.318 | 0.853 | 0.776 | 9.0% |
+| 1 | R | 1.618 | 1.104 | 1.012 | 8.3% |
+| 1 | W | 17.376 | 11.405 | 10.499 | 7.9% |
+| 8 | C | 22.136 | 13.760 | 12.577 | 8.6% |
+| 8 | R | 2.874 | 1.796 | 1.608 | 10.5% |
+| 8 | V | 46.271 | 22.923 | 21.068 | 8.1% |
+| 8 | W | 175.415 | 125.835 | 116.493 | 7.4% |
+| 32 | C | 77.084 | 48.030 | 43.879 | 8.6% |
+| 32 | R | 7.626 | 3.860 | 3.453 | 10.5% |
+| 32 | V | 429.095 | 215.882 | 198.148 | 8.2% |
+| 32 | W | 2172.314 | 1167.524 | 1079.471 | 7.5% |
+
+All within-batch ranks agree. Repeat is 7.4–10.5% lower latency than first CI, despite byte-identical reported inventory and unchanged computational software. This is a useful direct illustration of run-to-run environmental variability; no attribution to CPU model, software optimization, host clock rate, or VM conditions is made. Eleven of twelve configurations have within-run ranges of 0.19–4.58% of their medians. W32 is the exception: session medians 1059.15, 1085.68, 1073.27 and 1415.18 ms, a relative range of 32.98%. All eight warm timings in session 3 are elevated, with individual process CPU/wall ratios 0.99939–0.99997. The median for all warm calls is 0.999868, not evidence for a particular microarchitectural explanation.
+
+The session 3 process also profiles each batch after its uninstrumented trials: B8 precedes B32, so the W32 timing is outside an active profiler but follows earlier profiling. Other B32 variants in that same process are not comparably elevated; the preceding first-CI W32 session 3 was only 1188.61 ms. This is a potential instrumentation carryover confound, not a demonstrated cause. Retain all samples and original protocol. In the next protocol revision, place profiles in independent processes, counterbalance profiling versus no profiling, and capture available hardware counters/frequency with explicit availability to separate effects.
+
+The repeated last-process operator profile again showed W8 98.32% combined slow convolution self-time (first CI 97.95%), W32 99.70% (99.38%), V8 82.56% (82.21%), V32 97.51% (97.22%). C8 slow convolution 64.88% (63.98%); R32 index_select 47.55% (45.79%). Single profiled prediction per cell, not a replicated hardware counter measurement. All four comparison processes exited 0 (20.08, 20.31, 20.13, 30.05 s). The 64 missing Linux native Core ML proxy messages and one CPUAllocator.cpp:245 at 11:39:20.655100273 UTC recur; the latter leaves a pre-profile allocation's deallocation unaccounted for. No traceback or correctness failure.
+
+Reproduce the read-only evidence comparison:
+
+```sh
+python docs/compare_experimental_receipts.py results/independent/astra-2026-12-26-61100c6-core results/runs/51941232784-1
+```

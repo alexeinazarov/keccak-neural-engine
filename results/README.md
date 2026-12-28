@@ -1,5 +1,7 @@
 # Reproducible research results
 
+- [Physical M5 Pro strict-placement pilot, 28 December 2026](physical/m5-pro-pilot-2026-12-28/README.md): public receipt recalculation and contributor attribution; strict placement remains not demonstrated.
+
 - [Baseline reproduction, 25 December 2026](baseline-2026-12-25/README.md)
 - [Astra independent Linux reproduction, 25 December 2026 UTC (frozen `0e5ea248`)](independent/astra-2026-12-25-0e5ea248/README.md)
 - [Astra independent Linux reproduction, 26 December 2026 UTC (frozen `61100c6`)](independent/astra-2026-12-26-61100c6/README.md)

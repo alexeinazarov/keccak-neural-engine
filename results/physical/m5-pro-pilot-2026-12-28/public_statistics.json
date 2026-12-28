@@ -1,0 +1,81 @@
+[
+  {
+    "cell": "00-Control-CPU_AND_NE",
+    "useful_states_per_call": 0,
+    "verified_flags": 72,
+    "warm_n": 64,
+    "median_us": 56.833,
+    "p95_nearest_rank_us": 62.167,
+    "summed_prediction_ns": 3597997,
+    "elapsed_call_span_ns": 11537750,
+    "prediction_states_per_second": null,
+    "span_states_per_second": null,
+    "public_input_sha256": {
+      "untraced.json": "219274a688823a03a05bb3215cf8a9bf0727c30cc194ea0c80bf50ac4effd82c",
+      "report.json": "912e68a666bd69945e19ea6c418be8b67b8aae79f4f1123ac6837b1a0494742a",
+      "exact.json": "3d10c28123074a1e8580dd9b3c38b17d1c4f09d72cdd90902f513aa5f1ff59af"
+    }
+  },
+  {
+    "cell": "01-W8-CPU_AND_NE",
+    "useful_states_per_call": 8,
+    "verified_flags": 72,
+    "warm_n": 64,
+    "median_us": 240.1045,
+    "p95_nearest_rank_us": 257.542,
+    "summed_prediction_ns": 15362667,
+    "elapsed_call_span_ns": 21081375,
+    "prediction_states_per_second": 33327.546577687324,
+    "span_states_per_second": 24286.840872571167,
+    "public_input_sha256": {
+      "untraced.json": "d9b12913e3f0b63b327151efcb6a1b6a5ccc78f41852695fa0eaca591cc2c112",
+      "report.json": "177e6f247b35ddc6acc45faa2a1ea745ac6a2c168520e2e236fe8eb2a17db85b",
+      "exact.json": "126f6a6c69c039aaed6a900e89562cc852ae400c48bf5a6f89d9476e8931de4b"
+    },
+    "reported_exact_scope": {
+      "raw": 128,
+      "domains": {
+        "1": {
+          "filler_messages": 1,
+          "messages": 87
+        },
+        "6": {
+          "filler_messages": 1,
+          "messages": 87
+        }
+      },
+      "mutations": 8
+    }
+  },
+  {
+    "cell": "02-V32-CPU_AND_NE",
+    "useful_states_per_call": 32,
+    "verified_flags": 72,
+    "warm_n": 64,
+    "median_us": 308.6875,
+    "p95_nearest_rank_us": 340.208,
+    "summed_prediction_ns": 19854544,
+    "elapsed_call_span_ns": 35431459,
+    "prediction_states_per_second": 103150.19070697368,
+    "span_states_per_second": 57801.74053797784,
+    "public_input_sha256": {
+      "untraced.json": "df24187299198107ebbf5f81f4ffc9ef9aed41048c0062f1d62d93090d2ffbf7",
+      "report.json": "e06af118ce097282340bf0fc442e556ad56523af3fbb045fab378bbbada2e17c",
+      "exact.json": "27f1fc7724473543c8e172ccf7c1b449c15c6db97497d01398522918b6c64c5a"
+    },
+    "reported_exact_scope": {
+      "raw": 128,
+      "domains": {
+        "1": {
+          "filler_messages": 9,
+          "messages": 87
+        },
+        "6": {
+          "filler_messages": 9,
+          "messages": 87
+        }
+      },
+      "mutations": 32
+    }
+  }
+]

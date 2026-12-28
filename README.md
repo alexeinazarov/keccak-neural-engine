@@ -1,5 +1,11 @@
 # Keccak Neural Engine
 
+### Physical M5 Pro strict-placement pilot (28 December 2026)
+
+Many thanks to [@pirajoke](https://github.com/pirajoke/keccak-neural-engine) for the substantial physical-device testing, hardware-identification correction, and careful preservation of experimental results on an M5 Pro. The [original strict-run contribution](https://github.com/pirajoke/keccak-neural-engine/commit/48e2aa5a9ac11901d461530416dcada90c9050fc) used the [frozen source `b72f882d`](https://github.com/alexeinazarov/keccak-neural-engine/tree/b72f882dfd875270ce420f200226b3d70ffa4e7d). Control, W8 and V32 each reported 72/72 exact native predictions. Warm untraced median prediction durations for W8 and V32 were 240.1045 and 308.6875 µs per batch, respectively. The contributor reported model-labelled Neural Engine intervals in all 32 traced calls for each target; exclusive execution of all 24 Keccak-f[1600] rounds on the ANE remains **not demonstrated**. The report below distinguishes observed correctness, conditional attribution and experimental limitations.
+
+[Scientific pilot report and public-receipt recalculation](results/physical/m5-pro-pilot-2026-12-28/README.md).
+
 This project began in January 2024 in response to an Apple internship proposal, "Implementation of cryptographic primitives on ML dedicated computational units." The research question was whether cryptographic primitives could be executed on dedicated computational units, such as the Apple Neural Engine or GPU, instead of the main CPU.
 
 The approach explored here is to express Keccak/SHA-3 as neural-network-compatible vector arithmetic. The initial experiments developed a NumPy Keccak-f permutation. On 1 February 2024, Alexey Nazarov proposed encoding each bit as a separate 0/1 tensor element and replacing Boolean operations with tensor arithmetic for JIT/Core ML. Subsequent byte-based experiments encountered a PyTorch limitation in per-lane rotation on 5 February 2024.

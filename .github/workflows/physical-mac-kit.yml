@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       macos_runner:
-        description: Standard hosted ARM64 macOS runner
+        description: Standard hosted ARM64 macOS runner (compatibility only)
         required: true
         type: choice
         options: [macos-15, macos-26]
@@ -14,7 +14,37 @@ concurrency:
   group: sha3-research-manual
   cancel-in-progress: false
 jobs:
+  portable:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Synthetic gate and native comparator checks (no physical attribution)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --only-binary=:all: --no-deps numpy==2.3.5
+          mkdir "$RUNNER_TEMP/portable-receipt"
+          python -m unittest discover -s physical-mac/tests -v 2>&1 | tee "$RUNNER_TEMP/portable-receipt/tests.txt"
+          bash physical-mac/comparators/check_native.sh 2>&1 | tee "$RUNNER_TEMP/portable-receipt/native.txt"
+          python --version > "$RUNNER_TEMP/portable-receipt/python.txt"
+          cc --version > "$RUNNER_TEMP/portable-receipt/compiler.txt"
+          git rev-parse HEAD > "$RUNNER_TEMP/portable-receipt/source.txt"
+          git diff --exit-code
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: portable-checks-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/portable-receipt/
+          if-no-files-found: warn
+          retention-days: 7
   build:
+    needs: portable
     runs-on: ${{ inputs.macos_runner }}
     timeout-minutes: 45
     steps:
@@ -24,126 +54,117 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
-      - name: Pinned environment and portable integrity tests
+      - name: Pinned environment and native build (virtual host)
         shell: bash
         run: |
           set -euo pipefail
           test "$(uname -m)" = arm64
-          export PYTHONDONTWRITEBYTECODE=1
-          mkdir -p study/results
-          python ci/host_inventory.py --output study/results/host-inventory.json
-          python -m venv "$RUNNER_TEMP/keccak-venv"
-          "$RUNNER_TEMP/keccak-venv/bin/python" -m pip install --only-binary=:all: --require-hashes --index-url https://pypi.org/simple -r physical-mac/requirements-mac-hashes.lock
-          "$RUNNER_TEMP/keccak-venv/bin/python" -m pip check
-          "$RUNNER_TEMP/keccak-venv/bin/python" -m unittest discover -s physical-mac/tests -v
-      - name: Build native CLI and bind model packages
-        shell: bash
-        run: |
-          set -euo pipefail
           export PYTHONDONTWRITEBYTECODE=1 PYTHONOPTIMIZE= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONHASHSEED=0
-          "$RUNNER_TEMP/keccak-venv/bin/python" physical-mac/build_bundle.py --out "$RUNNER_TEMP/keccak-mac-kit" --source-commit "$GITHUB_SHA"
+          mkdir "$RUNNER_TEMP/compatibility-receipt"
+          python -m venv "$RUNNER_TEMP/keccak-venv"
+          P="$RUNNER_TEMP/keccak-venv/bin/python"
+          "$P" -m pip install --only-binary=:all: --require-hashes --index-url https://pypi.org/simple -r physical-mac/requirements-mac-hashes.lock
+          "$P" -m pip check
+          "$P" -m unittest discover -s physical-mac/tests -v 2>&1 | tee "$RUNNER_TEMP/compatibility-receipt/tests.txt"
+          "$P" physical-mac/build_bundle.py --out "$RUNNER_TEMP/keccak-mac-kit" --source-commit "$GITHUB_SHA"
           KIT="$RUNNER_TEMP/keccak-mac-kit"
-          PYTHONPATH="$KIT:$KIT/study:$KIT/ci:$KIT/mac" "$RUNNER_TEMP/keccak-venv/bin/python" "$KIT/mac/gate_tests.py"
-          "$RUNNER_TEMP/keccak-venv/bin/python" "$KIT/verify_bundle.py" "$KIT"
-          bash physical-mac/package_dmg.sh "$KIT" "$RUNNER_TEMP/keccak-mac-kit.dmg" "$RUNNER_TEMP/keccak-venv/bin/python"
+          PYTHONPATH="$KIT:$KIT/study:$KIT/ci:$KIT/mac" "$P" "$KIT/mac/gate_tests.py" 2>&1 | tee "$RUNNER_TEMP/compatibility-receipt/refusal-tests.txt"
+          "$P" "$KIT/verify_bundle.py" "$KIT"
+          cp "$KIT/BUILD.json" "$KIT/build-observation.json" "$RUNNER_TEMP/compatibility-receipt/"
+          # Private build logs, dSYMs, disassembly and full trace data stay out of artifacts.
+          bash physical-mac/package_dmg.sh "$KIT" "$RUNNER_TEMP/keccak-mac-kit.dmg" "$P"
           cd "$RUNNER_TEMP"
           ditto -c -k --keepParent keccak-mac-kit keccak-mac-kit.zip
-          shasum -a 256 keccak-mac-kit.zip > keccak-mac-kit.zip.sha256
-      - name: Verify relocated ZIP and mounted disk image, CPU-only VM smoke (not physical ANE)
+          shasum -a 256 keccak-mac-kit.zip keccak-mac-kit.dmg > compatibility-receipt/distribution-sha256.txt
+      - name: Transfer exact synthetic CI probe for independent static audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/synthetic-probe"
+          cp "$RUNNER_TEMP/keccak-mac-kit/bin/probe" "$RUNNER_TEMP/keccak-mac-kit/BUILD.json" "$RUNNER_TEMP/synthetic-probe/"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: synthetic-probe-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/synthetic-probe/
+          if-no-files-found: error
+          retention-days: 7
+      - name: CPU-only VM smoke, relocated ZIP and mounted disk image
         shell: bash
         run: |
           set -euo pipefail
           export PYTHONDONTWRITEBYTECODE=1
-          PYTHON="$RUNNER_TEMP/keccak-venv/bin/python"
+          P="$RUNNER_TEMP/keccak-venv/bin/python"
           ZIP_DIR="$RUNNER_TEMP/relocated ZIP check"
           mkdir "$ZIP_DIR"
-          (cd "$RUNNER_TEMP"; shasum -a 256 -c keccak-mac-kit.zip.sha256; shasum -a 256 -c keccak-mac-kit.dmg.sha256)
+          (cd "$RUNNER_TEMP"; shasum -a 256 -c compatibility-receipt/distribution-sha256.txt)
           ditto -x -k "$RUNNER_TEMP/keccak-mac-kit.zip" "$ZIP_DIR"
-          "$PYTHON" physical-mac/verify_bundle.py "$ZIP_DIR/keccak-mac-kit"
+          "$P" physical-mac/verify_bundle.py "$ZIP_DIR/keccak-mac-kit"
           MOUNT="$RUNNER_TEMP/Keccak kit mount"
           mkdir "$MOUNT"
           hdiutil attach -quiet -readonly -nobrowse -mountpoint "$MOUNT" "$RUNNER_TEMP/keccak-mac-kit.dmg"
           trap 'hdiutil detach -quiet "$MOUNT" || true' EXIT
-          "$PYTHON" physical-mac/verify_bundle.py "$MOUNT"
+          "$P" physical-mac/verify_bundle.py "$MOUNT"
           cmp "$MOUNT/SHA256SUMS" "$ZIP_DIR/keccak-mac-kit/SHA256SUMS"
-          KECCAK_PYTHON="$PYTHON" bash "$MOUNT/run.sh" --out "$RUNNER_TEMP/smoke-result" --venv "$RUNNER_TEMP/keccak-venv" --profile smoke
-          "$PYTHON" "$MOUNT/screen_result.py" "$RUNNER_TEMP/smoke-result.zip" "$MOUNT"
+          KECCAK_PYTHON="$P" bash "$MOUNT/run.sh" --out "$RUNNER_TEMP/smoke-result" --venv "$RUNNER_TEMP/keccak-venv" --profile smoke
+          "$P" "$MOUNT/screen_result.py" "$RUNNER_TEMP/smoke-result.zip" "$MOUNT"
           mkdir "$RUNNER_TEMP/launcher preflight"
-          KECCAK_PYTHON="$PYTHON" KECCAK_PREFLIGHT_ONLY=1 KECCAK_NO_OPEN=1 KECCAK_OUTPUT_ROOT="$RUNNER_TEMP/launcher preflight" bash "$MOUNT/Start Research.command"
-          "$PYTHON" -c 'import json,pathlib,sys,zipfile,hashlib; archives=list(pathlib.Path(sys.argv[1]).glob("*-results.zip")); assert len(archives)==1; z=zipfile.ZipFile(archives[0]); assert set(z.namelist())=={"compatibility.json","SHA256SUMS"}; b=z.read("compatibility.json"); x=json.loads(b); assert x["status"]=="PREFLIGHT_ONLY" and x["placement"]=="NOT DEMONSTRATED"; assert z.read("SHA256SUMS").decode().split()[0]==hashlib.sha256(b).hexdigest()' "$RUNNER_TEMP/launcher preflight"
-          printf 'Relocated ZIP and read-only DMG manifest verified; smoke, trusted-kit screen and launcher preflight passed.\n' > "$RUNNER_TEMP/distribution-validation.txt"
-      - name: Transfer build artifact and VM smoke receipt
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: keccak-mac-kit-${{ github.run_id }}-${{ github.run_attempt }}
-          path: |
-            ${{ runner.temp }}/keccak-mac-kit.zip
-            ${{ runner.temp }}/keccak-mac-kit.zip.sha256
-            ${{ runner.temp }}/keccak-mac-kit.dmg
-            ${{ runner.temp }}/keccak-mac-kit.dmg.sha256
-            ${{ runner.temp }}/smoke-result.zip
-          if-no-files-found: warn
-          retention-days: 7
-
-      - name: Preserve ordinary build and smoke evidence
-        if: always()
+          KECCAK_PYTHON="$P" KECCAK_PREFLIGHT_ONLY=1 KECCAK_NO_OPEN=1 KECCAK_OUTPUT_ROOT="$RUNNER_TEMP/launcher preflight" bash "$MOUNT/Start Research.command"
+          "$P" -c 'import json,pathlib,sys,zipfile,hashlib; archives=list(pathlib.Path(sys.argv[1]).glob("*-results.zip")); assert len(archives)==1; z=zipfile.ZipFile(archives[0]); assert set(z.namelist())=={"compatibility.json","SHA256SUMS"}; b=z.read("compatibility.json"); x=json.loads(b); assert x["status"]=="PREFLIGHT_ONLY" and x["placement"]=="NOT DEMONSTRATED"; assert z.read("SHA256SUMS").decode().split()[0]==hashlib.sha256(b).hexdigest()' "$RUNNER_TEMP/launcher preflight"
+          printf 'Relocated ZIP, DMG, CPU-only smoke and preflight passed. No physical ANE validation.\n' > "$RUNNER_TEMP/compatibility-receipt/smoke.txt"
+      - name: Compile independent CPU, Core ML and Metal comparators; CPU-only synthetic checks
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p study/results/physical-mac-kit
-          if [[ -f "$RUNNER_TEMP/keccak-mac-kit/BUILD.json" ]]; then cp "$RUNNER_TEMP/keccak-mac-kit/BUILD.json" study/results/physical-mac-kit/; fi
-          if [[ -f "$RUNNER_TEMP/keccak-mac-kit.zip.sha256" ]]; then cp "$RUNNER_TEMP/keccak-mac-kit.zip.sha256" study/results/physical-mac-kit/distribution-sha256.txt; fi
-          if [[ -f "$RUNNER_TEMP/keccak-mac-kit.dmg.sha256" ]]; then cp "$RUNNER_TEMP/keccak-mac-kit.dmg.sha256" study/results/physical-mac-kit/dmg-sha256.txt; fi
-          if [[ -f "$RUNNER_TEMP/distribution-validation.txt" ]]; then cp "$RUNNER_TEMP/distribution-validation.txt" study/results/physical-mac-kit/; fi
-          if [[ -f "$RUNNER_TEMP/smoke-result.zip" ]]; then python physical-mac/publish_smoke.py "$RUNNER_TEMP/smoke-result.zip" study/results/physical-mac-kit/smoke; fi
-          printf 'keccak-evidence-v1\n' > study/evidence-root.txt
-          python ci/hash_artifacts.py
+          P="$RUNNER_TEMP/keccak-venv/bin/python"
+          bash physical-mac/comparators/build_mac.sh "$RUNNER_TEMP/comparators"
+          bash physical-mac/comparators/check_native.sh 2>&1 | tee "$RUNNER_TEMP/compatibility-receipt/native.txt"
+          "$P" physical-mac/comparators/corpus.py "$RUNNER_TEMP/corpus" --batches 8
+          # Exact CPU-only Core ML smoke at raw-state boundary, not a physical ANE measurement.
+          "$RUNNER_TEMP/comparators/corebench" "$RUNNER_TEMP/smoke-result/01-W8-CPU_ONLY/model.mlmodelc" W 8 "$RUNNER_TEMP/corpus/B8.x.bin" "$RUNNER_TEMP/corpus/B8.y.bin" cpu 8 > "$RUNNER_TEMP/compatibility-receipt/coreml-cpu.csv"
+          printf 'Standalone Metal executable compiled; GPU execution not asserted.\n' > "$RUNNER_TEMP/compatibility-receipt/metal.txt"
+      - name: Preserve minimal compatibility receipt (no repository writes)
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/compatibility-receipt"
+          git rev-parse HEAD > "$RUNNER_TEMP/compatibility-receipt/source.txt"
+          printf 'environment=hosted-virtual; placement=NOT DEMONSTRATED\n' > "$RUNNER_TEMP/compatibility-receipt/scope.txt"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
-          name: research-evidence-${{ github.run_id }}-${{ github.run_attempt }}
-          path: |
-            study/results/
-            study/evidence-root.txt
+          name: candidate-compatibility-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/compatibility-receipt/
           if-no-files-found: warn
           retention-days: 7
-  publish-evidence:
+  static-audit:
     needs: build
-    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/main' && github.actor == github.repository_owner && (needs.build.result == 'success' || needs.build.result == 'failure') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 8
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: ${{ github.sha }}
-          persist-credentials: true
+          persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
-          name: research-evidence-${{ github.run_id }}-${{ github.run_attempt }}
-          path: incoming
-      - name: Validate and commit ordinary evidence
-        env:
-          RESULT: ${{ needs.build.result }}
+          name: synthetic-probe-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/probe-input
+      - name: Linux LLVM inspection of actual VM-built Mach-O (never execute target)
         shell: bash
         run: |
           set -euo pipefail
-          test "$(cat incoming/evidence-root.txt)" = keccak-evidence-v1
-          rm incoming/evidence-root.txt
-          # Freeze validation to the tested source, but append evidence to current main.
-          git show "$GITHUB_SHA:ci/publish_results.py" > "$RUNNER_TEMP/publish_results.py"
-          git fetch --no-tags --depth=1 origin main
-          git switch --detach FETCH_HEAD
-          destination="results/runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
-          python "$RUNNER_TEMP/publish_results.py" --incoming incoming --destination "$destination" --gate physical-mac-kit --tested-commit "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --status "$RESULT"
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -f -- "$destination" results/latest.json results/latest.md
-          git diff --cached --name-only | python -c 'import sys; p=sys.argv[1]+"/"; files=sys.stdin.read().splitlines(); assert files and all(f.startswith(p) or f in {"results/latest.json","results/latest.md"} for f in files)' "$destination"
-          git commit -m "Record physical-mac-kit build and VM smoke results for $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT" -m "Tested $GITHUB_SHA; $RESULT. Ordinary verified evidence; no physical ANE claim."
-          git push origin HEAD:main
+          SOURCE=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["source_commit"])' "$RUNNER_TEMP/probe-input/BUILD.json")
+          test "$SOURCE" = "$GITHUB_SHA"
+          DIGEST=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["binary_sha256"])' "$RUNNER_TEMP/probe-input/BUILD.json")
+          TOOL=$(command -v llvm-objdump || command -v llvm-objdump-18 || command -v llvm-objdump-19 || command -v llvm-objdump-20)
+          python physical-mac/tools/static_macho.py "$RUNNER_TEMP/probe-input/probe" "$DIGEST" "$RUNNER_TEMP/static-audit" --objdump "$TOOL"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: static-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/static-audit/
+          if-no-files-found: warn
+          retention-days: 7
+# No public push, publication job, physical Mac commissioning, or paid runner.

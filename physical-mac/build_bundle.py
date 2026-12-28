@@ -31,6 +31,42 @@ def checked_copy(artifact, target, manifest, relative):
             if manifest.get(name)!=sha(f): raise ValueError(f'Artifact manifest mismatch: {name}')
     shutil.copytree(artifact,target)
 
+def build_ane_control(out_art):
+    # New spatial calibration candidate; preserve historical Control unchanged.
+    # Independent integer oracle is checked on all 8 inputs before conversion.
+    from export_models import Control,structure
+    from offline import Offline
+    import torch,coremltools as ct
+    import device
+    torch.set_num_threads(1)
+    import numpy as np
+    with torch.inference_mode():
+        m=Control().eval()
+        d=out_art/'ANEControl';d.mkdir()
+        pkg=d/'model.mlpackage'
+        device.vectors('ANEControl',d)
+        pairs=[]
+        for i in range(8):
+            src=(d/'vectors'/f'x{i}.bin').read_bytes()
+            dst=(d/'vectors'/f'y{i}.bin').read_bytes()
+            x=torch.from_numpy(np.frombuffer(src,dtype='<f2').copy().reshape(1,128,32,128))
+            if m(x).contiguous().numpy().tobytes()!=dst:raise ValueError('control oracle')
+            pairs.append((x,dst))
+        graph=torch.export.export(m,(pairs[0][0],),strict=True).run_decompositions({})
+        converted=ct.convert(graph,source='pytorch',compute_precision=ct.precision.FLOAT16,
+                             minimum_deployment_target=ct.target.macOS15,
+                             convert_to='mlprogram',skip_model_load=True)
+        converted.save(str(pkg));offline=Offline(pkg)
+        for x,dst in pairs:
+            if offline(x.numpy()).tobytes()!=dst:raise ValueError('offline control')
+        stats=structure(offline);dump(d/'ops.json',stats.pop('sequence'))
+        files=tree(pkg);ph=digest(files)
+        dump(d/'build.json',dict(label='ANEControl',target='macOS15',package_sha256=ph,
+             package=files,stats=stats,source='P32-v2 spatial control candidate, placement unknown'))
+        dump(d/'tests.json',dict(package_sha256=ph,control='P32-v2',integer_pairs=8,
+             placement='UNVERIFIED',shape=[1,128,32,128]))
+    return d
+
 def build(out,source_commit):
     import platform
     if not re.fullmatch('[a-f0-9]{40}',source_commit):raise ValueError('Expected full source SHA')
@@ -38,7 +74,7 @@ def build(out,source_commit):
     if subprocess.check_output(['git','-C',str(ROOT),'status','--porcelain','--untracked-files=normal'],text=True).strip():raise ValueError('Build requires clean source checkout')
     if platform.system()!='Darwin' or platform.machine()!='arm64':raise RuntimeError('Native arm64 macOS build host required')
     # Ignore rules are not a build input policy. Refuse ignored extras in copied trees.
-    extra=subprocess.check_output(['git','-C',str(ROOT),'ls-files','-o','-i','--exclude-standard','-z','--','study','physical-mac/runtime/mac'])
+    extra=subprocess.check_output(['git','-C',str(ROOT),'ls-files','-o','-i','--exclude-standard','-z','--','study','physical-mac/runtime/mac','physical-mac/comparators'])
     for name in os.fsdecode(extra).split('\0'):
         if not name:continue
         rel=Path(name)
@@ -59,8 +95,9 @@ def build(out,source_commit):
     if out.exists():raise FileExistsError(out)
     out.mkdir(parents=True)
     shutil.copytree(ROOT/'physical-mac/runtime/mac',out/'mac',ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
-    for n in ('launch.py','run.sh','README.md','verify_bundle.py','receipt.py','import_result.py','protocol.py','screen_result.py','Start Research.command','requirements-mac-hashes.lock'):
+    for n in ('launch.py','run.sh','README.md','verify_bundle.py','receipt.py','import_result.py','protocol.py','screen_result.py','Start Research.command','requirements-mac-hashes.lock','commission.py'):
         shutil.copy2(ROOT/'physical-mac'/n,out/n)
+    shutil.copytree(ROOT/'physical-mac/comparators',out/'comparators',ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
     shutil.copytree(ROOT/'study',out/'study',ignore=shutil.ignore_patterns('__pycache__','*.pyc','graphs','results','logs','.venv'))
     (out/'ci').mkdir();shutil.copy2(ROOT/'ci/variant_study.py',out/'ci/variant_study.py')
     for n in ('core_candidates.py','offline.py','export_models.py'):
@@ -70,6 +107,7 @@ def build(out,source_commit):
     out_art=out/'artifacts';out_art.mkdir()
     for label in ('W1','W8','W32','V8','V32','Control'):
         checked_copy(ASTRA/'artifacts'/label,out_art/label,manifest,ASTRA)
+    build_ane_control(out_art)
     # R8/C8 controls are exactly the immutable, previously CI-validated packages.
     # Reference receipts generated using the scalar oracle, not pretending to have executed the native model.
     torch.set_num_threads(1)
@@ -108,7 +146,10 @@ def build(out,source_commit):
             assert [(e['x'],e['y']) for e in rr['events']]==[(e['x'],e['y']) for e in receipt['events']]
         dump(d/'tests.json',dict(label=label,package_sha256=ph,reference_only=True,reference='Independent scalar oracle; native execution pending.',receipts={'scalar_reference':{'domains':receipt['domains']}},new_portable_paths={name:{'raw':rr['raw'],'domains':rr['domains'],'mutations':rr['mutations'],'calls':len(rr['events'])} for name,rr in executed.items()}))
     bind=dict(schema=1,source_commit=source_commit,baseline_run='51868244695-1',baseline_source='8ac9cacffa6b6932f8d0472a7bdbee943b606bbe',astra_source='61100c69e71ebc8183a352b94091de1c9d78f8b6',packages={p.name:digest(tree(p/'model.mlpackage')) for p in sorted(out_art.iterdir())},build_host=platform.mac_ver()[0],compiler=subprocess.check_output(['xcrun','swiftc','--version'],text=True).strip(),sdk=subprocess.check_output(['xcrun','--sdk','macosx','--show-sdk-version'],text=True).strip())
-    (out/'bin').mkdir();subprocess.run(['xcrun','--sdk','macosx','swiftc','-O','-swift-version','5','-target','arm64-apple-macos15.0',str(out/'mac/Probe.swift'),'-o',str(out/'bin/probe'),'-framework','CoreML','-framework','Metal','-framework','CryptoKit'],check=True)
+    from build_capture import build_probe
+    observation=build_probe(ROOT,out,source_commit)
+    dump(out/'build-observation.json',observation)
+    bind['build_observation_sha256']=sha(out/'build-observation.json')
     bind['binary_sha256']=sha(out/'bin/probe');dump(out/'BUILD.json',bind)
     entries=tree(out);(out/'SHA256SUMS').write_text(''.join(f'{v}  {k}\n' for k,v in sorted(entries.items())))
     subprocess.run([sys.executable,str(out/'verify_bundle.py'),str(out)],check=True)

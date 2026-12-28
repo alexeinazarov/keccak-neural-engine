@@ -19,7 +19,7 @@ def binding(run):
         vectors(v['label'],Path(tmp))
         need(tree(Path(tmp)/'vectors')==tree(run/'vectors'),'vector set')
     x=read(run/'exact.json');need(x['binding']==key,'rebound execution')
-    if v['label']!='Control':
+    if v['label'] not in ('Control','ANEControl'):
         b=int(v['label'][1:]);test_receipt=read(d/'tests.json'); reference_path='scalar_reference' if test_receipt.get('reference_only') else 'eager';expected=test_receipt['receipts'][reference_path]
         need((x['raw'],x['mutations'],x['domains'])==(128,b,expected['domains']),'incomplete validation')
         with (d/'case-hashes.csv').open() as f:
@@ -93,31 +93,37 @@ def manual(run,sub,key,mode,device,nops,*,target=False):
     with (path/'intervals.csv').open() as f:raw=list(csv.DictReader(f))
     need(all(q.get(k) is True for k in ('independent_review','physical_mac_confirmed','same_process_and_clock','controls_identifiable')),'review incomplete')
     need(tr.get('template_sha256'),'need an explicit combined template file')
+    from witness_v2 import check
+    # Structural validation only. Untrusted annotations must never auto-certify placement.
+    check(path,tr,calls,q,nops,device,target,raw)
     coverage(nops,calls,raw,xml,device,target=target)
     need(all(q.get(k) is True for k in ('complete_computational_coverage','no_event_loss','no_unresolved_partitions')),'review incomplete')
     return tr['template_sha256']
 def strict(run,control):
     v,k=binding(run)
-    need(v['label']!='Control' and v['policy'] in ['CPU_AND_NE','ALL'],'policy')
+    need(v['label'] in ('W8','V32') and v['policy'] in ['CPU_AND_NE','ALL'],'policy')
     h=v['host']
     need(h['machine']=='arm64' and 'Virtual' not in str(h) and h['kern.hv_vmm_present']!='1' and 'MLNeuralEngineComputeDevice' in h['available'],'physical device unestablished')
     need(all(h[f] for f in ('os','build','sdk','compiler','xcode','hw.model','machdep.cpu.brand_string')),'unidentified host')
     need(run.resolve().parent==control.resolve().parent,'different sessions')
-    session=read(run.parent/'run.json')
-    build=read(run.parent/'BUILD.json')
+    from commission_state import CONTROL,TARGET,session as commissioning_session,controls_sealed
+    root=run.parent.resolve();session=commissioning_session(root);controls_sealed(root)
+    need(run.name==TARGET and control.name==CONTROL,'wrong staged cell')
+    build=read(root/'BUILD.json')
     need(session['source_commit']==build['source_commit'] and session['run_id'],'source or session')
     need(build==read(Path(__file__).resolve().parents[1]/'BUILD.json'),'wrong review kit')
     def in_session(folder,b):
         need(b['host']['probe']==build['binary_sha256'] and b['package_sha256']==build['packages'][b['label']],'session build')
-        need(any(z['directory']==folder.name and z['label']==b['label'] and z['policy']==b['policy'] for z in session['cells']),'session cell')
+        need(any(z['directory']==folder.name and z['label']==b['label'] and z['policy']==b['policy'] for z in session['plan']),'session cell')
     in_session(run,v)
     a,j=binding(control)
     in_session(control,a)
-    need(a['label']=='Control' and v['host']==a['host'] and a['policy']=='CPU_AND_NE','control binding')
+    need(a['label']=='ANEControl' and v['host']==a['host'] and a['policy']=='CPU_AND_NE','control binding')
     t=manual(control,'Combined',j,'predict','ANE',a['program']['ops'])
     for name in ['CPU','GPU']:
         need(t==manual(control,name+'Combined',j,name.lower(),name,1),'control template mismatch')
     # Failed or unestablished calibration cannot be mistaken for target fallback.
+    need(read(run/'Combined'/'index.json').get('template_sha256')==t,'target template mismatch')
     need(t==manual(run,'Combined',k,'predict','ANE',v['program']['ops'],target=True),'target template mismatch')
     # Structural evidence validation does not interpret event payload semantics, clocks
     # or compiled partitions. Never automatically certify a physical placement pass.

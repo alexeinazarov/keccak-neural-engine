@@ -4,6 +4,9 @@ import sys,os,re,time,subprocess as sp,xml.etree.ElementTree as ET,collections,s
 from device import sha,dump,read,tree
 # Focus the expensive search on coverage of operations/intervals and positive controls.
 def priority(s):
+    # Priority is not evidence that a specific instrument worked.
+    if any(w in s.lower() for w in ('loss','lost','drop','process-info','time-info','thread-info',
+                                     'segment','partition','operation','request','mps-hw','time-profile')):return 0
     return next((i for i,k in enumerate(['signpost','coreml','core-ml','neural','ane-','metal-application-command-buffer-submissions','metal-gpu-intervals','metal-command-buffer-completed','metal-gpu-submission-to-command-buffer-id','gpu-counter','cpu-counter','time-profile','allocation','memory','metal','gpu','energy','power','compute']) if k in s.lower()),100)
 def summarize(path,limit=256*1024**2):
     if path.stat().st_size>limit:return dict(status='oversize',bytes=path.stat().st_size)
@@ -41,21 +44,33 @@ def census(d,trace,seconds=180):
             s=t.get('schema','')
             files.append((priority(s),rid,s))
     out['status']='enumerated' if files else 'no_tables_discovered'
-    out['missing_families']=[k for k in ['coreml','neural','ane-','gpu','metal','signpost','cpu'] if not any(k in s.lower() for _,_,s in files)]
-    for i,(prio,rid,s) in enumerate(sorted(set(files))):
-        item=dict(schema=s,run=rid,matching_tables=files.count((prio,rid,s)));out['tables'].append(item)
+    from witness_v2 import VERSION, family_table, identities
+    out.update(protocol=VERSION,toc_sha256=filedigest(toc),toc_instances=len(files))
+    table_ids=identities(root)
+    seq=collections.Counter()
+    for i,(prio,rid,s) in enumerate(sorted(files)):
+        seq[rid,s]+=1
+        item=dict(schema=s,run=rid,matching_tables=files.count((prio,rid,s)),instance=seq[rid,s])
+        item.update(table_ids[rid,s,item['instance']])
+        out['tables'].append(item)
         if not (rid.isdigit() and re.fullmatch('[a-zA-Z0-9._-]+',s)):item['status']='unrecognized_schema';continue
         if prio==100:item['status']='outside_filter';continue
         remaining=seconds-(time.monotonic()-start)
         if remaining<1:item['status']='time_omitted';continue
         if shutil.disk_usage(d).free<1024**3:item['status']='disk_omitted';continue
         p=d/f'table-{i}.xml';xpath=f'/trace-toc/run[@number="{rid}"]/data/table[@schema="{s}"]'
+        if item['matching_tables']>1:xpath+='['+str(item['instance'])+']'
+        item['xpath']=xpath
         result=invoke(base+['--xpath',xpath,'--output',str(p)],d/f'table-{i}.log',min(40,remaining))
         item['export']=result
         if result['exit']!=0 or not p.exists():item['status']='export_failed';continue
         item['file']=p.name;item['sha256']=filedigest(p)
         try:item.update(summarize(p))
         except (ET.ParseError,OSError) as exc:item.update(status='parse_failed',reason=type(exc).__name__)
+    out['families']=family_table(out['tables'])
+    out['missing_families']=[k for k,v in out['families'].items() if v['state']=='absent']
+    out['loss_status']='unknown'
+    out['unexported']=[i['schema'] for i in out['tables'] if i['status'] not in ('rows','empty')]
     return out
 def filedigest(path):
     import hashlib
@@ -68,12 +83,35 @@ def record(run,mode,template,key):
     trace=d/'activity.trace';calls=d/'traced.json'
     r=dict(mode=mode,template=template if template in ('Core ML','Metal System Trace','Time Profiler') else 'custom',requested=32,binding=sha(run/'binding.json'),binary=sha(target))
     if Path(template).is_file():r['template_sha256']=filedigest(Path(template))
-    r['record']=invoke(['xcrun','xctrace','record','--template',template,'--output',str(trace),'--time-limit','60s','--launch','--',str(target),mode,str(run),str(calls),'trace','32'],d/'record.log',100)
+    from stream_v2 import run as observe
+    from eligibility import permit,eligible
+    import tempfile
+    combined=key.endswith('Combined')
+    observed=combined or os.environ.get('ANE_REVIEW_OBSERVER')=='1'
+    def launch_capture():
+        return invoke(['xcrun','xctrace','record','--template',template,'--output',str(trace),'--time-limit','60s','--launch','--',str(target),mode,str(run),str(calls),'trace','32'],d/'record.log',100)
+    if combined:
+        try:permit(run,key,mode,r.get('template_sha256'))
+        except Exception as e:
+            dump(d/'index.json',dict(r,status='preflight_blocked',failure=type(e).__name__,valid_record=False))
+            raise
+    if observed:
+        # Keep raw log data inside the private diagnostic directory, excluded from sharing.
+        private=d/'observer-private';private.mkdir(mode=0o700)
+        r['record'],r['observer']=observe(target,mode,launch_capture,private,calls)
+        r['observer_files']={p.name:filedigest(p) for p in private.iterdir() if p.is_file()}
+        print('Private observer directory',private.name)
+    else:r['record']=launch_capture()
     r['trace_present']=trace.exists();r['workload_receipt']=sha(calls) if calls.exists() else None
     r['valid_record']=r['record']['exit']==0 and trace.exists() and calls.is_file()
     dump(d/'index.json',r)
     if trace.exists() and r['record']['exit']==0:
         r.update(census(d,trace))
+        if combined:
+            try:eligible(run,r,read(calls),d)
+            except Exception as e:
+                r.update(eligibility='blocked',failure=type(e).__name__,valid_record=False)
+            else:r['eligibility']='transport_checked_semantics_pending'
         dump(d/'index.json',r)
     print(key,'exit',r['record']['exit'],'receipt',bool(r['workload_receipt']),'schemas',collections.Counter(z['status'] for z in r.get('tables',[])))
     return r

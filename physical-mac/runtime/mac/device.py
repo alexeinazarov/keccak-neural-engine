@@ -37,8 +37,9 @@ def vectors(label,out):
     dst=out/'vectors';dst.mkdir(exist_ok=False)
     specs=[]
     for i in range(8):
-        if label=='Control':
-            x=np.random.default_rng(1168+i).choice([-1.,1.],(1,128,1,128)).astype('<f2')
+        if label in ('Control','ANEControl'):
+            spatial=1 if label=='Control' else 32
+            x=np.random.default_rng(1168+i).choice([-1.,1.],(1,128,spatial,128)).astype('<f2')
             y=x.astype(np.int32)
             for j in range(10):
                 p=(np.arange(128)*17+3+j)%128
@@ -54,7 +55,7 @@ def vectors(label,out):
         specs.append(dict(index=i,input=sha(a),expected=sha(e),shape=list(x.shape)))
     dump(dst/'expected.json',specs)
 def exact(label,call):
-    if label=='Control':return dict(scope='validated in Swift against independent int32 vectors')
+    if label in ('Control','ANEControl'):return dict(scope='validated in Swift against independent int32 vectors')
     k=label[0];b=int(label[1:]);events=[]
     def f(x):
         arr=encode(k,x).numpy().copy()
@@ -74,6 +75,8 @@ def exact(label,call):
 def host(ct):
     keys=('hw.model','machdep.cpu.brand_string','hw.cpufamily','hw.cputype','hw.cpusubtype','hw.byteorder','hw.memsize','hw.logicalcpu','hw.physicalcpu','hw.ncpu','hw.cachelinesize','hw.pagesize','hw.nperflevels','hw.optional.neon','hw.optional.arm.FEAT_SHA3','hw.optional.arm.FEAT_SHA256','hw.l1dcachesize','hw.l1icachesize','hw.l2cachesize','hw.l3cachesize','hw.perflevel0.physicalcpu','hw.perflevel1.physicalcpu','hw.perflevel0.logicalcpu','hw.perflevel1.logicalcpu','kern.hv_vmm_present')
     vals={k:cmd('sysctl','-n',k) for k in keys}
+    from host_fields import normalize_cpufamily
+    vals['hw.cpufamily']=normalize_cpufamily(vals['hw.cpufamily'])
     levels=vals.get('hw.nperflevels')
     if levels and levels.isdigit():
         for i in range(min(int(levels),16)):
@@ -185,6 +188,10 @@ def run_device(label,policy,where,progress):
     try:ops=plan(compiled,mode)
     except Exception as e:ops=[dict(query_error=type(e).__name__)]
     dump(out/'plan.json',ops)
+    from mil_audit import compare
+    try:audit=compare(out)
+    except Exception as error:audit=dict(status='unresolved',error=type(error).__name__)
+    dump(out/'mil-comparison.json',audit)
     dump(out/'name-hints.json',crosswalk(ops,read(folder/'ops.json')))
     progress('native_model_load')
     t=time.perf_counter_ns()

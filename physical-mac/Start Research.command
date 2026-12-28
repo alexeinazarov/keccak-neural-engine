@@ -55,41 +55,32 @@ if [[ "$STATUS" != READY ]]; then
   report; exit 2
 fi
 if [[ ${KECCAK_PREFLIGHT_ONLY:-0} == 1 ]]; then STATUS=PREFLIGHT_ONLY; report; exit $?; fi
-printf 'Keccak accelerator study\nThis runs two separate experiments and records only technical research information.\nNo data is uploaded. Raw diagnostic files remain private.\nPython may download hash-pinned dependencies (~100 MB) from PyPI.\n'
+printf 'Keccak accelerator study — staged commissioning\nThis prepares a new private calibration session, not a target experiment.\nNo data is uploaded. Raw diagnostic files remain private.\nPython may download hash-pinned dependencies from PyPI.\n'
 if [[ ${KECCAK_CI:-0} != 1 ]]; then
   printf 'Type y and press Return to consent to installing the local environment and running tests: '
   read -r answer || answer=n
   if [[ "$answer" != y && "$answer" != Y ]]; then STATUS=PARTICIPANT_DECLINED; report; exit 2; fi
 fi
-# Keep the raw trace directory local. Optional diagnostic permissions remain explicit.
-export KECCAK_PYTHON="$PYTHON"
-strict_args=(--out "$OUT/strict" --profile strict --trace-scope pilot)
-[[ -n ${KECCAK_EXISTING_VENV:-} ]] && strict_args+=(--venv "$KECCAK_EXISTING_VENV")
-bash "$ROOT/run.sh" "${strict_args[@]}"; strict_rc=$?
-venv=${KECCAK_EXISTING_VENV:-$OUT/strict/venv}
-if [[ -x "$venv/bin/python" ]]; then
-  bash "$ROOT/run.sh" --out "$OUT/adaptive" --profile adaptive --trace-scope pilot --venv "$venv"; adaptive_rc=$?
-else adaptive_rc=environment_unavailable; fi
-# Do not share a receipt that fails the closed, trusted-kit consistency screen.
-# Full local archive, including failures, is retained without modification.
-export PYTHONDONTWRITEBYTECODE=1
-for track in strict adaptive; do
-  result=NOT_PRODUCED
-  if [[ -f "$OUT/$track.zip" ]]; then
-    if "$PYTHON" "$ROOT/screen_result.py" "$OUT/$track.zip" "$ROOT" >/dev/null 2>&1; then result=ACCEPTED; else result=PRIVATE_REVIEW_REQUIRED; fi
-  fi
-  if [[ "$track" == strict ]]; then strict_screen=$result; else adaptive_screen=$result; fi
-done
-# Direct device-query result is a fixed enumerated status; never copy arbitrary output.
-if [[ -f "$OUT/strict/capability.json" ]]; then
-  flags=$("$PYTHON" -I -c 'import json,sys; v=json.load(open(sys.argv[1])); s=v.get("status"); d=v.get("devices",[]); print(" ".join(("yes" if x in d else "no") if s=="queried" else "unknown" for x in ("MLNeuralEngineComputeDevice","MLGPUComputeDevice")))' "$OUT/strict/capability.json" 2>/dev/null || echo 'unknown unknown')
-  read -r ane_exposed gpu_exposed <<< "$flags"
-  [[ "$ane_exposed" =~ ^(yes|no|unknown)$ ]] || ane_exposed=unknown
-  [[ "$gpu_exposed" =~ ^(yes|no|unknown)$ ]] || gpu_exposed=unknown
+# Require a user-chosen real combined Instruments template, not a guessed built-in.
+TEMPLATE=${KECCAK_COMBINED_TEMPLATE:-}
+if [[ -z "$TEMPLATE" ]]; then
+  printf 'Enter the absolute path to your combined Instruments .tracetemplate file: '
+  IFS= read -r TEMPLATE || TEMPLATE=
 fi
-if [[ "$ane_exposed" == no && "$strict_screen" != ACCEPTED ]]; then strict_screen=NOT_EXPOSED; fi
-STATUS=RUN_FINISHED_REVIEW_REQUIRED
+if [[ ! -f "$TEMPLATE" || -L "$TEMPLATE" ]]; then STATUS=COMBINED_TEMPLATE_REQUIRED; report; exit 2; fi
+VENV=${KECCAK_EXISTING_VENV:-$OUT/venv}
+if [[ -z ${KECCAK_EXISTING_VENV:-} ]]; then
+  "$PYTHON" -m venv "$VENV" || { STATUS=ENVIRONMENT_FAILED; report; exit 2; }
+  "$VENV/bin/python" -m pip install --only-binary=:all: --require-hashes --index-url https://pypi.org/simple -r "$ROOT/requirements-mac-hashes.lock" || { STATUS=ENVIRONMENT_FAILED; report; exit 2; }
+fi
+export KECCAK_PYTHON="$VENV/bin/python" PYTHONDONTWRITEBYTECODE=1
+if ! "$KECCAK_PYTHON" -m pip check; then STATUS=ENVIRONMENT_FAILED; report; exit 2; fi
+SESSION="$OUT/commissioning"
+if bash "$ROOT/run.sh" commission init --session "$SESSION" --template "$TEMPLATE"; then
+  STATUS=CALIBRATION_SESSION_CREATED
+  printf '\nPrivate session initialized. No target ran. Read the kit README for step-by-step commands.\nSession: %s\n' "$SESSION"
+else
+  STATUS=COMMISSIONING_BLOCKED
+fi
 report || exit 2
-[[ "$adaptive_rc" == 0 && "$adaptive_screen" == ACCEPTED ]] || exit 2
-# Strict failure/absence is never concealed: see separate receipt.
-[[ "$strict_rc" == 0 && "$strict_screen" == ACCEPTED ]] || exit 2
+[[ "$STATUS" == CALIBRATION_SESSION_CREATED ]] || exit 2

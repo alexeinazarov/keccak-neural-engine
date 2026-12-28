@@ -33,6 +33,10 @@ def invoke(argv,log,env,seconds=1800):
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True,help='New local output directory outside this kit');p.add_argument('--trace-template',type=Path,help='Optional independently selected combined Instruments template');p.add_argument('--venv',type=Path,help='Reuse a trusted Python 3.12 environment with exact locked dependencies');p.add_argument('--profile',choices=['pilot','full','smoke','strict','adaptive'],default='pilot');p.add_argument('--seed',type=int,default=20261226);p.add_argument('--trace-scope',choices=['pilot','all','none'],default='pilot',help='Bounded diagnostics, separate from ordinary timing');p.add_argument('--device-tag',help='Reuse a random tag in mac-<12 hex digits> format; default generated locally');p.add_argument('--hardware-provenance',type=Path,help='Optional controlled manufacturing metadata JSON');a=p.parse_args()
+    build= json.loads((ROOT/'BUILD.json').read_text())
+    if 'ANEControl' in build.get('packages',{}):
+        if a.profile=='strict':raise ValueError('Strict placement now uses run.sh commission; no legacy eager target cohort')
+        if a.trace_template is not None:raise ValueError('Combined placement template is accepted only by staged commissioning')
     if a.device_tag is None:
         # Random local laboratory pseudonym, not a serial/host fingerprint.
         state=Path.home()/'.config/keccak-neural-engine';state.mkdir(parents=True,exist_ok=True,mode=0o700)

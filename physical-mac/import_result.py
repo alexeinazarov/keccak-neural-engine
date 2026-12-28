@@ -32,7 +32,7 @@ def inspect(objects,data):
     runid=run['run_id']
     require(RUN_ID.fullmatch(runid),'Invalid run ID')
     require(SHA.fullmatch(build.get('binary_sha256','')),'Invalid compiled CLI identity')
-    packages=build.get('packages',{});require(set(packages)==LABELS and all(SHA.fullmatch(v) for v in packages.values()),'Invalid model identity map')
+    packages=build.get('packages',{});require(set(packages) in (LABELS,LABELS|{'ANEControl'}) and all(SHA.fullmatch(v) for v in packages.values()),'Invalid model identity map')
     if 'hardware_provenance' in run:require(hardware_provenance(run['hardware_provenance'])==run['hardware_provenance'],'Invalid hardware provenance')
     cells=run.get('cells',[]);require(isinstance(cells,list) and len(cells)<=50,'Invalid cell list')
     require(cells and set(summary)=={'placement','cells'},'Empty or extended summary')

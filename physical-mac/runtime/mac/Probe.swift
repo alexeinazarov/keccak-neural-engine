@@ -3,11 +3,41 @@ import Foundation
 import CoreML
 import Metal
 import CryptoKit
+import Darwin
 import os
 
 enum Issue: Error { case shape, value, missing, gpu, binding, usage }
 let args = CommandLine.arguments
 let sign = OSSignposter(subsystem: "org.keccak.study", category: "Permutation")
+if args.count == 3 && args[1] == "--signpost-ping" {
+    let token = args[2]
+    guard token.count == 32 && token.allSatisfy({ $0.isHexDigit }) else { exit(2) }
+    if sign.isEnabled {
+        let marker = sign.beginInterval("Ready", id: sign.makeSignpostID(),
+            "v2 cap=\(token, privacy: .public) call=0 mode=ping phase=B")
+        sign.endInterval("Ready", marker, "v2 cap=\(token, privacy: .public) call=0 mode=ping phase=E")
+    }
+    exit(0)
+}
+func auditAnchor() -> [String:UInt64] {
+    var rt = timespec()
+    var cpu = timespec()
+    let lo = DispatchTime.now().uptimeNanoseconds
+    guard clock_gettime(CLOCK_REALTIME, &rt) == 0 else { return [:] }
+    let hi = DispatchTime.now().uptimeNanoseconds
+    guard clock_gettime(CLOCK_PROCESS_CPUTIME_ID, &cpu) == 0 else { return [:] }
+    return ["lo":lo, "hi":hi,
+            "wall":UInt64(rt.tv_sec) * 1_000_000_000 + UInt64(rt.tv_nsec),
+            "cpu":UInt64(cpu.tv_sec) * 1_000_000_000 + UInt64(cpu.tv_nsec)]
+}
+// strict-witness/2.1. Random per process. No PID, host name or model path in the log.
+let captureV2 = UUID().uuidString.replacingOccurrences(of: "-", with: "").lowercased()
+func paceV2(_ i: Int) {
+    // Diagnostic traffic only. Break the periodic cadence outside the clock brackets.
+    if [2, 5, 11, 12, 19, 27].contains(i) {
+        Thread.sleep(forTimeInterval: Double(1 + i % 4) * 0.0007)
+    }
+}
 func digest(_ a: Data) -> String {
     SHA256.hash(data: a).map { String(format: "%02x", $0) }.joined()
 }
@@ -47,8 +77,12 @@ func knownControl(_ mode: String, _ traced: Bool, _ reps: Int) throws -> [[Strin
     var output = [UInt32](repeating:0,count:n)
     var rows = [[String:Any]]()
     for i in 0..<reps {
+        if traced { paceV2(i) }
         let id = sign.makeSignpostID()
-        let mark = traced ? sign.beginInterval("KnownControl",id:id,"call \(i, privacy: .public)") : nil
+        let clockA = traced ? auditAnchor() : [:]
+        let enabled = traced && sign.isEnabled
+        let outerBegin = traced ? now() : 0
+        let mark = traced ? sign.beginInterval("KnownControl",id:id,"v2 cap=\(captureV2, privacy: .public) call=\(i, privacy: .public) mode=\(args[1], privacy: .public) phase=B") : nil
         let t = now()
         var r = UInt32(i+1)
         if mode == "gpu" {
@@ -67,7 +101,10 @@ func knownControl(_ mode: String, _ traced: Bool, _ reps: Int) throws -> [[Strin
             for j in 0..<n { output[j] = UInt32(j) &* 13 &+ r }
         }
         let end = now()
-        if let m = mark { sign.endInterval("KnownControl",m) }
+        let enabledEnd = traced && sign.isEnabled
+        if let m = mark { sign.endInterval("KnownControl",m,"v2 cap=\(captureV2, privacy: .public) call=\(i, privacy: .public) mode=\(args[1], privacy: .public) phase=E") }
+        let outerEnd = traced ? now() : 0
+        let clockB = traced ? auditAnchor() : [:]
         if let b = buf {
             let ptr = b.contents().assumingMemoryBound(to: UInt32.self)
             output = Array(UnsafeBufferPointer(start:ptr,count:n))
@@ -76,6 +113,15 @@ func knownControl(_ mode: String, _ traced: Bool, _ reps: Int) throws -> [[Strin
             if output[j] != UInt32(13*j+i+1) { throw Issue.value }
         }
         rows.append(["iteration":i,"start_ns":t,"end_ns":end,"exact":true,"route":mode])
+        if traced {
+            rows[i]["outer_begin"] = outerBegin
+            rows[i]["outer_end"] = outerEnd
+            rows[i]["token"] = captureV2
+            rows[i]["enabled"] = enabled
+            rows[i]["enabled_end"] = enabledEnd
+            rows[i]["before"] = clockA
+            rows[i]["after"] = clockB
+        }
     }
     return rows
 }
@@ -111,12 +157,24 @@ func predictions(_ dir: URL, _ traced: Bool, _ reps: Int) throws -> [[String:Any
                 for j in ix.indices { ptr[ix[j]] = bytes.loadUnaligned(fromByteOffset:2*j,as:UInt16.self) }
             }
             let feed = try MLDictionaryFeatureProvider(dictionary:[xname:MLFeatureValue(multiArray:x)])
+            if traced { paceV2(i) }
             let id = sign.makeSignpostID()
-            let mark = traced ? sign.beginInterval("Prediction",id:id,"call \(i, privacy: .public)") : nil
+            let clockA = traced ? auditAnchor() : [:]
+            let enabled = traced && sign.isEnabled
+            let outerBegin = traced ? now() : 0
+            let mark = traced ? sign.beginInterval("Prediction",id:id,"v2 cap=\(captureV2, privacy: .public) call=\(i, privacy: .public) mode=\(args[1], privacy: .public) phase=B") : nil
             let t = now()
-            let prediction = try model.prediction(from:feed)
+            let prediction: MLFeatureProvider
+            do { prediction = try model.prediction(from:feed) }
+            catch {
+                if let m = mark { sign.endInterval("Prediction",m,"aborted") }
+                throw error
+            }
             let end = now()
-            if let m = mark { sign.endInterval("Prediction",m) }
+            let enabledEnd = traced && sign.isEnabled
+            if let m = mark { sign.endInterval("Prediction",m,"v2 cap=\(captureV2, privacy: .public) call=\(i, privacy: .public) mode=\(args[1], privacy: .public) phase=E") }
+            let outerEnd = traced ? now() : 0
+            let clockB = traced ? auditAnchor() : [:]
             guard let y = prediction.featureValue(for:yname)?.multiArrayValue else { throw Issue.missing }
             let iy = try offsets(y,dims)
             let outptr = y.dataPointer.assumingMemoryBound(to:UInt16.self)
@@ -127,6 +185,15 @@ func predictions(_ dir: URL, _ traced: Bool, _ reps: Int) throws -> [[String:Any
             guard out == expected[f] else { throw Issue.value }
             rows.append(["iteration":i,"vector":f,"input":digest(inputs[f]),"actual":digest(out),
                          "start_ns":t,"end_ns":end,"predict_ns":end-t,"load_ns":load,"exact":true])
+            if traced {
+                rows[i]["outer_begin"] = outerBegin
+                rows[i]["outer_end"] = outerEnd
+                rows[i]["token"] = captureV2
+                rows[i]["enabled"] = enabled
+                rows[i]["enabled_end"] = enabledEnd
+                rows[i]["before"] = clockA
+                rows[i]["after"] = clockB
+            }
         }
     }
     return rows
@@ -145,7 +212,11 @@ func run() throws {
     let file = URL(fileURLWithPath:args[3])
     guard !FileManager.default.fileExists(atPath:file.path) else { throw Issue.usage }
     let binding = try digest(Data(contentsOf:dir.appendingPathComponent("binding.json")))
-    let receipt:[String:Any] = ["mode":args[1],"traced":trace,"binding":binding,"calls":results]
+    var receipt:[String:Any] = ["mode":args[1],"traced":trace,"binding":binding,"calls":results]
+    if trace {
+        receipt["capture"] = captureV2
+        receipt["protocol"] = "strict-witness/2.1"
+    }
     try JSONSerialization.data(withJSONObject:receipt,options:[.sortedKeys]).write(to:file,options:.atomic)
 }
 do {

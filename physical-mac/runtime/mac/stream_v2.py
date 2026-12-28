@@ -1,0 +1,99 @@
+"""Diagnostic cohort only. No global logging changes. A second consumer of os_signpost."""
+from pathlib import Path
+import re,threading,subprocess as sp,sys,time,json,secrets,signal
+from collections import Counter
+RX=re.compile(r'v2 cap=([a-f0-9]{32}) call=([0-9]+) mode=(predict|gpu|cpu|ping) phase=([BE])\b')
+PRED='subsystem == "org.keccak.study" AND category == "Permutation"'
+def normalized(line):
+    try:v=json.loads(line)
+    except ValueError:return None
+    if not isinstance(v,dict) or v.get('subsystem')!='org.keccak.study' or v.get('category')!='Permutation':return None
+    m=RX.search(v.get('eventMessage') or '')
+    if not m:return None
+    tok,n,mode,phase=m.groups()
+    return dict(token=tok,i=int(n),mode=mode,phase=phase)
+def pairs(rows,tok,mode,n):
+    r=[(v['i'],v['mode'],v['phase']) for v in rows if v['token']==tok]
+    want=[(i,mode,ph) for i in range(n) for ph in 'BE']
+    if r!=want:raise ValueError('missing, duplicate, reordered or mismatched observer endpoints')
+    return len(r)
+def verify_raw(folder,index,capture,mode):
+    """Re-read original private observer bytes, not just self-reported phase counts."""
+    from witness_v2 import need,fingerprint
+    d=Path(folder)/'observer-private';need(d.is_dir() and not d.is_symlink(),'observer directory unavailable')
+    expected=index.get('observer_files',{})
+    need(set(expected)=={'observer-private.ndjson','observer-private.err','observer-tokens.json'} and {p.name for p in d.iterdir()}==set(expected),'observer inventory')
+    for name,h in expected.items():
+        p=d/name;need(p.is_file() and not p.is_symlink() and fingerprint(p)==h,'observer digest')
+    raw=d/'observer-private.ndjson';need(raw.stat().st_size<=128*1024**2,'observer XML/NDJSON too large for bounded replay')
+    with raw.open('rb') as f:rows=[row for line in f if (row:=normalized(line)) is not None]
+    need(rows==json.loads((d/'observer-tokens.json').read_text()),'observer token derivation differs')
+    need(pairs(rows,capture,mode,32)==64 and [r for r in rows if r['token']==capture]==index['observer']['phases'],'observer phases differ')
+    loc=[i for i,r in enumerate(rows) if r['token']==capture]
+    def ping_in(chunk):
+        for tok in {r['token'] for r in chunk if r['mode']=='ping'}:
+            actual=[(r['i'],r['mode'],r['phase']) for r in rows if r['token']==tok]
+            local=[(r['i'],r['mode'],r['phase']) for r in chunk if r['token']==tok]
+            if actual==local==[(0,'ping','B'),(0,'ping','E')]:return True
+        return False
+    need(ping_in(rows[:loc[0]]) and ping_in(rows[loc[-1]+1:]),'observer sentinel not observed before and after workload')
+    return True
+def run(target,mode,command,d,calls):
+    if sys.platform!='darwin':raise RuntimeError('Darwin observer only')
+    cmd=['/usr/bin/log','stream','--signpost','--style','ndjson','--predicate',PRED]
+    rows=[];lock=threading.Lock();state={'schema':'observer/2.1','argv':cmd,'ready':False,'matched':False}
+    f=d/'observer-private.ndjson';err=d/'observer-private.err'
+    # Only public run tokens are used. Raw NDJSON may still include device metadata.
+    with err.open('xb') as el, f.open('xb') as out:
+        p=sp.Popen(cmd,stdout=sp.PIPE,stderr=el)
+        def drain():
+            for line in p.stdout:
+                out.write(line);out.flush()
+                row=normalized(line)
+                if row:
+                    with lock:rows.append(row)
+        t=threading.Thread(target=drain,daemon=True);t.start()
+        def snap():
+            with lock:return list(rows)
+        def ping():
+            for _ in range(7):
+                if p.poll() is not None:break
+                tok=secrets.token_hex(16)
+                r=sp.run([str(target),'--signpost-ping',tok],stdout=sp.DEVNULL,stderr=el,timeout=4)
+                if r.returncode:raise ValueError('sentinel process failed')
+                for _ in range(8):
+                    time.sleep(.10)
+                    try:pairs(snap(),tok,'ping',1)
+                    except ValueError:continue
+                    return True
+            return False
+        rec={'exit':None,'reason':'observer_not_ready'}
+        try:
+            state['ready']=ping()
+            if state['ready']:
+                rec=command()
+                state['alive_after']=p.poll() is None
+                state['tail_ping']=ping()
+                if not state['tail_ping']:state['failure']='tail_sentinel'
+            else:state['failure']='readiness_or_ndjson_schema'
+        except (ValueError,sp.TimeoutExpired,OSError) as exc:
+            state['failure']=type(exc).__name__
+        finally:
+            if p.poll() is None:p.send_signal(signal.SIGINT)
+            try:p.wait(timeout=3)
+            except sp.TimeoutExpired:
+                p.kill();p.wait();state['failure']='observer_drain_timeout'
+            t.join(timeout=3)
+            if t.is_alive():state['failure']='observer_incomplete'
+            state['observer_exit']=p.returncode
+    if not state.get('failure') and state.get('alive_after') and rec['exit']==0 and calls.is_file():
+        try:
+            c=json.loads(calls.read_text())
+            if c['mode']!=mode or len(c['calls'])!=32:raise ValueError('calls')
+            state['count']=pairs(snap(),c['capture'],mode,32)
+            state['phases']=[x for x in snap() if x['token']==c['capture']]
+            if state['observer_exit'] not in (0,-signal.SIGINT,130):raise ValueError('observer exit')
+            state['matched']=True
+        except (KeyError,ValueError):state['failure']='workload_endpoints'
+    (d/'observer-tokens.json').write_text(json.dumps(snap(),sort_keys=True))
+    return rec,state

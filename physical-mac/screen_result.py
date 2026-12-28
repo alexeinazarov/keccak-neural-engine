@@ -35,6 +35,7 @@ def anchors(kit):
     b=decode((kit/'BUILD.json').read_bytes())
     result={'build_sha256':sha((kit/'BUILD.json').read_bytes()),'lock_sha256':sha((kit/'study/requirements-mac.lock').read_bytes()),'models':{}}
     for lab in b['packages']:
+        if lab=='ANEControl':continue # private staged calibration; not a legacy export cell
         d=kit/'artifacts'/lab;prog=decode((d/'build.json').read_bytes())['stats'];m={'vectors_sha256':VECTOR_SHA256[lab],'program_sha256':digest(prog),'ops_sha256':sha((d/'ops.json').read_bytes())}
         if lab!='Control':
             mode='scalar_reference' if decode((d/'tests.json').read_bytes()).get('reference_only') else 'eager'

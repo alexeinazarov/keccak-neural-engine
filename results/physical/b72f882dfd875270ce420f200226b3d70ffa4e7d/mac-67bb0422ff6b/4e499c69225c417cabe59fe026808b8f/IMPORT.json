@@ -1,0 +1,93 @@
+{
+  "archive_sha256": "8cb402b88bd2ca99e63991bddb8aec2088d524a6bc31803ad1a3df8b8bd2fb47",
+  "cells": [
+    {
+      "label": "Control",
+      "passed": true,
+      "policy": "CPU_AND_NE"
+    },
+    {
+      "label": "Control",
+      "passed": true,
+      "policy": "CPU_ONLY"
+    },
+    {
+      "label": "W8",
+      "passed": true,
+      "policy": "CPU_AND_NE"
+    },
+    {
+      "label": "R32",
+      "passed": true,
+      "policy": "CPU_ONLY"
+    },
+    {
+      "label": "V32",
+      "passed": true,
+      "policy": "CPU_AND_NE"
+    },
+    {
+      "label": "C8",
+      "passed": true,
+      "policy": "CPU_AND_NE"
+    },
+    {
+      "label": "V8",
+      "passed": true,
+      "policy": "CPU_AND_NE"
+    },
+    {
+      "label": "V32",
+      "passed": true,
+      "policy": "CPU_ONLY"
+    },
+    {
+      "label": "R8",
+      "passed": true,
+      "policy": "CPU_ONLY"
+    },
+    {
+      "label": "R32",
+      "passed": true,
+      "policy": "CPU_AND_NE"
+    },
+    {
+      "label": "W8",
+      "passed": true,
+      "policy": "CPU_ONLY"
+    },
+    {
+      "label": "V8",
+      "passed": true,
+      "policy": "CPU_ONLY"
+    },
+    {
+      "label": "R8",
+      "passed": true,
+      "policy": "CPU_AND_NE"
+    },
+    {
+      "label": "C32",
+      "passed": true,
+      "policy": "CPU_AND_NE"
+    },
+    {
+      "label": "C32",
+      "passed": true,
+      "policy": "CPU_ONLY"
+    },
+    {
+      "label": "C8",
+      "passed": true,
+      "policy": "CPU_ONLY"
+    }
+  ],
+  "compared_to_operator_kit": true,
+  "device_tag": "mac-67bb0422ff6b",
+  "files": 135,
+  "placement": "NOT DEMONSTRATED",
+  "private_review_required": true,
+  "run_id": "4e499c69225c417cabe59fe026808b8f",
+  "source_commit": "b72f882dfd875270ce420f200226b3d70ffa4e7d",
+  "verification": "Manifest, structural binding and available local source commit; not proof of hardware placement or external attestation."
+}

@@ -1,0 +1,1082 @@
+[
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 0,
+    "outputs": [
+      "b_w0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 1,
+    "outputs": [
+      "b_w1"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 2,
+    "outputs": [
+      "b_w2"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 3,
+    "outputs": [
+      "b_w3"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 4,
+    "outputs": [
+      "b_w4"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 5,
+    "outputs": [
+      "b_w5"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 6,
+    "outputs": [
+      "b_w6"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 7,
+    "outputs": [
+      "b_w7"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 8,
+    "outputs": [
+      "b_w8"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 9,
+    "outputs": [
+      "b_w9"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 10,
+    "outputs": [
+      "conv2d_pad_type_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 11,
+    "outputs": [
+      "conv2d_strides_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 12,
+    "outputs": [
+      "conv2d_pad_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 13,
+    "outputs": [
+      "conv2d_dilations_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 14,
+    "outputs": [
+      "conv2d_groups_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "ios18.conv",
+    "ordinal": 15,
+    "outputs": [
+      "conv2d"
+    ],
+    "preferred": "MLCPUComputeDevice",
+    "relative_cost": 0.052640118626797336,
+    "supported": [
+      "MLCPUComputeDevice",
+      "MLNeuralEngineComputeDevice"
+    ]
+  },
+  {
+    "nested_blocks": 0,
+    "op": "ios18.add",
+    "ordinal": 16,
+    "outputs": [
+      "add"
+    ],
+    "preferred": "MLCPUComputeDevice",
+    "relative_cost": 0.0284159288239216,
+    "supported": [
+      "MLCPUComputeDevice",
+      "MLNeuralEngineComputeDevice"
+    ]
+  },
+  {
+    "nested_blocks": 0,
+    "op": "ios18.relu",
+    "ordinal": 17,
+    "outputs": [
+      "relu"
+    ],
+    "preferred": "MLCPUComputeDevice",
+    "relative_cost": 0.01894395254928107,
+    "supported": [
+      "MLCPUComputeDevice",
+      "MLNeuralEngineComputeDevice"
+    ]
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 18,
+    "outputs": [
+      "conv2d_1_pad_type_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 19,
+    "outputs": [
+      "conv2d_1_strides_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 20,
+    "outputs": [
+      "conv2d_1_pad_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 21,
+    "outputs": [
+      "conv2d_1_dilations_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 22,
+    "outputs": [
+      "conv2d_1_groups_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "ios18.conv",
+    "ordinal": 23,
+    "outputs": [
+      "conv2d_1"
+    ],
+    "preferred": "MLCPUComputeDevice",
+    "relative_cost": 0.052640118626797336,
+    "supported": [
+      "MLCPUComputeDevice",
+      "MLNeuralEngineComputeDevice"
+    ]
+  },
+  {
+    "nested_blocks": 0,
+    "op": "ios18.add",
+    "ordinal": 24,
+    "outputs": [
+      "add_1"
+    ],
+    "preferred": "MLCPUComputeDevice",
+    "relative_cost": 0.0284159288239216,
+    "supported": [
+      "MLCPUComputeDevice",
+      "MLNeuralEngineComputeDevice"
+    ]
+  },
+  {
+    "nested_blocks": 0,
+    "op": "ios18.relu",
+    "ordinal": 25,
+    "outputs": [
+      "relu_1"
+    ],
+    "preferred": "MLCPUComputeDevice",
+    "relative_cost": 0.01894395254928107,
+    "supported": [
+      "MLCPUComputeDevice",
+      "MLNeuralEngineComputeDevice"
+    ]
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 26,
+    "outputs": [
+      "conv2d_2_pad_type_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 27,
+    "outputs": [
+      "conv2d_2_strides_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 28,
+    "outputs": [
+      "conv2d_2_pad_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 29,
+    "outputs": [
+      "conv2d_2_dilations_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 30,
+    "outputs": [
+      "conv2d_2_groups_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "ios18.conv",
+    "ordinal": 31,
+    "outputs": [
+      "conv2d_2"
+    ],
+    "preferred": "MLCPUComputeDevice",
+    "relative_cost": 0.052640118626797336,
+    "supported": [
+      "MLCPUComputeDevice",
+      "MLNeuralEngineComputeDevice"
+    ]
+  },
+  {
+    "nested_blocks": 0,
+    "op": "ios18.add",
+    "ordinal": 32,
+    "outputs": [
+      "add_2"
+    ],
+    "preferred": "MLCPUComputeDevice",
+    "relative_cost": 0.0284159288239216,
+    "supported": [
+      "MLCPUComputeDevice",
+      "MLNeuralEngineComputeDevice"
+    ]
+  },
+  {
+    "nested_blocks": 0,
+    "op": "ios18.relu",
+    "ordinal": 33,
+    "outputs": [
+      "relu_2"
+    ],
+    "preferred": "MLCPUComputeDevice",
+    "relative_cost": 0.01894395254928107,
+    "supported": [
+      "MLCPUComputeDevice",
+      "MLNeuralEngineComputeDevice"
+    ]
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 34,
+    "outputs": [
+      "conv2d_3_pad_type_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 35,
+    "outputs": [
+      "conv2d_3_strides_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 36,
+    "outputs": [
+      "conv2d_3_pad_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 37,
+    "outputs": [
+      "conv2d_3_dilations_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 38,
+    "outputs": [
+      "conv2d_3_groups_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "ios18.conv",
+    "ordinal": 39,
+    "outputs": [
+      "conv2d_3"
+    ],
+    "preferred": "MLCPUComputeDevice",
+    "relative_cost": 0.052640118626797336,
+    "supported": [
+      "MLCPUComputeDevice",
+      "MLNeuralEngineComputeDevice"
+    ]
+  },
+  {
+    "nested_blocks": 0,
+    "op": "ios18.add",
+    "ordinal": 40,
+    "outputs": [
+      "add_3"
+    ],
+    "preferred": "MLCPUComputeDevice",
+    "relative_cost": 0.0284159288239216,
+    "supported": [
+      "MLCPUComputeDevice",
+      "MLNeuralEngineComputeDevice"
+    ]
+  },
+  {
+    "nested_blocks": 0,
+    "op": "ios18.relu",
+    "ordinal": 41,
+    "outputs": [
+      "relu_3"
+    ],
+    "preferred": "MLCPUComputeDevice",
+    "relative_cost": 0.01894395254928107,
+    "supported": [
+      "MLCPUComputeDevice",
+      "MLNeuralEngineComputeDevice"
+    ]
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 42,
+    "outputs": [
+      "conv2d_4_pad_type_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 43,
+    "outputs": [
+      "conv2d_4_strides_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 44,
+    "outputs": [
+      "conv2d_4_pad_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 45,
+    "outputs": [
+      "conv2d_4_dilations_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 46,
+    "outputs": [
+      "conv2d_4_groups_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "ios18.conv",
+    "ordinal": 47,
+    "outputs": [
+      "conv2d_4"
+    ],
+    "preferred": "MLCPUComputeDevice",
+    "relative_cost": 0.052640118626797336,
+    "supported": [
+      "MLCPUComputeDevice",
+      "MLNeuralEngineComputeDevice"
+    ]
+  },
+  {
+    "nested_blocks": 0,
+    "op": "ios18.add",
+    "ordinal": 48,
+    "outputs": [
+      "add_4"
+    ],
+    "preferred": "MLCPUComputeDevice",
+    "relative_cost": 0.0284159288239216,
+    "supported": [
+      "MLCPUComputeDevice",
+      "MLNeuralEngineComputeDevice"
+    ]
+  },
+  {
+    "nested_blocks": 0,
+    "op": "ios18.relu",
+    "ordinal": 49,
+    "outputs": [
+      "relu_4"
+    ],
+    "preferred": "MLCPUComputeDevice",
+    "relative_cost": 0.01894395254928107,
+    "supported": [
+      "MLCPUComputeDevice",
+      "MLNeuralEngineComputeDevice"
+    ]
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 50,
+    "outputs": [
+      "conv2d_5_pad_type_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 51,
+    "outputs": [
+      "conv2d_5_strides_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 52,
+    "outputs": [
+      "conv2d_5_pad_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 53,
+    "outputs": [
+      "conv2d_5_dilations_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 54,
+    "outputs": [
+      "conv2d_5_groups_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "ios18.conv",
+    "ordinal": 55,
+    "outputs": [
+      "conv2d_5"
+    ],
+    "preferred": "MLCPUComputeDevice",
+    "relative_cost": 0.052640118626797336,
+    "supported": [
+      "MLCPUComputeDevice",
+      "MLNeuralEngineComputeDevice"
+    ]
+  },
+  {
+    "nested_blocks": 0,
+    "op": "ios18.add",
+    "ordinal": 56,
+    "outputs": [
+      "add_5"
+    ],
+    "preferred": "MLCPUComputeDevice",
+    "relative_cost": 0.0284159288239216,
+    "supported": [
+      "MLCPUComputeDevice",
+      "MLNeuralEngineComputeDevice"
+    ]
+  },
+  {
+    "nested_blocks": 0,
+    "op": "ios18.relu",
+    "ordinal": 57,
+    "outputs": [
+      "relu_5"
+    ],
+    "preferred": "MLCPUComputeDevice",
+    "relative_cost": 0.01894395254928107,
+    "supported": [
+      "MLCPUComputeDevice",
+      "MLNeuralEngineComputeDevice"
+    ]
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 58,
+    "outputs": [
+      "conv2d_6_pad_type_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 59,
+    "outputs": [
+      "conv2d_6_strides_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 60,
+    "outputs": [
+      "conv2d_6_pad_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 61,
+    "outputs": [
+      "conv2d_6_dilations_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 62,
+    "outputs": [
+      "conv2d_6_groups_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "ios18.conv",
+    "ordinal": 63,
+    "outputs": [
+      "conv2d_6"
+    ],
+    "preferred": "MLCPUComputeDevice",
+    "relative_cost": 0.052640118626797336,
+    "supported": [
+      "MLCPUComputeDevice",
+      "MLNeuralEngineComputeDevice"
+    ]
+  },
+  {
+    "nested_blocks": 0,
+    "op": "ios18.add",
+    "ordinal": 64,
+    "outputs": [
+      "add_6"
+    ],
+    "preferred": "MLCPUComputeDevice",
+    "relative_cost": 0.0284159288239216,
+    "supported": [
+      "MLCPUComputeDevice",
+      "MLNeuralEngineComputeDevice"
+    ]
+  },
+  {
+    "nested_blocks": 0,
+    "op": "ios18.relu",
+    "ordinal": 65,
+    "outputs": [
+      "relu_6"
+    ],
+    "preferred": "MLCPUComputeDevice",
+    "relative_cost": 0.01894395254928107,
+    "supported": [
+      "MLCPUComputeDevice",
+      "MLNeuralEngineComputeDevice"
+    ]
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 66,
+    "outputs": [
+      "conv2d_7_pad_type_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 67,
+    "outputs": [
+      "conv2d_7_strides_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 68,
+    "outputs": [
+      "conv2d_7_pad_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 69,
+    "outputs": [
+      "conv2d_7_dilations_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 70,
+    "outputs": [
+      "conv2d_7_groups_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "ios18.conv",
+    "ordinal": 71,
+    "outputs": [
+      "conv2d_7"
+    ],
+    "preferred": "MLCPUComputeDevice",
+    "relative_cost": 0.052640118626797336,
+    "supported": [
+      "MLCPUComputeDevice",
+      "MLNeuralEngineComputeDevice"
+    ]
+  },
+  {
+    "nested_blocks": 0,
+    "op": "ios18.add",
+    "ordinal": 72,
+    "outputs": [
+      "add_7"
+    ],
+    "preferred": "MLCPUComputeDevice",
+    "relative_cost": 0.0284159288239216,
+    "supported": [
+      "MLCPUComputeDevice",
+      "MLNeuralEngineComputeDevice"
+    ]
+  },
+  {
+    "nested_blocks": 0,
+    "op": "ios18.relu",
+    "ordinal": 73,
+    "outputs": [
+      "relu_7"
+    ],
+    "preferred": "MLCPUComputeDevice",
+    "relative_cost": 0.01894395254928107,
+    "supported": [
+      "MLCPUComputeDevice",
+      "MLNeuralEngineComputeDevice"
+    ]
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 74,
+    "outputs": [
+      "conv2d_8_pad_type_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 75,
+    "outputs": [
+      "conv2d_8_strides_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 76,
+    "outputs": [
+      "conv2d_8_pad_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 77,
+    "outputs": [
+      "conv2d_8_dilations_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 78,
+    "outputs": [
+      "conv2d_8_groups_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "ios18.conv",
+    "ordinal": 79,
+    "outputs": [
+      "conv2d_8"
+    ],
+    "preferred": "MLCPUComputeDevice",
+    "relative_cost": 0.052640118626797336,
+    "supported": [
+      "MLCPUComputeDevice",
+      "MLNeuralEngineComputeDevice"
+    ]
+  },
+  {
+    "nested_blocks": 0,
+    "op": "ios18.add",
+    "ordinal": 80,
+    "outputs": [
+      "add_8"
+    ],
+    "preferred": "MLCPUComputeDevice",
+    "relative_cost": 0.0284159288239216,
+    "supported": [
+      "MLCPUComputeDevice",
+      "MLNeuralEngineComputeDevice"
+    ]
+  },
+  {
+    "nested_blocks": 0,
+    "op": "ios18.relu",
+    "ordinal": 81,
+    "outputs": [
+      "relu_8"
+    ],
+    "preferred": "MLCPUComputeDevice",
+    "relative_cost": 0.01894395254928107,
+    "supported": [
+      "MLCPUComputeDevice",
+      "MLNeuralEngineComputeDevice"
+    ]
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 82,
+    "outputs": [
+      "conv2d_9_pad_type_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 83,
+    "outputs": [
+      "conv2d_9_strides_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 84,
+    "outputs": [
+      "conv2d_9_pad_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 85,
+    "outputs": [
+      "conv2d_9_dilations_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "const",
+    "ordinal": 86,
+    "outputs": [
+      "conv2d_9_groups_0"
+    ],
+    "preferred": null,
+    "relative_cost": null,
+    "supported": []
+  },
+  {
+    "nested_blocks": 0,
+    "op": "ios18.conv",
+    "ordinal": 87,
+    "outputs": [
+      "conv2d_9"
+    ],
+    "preferred": "MLCPUComputeDevice",
+    "relative_cost": 0.052640118626797336,
+    "supported": [
+      "MLCPUComputeDevice",
+      "MLNeuralEngineComputeDevice"
+    ]
+  },
+  {
+    "nested_blocks": 0,
+    "op": "ios18.add",
+    "ordinal": 88,
+    "outputs": [
+      "add_9"
+    ],
+    "preferred": "MLCPUComputeDevice",
+    "relative_cost": 0.0284159288239216,
+    "supported": [
+      "MLCPUComputeDevice",
+      "MLNeuralEngineComputeDevice"
+    ]
+  },
+  {
+    "nested_blocks": 0,
+    "op": "ios18.relu",
+    "ordinal": 89,
+    "outputs": [
+      "relu_9"
+    ],
+    "preferred": "MLCPUComputeDevice",
+    "relative_cost": 0.01894395254928107,
+    "supported": [
+      "MLCPUComputeDevice",
+      "MLNeuralEngineComputeDevice"
+    ]
+  }
+]

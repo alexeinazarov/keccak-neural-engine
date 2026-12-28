@@ -1,0 +1,85 @@
+{
+  "placement": "NOT DEMONSTRATED",
+  "cells": [
+    {
+      "label": "Control",
+      "policy": "CPU_AND_NE",
+      "passed": true
+    },
+    {
+      "label": "Control",
+      "policy": "CPU_ONLY",
+      "passed": true
+    },
+    {
+      "label": "W8",
+      "policy": "CPU_AND_NE",
+      "passed": true
+    },
+    {
+      "label": "R32",
+      "policy": "CPU_ONLY",
+      "passed": true
+    },
+    {
+      "label": "V32",
+      "policy": "CPU_AND_NE",
+      "passed": true
+    },
+    {
+      "label": "C8",
+      "policy": "CPU_AND_NE",
+      "passed": true
+    },
+    {
+      "label": "V8",
+      "policy": "CPU_AND_NE",
+      "passed": true
+    },
+    {
+      "label": "V32",
+      "policy": "CPU_ONLY",
+      "passed": true
+    },
+    {
+      "label": "R8",
+      "policy": "CPU_ONLY",
+      "passed": true
+    },
+    {
+      "label": "R32",
+      "policy": "CPU_AND_NE",
+      "passed": true
+    },
+    {
+      "label": "W8",
+      "policy": "CPU_ONLY",
+      "passed": true
+    },
+    {
+      "label": "V8",
+      "policy": "CPU_ONLY",
+      "passed": true
+    },
+    {
+      "label": "R8",
+      "policy": "CPU_AND_NE",
+      "passed": true
+    },
+    {
+      "label": "C32",
+      "policy": "CPU_AND_NE",
+      "passed": true
+    },
+    {
+      "label": "C32",
+      "policy": "CPU_ONLY",
+      "passed": true
+    },
+    {
+      "label": "C8",
+      "policy": "CPU_ONLY",
+      "passed": true
+    }
+  ]
+}

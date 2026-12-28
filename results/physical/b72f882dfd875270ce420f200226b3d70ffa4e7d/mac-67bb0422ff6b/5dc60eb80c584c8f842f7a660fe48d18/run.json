@@ -1,0 +1,173 @@
+{
+  "schema": 1,
+  "run_id": "5dc60eb80c584c8f842f7a660fe48d18",
+  "device_tag": "mac-67bb0422ff6b",
+  "hardware_provenance": {
+    "chip_fabrication_country": null,
+    "chip_fabrication_month": null,
+    "chip_packaging_country": null,
+    "chip_process_designation": null,
+    "mac_assembly_country": null,
+    "mac_assembly_month": null,
+    "model_introduction_year": null,
+    "source": null
+  },
+  "profile": "pilot",
+  "seed": 20261228,
+  "trace_scope": "none",
+  "start": "2026-12-28T14:57:08.184038+00:00",
+  "source_commit": "b72f882dfd875270ce420f200226b3d70ffa4e7d",
+  "cells": [
+    {
+      "label": "Control",
+      "policy": "CPU_AND_NE",
+      "order": 0,
+      "directory": "00-Control-CPU_AND_NE",
+      "compile_and_exact_exit": 0,
+      "prediction_exit": 0,
+      "report_exit": 0,
+      "cpu_exit": 0,
+      "gpu_exit": 0
+    },
+    {
+      "label": "Control",
+      "policy": "CPU_ONLY",
+      "order": 1,
+      "directory": "01-Control-CPU_ONLY",
+      "compile_and_exact_exit": 0,
+      "prediction_exit": 0,
+      "report_exit": 0,
+      "cpu_exit": 0,
+      "gpu_exit": 0
+    },
+    {
+      "label": "V32",
+      "policy": "CPU_ONLY",
+      "order": 2,
+      "directory": "02-V32-CPU_ONLY",
+      "compile_and_exact_exit": 0,
+      "prediction_exit": 0,
+      "report_exit": 0
+    },
+    {
+      "label": "R8",
+      "policy": "CPU_ONLY",
+      "order": 3,
+      "directory": "03-R8-CPU_ONLY",
+      "compile_and_exact_exit": 0,
+      "prediction_exit": 0,
+      "report_exit": 0
+    },
+    {
+      "label": "C8",
+      "policy": "CPU_ONLY",
+      "order": 4,
+      "directory": "04-C8-CPU_ONLY",
+      "compile_and_exact_exit": 0,
+      "prediction_exit": 0,
+      "report_exit": 0
+    },
+    {
+      "label": "W8",
+      "policy": "CPU_ONLY",
+      "order": 5,
+      "directory": "05-W8-CPU_ONLY",
+      "compile_and_exact_exit": 0,
+      "prediction_exit": 0,
+      "report_exit": 0
+    },
+    {
+      "label": "W8",
+      "policy": "CPU_AND_NE",
+      "order": 6,
+      "directory": "06-W8-CPU_AND_NE",
+      "compile_and_exact_exit": 0,
+      "prediction_exit": 0,
+      "report_exit": 0
+    },
+    {
+      "label": "C32",
+      "policy": "CPU_ONLY",
+      "order": 7,
+      "directory": "07-C32-CPU_ONLY",
+      "compile_and_exact_exit": 0,
+      "prediction_exit": 0,
+      "report_exit": 0
+    },
+    {
+      "label": "C8",
+      "policy": "CPU_AND_NE",
+      "order": 8,
+      "directory": "08-C8-CPU_AND_NE",
+      "compile_and_exact_exit": 0,
+      "prediction_exit": 0,
+      "report_exit": 0
+    },
+    {
+      "label": "C32",
+      "policy": "CPU_AND_NE",
+      "order": 9,
+      "directory": "09-C32-CPU_AND_NE",
+      "compile_and_exact_exit": 0,
+      "prediction_exit": 0,
+      "report_exit": 0
+    },
+    {
+      "label": "V8",
+      "policy": "CPU_AND_NE",
+      "order": 10,
+      "directory": "10-V8-CPU_AND_NE",
+      "compile_and_exact_exit": 0,
+      "prediction_exit": 0,
+      "report_exit": 0
+    },
+    {
+      "label": "R8",
+      "policy": "CPU_AND_NE",
+      "order": 11,
+      "directory": "11-R8-CPU_AND_NE",
+      "compile_and_exact_exit": 0,
+      "prediction_exit": 0,
+      "report_exit": 0
+    },
+    {
+      "label": "R32",
+      "policy": "CPU_AND_NE",
+      "order": 12,
+      "directory": "12-R32-CPU_AND_NE",
+      "compile_and_exact_exit": 0,
+      "prediction_exit": 0,
+      "report_exit": 0
+    },
+    {
+      "label": "R32",
+      "policy": "CPU_ONLY",
+      "order": 13,
+      "directory": "13-R32-CPU_ONLY",
+      "compile_and_exact_exit": 0,
+      "prediction_exit": 0,
+      "report_exit": 0
+    },
+    {
+      "label": "V32",
+      "policy": "CPU_AND_NE",
+      "order": 14,
+      "directory": "14-V32-CPU_AND_NE",
+      "compile_and_exact_exit": 0,
+      "prediction_exit": 0,
+      "report_exit": 0
+    },
+    {
+      "label": "V8",
+      "policy": "CPU_ONLY",
+      "order": 15,
+      "directory": "15-V8-CPU_ONLY",
+      "compile_and_exact_exit": 0,
+      "prediction_exit": 0,
+      "report_exit": 0
+    }
+  ],
+  "placement": "NOT DEMONSTRATED",
+  "raw_trace_sharing": "Local private files excluded from default archive; independent attribution required.",
+  "end": "2026-12-28T14:58:26.043494+00:00"
+}

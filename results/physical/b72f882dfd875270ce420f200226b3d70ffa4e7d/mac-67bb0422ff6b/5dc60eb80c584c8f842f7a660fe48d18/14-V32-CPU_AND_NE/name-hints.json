@@ -1,0 +1,6242 @@
+[
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 0,
+    "op": "slice_by_index",
+    "output": "slice_1",
+    "plan_ordinals": [
+      30
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 1,
+    "op": "concat",
+    "output": "cat",
+    "plan_ordinals": [
+      33
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 2,
+    "op": "conv",
+    "output": "conv2d",
+    "plan_ordinals": [
+      39
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 3,
+    "op": "abs",
+    "output": "abs_1",
+    "plan_ordinals": [
+      40
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 4,
+    "op": "sub",
+    "output": "sub",
+    "plan_ordinals": [
+      42
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 5,
+    "op": "abs",
+    "output": "abs_2",
+    "plan_ordinals": [
+      43
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 6,
+    "op": "sub",
+    "output": "sub_1",
+    "plan_ordinals": [
+      45
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 7,
+    "op": "abs",
+    "output": "abs_3",
+    "plan_ordinals": [
+      46
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 8,
+    "op": "sub",
+    "output": "sub_2",
+    "plan_ordinals": [
+      48
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 9,
+    "op": "abs",
+    "output": "abs_4",
+    "plan_ordinals": [
+      49
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 10,
+    "op": "sub",
+    "output": "rsub",
+    "plan_ordinals": [
+      51
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 11,
+    "op": "reshape",
+    "output": "view",
+    "plan_ordinals": [
+      53
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 12,
+    "op": "conv",
+    "output": "conv2d_1",
+    "plan_ordinals": [
+      59
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 13,
+    "op": "reshape",
+    "output": "view_1",
+    "plan_ordinals": [
+      61
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 14,
+    "op": "conv",
+    "output": "conv2d_2",
+    "plan_ordinals": [
+      67
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 15,
+    "op": "conv",
+    "output": "conv2d_3",
+    "plan_ordinals": [
+      73
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 16,
+    "op": "relu",
+    "output": "relu",
+    "plan_ordinals": [
+      74
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 17,
+    "op": "sub",
+    "output": "rsub_1",
+    "plan_ordinals": [
+      76
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 18,
+    "op": "mul",
+    "output": "mul",
+    "plan_ordinals": [
+      77
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 19,
+    "op": "mul",
+    "output": "mul_1",
+    "plan_ordinals": [
+      78
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 20,
+    "op": "slice_by_index",
+    "output": "slice_2",
+    "plan_ordinals": [
+      82
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 21,
+    "op": "concat",
+    "output": "cat_1",
+    "plan_ordinals": [
+      85
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 22,
+    "op": "conv",
+    "output": "conv2d_4",
+    "plan_ordinals": [
+      91
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 23,
+    "op": "abs",
+    "output": "abs_5",
+    "plan_ordinals": [
+      92
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 24,
+    "op": "sub",
+    "output": "sub_3",
+    "plan_ordinals": [
+      94
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 25,
+    "op": "abs",
+    "output": "abs_6",
+    "plan_ordinals": [
+      95
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 26,
+    "op": "sub",
+    "output": "sub_4",
+    "plan_ordinals": [
+      97
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 27,
+    "op": "abs",
+    "output": "abs_7",
+    "plan_ordinals": [
+      98
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 28,
+    "op": "sub",
+    "output": "sub_5",
+    "plan_ordinals": [
+      100
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 29,
+    "op": "abs",
+    "output": "abs_8",
+    "plan_ordinals": [
+      101
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 30,
+    "op": "sub",
+    "output": "rsub_2",
+    "plan_ordinals": [
+      103
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 31,
+    "op": "reshape",
+    "output": "view_2",
+    "plan_ordinals": [
+      105
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 32,
+    "op": "conv",
+    "output": "conv2d_5",
+    "plan_ordinals": [
+      111
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 33,
+    "op": "reshape",
+    "output": "view_3",
+    "plan_ordinals": [
+      113
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 34,
+    "op": "conv",
+    "output": "conv2d_6",
+    "plan_ordinals": [
+      119
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 35,
+    "op": "conv",
+    "output": "conv2d_7",
+    "plan_ordinals": [
+      125
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 36,
+    "op": "relu",
+    "output": "relu_1",
+    "plan_ordinals": [
+      126
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 37,
+    "op": "sub",
+    "output": "rsub_3",
+    "plan_ordinals": [
+      128
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 38,
+    "op": "mul",
+    "output": "mul_2",
+    "plan_ordinals": [
+      129
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 39,
+    "op": "mul",
+    "output": "mul_3",
+    "plan_ordinals": [
+      130
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 40,
+    "op": "slice_by_index",
+    "output": "slice_3",
+    "plan_ordinals": [
+      134
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 41,
+    "op": "concat",
+    "output": "cat_2",
+    "plan_ordinals": [
+      137
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 42,
+    "op": "conv",
+    "output": "conv2d_8",
+    "plan_ordinals": [
+      143
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 43,
+    "op": "abs",
+    "output": "abs_9",
+    "plan_ordinals": [
+      144
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 44,
+    "op": "sub",
+    "output": "sub_6",
+    "plan_ordinals": [
+      146
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 45,
+    "op": "abs",
+    "output": "abs_10",
+    "plan_ordinals": [
+      147
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 46,
+    "op": "sub",
+    "output": "sub_7",
+    "plan_ordinals": [
+      149
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 47,
+    "op": "abs",
+    "output": "abs_11",
+    "plan_ordinals": [
+      150
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 48,
+    "op": "sub",
+    "output": "sub_8",
+    "plan_ordinals": [
+      152
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 49,
+    "op": "abs",
+    "output": "abs_12",
+    "plan_ordinals": [
+      153
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 50,
+    "op": "sub",
+    "output": "rsub_4",
+    "plan_ordinals": [
+      155
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 51,
+    "op": "reshape",
+    "output": "view_4",
+    "plan_ordinals": [
+      157
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 52,
+    "op": "conv",
+    "output": "conv2d_9",
+    "plan_ordinals": [
+      163
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 53,
+    "op": "reshape",
+    "output": "view_5",
+    "plan_ordinals": [
+      165
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 54,
+    "op": "conv",
+    "output": "conv2d_10",
+    "plan_ordinals": [
+      171
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 55,
+    "op": "conv",
+    "output": "conv2d_11",
+    "plan_ordinals": [
+      177
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 56,
+    "op": "relu",
+    "output": "relu_2",
+    "plan_ordinals": [
+      178
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 57,
+    "op": "sub",
+    "output": "rsub_5",
+    "plan_ordinals": [
+      180
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 58,
+    "op": "mul",
+    "output": "mul_4",
+    "plan_ordinals": [
+      181
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 59,
+    "op": "mul",
+    "output": "mul_5",
+    "plan_ordinals": [
+      182
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 60,
+    "op": "slice_by_index",
+    "output": "slice_4",
+    "plan_ordinals": [
+      186
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 61,
+    "op": "concat",
+    "output": "cat_3",
+    "plan_ordinals": [
+      189
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 62,
+    "op": "conv",
+    "output": "conv2d_12",
+    "plan_ordinals": [
+      195
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 63,
+    "op": "abs",
+    "output": "abs_13",
+    "plan_ordinals": [
+      196
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 64,
+    "op": "sub",
+    "output": "sub_9",
+    "plan_ordinals": [
+      198
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 65,
+    "op": "abs",
+    "output": "abs_14",
+    "plan_ordinals": [
+      199
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 66,
+    "op": "sub",
+    "output": "sub_10",
+    "plan_ordinals": [
+      201
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 67,
+    "op": "abs",
+    "output": "abs_15",
+    "plan_ordinals": [
+      202
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 68,
+    "op": "sub",
+    "output": "sub_11",
+    "plan_ordinals": [
+      204
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 69,
+    "op": "abs",
+    "output": "abs_16",
+    "plan_ordinals": [
+      205
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 70,
+    "op": "sub",
+    "output": "rsub_6",
+    "plan_ordinals": [
+      207
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 71,
+    "op": "reshape",
+    "output": "view_6",
+    "plan_ordinals": [
+      209
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 72,
+    "op": "conv",
+    "output": "conv2d_13",
+    "plan_ordinals": [
+      215
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 73,
+    "op": "reshape",
+    "output": "view_7",
+    "plan_ordinals": [
+      217
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 74,
+    "op": "conv",
+    "output": "conv2d_14",
+    "plan_ordinals": [
+      223
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 75,
+    "op": "conv",
+    "output": "conv2d_15",
+    "plan_ordinals": [
+      229
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 76,
+    "op": "relu",
+    "output": "relu_3",
+    "plan_ordinals": [
+      230
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 77,
+    "op": "sub",
+    "output": "rsub_7",
+    "plan_ordinals": [
+      232
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 78,
+    "op": "mul",
+    "output": "mul_6",
+    "plan_ordinals": [
+      233
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 79,
+    "op": "mul",
+    "output": "mul_7",
+    "plan_ordinals": [
+      234
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 80,
+    "op": "slice_by_index",
+    "output": "slice_5",
+    "plan_ordinals": [
+      238
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 81,
+    "op": "concat",
+    "output": "cat_4",
+    "plan_ordinals": [
+      241
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 82,
+    "op": "conv",
+    "output": "conv2d_16",
+    "plan_ordinals": [
+      247
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 83,
+    "op": "abs",
+    "output": "abs_17",
+    "plan_ordinals": [
+      248
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 84,
+    "op": "sub",
+    "output": "sub_12",
+    "plan_ordinals": [
+      250
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 85,
+    "op": "abs",
+    "output": "abs_18",
+    "plan_ordinals": [
+      251
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 86,
+    "op": "sub",
+    "output": "sub_13",
+    "plan_ordinals": [
+      253
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 87,
+    "op": "abs",
+    "output": "abs_19",
+    "plan_ordinals": [
+      254
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 88,
+    "op": "sub",
+    "output": "sub_14",
+    "plan_ordinals": [
+      256
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 89,
+    "op": "abs",
+    "output": "abs_20",
+    "plan_ordinals": [
+      257
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 90,
+    "op": "sub",
+    "output": "rsub_8",
+    "plan_ordinals": [
+      259
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 91,
+    "op": "reshape",
+    "output": "view_8",
+    "plan_ordinals": [
+      261
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 92,
+    "op": "conv",
+    "output": "conv2d_17",
+    "plan_ordinals": [
+      267
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 93,
+    "op": "reshape",
+    "output": "view_9",
+    "plan_ordinals": [
+      269
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 94,
+    "op": "conv",
+    "output": "conv2d_18",
+    "plan_ordinals": [
+      275
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 95,
+    "op": "conv",
+    "output": "conv2d_19",
+    "plan_ordinals": [
+      281
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 96,
+    "op": "relu",
+    "output": "relu_4",
+    "plan_ordinals": [
+      282
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 97,
+    "op": "sub",
+    "output": "rsub_9",
+    "plan_ordinals": [
+      284
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 98,
+    "op": "mul",
+    "output": "mul_8",
+    "plan_ordinals": [
+      285
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 99,
+    "op": "mul",
+    "output": "mul_9",
+    "plan_ordinals": [
+      286
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 100,
+    "op": "slice_by_index",
+    "output": "slice_6",
+    "plan_ordinals": [
+      290
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 101,
+    "op": "concat",
+    "output": "cat_5",
+    "plan_ordinals": [
+      293
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 102,
+    "op": "conv",
+    "output": "conv2d_20",
+    "plan_ordinals": [
+      299
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 103,
+    "op": "abs",
+    "output": "abs_21",
+    "plan_ordinals": [
+      300
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 104,
+    "op": "sub",
+    "output": "sub_15",
+    "plan_ordinals": [
+      302
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 105,
+    "op": "abs",
+    "output": "abs_22",
+    "plan_ordinals": [
+      303
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 106,
+    "op": "sub",
+    "output": "sub_16",
+    "plan_ordinals": [
+      305
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 107,
+    "op": "abs",
+    "output": "abs_23",
+    "plan_ordinals": [
+      306
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 108,
+    "op": "sub",
+    "output": "sub_17",
+    "plan_ordinals": [
+      308
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 109,
+    "op": "abs",
+    "output": "abs_24",
+    "plan_ordinals": [
+      309
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 110,
+    "op": "sub",
+    "output": "rsub_10",
+    "plan_ordinals": [
+      311
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 111,
+    "op": "reshape",
+    "output": "view_10",
+    "plan_ordinals": [
+      313
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 112,
+    "op": "conv",
+    "output": "conv2d_21",
+    "plan_ordinals": [
+      319
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 113,
+    "op": "reshape",
+    "output": "view_11",
+    "plan_ordinals": [
+      321
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 114,
+    "op": "conv",
+    "output": "conv2d_22",
+    "plan_ordinals": [
+      327
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 115,
+    "op": "conv",
+    "output": "conv2d_23",
+    "plan_ordinals": [
+      333
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 116,
+    "op": "relu",
+    "output": "relu_5",
+    "plan_ordinals": [
+      334
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 117,
+    "op": "sub",
+    "output": "rsub_11",
+    "plan_ordinals": [
+      336
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 118,
+    "op": "mul",
+    "output": "mul_10",
+    "plan_ordinals": [
+      337
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 119,
+    "op": "mul",
+    "output": "mul_11",
+    "plan_ordinals": [
+      338
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 120,
+    "op": "slice_by_index",
+    "output": "slice_7",
+    "plan_ordinals": [
+      342
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 121,
+    "op": "concat",
+    "output": "cat_6",
+    "plan_ordinals": [
+      345
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 122,
+    "op": "conv",
+    "output": "conv2d_24",
+    "plan_ordinals": [
+      351
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 123,
+    "op": "abs",
+    "output": "abs_25",
+    "plan_ordinals": [
+      352
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 124,
+    "op": "sub",
+    "output": "sub_18",
+    "plan_ordinals": [
+      354
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 125,
+    "op": "abs",
+    "output": "abs_26",
+    "plan_ordinals": [
+      355
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 126,
+    "op": "sub",
+    "output": "sub_19",
+    "plan_ordinals": [
+      357
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 127,
+    "op": "abs",
+    "output": "abs_27",
+    "plan_ordinals": [
+      358
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 128,
+    "op": "sub",
+    "output": "sub_20",
+    "plan_ordinals": [
+      360
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 129,
+    "op": "abs",
+    "output": "abs_28",
+    "plan_ordinals": [
+      361
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 130,
+    "op": "sub",
+    "output": "rsub_12",
+    "plan_ordinals": [
+      363
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 131,
+    "op": "reshape",
+    "output": "view_12",
+    "plan_ordinals": [
+      365
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 132,
+    "op": "conv",
+    "output": "conv2d_25",
+    "plan_ordinals": [
+      371
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 133,
+    "op": "reshape",
+    "output": "view_13",
+    "plan_ordinals": [
+      373
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 134,
+    "op": "conv",
+    "output": "conv2d_26",
+    "plan_ordinals": [
+      379
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 135,
+    "op": "conv",
+    "output": "conv2d_27",
+    "plan_ordinals": [
+      385
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 136,
+    "op": "relu",
+    "output": "relu_6",
+    "plan_ordinals": [
+      386
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 137,
+    "op": "sub",
+    "output": "rsub_13",
+    "plan_ordinals": [
+      388
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 138,
+    "op": "mul",
+    "output": "mul_12",
+    "plan_ordinals": [
+      389
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 139,
+    "op": "mul",
+    "output": "mul_13",
+    "plan_ordinals": [
+      390
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 140,
+    "op": "slice_by_index",
+    "output": "slice_8",
+    "plan_ordinals": [
+      394
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 141,
+    "op": "concat",
+    "output": "cat_7",
+    "plan_ordinals": [
+      397
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 142,
+    "op": "conv",
+    "output": "conv2d_28",
+    "plan_ordinals": [
+      403
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 143,
+    "op": "abs",
+    "output": "abs_29",
+    "plan_ordinals": [
+      404
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 144,
+    "op": "sub",
+    "output": "sub_21",
+    "plan_ordinals": [
+      406
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 145,
+    "op": "abs",
+    "output": "abs_30",
+    "plan_ordinals": [
+      407
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 146,
+    "op": "sub",
+    "output": "sub_22",
+    "plan_ordinals": [
+      409
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 147,
+    "op": "abs",
+    "output": "abs_31",
+    "plan_ordinals": [
+      410
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 148,
+    "op": "sub",
+    "output": "sub_23",
+    "plan_ordinals": [
+      412
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 149,
+    "op": "abs",
+    "output": "abs_32",
+    "plan_ordinals": [
+      413
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 150,
+    "op": "sub",
+    "output": "rsub_14",
+    "plan_ordinals": [
+      415
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 151,
+    "op": "reshape",
+    "output": "view_14",
+    "plan_ordinals": [
+      417
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 152,
+    "op": "conv",
+    "output": "conv2d_29",
+    "plan_ordinals": [
+      423
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 153,
+    "op": "reshape",
+    "output": "view_15",
+    "plan_ordinals": [
+      425
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 154,
+    "op": "conv",
+    "output": "conv2d_30",
+    "plan_ordinals": [
+      431
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 155,
+    "op": "conv",
+    "output": "conv2d_31",
+    "plan_ordinals": [
+      437
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 156,
+    "op": "relu",
+    "output": "relu_7",
+    "plan_ordinals": [
+      438
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 157,
+    "op": "sub",
+    "output": "rsub_15",
+    "plan_ordinals": [
+      440
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 158,
+    "op": "mul",
+    "output": "mul_14",
+    "plan_ordinals": [
+      441
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 159,
+    "op": "mul",
+    "output": "mul_15",
+    "plan_ordinals": [
+      442
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 160,
+    "op": "slice_by_index",
+    "output": "slice_9",
+    "plan_ordinals": [
+      446
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 161,
+    "op": "concat",
+    "output": "cat_8",
+    "plan_ordinals": [
+      449
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 162,
+    "op": "conv",
+    "output": "conv2d_32",
+    "plan_ordinals": [
+      455
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 163,
+    "op": "abs",
+    "output": "abs_33",
+    "plan_ordinals": [
+      456
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 164,
+    "op": "sub",
+    "output": "sub_24",
+    "plan_ordinals": [
+      458
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 165,
+    "op": "abs",
+    "output": "abs_34",
+    "plan_ordinals": [
+      459
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 166,
+    "op": "sub",
+    "output": "sub_25",
+    "plan_ordinals": [
+      461
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 167,
+    "op": "abs",
+    "output": "abs_35",
+    "plan_ordinals": [
+      462
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 168,
+    "op": "sub",
+    "output": "sub_26",
+    "plan_ordinals": [
+      464
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 169,
+    "op": "abs",
+    "output": "abs_36",
+    "plan_ordinals": [
+      465
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 170,
+    "op": "sub",
+    "output": "rsub_16",
+    "plan_ordinals": [
+      467
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 171,
+    "op": "reshape",
+    "output": "view_16",
+    "plan_ordinals": [
+      469
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 172,
+    "op": "conv",
+    "output": "conv2d_33",
+    "plan_ordinals": [
+      475
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 173,
+    "op": "reshape",
+    "output": "view_17",
+    "plan_ordinals": [
+      477
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 174,
+    "op": "conv",
+    "output": "conv2d_34",
+    "plan_ordinals": [
+      483
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 175,
+    "op": "conv",
+    "output": "conv2d_35",
+    "plan_ordinals": [
+      489
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 176,
+    "op": "relu",
+    "output": "relu_8",
+    "plan_ordinals": [
+      490
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 177,
+    "op": "sub",
+    "output": "rsub_17",
+    "plan_ordinals": [
+      492
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 178,
+    "op": "mul",
+    "output": "mul_16",
+    "plan_ordinals": [
+      493
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 179,
+    "op": "mul",
+    "output": "mul_17",
+    "plan_ordinals": [
+      494
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 180,
+    "op": "slice_by_index",
+    "output": "slice_10",
+    "plan_ordinals": [
+      498
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 181,
+    "op": "concat",
+    "output": "cat_9",
+    "plan_ordinals": [
+      501
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 182,
+    "op": "conv",
+    "output": "conv2d_36",
+    "plan_ordinals": [
+      507
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 183,
+    "op": "abs",
+    "output": "abs_37",
+    "plan_ordinals": [
+      508
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 184,
+    "op": "sub",
+    "output": "sub_27",
+    "plan_ordinals": [
+      510
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 185,
+    "op": "abs",
+    "output": "abs_38",
+    "plan_ordinals": [
+      511
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 186,
+    "op": "sub",
+    "output": "sub_28",
+    "plan_ordinals": [
+      513
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 187,
+    "op": "abs",
+    "output": "abs_39",
+    "plan_ordinals": [
+      514
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 188,
+    "op": "sub",
+    "output": "sub_29",
+    "plan_ordinals": [
+      516
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 189,
+    "op": "abs",
+    "output": "abs_40",
+    "plan_ordinals": [
+      517
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 190,
+    "op": "sub",
+    "output": "rsub_18",
+    "plan_ordinals": [
+      519
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 191,
+    "op": "reshape",
+    "output": "view_18",
+    "plan_ordinals": [
+      521
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 192,
+    "op": "conv",
+    "output": "conv2d_37",
+    "plan_ordinals": [
+      527
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 193,
+    "op": "reshape",
+    "output": "view_19",
+    "plan_ordinals": [
+      529
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 194,
+    "op": "conv",
+    "output": "conv2d_38",
+    "plan_ordinals": [
+      535
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 195,
+    "op": "conv",
+    "output": "conv2d_39",
+    "plan_ordinals": [
+      541
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 196,
+    "op": "relu",
+    "output": "relu_9",
+    "plan_ordinals": [
+      542
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 197,
+    "op": "sub",
+    "output": "rsub_19",
+    "plan_ordinals": [
+      544
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 198,
+    "op": "mul",
+    "output": "mul_18",
+    "plan_ordinals": [
+      545
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 199,
+    "op": "mul",
+    "output": "mul_19",
+    "plan_ordinals": [
+      546
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 200,
+    "op": "slice_by_index",
+    "output": "slice_11",
+    "plan_ordinals": [
+      550
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 201,
+    "op": "concat",
+    "output": "cat_10",
+    "plan_ordinals": [
+      553
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 202,
+    "op": "conv",
+    "output": "conv2d_40",
+    "plan_ordinals": [
+      559
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 203,
+    "op": "abs",
+    "output": "abs_41",
+    "plan_ordinals": [
+      560
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 204,
+    "op": "sub",
+    "output": "sub_30",
+    "plan_ordinals": [
+      562
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 205,
+    "op": "abs",
+    "output": "abs_42",
+    "plan_ordinals": [
+      563
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 206,
+    "op": "sub",
+    "output": "sub_31",
+    "plan_ordinals": [
+      565
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 207,
+    "op": "abs",
+    "output": "abs_43",
+    "plan_ordinals": [
+      566
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 208,
+    "op": "sub",
+    "output": "sub_32",
+    "plan_ordinals": [
+      568
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 209,
+    "op": "abs",
+    "output": "abs_44",
+    "plan_ordinals": [
+      569
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 210,
+    "op": "sub",
+    "output": "rsub_20",
+    "plan_ordinals": [
+      571
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 211,
+    "op": "reshape",
+    "output": "view_20",
+    "plan_ordinals": [
+      573
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 212,
+    "op": "conv",
+    "output": "conv2d_41",
+    "plan_ordinals": [
+      579
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 213,
+    "op": "reshape",
+    "output": "view_21",
+    "plan_ordinals": [
+      581
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 214,
+    "op": "conv",
+    "output": "conv2d_42",
+    "plan_ordinals": [
+      587
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 215,
+    "op": "conv",
+    "output": "conv2d_43",
+    "plan_ordinals": [
+      593
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 216,
+    "op": "relu",
+    "output": "relu_10",
+    "plan_ordinals": [
+      594
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 217,
+    "op": "sub",
+    "output": "rsub_21",
+    "plan_ordinals": [
+      596
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 218,
+    "op": "mul",
+    "output": "mul_20",
+    "plan_ordinals": [
+      597
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 219,
+    "op": "mul",
+    "output": "mul_21",
+    "plan_ordinals": [
+      598
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 220,
+    "op": "slice_by_index",
+    "output": "slice_12",
+    "plan_ordinals": [
+      602
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 221,
+    "op": "concat",
+    "output": "cat_11",
+    "plan_ordinals": [
+      605
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 222,
+    "op": "conv",
+    "output": "conv2d_44",
+    "plan_ordinals": [
+      611
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 223,
+    "op": "abs",
+    "output": "abs_45",
+    "plan_ordinals": [
+      612
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 224,
+    "op": "sub",
+    "output": "sub_33",
+    "plan_ordinals": [
+      614
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 225,
+    "op": "abs",
+    "output": "abs_46",
+    "plan_ordinals": [
+      615
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 226,
+    "op": "sub",
+    "output": "sub_34",
+    "plan_ordinals": [
+      617
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 227,
+    "op": "abs",
+    "output": "abs_47",
+    "plan_ordinals": [
+      618
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 228,
+    "op": "sub",
+    "output": "sub_35",
+    "plan_ordinals": [
+      620
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 229,
+    "op": "abs",
+    "output": "abs_48",
+    "plan_ordinals": [
+      621
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 230,
+    "op": "sub",
+    "output": "rsub_22",
+    "plan_ordinals": [
+      623
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 231,
+    "op": "reshape",
+    "output": "view_22",
+    "plan_ordinals": [
+      625
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 232,
+    "op": "conv",
+    "output": "conv2d_45",
+    "plan_ordinals": [
+      631
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 233,
+    "op": "reshape",
+    "output": "view_23",
+    "plan_ordinals": [
+      633
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 234,
+    "op": "conv",
+    "output": "conv2d_46",
+    "plan_ordinals": [
+      639
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 235,
+    "op": "conv",
+    "output": "conv2d_47",
+    "plan_ordinals": [
+      645
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 236,
+    "op": "relu",
+    "output": "relu_11",
+    "plan_ordinals": [
+      646
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 237,
+    "op": "sub",
+    "output": "rsub_23",
+    "plan_ordinals": [
+      648
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 238,
+    "op": "mul",
+    "output": "mul_22",
+    "plan_ordinals": [
+      649
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 239,
+    "op": "mul",
+    "output": "mul_23",
+    "plan_ordinals": [
+      650
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 240,
+    "op": "slice_by_index",
+    "output": "slice_13",
+    "plan_ordinals": [
+      654
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 241,
+    "op": "concat",
+    "output": "cat_12",
+    "plan_ordinals": [
+      657
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 242,
+    "op": "conv",
+    "output": "conv2d_48",
+    "plan_ordinals": [
+      663
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 243,
+    "op": "abs",
+    "output": "abs_49",
+    "plan_ordinals": [
+      664
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 244,
+    "op": "sub",
+    "output": "sub_36",
+    "plan_ordinals": [
+      666
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 245,
+    "op": "abs",
+    "output": "abs_50",
+    "plan_ordinals": [
+      667
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 246,
+    "op": "sub",
+    "output": "sub_37",
+    "plan_ordinals": [
+      669
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 247,
+    "op": "abs",
+    "output": "abs_51",
+    "plan_ordinals": [
+      670
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 248,
+    "op": "sub",
+    "output": "sub_38",
+    "plan_ordinals": [
+      672
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 249,
+    "op": "abs",
+    "output": "abs_52",
+    "plan_ordinals": [
+      673
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 250,
+    "op": "sub",
+    "output": "rsub_24",
+    "plan_ordinals": [
+      675
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 251,
+    "op": "reshape",
+    "output": "view_24",
+    "plan_ordinals": [
+      677
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 252,
+    "op": "conv",
+    "output": "conv2d_49",
+    "plan_ordinals": [
+      683
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 253,
+    "op": "reshape",
+    "output": "view_25",
+    "plan_ordinals": [
+      685
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 254,
+    "op": "conv",
+    "output": "conv2d_50",
+    "plan_ordinals": [
+      691
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 255,
+    "op": "conv",
+    "output": "conv2d_51",
+    "plan_ordinals": [
+      697
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 256,
+    "op": "relu",
+    "output": "relu_12",
+    "plan_ordinals": [
+      698
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 257,
+    "op": "sub",
+    "output": "rsub_25",
+    "plan_ordinals": [
+      700
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 258,
+    "op": "mul",
+    "output": "mul_24",
+    "plan_ordinals": [
+      701
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 259,
+    "op": "mul",
+    "output": "mul_25",
+    "plan_ordinals": [
+      702
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 260,
+    "op": "slice_by_index",
+    "output": "slice_14",
+    "plan_ordinals": [
+      706
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 261,
+    "op": "concat",
+    "output": "cat_13",
+    "plan_ordinals": [
+      709
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 262,
+    "op": "conv",
+    "output": "conv2d_52",
+    "plan_ordinals": [
+      715
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 263,
+    "op": "abs",
+    "output": "abs_53",
+    "plan_ordinals": [
+      716
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 264,
+    "op": "sub",
+    "output": "sub_39",
+    "plan_ordinals": [
+      718
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 265,
+    "op": "abs",
+    "output": "abs_54",
+    "plan_ordinals": [
+      719
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 266,
+    "op": "sub",
+    "output": "sub_40",
+    "plan_ordinals": [
+      721
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 267,
+    "op": "abs",
+    "output": "abs_55",
+    "plan_ordinals": [
+      722
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 268,
+    "op": "sub",
+    "output": "sub_41",
+    "plan_ordinals": [
+      724
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 269,
+    "op": "abs",
+    "output": "abs_56",
+    "plan_ordinals": [
+      725
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 270,
+    "op": "sub",
+    "output": "rsub_26",
+    "plan_ordinals": [
+      727
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 271,
+    "op": "reshape",
+    "output": "view_26",
+    "plan_ordinals": [
+      729
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 272,
+    "op": "conv",
+    "output": "conv2d_53",
+    "plan_ordinals": [
+      735
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 273,
+    "op": "reshape",
+    "output": "view_27",
+    "plan_ordinals": [
+      737
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 274,
+    "op": "conv",
+    "output": "conv2d_54",
+    "plan_ordinals": [
+      743
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 275,
+    "op": "conv",
+    "output": "conv2d_55",
+    "plan_ordinals": [
+      749
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 276,
+    "op": "relu",
+    "output": "relu_13",
+    "plan_ordinals": [
+      750
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 277,
+    "op": "sub",
+    "output": "rsub_27",
+    "plan_ordinals": [
+      752
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 278,
+    "op": "mul",
+    "output": "mul_26",
+    "plan_ordinals": [
+      753
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 279,
+    "op": "mul",
+    "output": "mul_27",
+    "plan_ordinals": [
+      754
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 280,
+    "op": "slice_by_index",
+    "output": "slice_15",
+    "plan_ordinals": [
+      758
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 281,
+    "op": "concat",
+    "output": "cat_14",
+    "plan_ordinals": [
+      761
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 282,
+    "op": "conv",
+    "output": "conv2d_56",
+    "plan_ordinals": [
+      767
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 283,
+    "op": "abs",
+    "output": "abs_57",
+    "plan_ordinals": [
+      768
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 284,
+    "op": "sub",
+    "output": "sub_42",
+    "plan_ordinals": [
+      770
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 285,
+    "op": "abs",
+    "output": "abs_58",
+    "plan_ordinals": [
+      771
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 286,
+    "op": "sub",
+    "output": "sub_43",
+    "plan_ordinals": [
+      773
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 287,
+    "op": "abs",
+    "output": "abs_59",
+    "plan_ordinals": [
+      774
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 288,
+    "op": "sub",
+    "output": "sub_44",
+    "plan_ordinals": [
+      776
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 289,
+    "op": "abs",
+    "output": "abs_60",
+    "plan_ordinals": [
+      777
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 290,
+    "op": "sub",
+    "output": "rsub_28",
+    "plan_ordinals": [
+      779
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 291,
+    "op": "reshape",
+    "output": "view_28",
+    "plan_ordinals": [
+      781
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 292,
+    "op": "conv",
+    "output": "conv2d_57",
+    "plan_ordinals": [
+      787
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 293,
+    "op": "reshape",
+    "output": "view_29",
+    "plan_ordinals": [
+      789
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 294,
+    "op": "conv",
+    "output": "conv2d_58",
+    "plan_ordinals": [
+      795
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 295,
+    "op": "conv",
+    "output": "conv2d_59",
+    "plan_ordinals": [
+      801
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 296,
+    "op": "relu",
+    "output": "relu_14",
+    "plan_ordinals": [
+      802
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 297,
+    "op": "sub",
+    "output": "rsub_29",
+    "plan_ordinals": [
+      804
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 298,
+    "op": "mul",
+    "output": "mul_28",
+    "plan_ordinals": [
+      805
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 299,
+    "op": "mul",
+    "output": "mul_29",
+    "plan_ordinals": [
+      806
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 300,
+    "op": "slice_by_index",
+    "output": "slice_16",
+    "plan_ordinals": [
+      810
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 301,
+    "op": "concat",
+    "output": "cat_15",
+    "plan_ordinals": [
+      813
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 302,
+    "op": "conv",
+    "output": "conv2d_60",
+    "plan_ordinals": [
+      819
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 303,
+    "op": "abs",
+    "output": "abs_61",
+    "plan_ordinals": [
+      820
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 304,
+    "op": "sub",
+    "output": "sub_45",
+    "plan_ordinals": [
+      822
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 305,
+    "op": "abs",
+    "output": "abs_62",
+    "plan_ordinals": [
+      823
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 306,
+    "op": "sub",
+    "output": "sub_46",
+    "plan_ordinals": [
+      825
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 307,
+    "op": "abs",
+    "output": "abs_63",
+    "plan_ordinals": [
+      826
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 308,
+    "op": "sub",
+    "output": "sub_47",
+    "plan_ordinals": [
+      828
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 309,
+    "op": "abs",
+    "output": "abs_64",
+    "plan_ordinals": [
+      829
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 310,
+    "op": "sub",
+    "output": "rsub_30",
+    "plan_ordinals": [
+      831
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 311,
+    "op": "reshape",
+    "output": "view_30",
+    "plan_ordinals": [
+      833
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 312,
+    "op": "conv",
+    "output": "conv2d_61",
+    "plan_ordinals": [
+      839
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 313,
+    "op": "reshape",
+    "output": "view_31",
+    "plan_ordinals": [
+      841
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 314,
+    "op": "conv",
+    "output": "conv2d_62",
+    "plan_ordinals": [
+      847
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 315,
+    "op": "conv",
+    "output": "conv2d_63",
+    "plan_ordinals": [
+      853
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 316,
+    "op": "relu",
+    "output": "relu_15",
+    "plan_ordinals": [
+      854
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 317,
+    "op": "sub",
+    "output": "rsub_31",
+    "plan_ordinals": [
+      856
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 318,
+    "op": "mul",
+    "output": "mul_30",
+    "plan_ordinals": [
+      857
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 319,
+    "op": "mul",
+    "output": "mul_31",
+    "plan_ordinals": [
+      858
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 320,
+    "op": "slice_by_index",
+    "output": "slice_17",
+    "plan_ordinals": [
+      862
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 321,
+    "op": "concat",
+    "output": "cat_16",
+    "plan_ordinals": [
+      865
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 322,
+    "op": "conv",
+    "output": "conv2d_64",
+    "plan_ordinals": [
+      871
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 323,
+    "op": "abs",
+    "output": "abs_65",
+    "plan_ordinals": [
+      872
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 324,
+    "op": "sub",
+    "output": "sub_48",
+    "plan_ordinals": [
+      874
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 325,
+    "op": "abs",
+    "output": "abs_66",
+    "plan_ordinals": [
+      875
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 326,
+    "op": "sub",
+    "output": "sub_49",
+    "plan_ordinals": [
+      877
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 327,
+    "op": "abs",
+    "output": "abs_67",
+    "plan_ordinals": [
+      878
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 328,
+    "op": "sub",
+    "output": "sub_50",
+    "plan_ordinals": [
+      880
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 329,
+    "op": "abs",
+    "output": "abs_68",
+    "plan_ordinals": [
+      881
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 330,
+    "op": "sub",
+    "output": "rsub_32",
+    "plan_ordinals": [
+      883
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 331,
+    "op": "reshape",
+    "output": "view_32",
+    "plan_ordinals": [
+      885
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 332,
+    "op": "conv",
+    "output": "conv2d_65",
+    "plan_ordinals": [
+      891
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 333,
+    "op": "reshape",
+    "output": "view_33",
+    "plan_ordinals": [
+      893
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 334,
+    "op": "conv",
+    "output": "conv2d_66",
+    "plan_ordinals": [
+      899
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 335,
+    "op": "conv",
+    "output": "conv2d_67",
+    "plan_ordinals": [
+      905
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 336,
+    "op": "relu",
+    "output": "relu_16",
+    "plan_ordinals": [
+      906
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 337,
+    "op": "sub",
+    "output": "rsub_33",
+    "plan_ordinals": [
+      908
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 338,
+    "op": "mul",
+    "output": "mul_32",
+    "plan_ordinals": [
+      909
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 339,
+    "op": "mul",
+    "output": "mul_33",
+    "plan_ordinals": [
+      910
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 340,
+    "op": "slice_by_index",
+    "output": "slice_18",
+    "plan_ordinals": [
+      914
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 341,
+    "op": "concat",
+    "output": "cat_17",
+    "plan_ordinals": [
+      917
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 342,
+    "op": "conv",
+    "output": "conv2d_68",
+    "plan_ordinals": [
+      923
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 343,
+    "op": "abs",
+    "output": "abs_69",
+    "plan_ordinals": [
+      924
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 344,
+    "op": "sub",
+    "output": "sub_51",
+    "plan_ordinals": [
+      926
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 345,
+    "op": "abs",
+    "output": "abs_70",
+    "plan_ordinals": [
+      927
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 346,
+    "op": "sub",
+    "output": "sub_52",
+    "plan_ordinals": [
+      929
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 347,
+    "op": "abs",
+    "output": "abs_71",
+    "plan_ordinals": [
+      930
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 348,
+    "op": "sub",
+    "output": "sub_53",
+    "plan_ordinals": [
+      932
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 349,
+    "op": "abs",
+    "output": "abs_72",
+    "plan_ordinals": [
+      933
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 350,
+    "op": "sub",
+    "output": "rsub_34",
+    "plan_ordinals": [
+      935
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 351,
+    "op": "reshape",
+    "output": "view_34",
+    "plan_ordinals": [
+      937
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 352,
+    "op": "conv",
+    "output": "conv2d_69",
+    "plan_ordinals": [
+      943
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 353,
+    "op": "reshape",
+    "output": "view_35",
+    "plan_ordinals": [
+      945
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 354,
+    "op": "conv",
+    "output": "conv2d_70",
+    "plan_ordinals": [
+      951
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 355,
+    "op": "conv",
+    "output": "conv2d_71",
+    "plan_ordinals": [
+      957
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 356,
+    "op": "relu",
+    "output": "relu_17",
+    "plan_ordinals": [
+      958
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 357,
+    "op": "sub",
+    "output": "rsub_35",
+    "plan_ordinals": [
+      960
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 358,
+    "op": "mul",
+    "output": "mul_34",
+    "plan_ordinals": [
+      961
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 359,
+    "op": "mul",
+    "output": "mul_35",
+    "plan_ordinals": [
+      962
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 360,
+    "op": "slice_by_index",
+    "output": "slice_19",
+    "plan_ordinals": [
+      966
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 361,
+    "op": "concat",
+    "output": "cat_18",
+    "plan_ordinals": [
+      969
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 362,
+    "op": "conv",
+    "output": "conv2d_72",
+    "plan_ordinals": [
+      975
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 363,
+    "op": "abs",
+    "output": "abs_73",
+    "plan_ordinals": [
+      976
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 364,
+    "op": "sub",
+    "output": "sub_54",
+    "plan_ordinals": [
+      978
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 365,
+    "op": "abs",
+    "output": "abs_74",
+    "plan_ordinals": [
+      979
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 366,
+    "op": "sub",
+    "output": "sub_55",
+    "plan_ordinals": [
+      981
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 367,
+    "op": "abs",
+    "output": "abs_75",
+    "plan_ordinals": [
+      982
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 368,
+    "op": "sub",
+    "output": "sub_56",
+    "plan_ordinals": [
+      984
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 369,
+    "op": "abs",
+    "output": "abs_76",
+    "plan_ordinals": [
+      985
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 370,
+    "op": "sub",
+    "output": "rsub_36",
+    "plan_ordinals": [
+      987
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 371,
+    "op": "reshape",
+    "output": "view_36",
+    "plan_ordinals": [
+      989
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 372,
+    "op": "conv",
+    "output": "conv2d_73",
+    "plan_ordinals": [
+      995
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 373,
+    "op": "reshape",
+    "output": "view_37",
+    "plan_ordinals": [
+      997
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 374,
+    "op": "conv",
+    "output": "conv2d_74",
+    "plan_ordinals": [
+      1003
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 375,
+    "op": "conv",
+    "output": "conv2d_75",
+    "plan_ordinals": [
+      1009
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 376,
+    "op": "relu",
+    "output": "relu_18",
+    "plan_ordinals": [
+      1010
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 377,
+    "op": "sub",
+    "output": "rsub_37",
+    "plan_ordinals": [
+      1012
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 378,
+    "op": "mul",
+    "output": "mul_36",
+    "plan_ordinals": [
+      1013
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 379,
+    "op": "mul",
+    "output": "mul_37",
+    "plan_ordinals": [
+      1014
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 380,
+    "op": "slice_by_index",
+    "output": "slice_20",
+    "plan_ordinals": [
+      1018
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 381,
+    "op": "concat",
+    "output": "cat_19",
+    "plan_ordinals": [
+      1021
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 382,
+    "op": "conv",
+    "output": "conv2d_76",
+    "plan_ordinals": [
+      1027
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 383,
+    "op": "abs",
+    "output": "abs_77",
+    "plan_ordinals": [
+      1028
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 384,
+    "op": "sub",
+    "output": "sub_57",
+    "plan_ordinals": [
+      1030
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 385,
+    "op": "abs",
+    "output": "abs_78",
+    "plan_ordinals": [
+      1031
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 386,
+    "op": "sub",
+    "output": "sub_58",
+    "plan_ordinals": [
+      1033
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 387,
+    "op": "abs",
+    "output": "abs_79",
+    "plan_ordinals": [
+      1034
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 388,
+    "op": "sub",
+    "output": "sub_59",
+    "plan_ordinals": [
+      1036
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 389,
+    "op": "abs",
+    "output": "abs_80",
+    "plan_ordinals": [
+      1037
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 390,
+    "op": "sub",
+    "output": "rsub_38",
+    "plan_ordinals": [
+      1039
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 391,
+    "op": "reshape",
+    "output": "view_38",
+    "plan_ordinals": [
+      1041
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 392,
+    "op": "conv",
+    "output": "conv2d_77",
+    "plan_ordinals": [
+      1047
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 393,
+    "op": "reshape",
+    "output": "view_39",
+    "plan_ordinals": [
+      1049
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 394,
+    "op": "conv",
+    "output": "conv2d_78",
+    "plan_ordinals": [
+      1055
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 395,
+    "op": "conv",
+    "output": "conv2d_79",
+    "plan_ordinals": [
+      1061
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 396,
+    "op": "relu",
+    "output": "relu_19",
+    "plan_ordinals": [
+      1062
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 397,
+    "op": "sub",
+    "output": "rsub_39",
+    "plan_ordinals": [
+      1064
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 398,
+    "op": "mul",
+    "output": "mul_38",
+    "plan_ordinals": [
+      1065
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 399,
+    "op": "mul",
+    "output": "mul_39",
+    "plan_ordinals": [
+      1066
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 400,
+    "op": "slice_by_index",
+    "output": "slice_21",
+    "plan_ordinals": [
+      1070
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 401,
+    "op": "concat",
+    "output": "cat_20",
+    "plan_ordinals": [
+      1073
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 402,
+    "op": "conv",
+    "output": "conv2d_80",
+    "plan_ordinals": [
+      1079
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 403,
+    "op": "abs",
+    "output": "abs_81",
+    "plan_ordinals": [
+      1080
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 404,
+    "op": "sub",
+    "output": "sub_60",
+    "plan_ordinals": [
+      1082
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 405,
+    "op": "abs",
+    "output": "abs_82",
+    "plan_ordinals": [
+      1083
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 406,
+    "op": "sub",
+    "output": "sub_61",
+    "plan_ordinals": [
+      1085
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 407,
+    "op": "abs",
+    "output": "abs_83",
+    "plan_ordinals": [
+      1086
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 408,
+    "op": "sub",
+    "output": "sub_62",
+    "plan_ordinals": [
+      1088
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 409,
+    "op": "abs",
+    "output": "abs_84",
+    "plan_ordinals": [
+      1089
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 410,
+    "op": "sub",
+    "output": "rsub_40",
+    "plan_ordinals": [
+      1091
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 411,
+    "op": "reshape",
+    "output": "view_40",
+    "plan_ordinals": [
+      1093
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 412,
+    "op": "conv",
+    "output": "conv2d_81",
+    "plan_ordinals": [
+      1099
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 413,
+    "op": "reshape",
+    "output": "view_41",
+    "plan_ordinals": [
+      1101
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 414,
+    "op": "conv",
+    "output": "conv2d_82",
+    "plan_ordinals": [
+      1107
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 415,
+    "op": "conv",
+    "output": "conv2d_83",
+    "plan_ordinals": [
+      1113
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 416,
+    "op": "relu",
+    "output": "relu_20",
+    "plan_ordinals": [
+      1114
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 417,
+    "op": "sub",
+    "output": "rsub_41",
+    "plan_ordinals": [
+      1116
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 418,
+    "op": "mul",
+    "output": "mul_40",
+    "plan_ordinals": [
+      1117
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 419,
+    "op": "mul",
+    "output": "mul_41",
+    "plan_ordinals": [
+      1118
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 420,
+    "op": "slice_by_index",
+    "output": "slice_22",
+    "plan_ordinals": [
+      1122
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 421,
+    "op": "concat",
+    "output": "cat_21",
+    "plan_ordinals": [
+      1125
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 422,
+    "op": "conv",
+    "output": "conv2d_84",
+    "plan_ordinals": [
+      1131
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 423,
+    "op": "abs",
+    "output": "abs_85",
+    "plan_ordinals": [
+      1132
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 424,
+    "op": "sub",
+    "output": "sub_63",
+    "plan_ordinals": [
+      1134
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 425,
+    "op": "abs",
+    "output": "abs_86",
+    "plan_ordinals": [
+      1135
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 426,
+    "op": "sub",
+    "output": "sub_64",
+    "plan_ordinals": [
+      1137
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 427,
+    "op": "abs",
+    "output": "abs_87",
+    "plan_ordinals": [
+      1138
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 428,
+    "op": "sub",
+    "output": "sub_65",
+    "plan_ordinals": [
+      1140
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 429,
+    "op": "abs",
+    "output": "abs_88",
+    "plan_ordinals": [
+      1141
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 430,
+    "op": "sub",
+    "output": "rsub_42",
+    "plan_ordinals": [
+      1143
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 431,
+    "op": "reshape",
+    "output": "view_42",
+    "plan_ordinals": [
+      1145
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 432,
+    "op": "conv",
+    "output": "conv2d_85",
+    "plan_ordinals": [
+      1151
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 433,
+    "op": "reshape",
+    "output": "view_43",
+    "plan_ordinals": [
+      1153
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 434,
+    "op": "conv",
+    "output": "conv2d_86",
+    "plan_ordinals": [
+      1159
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 435,
+    "op": "conv",
+    "output": "conv2d_87",
+    "plan_ordinals": [
+      1165
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 436,
+    "op": "relu",
+    "output": "relu_21",
+    "plan_ordinals": [
+      1166
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 437,
+    "op": "sub",
+    "output": "rsub_43",
+    "plan_ordinals": [
+      1168
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 438,
+    "op": "mul",
+    "output": "mul_42",
+    "plan_ordinals": [
+      1169
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 439,
+    "op": "mul",
+    "output": "mul_43",
+    "plan_ordinals": [
+      1170
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 440,
+    "op": "slice_by_index",
+    "output": "slice_23",
+    "plan_ordinals": [
+      1174
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 441,
+    "op": "concat",
+    "output": "cat_22",
+    "plan_ordinals": [
+      1177
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 442,
+    "op": "conv",
+    "output": "conv2d_88",
+    "plan_ordinals": [
+      1183
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 443,
+    "op": "abs",
+    "output": "abs_89",
+    "plan_ordinals": [
+      1184
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 444,
+    "op": "sub",
+    "output": "sub_66",
+    "plan_ordinals": [
+      1186
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 445,
+    "op": "abs",
+    "output": "abs_90",
+    "plan_ordinals": [
+      1187
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 446,
+    "op": "sub",
+    "output": "sub_67",
+    "plan_ordinals": [
+      1189
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 447,
+    "op": "abs",
+    "output": "abs_91",
+    "plan_ordinals": [
+      1190
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 448,
+    "op": "sub",
+    "output": "sub_68",
+    "plan_ordinals": [
+      1192
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 449,
+    "op": "abs",
+    "output": "abs_92",
+    "plan_ordinals": [
+      1193
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 450,
+    "op": "sub",
+    "output": "rsub_44",
+    "plan_ordinals": [
+      1195
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 451,
+    "op": "reshape",
+    "output": "view_44",
+    "plan_ordinals": [
+      1197
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 452,
+    "op": "conv",
+    "output": "conv2d_89",
+    "plan_ordinals": [
+      1203
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 453,
+    "op": "reshape",
+    "output": "view_45",
+    "plan_ordinals": [
+      1205
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 454,
+    "op": "conv",
+    "output": "conv2d_90",
+    "plan_ordinals": [
+      1211
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 455,
+    "op": "conv",
+    "output": "conv2d_91",
+    "plan_ordinals": [
+      1217
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 456,
+    "op": "relu",
+    "output": "relu_22",
+    "plan_ordinals": [
+      1218
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 457,
+    "op": "sub",
+    "output": "rsub_45",
+    "plan_ordinals": [
+      1220
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 458,
+    "op": "mul",
+    "output": "mul_44",
+    "plan_ordinals": [
+      1221
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 459,
+    "op": "mul",
+    "output": "mul_45",
+    "plan_ordinals": [
+      1222
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 460,
+    "op": "slice_by_index",
+    "output": "slice_24",
+    "plan_ordinals": [
+      1226
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 461,
+    "op": "concat",
+    "output": "cat_23",
+    "plan_ordinals": [
+      1229
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 462,
+    "op": "conv",
+    "output": "conv2d_92",
+    "plan_ordinals": [
+      1235
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 463,
+    "op": "abs",
+    "output": "abs_93",
+    "plan_ordinals": [
+      1236
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 464,
+    "op": "sub",
+    "output": "sub_69",
+    "plan_ordinals": [
+      1238
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 465,
+    "op": "abs",
+    "output": "abs_94",
+    "plan_ordinals": [
+      1239
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 466,
+    "op": "sub",
+    "output": "sub_70",
+    "plan_ordinals": [
+      1241
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 467,
+    "op": "abs",
+    "output": "abs_95",
+    "plan_ordinals": [
+      1242
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 468,
+    "op": "sub",
+    "output": "sub_71",
+    "plan_ordinals": [
+      1244
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 469,
+    "op": "abs",
+    "output": "abs_96",
+    "plan_ordinals": [
+      1245
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 470,
+    "op": "sub",
+    "output": "rsub_46",
+    "plan_ordinals": [
+      1247
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 471,
+    "op": "reshape",
+    "output": "view_46",
+    "plan_ordinals": [
+      1249
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 472,
+    "op": "conv",
+    "output": "conv2d_93",
+    "plan_ordinals": [
+      1255
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 473,
+    "op": "reshape",
+    "output": "view_47",
+    "plan_ordinals": [
+      1257
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 474,
+    "op": "conv",
+    "output": "conv2d_94",
+    "plan_ordinals": [
+      1263
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 475,
+    "op": "conv",
+    "output": "conv2d_95",
+    "plan_ordinals": [
+      1269
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 476,
+    "op": "relu",
+    "output": "relu_23",
+    "plan_ordinals": [
+      1270
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 477,
+    "op": "sub",
+    "output": "rsub_47",
+    "plan_ordinals": [
+      1272
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 478,
+    "op": "mul",
+    "output": "mul_46",
+    "plan_ordinals": [
+      1273
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  },
+  {
+    "name_unique_type_equal": false,
+    "nonconstant": 479,
+    "op": "mul",
+    "output": "mul_47",
+    "plan_ordinals": [
+      1274
+    ],
+    "preferred": [
+      "MLNeuralEngineComputeDevice"
+    ],
+    "unique_ios_base_type_equal": true
+  }
+]

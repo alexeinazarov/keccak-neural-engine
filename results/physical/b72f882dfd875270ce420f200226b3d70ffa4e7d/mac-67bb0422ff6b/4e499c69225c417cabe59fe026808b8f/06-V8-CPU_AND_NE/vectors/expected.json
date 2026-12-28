@@ -1,0 +1,90 @@
+[
+  {
+    "expected": "193cf32e2aa2f6113423c77734c4e4914f5da1c9459580533ad03143f34ae1b6",
+    "index": 0,
+    "input": "57cc4fd2107dfdf68161b0535fd052228d827b30f5346724b1944191f36610be",
+    "shape": [
+      1,
+      25,
+      64,
+      8
+    ]
+  },
+  {
+    "expected": "9c4dc6d00bca103e30783822af7956feaf0e27d602f2c5e2eee1fbeb5812ba5b",
+    "index": 1,
+    "input": "71770a585565c5d72664bd50dcae048ec0e914f0d8a9fe1b4e555eb54d25e401",
+    "shape": [
+      1,
+      25,
+      64,
+      8
+    ]
+  },
+  {
+    "expected": "84967700ac0ca28638f6fc591980a8f23f193e5c2c4f8f7ef383cb96fb80acaa",
+    "index": 2,
+    "input": "774b585bec48b63807792419a700c0acb34ec014a9e4dd01d02cde2acce59dc6",
+    "shape": [
+      1,
+      25,
+      64,
+      8
+    ]
+  },
+  {
+    "expected": "1082a1178ed57d6f88b35f4d1c924af1387fa4c492e0494da8ab3c93898111fe",
+    "index": 3,
+    "input": "f4f205b36a088c2461a7fd0a57507d31d8c452c9962665deb88fc359319dacec",
+    "shape": [
+      1,
+      25,
+      64,
+      8
+    ]
+  },
+  {
+    "expected": "7634efb57a8529acba14eb6a3934ff31bac48913d16930f9f76542cbb0cafa7c",
+    "index": 4,
+    "input": "2bf4348a77ac9edfd90f864a2b2b7f3ab49f835d40ff0d93e6e59ba5970a7048",
+    "shape": [
+      1,
+      25,
+      64,
+      8
+    ]
+  },
+  {
+    "expected": "79099292f7eaa9ba0fa45a7f8a3e00985bb02fa28871e2cd923ea760e37b3213",
+    "index": 5,
+    "input": "68d419e167d667a1541b381e2db2b51e8bdd2a7cbd3fc4ed6cfafa7cfb39c0f6",
+    "shape": [
+      1,
+      25,
+      64,
+      8
+    ]
+  },
+  {
+    "expected": "e81c6f8f4af3111603a46c1dd07f1927df9b7f9e2e9531997e4e812f24122bba",
+    "index": 6,
+    "input": "638144fc6ea7d5385d076e895eb0c20a9148d40f794931ce0ba9ccb8c4e366b0",
+    "shape": [
+      1,
+      25,
+      64,
+      8
+    ]
+  },
+  {
+    "expected": "2e20a696a57fa2499aa442c8d8bef27e57442535f0f4f64d436c30b3c502d8e1",
+    "index": 7,
+    "input": "be9ad5bb59da60b9280bc12ebc0c3170dfcd1295a12f62e9728f201401f099a4",
+    "shape": [
+      1,
+      25,
+      64,
+      8
+    ]
+  }
+]

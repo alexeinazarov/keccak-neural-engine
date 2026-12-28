@@ -1,0 +1,159 @@
+{
+  "compile_ns": 134749667,
+  "compile_target": "macOS15",
+  "compiled_files": {
+    "analytics/coremldata.bin": "1aa50c79aa765cfec44eb3af05f8c336c4f12a1f36d00cfa3deed9b7c167395e",
+    "coremldata.bin": "e593bee79d4283b2d3c562ef253209ee08473160f0fa72d76630a5d1e5f47de9",
+    "metadata.json": "4c1e0834e81bd655ca61c2a5be888959e080a06a62de24cdf3a2616644ee17ac",
+    "model.mil": "d2c4b83421852d1336999a6791d0fe42e4b61c0034414c5ccd2546623ca56222",
+    "weights/weight.bin": "137e3260a1454c460a6200092d0b29ef58e9ad92ad11a9bc0f9684675f03979a"
+  },
+  "compiled_sha256": "c398e6f5eb5445bd912830733ecb44c3887379689b2659b62b6f7ec784e1332d",
+  "compiler_command": "xcrun coremlcompiler compile model.mlpackage OUTPUT",
+  "compiler_exit": 0,
+  "host": {
+    "all": [
+      "MLNeuralEngineComputeDevice",
+      "MLGPUComputeDevice",
+      "MLCPUComputeDevice"
+    ],
+    "all_device_details": [
+      {
+        "class": "MLNeuralEngineComputeDevice",
+        "total_core_count": 2
+      },
+      {
+        "class": "MLGPUComputeDevice"
+      },
+      {
+        "class": "MLCPUComputeDevice"
+      }
+    ],
+    "available": [
+      "MLNeuralEngineComputeDevice",
+      "MLGPUComputeDevice",
+      "MLCPUComputeDevice"
+    ],
+    "available_device_details": [
+      {
+        "class": "MLNeuralEngineComputeDevice",
+        "total_core_count": 2
+      },
+      {
+        "class": "MLGPUComputeDevice"
+      },
+      {
+        "class": "MLCPUComputeDevice"
+      }
+    ],
+    "build": "25G83",
+    "compiler": "3bd4aaa18966c4313927fb9d8d6ce1ad4d4e6a5dcb72268b3c9ad66b572b0ccd",
+    "ct": "9.0",
+    "hardware_inventory": {
+      "gpu": [
+        {
+          "spdisplays_metal": null,
+          "spdisplays_vram": null,
+          "spdisplays_vram_shared": null,
+          "sppci_bus": "spdisplays_builtin",
+          "sppci_cores": "20",
+          "sppci_model": "Apple M5 Pro",
+          "sppci_vendor": null
+        }
+      ],
+      "hardware": [
+        {
+          "chip_type": "Apple M5 Pro",
+          "cores": null,
+          "machine_model": "Mac17,9",
+          "number_processors": "proc 18:6:0:12",
+          "physical_memory": "48 GB",
+          "processor_name": null,
+          "processor_speed": null
+        }
+      ],
+      "status": "allowlisted"
+    },
+    "hw.byteorder": "1234",
+    "hw.cachelinesize": "128",
+    "hw.cpufamily": "-143893734",
+    "hw.cpusubtype": "2",
+    "hw.cputype": "16777228",
+    "hw.l1dcachesize": "65536",
+    "hw.l1icachesize": "131072",
+    "hw.l2cachesize": "8388608",
+    "hw.l3cachesize": null,
+    "hw.logicalcpu": "18",
+    "hw.memsize": "51539607552",
+    "hw.model": "Mac17,9",
+    "hw.ncpu": "18",
+    "hw.nperflevels": "2",
+    "hw.optional.arm.FEAT_SHA256": "1",
+    "hw.optional.arm.FEAT_SHA3": "1",
+    "hw.optional.neon": "1",
+    "hw.pagesize": "16384",
+    "hw.perflevel0.cpusperl2": "6",
+    "hw.perflevel0.cpusperl3": null,
+    "hw.perflevel0.l1dcachesize": "131072",
+    "hw.perflevel0.l1icachesize": "196608",
+    "hw.perflevel0.l2cachesize": "16777216",
+    "hw.perflevel0.l3cachesize": null,
+    "hw.perflevel0.logicalcpu": "6",
+    "hw.perflevel0.physicalcpu": "6",
+    "hw.perflevel1.cpusperl2": "6",
+    "hw.perflevel1.cpusperl3": null,
+    "hw.perflevel1.l1dcachesize": "65536",
+    "hw.perflevel1.l1icachesize": "131072",
+    "hw.perflevel1.l2cachesize": "8388608",
+    "hw.perflevel1.l3cachesize": null,
+    "hw.perflevel1.logicalcpu": "12",
+    "hw.perflevel1.physicalcpu": "12",
+    "hw.physicalcpu": "18",
+    "kern.hv_vmm_present": "0",
+    "lock": "7265dc9e833d5025ce34284d42669c61299cfe0d2ef76b03bcf2e99761b7601d",
+    "machdep.cpu.brand_string": "Apple M5 Pro",
+    "machine": "arm64",
+    "numpy": "2.3.5",
+    "os": "26.6.2",
+    "probe": "cd07390f6e1a61ccbc699a6b04c4d3fd626551dd666ff5ecee4491ea2850946b",
+    "python": "3.12.13",
+    "sdk": "27.2",
+    "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx26.0",
+    "torch": "2.7.0",
+    "xcode": "Xcode 27.2\nBuild version 27B52"
+  },
+  "label": "W8",
+  "ops_sha256": "3dd7a06f1ab2a0caded566534c32cb5018f16be719106250235ffa4496868bd7",
+  "package_sha256": "044e37ffbb7ead58b514eb0c45c19d8fbf2b80ac953d3b77488aea75649755cf",
+  "policy": "CPU_AND_NE",
+  "program": {
+    "const_ops": 867,
+    "constants_B": 109094,
+    "dense_conv_macs": 206400000,
+    "dtype": "float16",
+    "input": "a",
+    "input_dependent": 480,
+    "logical_io_B": 27484944,
+    "longest_path": 456,
+    "ops": 480,
+    "output": "mul_47",
+    "package_B": 488531,
+    "peak_temp_B": 101600,
+    "shape": [
+      1,
+      25,
+      8,
+      64
+    ],
+    "total_temp_B": 12329600,
+    "types": {
+      "abs": 96,
+      "concat": 48,
+      "conv": 96,
+      "mul": 48,
+      "relu": 24,
+      "slice_by_index": 48,
+      "sub": 120
+    }
+  }
+}

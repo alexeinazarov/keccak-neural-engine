@@ -60,7 +60,8 @@ def hardware(h,anchors,build):
             need(re.fullmatch(r'hw\.(?:model|cpufamily|cputype|cpusubtype|byteorder|memsize|ncpu|cachelinesize|pagesize|nperflevels|optional\.(?:neon|arm\.FEAT_SHA(?:3|256))|(?:perflevel(?:[0-9]|1[0-5])\.)?(?:logicalcpu|physicalcpu|l1dcachesize|l1icachesize|l2cachesize|l3cachesize|cpusperl2|cpusperl3))',k))
         else:need(k in 'machine lock probe compiler ct numpy torch all available all_device_details available_device_details os build sdk xcode swift hardware_inventory python machdep.cpu.brand_string kern.hv_vmm_present'.split())
     for k,val in h.items():
-        if k.startswith('hw.') and k!='hw.model':need(val is None or isinstance(val,str) and (val=='' or re.fullmatch(r'[0-9]+',val)))
+        # sysctl prints hw.cpufamily as a signed 32-bit integer, so real chips can report it as negative.
+        if k.startswith('hw.') and k!='hw.model':need(val is None or isinstance(val,str) and (val=='' or re.fullmatch(r'-?[0-9]+' if k=='hw.cpufamily' else r'[0-9]+',val)))
     need(h['hw.model'] is not None and re.fullmatch(r'[A-Za-z]+[0-9]+,[0-9]+',h['hw.model']))
     need(re.fullmatch(r'Apple [A-Za-z0-9][A-Za-z0-9 ()+-]{0,40}',h['machdep.cpu.brand_string']))
     need(h.get('kern.hv_vmm_present') in ('0','1','',None))

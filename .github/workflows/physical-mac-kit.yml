@@ -47,6 +47,8 @@ jobs:
     needs: portable
     runs-on: ${{ inputs.macos_runner }}
     timeout-minutes: 45
+    outputs:
+      probe_uploaded: ${{ steps.synthetic_probe_upload.outcome }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -83,6 +85,7 @@ jobs:
           mkdir "$RUNNER_TEMP/synthetic-probe"
           cp "$RUNNER_TEMP/keccak-mac-kit/bin/probe" "$RUNNER_TEMP/keccak-mac-kit/BUILD.json" "$RUNNER_TEMP/synthetic-probe/"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        id: synthetic_probe_upload
         with:
           name: synthetic-probe-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/synthetic-probe/
@@ -111,17 +114,30 @@ jobs:
           KECCAK_PYTHON="$P" KECCAK_PREFLIGHT_ONLY=1 KECCAK_NO_OPEN=1 KECCAK_OUTPUT_ROOT="$RUNNER_TEMP/launcher preflight" bash "$MOUNT/Start Research.command"
           "$P" -c 'import json,pathlib,sys,zipfile,hashlib; archives=list(pathlib.Path(sys.argv[1]).glob("*-results.zip")); assert len(archives)==1; z=zipfile.ZipFile(archives[0]); assert set(z.namelist())=={"compatibility.json","SHA256SUMS"}; b=z.read("compatibility.json"); x=json.loads(b); assert x["status"]=="PREFLIGHT_ONLY" and x["placement"]=="NOT DEMONSTRATED"; assert z.read("SHA256SUMS").decode().split()[0]==hashlib.sha256(b).hexdigest()' "$RUNNER_TEMP/launcher preflight"
           printf 'Relocated ZIP, DMG, CPU-only smoke and preflight passed. No physical ANE validation.\n' > "$RUNNER_TEMP/compatibility-receipt/smoke.txt"
-      - name: Compile independent CPU, Core ML and Metal comparators; CPU-only synthetic checks
+      - name: Compile independent CPU, Core ML and Metal comparators
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash physical-mac/comparators/build_mac.sh "$RUNNER_TEMP/comparators"
+          printf 'Standalone Metal executable compiled; GPU execution not asserted.\n' > "$RUNNER_TEMP/compatibility-receipt/metal.txt"
+      - name: Native comparator synthetic oracle
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash physical-mac/comparators/check_native.sh 2>&1 | tee "$RUNNER_TEMP/compatibility-receipt/native.txt"
+      - name: Create held-out synthetic state corpus
         shell: bash
         run: |
           set -euo pipefail
           P="$RUNNER_TEMP/keccak-venv/bin/python"
-          bash physical-mac/comparators/build_mac.sh "$RUNNER_TEMP/comparators"
-          bash physical-mac/comparators/check_native.sh 2>&1 | tee "$RUNNER_TEMP/compatibility-receipt/native.txt"
           "$P" physical-mac/comparators/corpus.py "$RUNNER_TEMP/corpus" --batches 8
+          cp "$RUNNER_TEMP/corpus/corpus.json" "$RUNNER_TEMP/compatibility-receipt/comparator-corpus.json"
+      - name: Standalone Core ML CPU-only exactness
+        shell: bash
+        run: |
+          set -euo pipefail
           # Exact CPU-only Core ML smoke at raw-state boundary, not a physical ANE measurement.
-          "$RUNNER_TEMP/comparators/corebench" "$RUNNER_TEMP/smoke-result/01-W8-CPU_ONLY/model.mlmodelc" W 8 "$RUNNER_TEMP/corpus/B8.x.bin" "$RUNNER_TEMP/corpus/B8.y.bin" cpu 8 > "$RUNNER_TEMP/compatibility-receipt/coreml-cpu.csv"
-          printf 'Standalone Metal executable compiled; GPU execution not asserted.\n' > "$RUNNER_TEMP/compatibility-receipt/metal.txt"
+          "$RUNNER_TEMP/comparators/corebench" "$RUNNER_TEMP/smoke-result/01-W8-CPU_ONLY/model.mlmodelc" W 8 "$RUNNER_TEMP/corpus/B8.x.bin" "$RUNNER_TEMP/corpus/B8.y.bin" cpu 8 > "$RUNNER_TEMP/compatibility-receipt/coreml-cpu.csv" 2> "$RUNNER_TEMP/compatibility-receipt/coreml-cpu.stderr.txt"
       - name: Preserve minimal compatibility receipt (no repository writes)
         if: always()
         shell: bash
@@ -129,6 +145,8 @@ jobs:
           mkdir -p "$RUNNER_TEMP/compatibility-receipt"
           git rev-parse HEAD > "$RUNNER_TEMP/compatibility-receipt/source.txt"
           printf 'environment=hosted-virtual; placement=NOT DEMONSTRATED\n' > "$RUNNER_TEMP/compatibility-receipt/scope.txt"
+          # Export bounded failure diagnostics only from this synthetic CI build.
+          python physical-mac/comparators/ci_diagnostics.py "$RUNNER_TEMP/comparators" "$RUNNER_TEMP/compatibility-receipt/comparator-build.json"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
@@ -138,6 +156,8 @@ jobs:
           retention-days: 7
   static-audit:
     needs: build
+    # The binary audit is independent of later comparator commands.
+    if: ${{ always() && !cancelled() && needs.build.outputs.probe_uploaded == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:

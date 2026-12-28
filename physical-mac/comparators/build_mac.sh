@@ -6,7 +6,8 @@ ROOT="$(cd "$(dirname "$0")" && pwd)"
 [[ "$#" == 1 && ! -e "$1" && "$(uname -s)" == Darwin && "$(uname -m)" == arm64 && "$(id -u)" != 0 ]] || { echo 'Usage on non-root native macOS: build_mac.sh NEW_OUT'; exit 2; }
 OUT="$1"; mkdir "$OUT"; OUT="$(cd "$OUT" && pwd)"
 # Record real launched compiler commands, flags, and outputs locally.
-run() { local key="$1"; shift; printf '%q ' "$@" > "$OUT/$key.argv"; printf '\n' >> "$OUT/$key.argv"; "$@" > "$OUT/$key.log" 2>&1; }
+source "$ROOT/build_stage.sh"
+run() { local key="$1"; shift; record_build_stage "$OUT" "$key" "$@"; }
 run xcode xcodebuild -version
 run clang-version xcrun clang --version
 run swift-version xcrun swiftc --version

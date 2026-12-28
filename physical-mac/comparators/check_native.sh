@@ -5,8 +5,10 @@ WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
 python3 "$ROOT/corpus.py" "$WORK/corpus"
 for mode in portable simulate-arm-sha3; do
-  flags=(); [[ "$mode" == simulate-arm-sha3 ]] && flags=(-DSIMULATE_SHA3)
-  "${CC:-cc}" -std=c11 -O3 -Wall -Wextra -Werror -fno-lto "${flags[@]}" "$ROOT/native/native.c" "$ROOT/native/kernel.c" -o "$WORK/native"
+  # macOS still ships Bash 3.2, whose nounset handling rejects some empty arrays.
+  # Use positional arguments instead of an optional array; both modes keep the same flags.
+  compile() { "${CC:-cc}" -std=c11 -O3 -Wall -Wextra -Werror -fno-lto "$@" "$ROOT/native/native.c" "$ROOT/native/kernel.c" -o "$WORK/native"; }
+  if [[ "$mode" == simulate-arm-sha3 ]]; then compile -DSIMULATE_SHA3; else compile; fi
   for b in 1 3 8 32 64 128; do
     for backend in scalar pair; do
       printf '%s B%s %s: ' "$mode" "$b" "$backend"

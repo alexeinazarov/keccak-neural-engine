@@ -113,6 +113,13 @@ def run(args):
     if args.backend=='arm':
         from arm_feature import live
         need(live()['eligible'],'ARM feature no longer positively exposed')
+    if args.backend in ('scalar','pair'):
+        from check_built_native import binding as native_binding, native_screen
+        from arm_feature import live
+        build=args.build.resolve()
+        b=native_binding(build)
+        need(b['portable_sha256']==binding['binary_sha256'] and b['build_sha256']==binding['build_sha256'],'different native build')
+        binding['ordinary_screen']=native_screen(build,b,live())
     # Regenerate outside measured windows in a fresh interpreter to isolate the comparator oracle.
     import tempfile
     with tempfile.TemporaryDirectory() as td:

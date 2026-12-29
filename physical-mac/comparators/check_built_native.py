@@ -46,6 +46,28 @@ def opcode_census(text):
                 counts[match.group(1).lower()] += 1
     return counts
 
+def native_screen(build,bound,current):
+    """The ordinary pair path may also contain SHA3. This screens four named
+    opcodes in compiler output. It does not certify target-wide ISA safety."""
+    manifest=json_file(build/'build.json')
+    need(sha(build/'build.json')==bound['build_sha256'],'build changed')
+    for key in ('disasm-native.log','disasm-native.exit'):
+        need(sha(build/key)==manifest['outputs'][key],'ordinary disassembly changed')
+    path=build/'disasm-native.log'
+    need((build/'disasm-native.exit').read_text().strip()=='0' and path.stat().st_size<=32*1024**2,'ordinary disassembly unavailable')
+    text=path.read_text()
+    need(re.search(r'(?m)^_?permute_batch:\s*$',text) and
+         re.search(r'(?m)^\s*[a-fA-F0-9]{8,16}\s+\S+',text) and
+         not re.search(r'<unknown>|\bunknown opcode\b|\s\.(?:long|word)\s',text,re.I),
+         'ordinary disassembly unresolved')
+    counts=opcode_census(text)
+    # A site outside this named scope also requires positive evidence.
+    seen=bool(re.search(r'(?im)^\s*(?:0x)?[a-f0-9]{8,16}\s+(?:[a-f0-9]{8}\s+)?(?:eor3|rax1|bcax|xar)\b',text))
+    if seen or any(counts.values()):
+        need(bound['build_gate']['eligible'] is True and current['eligible'] is True,
+             'ordinary executable contains SHA3 without positive build and current feature gates')
+    return {'any_sha3_site':seen,'kernel_sites':counts,'disasm_sha256':sha(path)}
+
 def binding(build):
     meta = json_file(build/'build.json')
     need(meta.get('schema') == 'comparators/1', 'unknown build')
@@ -141,6 +163,7 @@ def run(build, corpus_path, out, scope):
     r={'schema':SCHEMA,'scope':scope,'placement':'NOT DEMONSTRATED','status':'started'}
     try:
         b=binding(build);c=canonical_corpus(corpus_path);g=live();r.update(binding=b,corpus=c,execution_gate=g)
+        r['ordinary_screen']=native_screen(build,b,g)
         r['portable']={'status':'checking','cases':[]}
         checked_execution(build/'native',b['portable_sha256'],corpus_path,c,cases=r['portable']['cases'])
         validate_case_records(r['portable']['cases'],c,corpus_path)

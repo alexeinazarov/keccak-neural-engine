@@ -33,7 +33,7 @@ def physical_preflight():
     def sysctl(k):
         p=sp.run(['/usr/sbin/sysctl','-n',k],capture_output=True,text=True,timeout=10)
         return p.stdout.strip() if p.returncode==0 else None
-    model=sysctl('hw.model');need(model and 'virtual' not in model.lower() and sysctl('kern.hv_vmm_present')!='1','virtual or unidentified Mac')
+    model=sysctl('hw.model');need(model and 'virtual' not in model.lower() and sysctl('kern.hv_vmm_present')=='0','virtual or unidentified Mac')
     return sorted(dev)
 
 def capability_receipt(root):

@@ -57,7 +57,7 @@ def permit(run,key,mode,template):
     check_calls(run,run/'untraced.json',k,72,False,'predict')
     need(v['policy']=='CPU_AND_NE' and v['host']['probe']==build['binary_sha256'] and v['package_sha256']==build['packages'][v['label']],'build or policy mismatch')
     h=v['host']
-    need(h['machine']=='arm64' and 'Virtual' not in str(h) and h['kern.hv_vmm_present']!='1'
+    need(h['machine']=='arm64' and 'Virtual' not in str(h) and h['kern.hv_vmm_present']=='0'
           and 'MLNeuralEngineComputeDevice' in h['available'],'physical device unresolved')
     if v['label']=='ANEControl':
         need(run.name==CONTROL and blocked=={'cpu':'capture-cpu','gpu':'capture-gpu','predict':'capture-ane'}[mode],'control stage not authorized by journal')

@@ -104,7 +104,7 @@ def strict(run,control):
     v,k=binding(run)
     need(v['label'] in ('W8','V32') and v['policy'] in ['CPU_AND_NE','ALL'],'policy')
     h=v['host']
-    need(h['machine']=='arm64' and 'Virtual' not in str(h) and h['kern.hv_vmm_present']!='1' and 'MLNeuralEngineComputeDevice' in h['available'],'physical device unestablished')
+    need(h['machine']=='arm64' and 'Virtual' not in str(h) and h['kern.hv_vmm_present']=='0' and 'MLNeuralEngineComputeDevice' in h['available'],'physical device unestablished')
     need(all(h[f] for f in ('os','build','sdk','compiler','xcode','hw.model','machdep.cpu.brand_string')),'unidentified host')
     need(run.resolve().parent==control.resolve().parent,'different sessions')
     from commission_state import CONTROL,TARGET,session as commissioning_session,controls_sealed

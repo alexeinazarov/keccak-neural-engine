@@ -1,0 +1,101 @@
+{
+  "binding": "dd0983e95e50b841f7a023e23243fb7a415a75e17d78e76a5e23dfb9618be2c7",
+  "compiled_sha256": "ffd7e0eed177ee3dbe972a02385099ec026c0bd66041e052b0d53744d5840b0b",
+  "host": {
+    "all": [
+      "MLGPUComputeDevice",
+      "MLCPUComputeDevice"
+    ],
+    "all_device_details": [
+      {
+        "class": "MLGPUComputeDevice"
+      },
+      {
+        "class": "MLCPUComputeDevice"
+      }
+    ],
+    "available": [
+      "MLGPUComputeDevice",
+      "MLCPUComputeDevice"
+    ],
+    "available_device_details": [
+      {
+        "class": "MLGPUComputeDevice"
+      },
+      {
+        "class": "MLCPUComputeDevice"
+      }
+    ],
+    "build": "25G342",
+    "compiler": "2026aa25897772b5e637b93d79ce9e63ed4db8b01fbbc8a31b3435f36a841114",
+    "ct": "9.0",
+    "hardware_inventory": {
+      "gpu": [],
+      "hardware": [
+        {
+          "chip_type": "Apple M1 (Virtual)",
+          "cores": null,
+          "machine_model": "VirtualMac2,1",
+          "number_processors": 3,
+          "physical_memory": "7 GB",
+          "processor_name": null,
+          "processor_speed": null
+        }
+      ],
+      "status": "allowlisted"
+    },
+    "hw.byteorder": "1234",
+    "hw.cachelinesize": "128",
+    "hw.cpufamily": "0",
+    "hw.cpusubtype": "2",
+    "hw.cputype": "16777228",
+    "hw.l1dcachesize": "131072",
+    "hw.l1icachesize": "196608",
+    "hw.l2cachesize": "12582912",
+    "hw.l3cachesize": null,
+    "hw.logicalcpu": "3",
+    "hw.memsize": "7516192768",
+    "hw.model": "VirtualMac2,1",
+    "hw.ncpu": "3",
+    "hw.nperflevels": "1",
+    "hw.optional.arm.FEAT_SHA256": "1",
+    "hw.optional.arm.FEAT_SHA3": "1",
+    "hw.optional.neon": "1",
+    "hw.pagesize": "16384",
+    "hw.perflevel0.cpusperl2": "3",
+    "hw.perflevel0.cpusperl3": null,
+    "hw.perflevel0.l1dcachesize": "131072",
+    "hw.perflevel0.l1icachesize": "196608",
+    "hw.perflevel0.l2cachesize": "12582912",
+    "hw.perflevel0.l3cachesize": null,
+    "hw.perflevel0.logicalcpu": "3",
+    "hw.perflevel0.physicalcpu": "3",
+    "hw.perflevel1.logicalcpu": null,
+    "hw.perflevel1.physicalcpu": null,
+    "hw.physicalcpu": "3",
+    "kern.hv_vmm_present": "1",
+    "lock": "7265dc9e833d5025ce34284d42669c61299cfe0d2ef76b03bcf2e99761b7601d",
+    "machdep.cpu.brand_string": "Apple M1 (Virtual)",
+    "machine": "arm64",
+    "numpy": "2.3.5",
+    "os": "26.7.3",
+    "probe": "2e17cc71de0f94bf4b22d5ed6f6ad1ddb08d20b480e41db1cb0f0fb28ed001c3",
+    "python": "3.12.10",
+    "sdk": "26.5",
+    "swift": "Apple Swift version 6.3.3 (swiftlang-6.3.3.1.3 clang-2100.1.1.101)\nTarget: arm64-apple-macosx26.0",
+    "torch": "2.7.0",
+    "xcode": "Xcode 26.6\nBuild version 17F113"
+  },
+  "label": "W8",
+  "package_sha256": "044e37ffbb7ead58b514eb0c45c19d8fbf2b80ac953d3b77488aea75649755cf",
+  "placement": "NOT DEMONSTRATED",
+  "plain": {
+    "first_ns": 2848583,
+    "load_ns": 162144791,
+    "median_prediction_ns": 947625.0,
+    "verified": 72,
+    "warmup_including_first": 8
+  },
+  "plain_scope": "Untraced Swift predict calls. Independent of any traced verdict. Permutations only unless control.",
+  "policy": "CPU_ONLY"
+}

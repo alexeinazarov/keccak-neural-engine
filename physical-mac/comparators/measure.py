@@ -31,6 +31,21 @@ def command(args):
     name={'scalar':'native','pair':'native','arm':'native-arm','metal':'gpu','coreml':'corebench'}[args.backend]
     exe=build/name;need(sha(exe)==bm['outputs'][name],'comparator binary changed')
     bound={'build_sha256':sha(build/'build.json'),'binary_sha256':sha(exe),'corpus_sha256':sha(corpus/'corpus.json'),'x_sha256':sha(x),'y_sha256':sha(y)}
+    if args.backend=='arm':
+        from check_built_native import binding as native_binding, validate_case_records
+        check=getattr(args,'native_check',None)
+        need(check is not None,'ARM benchmark needs an exact built-native validation receipt')
+        receipt=read(check);nb=native_binding(build)
+        need(receipt.get('schema')=='built-native-oracle/1' and receipt.get('scope')=='physical-candidate' and
+             receipt.get('status')=='exact_available_cpu_comparators; no placement claim' and receipt.get('binding')==nb and
+             receipt.get('execution_gate',{}).get('eligible') is True and receipt.get('arm',{}).get('status')=='exact',
+             'ARM comparator not qualified by matching physical-candidate CPU receipt')
+        rc=receipt['corpus'];need(rc.get('manifest_sha256')==bound['corpus_sha256'] and rc.get('files')==cm.get('sha256'),'ARM corpus manifest differs from checked corpus')
+        cases=receipt['arm']['cases'];validate_case_records(cases,rc,corpus);matches=[v for v in cases if v.get('batch')==b and v.get('backend')=='pair' and v.get('negative') is False]
+        need(len(matches)==1 and matches[0].get('status')=='exact' and matches[0].get('exact_batches')==8 and
+             matches[0].get('input_sha256')==bound['x_sha256'] and matches[0].get('expected_sha256')==bound['y_sha256'],
+             'ARM corpus/validation receipt mismatch')
+        bound['native_check_sha256']=sha(check)
     if args.backend in ('scalar','pair','arm'):
         need(args.model is None and args.policy is None and args.layout is None,'unneeded model/policy arguments')
         argv=[exe,'latency','scalar' if args.backend=='scalar' else 'pair',b,x,y,n]
@@ -95,6 +110,9 @@ def power_context(out,phase):
 def run(args):
     need(sys.platform=='darwin' and platform.machine()=='arm64' and os.geteuid()!=0,'non-root native Apple Silicon required')
     argv,binding=command(args)
+    if args.backend=='arm':
+        from arm_feature import live
+        need(live()['eligible'],'ARM feature no longer positively exposed')
     # Regenerate outside measured windows in a fresh interpreter to isolate the comparator oracle.
     import tempfile
     with tempfile.TemporaryDirectory() as td:
@@ -134,7 +152,7 @@ def run(args):
     record['status']='exact outputs reported; placement unknown';record['files']={p.name:sha(p) for p in out.iterdir() if p.is_file() and p.name!='receipt.json'};save();return 0
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--build',type=Path,required=True);p.add_argument('--corpus',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--backend',choices=['scalar','pair','arm','coreml','metal'],required=True);p.add_argument('--batch',type=int,required=True);p.add_argument('--calls',type=int,default=4096);p.add_argument('--mode',choices=['clean','time','sample'],default='clean');p.add_argument('--model',type=Path);p.add_argument('--layout',choices=['W','V']);p.add_argument('--policy',choices=['cpu','ne','gpu']);a=p.parse_args();return run(a)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--build',type=Path,required=True);p.add_argument('--corpus',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--backend',choices=['scalar','pair','arm','coreml','metal'],required=True);p.add_argument('--batch',type=int,required=True);p.add_argument('--calls',type=int,default=4096);p.add_argument('--mode',choices=['clean','time','sample'],default='clean');p.add_argument('--native-check',type=Path);p.add_argument('--model',type=Path);p.add_argument('--layout',choices=['W','V']);p.add_argument('--policy',choices=['cpu','ne','gpu']);a=p.parse_args();return run(a)
 if __name__=='__main__':
     os.umask(0o077)
     try:sys.exit(main())

@@ -75,7 +75,7 @@ jobs:
           KIT="$RUNNER_TEMP/keccak-mac-kit"
           PYTHONPATH="$KIT:$KIT/study:$KIT/ci:$KIT/mac" "$P" "$KIT/mac/gate_tests.py" 2>&1 | tee "$RUNNER_TEMP/compatibility-receipt/refusal-tests.txt"
           "$P" "$KIT/verify_bundle.py" "$KIT"
-          cp "$KIT/BUILD.json" "$KIT/build-observation.json" "$RUNNER_TEMP/compatibility-receipt/"
+          cp "$KIT/BUILD.json" "$KIT/build-observation.json" "$KIT/package-evidence.json" "$RUNNER_TEMP/compatibility-receipt/"
           # Private build logs, dSYMs, disassembly and full trace data stay out of artifacts.
           bash physical-mac/package_dmg.sh "$KIT" "$RUNNER_TEMP/keccak-mac-kit.dmg" "$P"
           cd "$RUNNER_TEMP"
@@ -133,8 +133,28 @@ jobs:
         run: |
           set -euo pipefail
           P="$RUNNER_TEMP/keccak-venv/bin/python"
-          "$P" physical-mac/comparators/corpus.py "$RUNNER_TEMP/corpus" --batches 8
+          "$P" physical-mac/comparators/corpus.py "$RUNNER_TEMP/corpus"
           cp "$RUNNER_TEMP/corpus/corpus.json" "$RUNNER_TEMP/compatibility-receipt/comparator-corpus.json"
+          # Only public-source, synthetic hosted comparator binaries and static evidence.
+          E="$RUNNER_TEMP/compatibility-receipt/cpu-machine-evidence"
+          mkdir "$E"
+          cp "$RUNNER_TEMP/comparators/native" "$RUNNER_TEMP/comparators/disasm-native.log" "$RUNNER_TEMP/comparators/build.json" "$RUNNER_TEMP/comparators/arm-feature.json" "$RUNNER_TEMP/comparators/feature.log" "$RUNNER_TEMP/comparators/feature.exit" "$RUNNER_TEMP/comparators/feature-kernel.log" "$RUNNER_TEMP/comparators/feature-kernel.exit" "$E/"
+          if [[ -f "$RUNNER_TEMP/comparators/native-arm" ]]; then
+            cp "$RUNNER_TEMP/comparators/native-arm" "$RUNNER_TEMP/comparators/disasm-native-arm.log" "$E/"
+          else
+            cp "$RUNNER_TEMP/comparators/native-arm.status" "$E/"
+          fi
+          "$P" physical-mac/comparators/check_built_native.py --build "$RUNNER_TEMP/comparators" --corpus "$RUNNER_TEMP/corpus" --out "$RUNNER_TEMP/compatibility-receipt/built-native.json" --scope hosted-virtual
+      - name: Standalone experimental public API controls (not ANE)
+        shell: bash
+        run: |
+          set -euo pipefail
+          P="$RUNNER_TEMP/keccak-venv/bin/python"
+          E="$RUNNER_TEMP/compatibility-receipt/cpu-machine-evidence"
+          for f in marker-control disasm-marker-control.log metal-control; do
+            if [[ -f "$RUNNER_TEMP/comparators/$f" ]]; then cp "$RUNNER_TEMP/comparators/$f" "$E/"; fi
+          done
+          "$P" physical-mac/comparators/diagnostic_controls.py --build "$RUNNER_TEMP/comparators" --out "$RUNNER_TEMP/compatibility-receipt/experimental-api-controls.json" --scope hosted-virtual
       - name: Standalone Core ML CPU-only exactness
         shell: bash
         run: |

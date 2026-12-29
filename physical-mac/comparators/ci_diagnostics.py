@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """Bounded diagnostics for synthetic CI builds only; never use with physical traces."""
 import json
+from arm_feature import from_logs
 import os
 import re
 import sys
 from pathlib import Path
 
 STAGES = (
-    "xcode", "clang-version", "swift-version", "sdk", "feature", "native",
-    "native-arm", "disasm-native-arm", "corebench", "gpu",
+    "xcode", "clang-version", "swift-version", "sdk", "feature-kernel", "feature", "native",
+    "native-arm", "disasm-native-arm", "corebench", "gpu", "marker-control", "disasm-marker-control", "metal-control",
     "disasm-native", "symbols-native", "disasm-corebench", "symbols-corebench",
     "disasm-gpu", "symbols-gpu",
 )
@@ -38,10 +39,11 @@ def collect(root: Path, prefixes: dict[str, str]) -> dict:
             row["truncated"] = truncated
         stages.append(row)
     return {
-        "schema": "comparator-build-ci-diagnostics/1",
+        "schema": "comparator-build-ci-diagnostics/2",
         "scope": "synthetic hosted CI only; placement NOT DEMONSTRATED",
         "build_directory_present": root.is_dir(),
         "native_arm_skipped": (root / "native-arm.status").is_file(),
+        "arm_feature": from_logs(root),
         "stages": stages,
     }
 
@@ -61,7 +63,8 @@ def annotations(report: dict) -> list[str]:
             msg += "\n" + row["diagnostic"][:3500]
             if row["truncated"] or len(row["diagnostic"]) > 3500:
                 msg += "\n[truncated; see compatibility artifact]"
-        result.append("::error title=Comparator build stage::" + escape(msg))
+        severity = "warning" if row["stage"] in ("feature-kernel", "feature", "marker-control", "disasm-marker-control", "metal-control") else "error"
+        result.append(f"::{severity} title=Comparator build stage::" + escape(msg))
     return result
 
 

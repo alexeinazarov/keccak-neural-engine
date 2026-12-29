@@ -12,14 +12,25 @@ run xcode xcodebuild -version
 run clang-version xcrun clang --version
 run swift-version xcrun swiftc --version
 run sdk xcrun --sdk macosx --show-sdk-version
-run feature xcrun clang -mcpu=native -dM -E -x c /dev/null
+# Capture both operands and exit codes, even when one is unavailable. No
+# short-circuit hides compiler evidence. Optional feature failure is classified.
+if run feature-kernel /usr/sbin/sysctl -n hw.optional.arm.FEAT_SHA3; then :; fi
+if run feature xcrun clang -mcpu=native -dM -E -x c /dev/null; then :; fi
+ARM_GATE=0
+if python3 "$ROOT/arm_feature.py" "$OUT" "$OUT/arm-feature.json"; then ARM_GATE=1; else
+  status=$?; [[ "$status" == 3 ]] || exit "$status"
+fi
 run native xcrun clang -O3 -mcpu=native -std=c11 -Wall -Wextra -Werror -fno-lto "$ROOT/native/native.c" "$ROOT/native/kernel.c" -o "$OUT/native"
-if [[ "$(/usr/sbin/sysctl -n hw.optional.arm.FEAT_SHA3 2>/dev/null || true)" == 1 ]] && grep -q '^#define __ARM_FEATURE_SHA3 1' "$OUT/feature.log"; then
+if [[ "$ARM_GATE" == 1 ]]; then
   run native-arm xcrun clang -O3 -mcpu=native -std=c11 -Wall -Wextra -Werror -fno-lto -DUSE_ARM_SHA3 "$ROOT/native/native.c" "$ROOT/native/kernel.c" -o "$OUT/native-arm"
   run disasm-native-arm xcrun otool -arch arm64 -tvV "$OUT/native-arm"
 else printf 'FEAT_SHA3 not positively identified; skipped\n' > "$OUT/native-arm.status"; fi
 run corebench xcrun --sdk macosx swiftc -O -g -target arm64-apple-macos15.0 "$ROOT/native/CoreBench.swift" -framework CoreML -o "$OUT/corebench"
 run gpu xcrun --sdk macosx swiftc -O -g -target arm64-apple-macos15.0 "$ROOT/gpu/Driver.swift" -framework Metal -o "$OUT/gpu"
+if run marker-control xcrun clang -O0 -g -std=c11 -Wall -Wextra -Werror "$ROOT/diagnostics/MarkerControl.c" -o "$OUT/marker-control"; then
+  if run disasm-marker-control xcrun otool -arch arm64 -tvV "$OUT/marker-control"; then :; fi
+fi
+if run metal-control xcrun --sdk macosx swiftc -O -g -target arm64-apple-macos15.0 "$ROOT/diagnostics/MetalControl.swift" -framework Metal -o "$OUT/metal-control"; then :; fi
 for exe in native corebench gpu; do
   run "disasm-$exe" xcrun otool -arch arm64 -tvV "$OUT/$exe"
   run "symbols-$exe" xcrun nm -arch arm64 -nm "$OUT/$exe"

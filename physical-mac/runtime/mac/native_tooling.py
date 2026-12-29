@@ -14,13 +14,16 @@ import subprocess
 import sys
 import xml.etree.ElementTree as ET
 
-SCHEMA = 'native-tooling/1'
+SCHEMA = 'native-tooling/2'
 COMMANDS = {
     'macos': ['/usr/bin/sw_vers', '-productVersion'],
     'build': ['/usr/bin/sw_vers', '-buildVersion'],
     'chip': ['/usr/sbin/sysctl', '-n', 'machdep.cpu.brand_string'],
     'model': ['/usr/sbin/sysctl', '-n', 'hw.model'],
     'virtual': ['/usr/sbin/sysctl', '-n', 'kern.hv_vmm_present'],
+    'logical-cpus': ['/usr/sbin/sysctl', '-n', 'hw.logicalcpu'],
+    'physical-cpus': ['/usr/sbin/sysctl', '-n', 'hw.physicalcpu'],
+    'memory-bytes': ['/usr/sbin/sysctl', '-n', 'hw.memsize'],
     'developer-dir': ['/usr/bin/xcode-select', '-p'],
     'xcode': ['/usr/bin/xcodebuild', '-version'],
     'xctrace': ['/usr/bin/xcrun', '--find', 'xctrace'],
@@ -99,7 +102,7 @@ def summarize(directory, records, system, arch, scope):
     # a sysctl alone is hardware attestation.
     if scope == 'hosted-virtual' or vm == '1' or 'virtual' in (chip + model).lower():
         host = 'hosted-or-reported-virtual'
-    elif system == 'Darwin' and arch == 'arm64' and re.fullmatch(r'Mac[0-9]+,[0-9]+', model):
+    elif system == 'Darwin' and arch == 'arm64' and vm == '0' and re.fullmatch(r'Mac[0-9]+,[0-9]+', model):
         host = 'physical-candidate'
     else:
         host = 'unresolved'
@@ -122,6 +125,9 @@ def summarize(directory, records, system, arch, scope):
     build = get('build') or ''
     xcode = (get('xcode') or '').splitlines()
     xcode_version = xcode[0] if xcode and re.fullmatch(r'Xcode \d+(?:\.\d+){0,2}', xcode[0]) else None
+    def positive_int(key, maximum):
+        value=get(key) or ''
+        return int(value) if re.fullmatch(r'[1-9][0-9]{0,15}',value) and int(value)<=maximum else None
     # No paths, serial, username, hostname, instrument listing, or raw logs in this
     # sanitized, CI-shareable receipt. Store tool output locally under 0700 only.
     return {
@@ -130,6 +136,11 @@ def summarize(directory, records, system, arch, scope):
         'macos': version if os_match else None,
         'macos_build': build if re.fullmatch(r'[0-9]{2}[A-Z][0-9]{1,6}[a-z]?',build) else None,
         'xcode_version': xcode_version,
+        'exposed_topology': {'logical_cpu_count':positive_int('logical-cpus',4096),
+                             'physical_cpu_count_reported':positive_int('physical-cpus',4096),
+                             'memory_bytes_reported':positive_int('memory-bytes',2**53),
+                             'virtual_flag_reported':int(vm) if vm in ('0','1') else None,
+                             'scope':'guest/OS reported, not underlying physical hardware attestation'},
         'processor_trace': {
             'documented_os_prerequisite': os_eligible,
             'documented_chip_prerequisite': chip_eligible,
@@ -139,7 +150,7 @@ def summarize(directory, records, system, arch, scope):
             'qualified': False,
         },
         'templates_advertised': {name: exact_template(templates, name) if templates is not None else None
-                                 for name in ('Core ML','Metal System Trace','Time Profiler','Processor Trace')},
+                                 for name in ('Core ML','Metal System Trace','Time Profiler','Processor Trace','Points of Interest')},
         'probe_statuses': {key: rec['status'] for key, rec in records.items()},
         'counter_access': 'NOT TESTED; no private IOReport call',
         'placement': 'NOT DEMONSTRATED',

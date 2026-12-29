@@ -49,6 +49,21 @@ class NativeToolingTests(unittest.TestCase):
         self.assertEqual(s['placement'],'NOT DEMONSTRATED')
         self.assertNotIn('alexey',json.dumps(s))
         self.assertNotIn('private path',json.dumps(s))
+    def test_only_allowlisted_guest_topology(self):
+        s=self.summary(**{'logical-cpus':'3','physical-cpus':'3','memory-bytes':'7516192768','virtual':'1','scope':'hosted-virtual'})
+        self.assertEqual(s['exposed_topology']['logical_cpu_count'],3)
+        self.assertEqual(s['exposed_topology']['physical_cpu_count_reported'],3)
+        self.assertEqual(s['exposed_topology']['memory_bytes_reported'],7516192768)
+        self.assertEqual(s['exposed_topology']['virtual_flag_reported'],1)
+        self.assertFalse(s['processor_trace']['qualified'])
+        bad=self.summary(**{'logical-cpus':'abc/private','physical-cpus':'0','memory-bytes':'99999999999999999999','virtual':None})
+        self.assertIsNone(bad['exposed_topology']['logical_cpu_count'])
+        self.assertIsNone(bad['exposed_topology']['physical_cpu_count_reported'])
+        self.assertIsNone(bad['exposed_topology']['memory_bytes_reported'])
+        self.assertIsNone(bad['exposed_topology']['virtual_flag_reported'])
+        self.assertNotIn('abc/private',json.dumps(bad))
+        self.assertFalse(bad['processor_trace']['ready_for_supervised_probe'])
+        self.assertEqual(bad['host_classification'],'unresolved')
     def test_vm_never_ready_even_m5_and_valid_template(self):
         for fields in ({'scope':'hosted-virtual'},{'virtual':'1'},{'model':'VirtualMac2,1'},{'chip':'Apple M5 Pro (Virtual)'}):
             with self.subTest(fields=fields):

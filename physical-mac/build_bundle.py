@@ -60,6 +60,9 @@ def build_ane_control(out_art):
         for x,dst in pairs:
             if offline(x.numpy()).tobytes()!=dst:raise ValueError('offline control')
         stats=structure(offline);dump(d/'ops.json',stats.pop('sequence'))
+        with (d/'case-hashes.csv').open('w',newline='') as h:
+            w=csv.writer(h);w.writerow(['case','tensor_in','tensor_out'])
+            w.writerows((i,hashlib.sha256(x.contiguous().numpy().tobytes()).hexdigest(),hashlib.sha256(dst).hexdigest()) for i,(x,dst) in enumerate(pairs))
         files=tree(pkg);ph=digest(files)
         dump(d/'build.json',dict(label='ANEControl',target='macOS15',package_sha256=ph,
              package=files,stats=stats,source='P32-v2 spatial control candidate, placement unknown'))
@@ -95,7 +98,7 @@ def build(out,source_commit):
     if out.exists():raise FileExistsError(out)
     out.mkdir(parents=True)
     shutil.copytree(ROOT/'physical-mac/runtime/mac',out/'mac',ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
-    for n in ('launch.py','run.sh','README.md','verify_bundle.py','receipt.py','import_result.py','protocol.py','screen_result.py','Start Research.command','requirements-mac-hashes.lock','commission.py'):
+    for n in ('launch.py','run.sh','README.md','verify_bundle.py','receipt.py','import_result.py','protocol.py','screen_result.py','Start Research.command','requirements-mac-hashes.lock','commission.py','package_evidence.py'):
         shutil.copy2(ROOT/'physical-mac'/n,out/n)
     shutil.copytree(ROOT/'physical-mac/comparators',out/'comparators',ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
     shutil.copytree(ROOT/'study',out/'study',ignore=shutil.ignore_patterns('__pycache__','*.pyc','graphs','results','logs','.venv'))
@@ -146,6 +149,12 @@ def build(out,source_commit):
             assert [(e['x'],e['y']) for e in rr['events']]==[(e['x'],e['y']) for e in receipt['events']]
         dump(d/'tests.json',dict(label=label,package_sha256=ph,reference_only=True,reference='Independent scalar oracle; native execution pending.',receipts={'scalar_reference':{'domains':receipt['domains']}},new_portable_paths={name:{'raw':rr['raw'],'domains':rr['domains'],'mutations':rr['mutations'],'calls':len(rr['events'])} for name,rr in executed.items()}))
     bind=dict(schema=1,source_commit=source_commit,baseline_run='51868244695-1',baseline_source='8ac9cacffa6b6932f8d0472a7bdbee943b606bbe',astra_source='61100c69e71ebc8183a352b94091de1c9d78f8b6',packages={p.name:digest(tree(p/'model.mlpackage')) for p in sorted(out_art.iterdir())},build_host=platform.mac_ver()[0],compiler=subprocess.check_output(['xcrun','swiftc','--version'],text=True).strip(),sdk=subprocess.check_output(['xcrun','--sdk','macosx','--show-sdk-version'],text=True).strip())
+    from package_evidence import build_evidence
+    import numpy as np
+    evidence=build_evidence(out_art,bind['packages'],Saved,{'python':platform.python_version(),'torch':str(torch.__version__),
+        'coremltools':str(ct.__version__),'numpy':str(np.__version__),'sdk':bind['sdk'],'compiler':bind['compiler']})
+    dump(out/'package-evidence.json',evidence)
+    bind['package_evidence_sha256']=sha(out/'package-evidence.json')
     from build_capture import build_probe
     observation=build_probe(ROOT,out,source_commit)
     dump(out/'build-observation.json',observation)

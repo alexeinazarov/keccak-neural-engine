@@ -10,8 +10,8 @@ from host_fields import normalize_cpufamily
 class StateTests(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();self.root=Path(self.tmp.name).resolve();r=self.root
-        (r/'journal').mkdir();(r/'BUILD.json').write_text('{}');(r/'combined.tracetemplate').write_text('synthetic')
-        s.write_once(r/'run.json',{'schema':s.SCHEMA,'run_id':'synthetic','build_sha256':s.sha(r/'BUILD.json'),'template_sha256':s.sha(r/'combined.tracetemplate'),'placement':'NOT DEMONSTRATED','plan':[{'label':'ANEControl','directory':s.CONTROL,'policy':'CPU_AND_NE'},{'label':'V32','directory':s.TARGET,'policy':'CPU_AND_NE'}]})
+        (r/'journal').mkdir();(r/'BUILD.json').write_text(json.dumps({'source_commit':'a'*40}));(r/'combined.tracetemplate').write_text('synthetic')
+        s.write_once(r/'run.json',{'schema':s.SCHEMA,'run_id':'synthetic','source_commit':'a'*40,'tool_inventory':{'BUILD.json':s.sha(r/'BUILD.json')},'build_sha256':s.sha(r/'BUILD.json'),'template_sha256':s.sha(r/'combined.tracetemplate'),'placement':'NOT DEMONSTRATED','plan':[{'label':'ANEControl','directory':s.CONTROL,'policy':'CPU_AND_NE'},{'label':'V32','directory':s.TARGET,'policy':'CPU_AND_NE'}]})
     def tearDown(self):self.tmp.cleanup()
     def act(self,name):
         def action():
@@ -72,8 +72,9 @@ class LauncherEntryTests(unittest.TestCase):
             base=Path(t).resolve();kit=base/'kit';kit.mkdir();(kit/'bin').mkdir();(kit/'bin/probe').write_text('never execute synthetic binary')
             template=base/'selected.tracetemplate';template.write_text('synthetic')
             obs=kit/'build-observation.json';b=kit/'BUILD.json'
+            (kit/'mac').mkdir();(kit/'mac/Probe.swift').write_text('source')
             def bind(exact):
-                obs.write_text(json.dumps({'actual_ld_exact':exact,'binary_sha256':s.sha(kit/'bin/probe')}));b.write_text(json.dumps({'source_commit':'a'*40,'binary_sha256':s.sha(kit/'bin/probe'),'build_observation_sha256':s.sha(obs)}))
+                obs.write_text(json.dumps({'schema':'build-observation/2.1','source_commit':'a'*40,'probe_source':s.sha(kit/'mac/Probe.swift'),'dsym_uuid_matches':True,'actual_ld_exact':exact,'binary_sha256':s.sha(kit/'bin/probe')}));b.write_text(json.dumps({'source_commit':'a'*40,'binary_sha256':s.sha(kit/'bin/probe'),'build_observation_sha256':s.sha(obs)}))
             def capabilities(root):
                 d=root/'tool-capabilities';d.mkdir();f=d/'synthetic';f.write_text('test');return s.files(root,d)
             with patch.object(c,'ROOT',kit),patch.object(c,'physical_preflight',return_value=['synthetic']),patch.object(c,'capability_receipt',side_effect=capabilities):

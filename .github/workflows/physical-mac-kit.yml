@@ -49,6 +49,7 @@ jobs:
     timeout-minutes: 45
     outputs:
       probe_uploaded: ${{ steps.synthetic_probe_upload.outcome }}
+      probe_artifact_id: ${{ steps.synthetic_probe_upload.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -63,6 +64,8 @@ jobs:
           test "$(uname -m)" = arm64
           export PYTHONDONTWRITEBYTECODE=1 PYTHONOPTIMIZE= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONHASHSEED=0
           mkdir "$RUNNER_TEMP/compatibility-receipt"
+          python physical-mac/runtime/mac/native_tooling.py --scope hosted-virtual --out "$RUNNER_TEMP/native-tooling"
+          cp "$RUNNER_TEMP/native-tooling/inventory.json" "$RUNNER_TEMP/compatibility-receipt/native-tooling.json"
           python -m venv "$RUNNER_TEMP/keccak-venv"
           P="$RUNNER_TEMP/keccak-venv/bin/python"
           "$P" -m pip install --only-binary=:all: --require-hashes --index-url https://pypi.org/simple -r physical-mac/requirements-mac-hashes.lock
@@ -157,7 +160,7 @@ jobs:
   static-audit:
     needs: build
     # The binary audit is independent of later comparator commands.
-    if: ${{ always() && !cancelled() && needs.build.outputs.probe_uploaded == 'success' }}
+    if: ${{ always() && !cancelled() && needs.build.outputs.probe_uploaded == 'success' && needs.build.outputs.probe_artifact_id != '' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
@@ -169,7 +172,7 @@ jobs:
           python-version: '3.12'
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
-          name: synthetic-probe-${{ github.run_id }}-${{ github.run_attempt }}
+          artifact-ids: ${{ needs.build.outputs.probe_artifact_id }}
           path: ${{ runner.temp }}/probe-input
       - name: Linux LLVM inspection of actual VM-built Mach-O (never execute target)
         shell: bash

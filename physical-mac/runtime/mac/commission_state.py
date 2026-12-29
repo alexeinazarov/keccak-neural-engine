@@ -10,6 +10,12 @@ STAGES=('prepare-control','capture-cpu','review-cpu','capture-gpu','review-gpu',
 CONTROL='00-ANEControl-CPU_AND_NE'
 TARGET='01-V32-CPU_AND_NE'
 REVIEW_FILES={'review.json','decoded-v2.json','intervals.csv'}
+TARGET_HOLD='V32 target withheld: real-device semantic qualification and independent release review required'
+
+def require_target_release():
+    # This candidate deliberately has no release override: a new reviewed revision is needed.
+    # A structural journal cannot authorize target execution. Not an OS security boundary.
+    raise ValueError(TARGET_HOLD)
 
 def need(ok,why):
     if not ok:raise ValueError(why)
@@ -58,7 +64,8 @@ def session(root):
     need(h['schema']==SCHEMA and h['placement']=='NOT DEMONSTRATED','wrong session')
     need(h['build_sha256']==sha(root/'BUILD.json'),'session build changed')
     need(h['template_sha256']==sha(root/'combined.tracetemplate'),'session template changed')
-    if 'tool_inventory' in h:verify_inventory(root,h['tool_inventory'])
+    need(h.get('source_commit') and h['source_commit']==read(root/'BUILD.json').get('source_commit'),'session source mismatch')
+    verify_inventory(root,h.get('tool_inventory'))
     need(h['plan']==[{'label':'ANEControl','directory':CONTROL,'policy':'CPU_AND_NE'},{'label':'V32','directory':TARGET,'policy':'CPU_AND_NE'}],'session plan changed')
     return h
 
@@ -103,8 +110,10 @@ def stage(root,name,action):
         need(len(done)<len(STAGES) and STAGES[len(done)]==name,'stage not eligible')
         start,end=paths(root,name)
         write_once(start,{'schema':SCHEMA,'stage':name,'prior':prior,'session':h['run_id']})
+        start_hash=sha(start)
         inventory=action();verify_inventory(root,inventory)
-        write_once(end,{'schema':SCHEMA,'stage':name,'start':sha(start),'inventory':inventory,'session':h['run_id']})
+        need(prefix(root)==(done,name,prior) and sha(start)==start_hash,'prefix changed while stage ran')
+        write_once(end,{'schema':SCHEMA,'stage':name,'start':start_hash,'inventory':inventory,'session':h['run_id']})
         return name
 
 def controls_sealed(root):

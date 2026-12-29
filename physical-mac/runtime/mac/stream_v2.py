@@ -26,22 +26,38 @@ def verify_raw(folder,index,capture,mode):
     for name,h in expected.items():
         p=d/name;need(p.is_file() and not p.is_symlink() and fingerprint(p)==h,'observer digest')
     raw=d/'observer-private.ndjson';need(raw.stat().st_size<=128*1024**2,'observer XML/NDJSON too large for bounded replay')
-    with raw.open('rb') as f:rows=[row for line in f if (row:=normalized(line)) is not None]
+    # Explicit, uncommissioned transport profile. Unknown variants require local review.
+    obs=index['observer'];rows=[];pids=set()
+    need(obs.get('observer_exit') in (0,-signal.SIGINT,130),'observer exit')
+    with raw.open('rb') as f:
+        for line in f:
+            obj=json.loads(line)
+            need(isinstance(obj,dict),'observer record type')
+            row=normalized(line)
+            if row is None:continue
+            expected={'predict':'Prediction','cpu':'KnownControl','gpu':'KnownControl','ping':'Ready'}[row['mode']]
+            need(obj.get('eventType')=='signpostEvent' and obj.get('signpostName')==expected,'unexpected observer event')
+            if row['token']==capture:
+                pid=obj.get('processID')
+                need(type(pid) is int and pid>0,'missing workload process')
+                pids.add(pid)
+            rows.append(row)
+    need(len(pids)==1,'conflicting workload processes')
     need(rows==json.loads((d/'observer-tokens.json').read_text()),'observer token derivation differs')
     need(pairs(rows,capture,mode,32)==64 and [r for r in rows if r['token']==capture]==index['observer']['phases'],'observer phases differ')
     loc=[i for i,r in enumerate(rows) if r['token']==capture]
-    def ping_in(chunk):
-        for tok in {r['token'] for r in chunk if r['mode']=='ping'}:
+    def ping_in(chunk,tok):
+        if tok and tok!=capture and re.fullmatch('[a-f0-9]{32}',tok):
             actual=[(r['i'],r['mode'],r['phase']) for r in rows if r['token']==tok]
             local=[(r['i'],r['mode'],r['phase']) for r in chunk if r['token']==tok]
             if actual==local==[(0,'ping','B'),(0,'ping','E')]:return True
         return False
-    need(ping_in(rows[:loc[0]]) and ping_in(rows[loc[-1]+1:]),'observer sentinel not observed before and after workload')
+    need(ping_in(rows[:loc[0]],obs.get('pre_token')) and ping_in(rows[loc[-1]+1:],obs.get('post_token')),'observer sentinel not observed before and after workload')
     return True
 def run(target,mode,command,d,calls):
     if sys.platform!='darwin':raise RuntimeError('Darwin observer only')
     cmd=['/usr/bin/log','stream','--signpost','--style','ndjson','--predicate',PRED]
-    rows=[];lock=threading.Lock();state={'schema':'observer/2.1','argv':cmd,'ready':False,'matched':False}
+    rows=[];lock=threading.Lock();state={'schema':'observer/2.2-local','argv':cmd,'ready':False,'matched':False}
     f=d/'observer-private.ndjson';err=d/'observer-private.err'
     # Only public run tokens are used. Raw NDJSON may still include device metadata.
     with err.open('xb') as el, f.open('xb') as out:
@@ -55,7 +71,7 @@ def run(target,mode,command,d,calls):
         t=threading.Thread(target=drain,daemon=True);t.start()
         def snap():
             with lock:return list(rows)
-        def ping():
+        def ping(field):
             for _ in range(7):
                 if p.poll() is not None:break
                 tok=secrets.token_hex(16)
@@ -65,15 +81,16 @@ def run(target,mode,command,d,calls):
                     time.sleep(.10)
                     try:pairs(snap(),tok,'ping',1)
                     except ValueError:continue
+                    state[field]=tok
                     return True
             return False
         rec={'exit':None,'reason':'observer_not_ready'}
         try:
-            state['ready']=ping()
+            state['ready']=ping('pre_token')
             if state['ready']:
                 rec=command()
                 state['alive_after']=p.poll() is None
-                state['tail_ping']=ping()
+                state['tail_ping']=ping('post_token')
                 if not state['tail_ping']:state['failure']='tail_sentinel'
             else:state['failure']='readiness_or_ndjson_schema'
         except (ValueError,sp.TimeoutExpired,OSError) as exc:

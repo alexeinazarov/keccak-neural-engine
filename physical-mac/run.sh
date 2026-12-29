@@ -9,6 +9,10 @@ PYTHON=${KECCAK_PYTHON:-python3.12}
 "$PYTHON" -I -c 'import platform,sys; sys.exit(0 if sys.version_info[:2]==(3,12) and platform.machine()=="arm64" else 2)' || { echo 'Install trusted native arm64 Python 3.12 and Xcode before proceeding'; exit 2; }
 "$PYTHON" "$ROOT/verify_bundle.py" "$ROOT"
 export PYTHONDONTWRITEBYTECODE=1 PYTHONOPTIMIZE= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONHASHSEED=0
+if [[ "${1:-}" == native-tools ]]; then
+  shift
+  exec "$PYTHON" "$ROOT/mac/native_tooling.py" "$@"
+fi
 if [[ "${1:-}" == commission ]]; then
   shift
   exec "$PYTHON" "$ROOT/commission.py" "$@"

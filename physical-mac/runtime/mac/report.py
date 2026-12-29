@@ -33,6 +33,7 @@ def check_calls(run,path,key,n,traced,mode):
     prev=0
     for i,c in enumerate(r):
         need(c['iteration']==i and c['exact'] is True and prev<=c['start_ns']<c['end_ns'],'incomplete or misordered receipt')
+        if mode in ('cpu','gpu'):need(c.get('route')==mode,'wrong control route')
         if mode=='predict':
             e=expected[i%8]
             need(c['vector']==i%8 and c['input']==e['input'] and c['actual']==e['expected'],'wrong vector')

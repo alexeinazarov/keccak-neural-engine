@@ -1,6 +1,6 @@
 # Physical Apple Silicon Keccak research kit — staged evidence candidate
 
-**Research status:** exact permutation implementation, physical ANE involvement observed in the previous pilot, exclusive execution of all 24 rounds not demonstrated. This version is a candidate for independent review and Mac commissioning, not a released or physically validated product. The frozen [original kit and instructions](https://github.com/alexeinazarov/keccak-neural-engine/tree/b72f882dfd875270ce420f200226b3d70ffa4e7d/physical-mac) remain citable; their eager strict cohort is retired in this candidate.
+**Research status:** exact permutation implementation, the pilot investigator reported evidence consistent with ANE involvement, exclusive execution of all 24 rounds not demonstrated. This version is a candidate for independent review and Mac commissioning, not a released or physically validated product. The frozen [original kit and instructions](https://github.com/alexeinazarov/keccak-neural-engine/tree/b72f882dfd875270ce420f200226b3d70ffa4e7d/physical-mac) remain citable; their eager strict cohort is retired in this candidate.
 
 ## Build and compatibility vs physical experiment
 
@@ -9,6 +9,7 @@ Use a trusted clean source revision (verify the full commit SHA), macOS 15+ on n
 ```sh
 bash physical-mac/build_local.sh "$HOME/keccak-kit-v2"
 export KIT="$HOME/keccak-kit-v2"
+export PYTHONDONTWRITEBYTECODE=1  # keep the sealed inventory unchanged, including in later shells
 export KECCAK_PYTHON="$HOME/keccak-kit-v2.env/bin/python"
 "$KECCAK_PYTHON" "$KIT/verify_bundle.py" "$KIT"
 ```
@@ -17,7 +18,7 @@ The local build installs the pinned, hash-verified Python wheels, preserves the 
 
 The existing manually dispatched GitHub workflow (`physical-mac-kit.yml`) runs a Linux structural/native test job and a standard hosted arm64 macOS build/CPU-only smoke job. The latter verifies ZIP relocation, read-only DMG, independent trusted-kit screen, launcher preflight, standalone comparator compilation, and a CPU-only raw-state comparison. It has read-only repository permissions and never publishes, pushes or runs a physical strict experiment. A VM cannot establish ANE placement.
 
-For ordinary compatibility and non-placement experiments only, the verified kit still accepts `--profile smoke`, `pilot`, `full`, or `adaptive`; their policy choices do not establish device execution. For example:
+The ordinary launcher defaults to compatibility smoke. For separately authorized non-placement experiments only, the verified kit still accepts `--profile smoke`, `pilot`, `full`, or `adaptive`; their policy choices do not establish device execution. For example:
 
 ```sh
 bash "$KIT/run.sh" --out "$HOME/keccak-ordinary-01" --profile smoke \
@@ -25,6 +26,56 @@ bash "$KIT/run.sh" --out "$HOME/keccak-ordinary-01" --profile smoke \
 ```
 
 `--profile strict` and combined-template capture through the old eager launcher are disabled in this candidate. `Start Research.command` on an authenticated distribution now initializes a private commissioning session after consent and explicit template selection, not an eager strict/adaptive cohort. An unsupported Mac or rejected security prompt is a compatibility result; do not bypass OS protections.
+
+## Native tool qualification before commissioning
+
+Prefer supported Apple tools. The independent [ANEForge paper](https://doi.org/10.1002/spe.70124) and
+[Orion preprint](https://arxiv.org/abs/2603.06728) are sources of **hardware hypotheses**, not execution
+backends for this project: keep the current Core ML path, test exact arithmetic and layout eligibility,
+measure small versus fused workloads and distinguish per-dispatch overhead from computation or buffer
+transfer. Their native/private interfaces are not called. Reported constraints and numerical behavior
+from another chip, compiler build or model are not established facts for the current model.
+
+The new inventory stage records chip/model, macOS build, full Xcode and selected developer directory,
+actual installed instrument/template names, supported local xctrace record/export options and
+powermetrics help. It creates private raw command receipts and a path-free conservative summary.
+Hosted CI runs **inventory only**, copies just this summary into its compatibility artifact, and cannot
+qualify hardware. The private physical commissioning session also binds this inventory to its tool
+manifest. A listed template or option is advertised, not proven usable; a missing/failed probe is not
+a negative measurement. Processor Trace's documented hardware/OS minima are M4 or later and
+macOS 15.4 or later, Instruments 16.3 or later; exact installed behavior and permissions are decisive
+([Apple documentation](https://developer.apple.com/documentation/xcode/analyzing-cpu-usage-with-processor-trace),
+[WWDC25](https://developer.apple.com/videos/play/wwdc2025/308/), and
+[Apple engineer discussion with contradictory user observation](https://developer.apple.com/forums/thread/791270)).
+Full Xcode is required for xctrace ([toolchain documentation](https://developer.apple.com/documentation/xcode/installing-the-command-line-tools/)).
+
+Before any physical control capture, run inventory on the actual device in a fresh private directory:
+
+```sh
+bash "$KIT/run.sh" native-tools --scope physical-candidate --out "$HOME/keccak-native-inventory-01"
+```
+
+Only after inspecting the inventory and the owner's express approval for this specific diagnostic,
+use a **separate** new directory to request one short Processor Trace capture of a small,
+unoptimized C CPU-only control. The control checks the exact sum of 0 through 1,999,999,
+retains its source and compiled binary hashes, verifies the same output both untraced and traced,
+records with a 5-second time limit and exports the trace TOC. It neither imports Core ML nor computes
+Keccak or executes a target model. It refuses reported VMs, CI, root, missing prerequisites, and low
+free disk. Tool/permission failure is retained, no automatic retry or privilege modification.
+
+```sh
+bash "$KIT/run.sh" native-tools --scope physical-candidate \
+  --capture-cpu --out "$HOME/keccak-native-cpu-trace-01"
+```
+
+A successful command reports only `capture_retained_semantic_review_required`. Independently verify
+the actual function symbol `keccak_trace_cpu_control`, process instance, instruction coverage and loss
+in the raw trace; nonempty TOC or correct arithmetic alone does not qualify the instrument. Keep raw
+data private. Separate recordings cannot prove exclusive placement in another run. The IOReport
+memory-traffic methodology ([Shahir, §3.4](https://arxiv.org/html/2608.22110v2)) motivates synchronized
+idle/negative/positive-control measurements; its undocumented counter access is not implemented here.
+Do not mistake unsupported counters for zero activity. No security settings, private API or SUDO
+commands are changed or invoked by this tool. No release gate is relaxed.
 
 ## Physical commissioning: sequential control-first state machine
 
@@ -45,6 +96,7 @@ To prepare a reviewed normalized witness (one human-established object in `decod
 
 ```sh
 F="$SESSION/00-ANEControl-CPU_AND_NE/CPUCombined"
+export PYTHONDONTWRITEBYTECODE=1
 export PYTHONPATH="$KIT:$KIT/mac:$KIT/study:$KIT/ci"
 "$KECCAK_PYTHON" "$KIT/mac/review_inputs.py" "$F"  # blank CSV header
 # Independently inspect actual source rows; create decoded-v2.json as described below.
@@ -55,19 +107,15 @@ bash "$KIT/run.sh" commission review --kind cpu --session "$SESSION"
 bash "$KIT/run.sh" commission capture --kind gpu --session "$SESSION"
 ```
 
-Repeat the review on `GPUCombined`, then run `commission review --kind gpu`. Capture `--kind ane`, independently review the `Combined` folder for genuine ANE-positive computation, and run `commission review --kind ane`. Only once all three reviews are accepted:
+Only following independent acceptance and operator authorization for the next control, repeat the review on `GPUCombined`, then run `commission review --kind gpu`. Capture `--kind ane`, independently review the `Combined` folder for genuine ANE-positive computation, and run `commission review --kind ane`. Only once all three reviews are accepted:
 
 ```sh
 bash "$KIT/run.sh" commission seal-controls --session "$SESSION"
-bash "$KIT/run.sh" commission prepare-v32 --session "$SESSION"
-bash "$KIT/run.sh" commission capture --kind v32 --session "$SESSION"
-# Stop again to inspect the target's 01-V32-CPU_AND_NE/Combined folder.
-# Only after independent semantic review, if it meets the contract:
-bash "$KIT/run.sh" commission review --kind v32 --session "$SESSION"
+# STOP: target preparation and capture are deliberately disabled in this revision.
 bash "$KIT/run.sh" commission status --session "$SESSION"
 ```
 
-The journal is append-only with exclusive stage starts/completions, a hash chain, exact manifests and a single-writer lock. Each successful stage can be resumed in a later invocation. An interrupted or failed stage is never automatically repeated; preserve its original local evidence and start a fresh session if necessary. Reviewed control-tree content is sealed and rechecked before target work. Source and model binding, template, actual trace and review hashes are verified again. A structural acceptance is not a trusted signature or automated certification of an ANE-only result. The public result remains NOT DEMONSTRATED until independent semantic attribution supports an actual verdict. W8 is not automatically run in this first sequence; reconsider it from the V32 evidence. `commission status` is read-only. No diagnostic is uploaded by any of these commands.
+The journal is append-only with exclusive stage starts/completions, a hash chain, exact manifests and a single-writer lock. Each successful stage can be resumed in a later invocation. An interrupted or failed stage is never automatically repeated; preserve its original local evidence and start a fresh session if necessary. Reviewed control-tree content is sealed. This diagnostic-only revision refuses staged V32 preparation/capture and standalone NE-policy benchmarks, even with a complete structural journal. A separately reviewed new revision is required to enable target execution. Source and model binding, template, actual trace and review hashes are verified again. A structural acceptance is not a trusted signature or automated certification of an ANE-only result. The public result remains NOT DEMONSTRATED until independent semantic attribution supports an actual verdict. W8 is not automatically run in this first sequence; reconsider it from the V32 evidence. `commission status` is read-only. No diagnostic is uploaded by any of these commands.
 
 ### Normalized witness contract
 
@@ -80,6 +128,7 @@ The reviewer, not the software, establishes actual semantics from the exact raw 
 Use a separate, local directory and the same exact synthetic corpus across backends. These comparators are not linked to the placement probe. Their sources, compilation flags, actual executables, disassembly and output digests can be bound with a standalone build. The optional Arm SHA-3 instruction path is built only when both the physical CPU and compiler positively report FEAT_SHA3. The simulation tests are not ARM execution.
 
 ```sh
+export PYTHONDONTWRITEBYTECODE=1
 export COMP="$HOME/keccak-comparators-01"
 export RAW="$HOME/keccak-raw-01"
 bash "$KIT/comparators/build_mac.sh" "$COMP"
@@ -88,7 +137,7 @@ bash "$KIT/comparators/build_mac.sh" "$COMP"
   --backend pair --batch 32 --calls 4096 --out "$HOME/keccak-pair-01"
 ```
 
-Use `--backend scalar`, `pair`, `arm` (if built), `metal`, or `coreml`. For Core ML add `--model` pointing to the matching compiled cell's `model.mlmodelc`, `--layout W|V`, `--policy cpu|gpu|ne`. ANE-policy performance comparison is blocked until the staged V32 structural review completes; even then policy is not proof of exclusivity. The drivers validate outputs, record the exact timed boundary, and distinguish pack/provider/predict/decode or copy-in/submit-and-wait/copy-out durations. `--mode clean` is the primary latency run; `--mode time` makes a separate `/usr/bin/time -l` process-level diagnostic and `--mode sample` samples only the newly launched, still-owned child process for a bounded duration. Retain the private sample and report unavailable/incomplete on short workloads, access refusal or tool errors. Never mix diagnostic timing with clean timing. No tool automatically elevates privileges or attaches to other processes. If separately authorized and supported, the operator may inspect `powermetrics --help` and collect independent sustained power windows with appropriate idle baselines; otherwise energy is unavailable, rather than zero. No forced saturation workload.
+Use `--backend scalar`, `pair`, `arm` (if built), `metal`, or `coreml`. For Core ML add `--model` pointing to the matching compiled cell's `model.mlmodelc`, `--layout W|V`, `--policy cpu|gpu|ne`. ANE-policy performance comparison is disabled in this diagnostic-only revision. A structural review alone cannot authorize it; policy is not proof of exclusivity. The drivers validate outputs, record the exact timed boundary, and distinguish pack/provider/predict/decode or copy-in/submit-and-wait/copy-out durations. `--mode clean` is the primary latency run; `--mode time` makes a separate `/usr/bin/time -l` process-level diagnostic and `--mode sample` samples only the newly launched, still-owned child process for a bounded duration. Retain the private sample and report unavailable/incomplete on short workloads, access refusal or tool errors. Never mix diagnostic timing with clean timing. No tool automatically elevates privileges or attaches to other processes. If separately authorized and supported, the operator may inspect `powermetrics --help` and collect independent sustained power windows with appropriate idle baselines; otherwise energy is unavailable, rather than zero. No forced saturation workload.
 
 Use randomized paired blocks across independent sessions, predeclare boundaries and thermal/AC conditions, keep failed runs, and compare the same raw corpus, batch and scope. Use the `comparators/paired.py` helper on a completed `windows.csv` with at least 12 independently paired complete blocks (prefer 20). It produces block-resampled uncertainty; it does not turn repeated calls into independent replicates or infer energy from hardware intervals.
 

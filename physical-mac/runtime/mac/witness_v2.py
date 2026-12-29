@@ -68,12 +68,21 @@ def xml_bind(folder,index):
         name=i['file'];need(re.fullmatch(r'table-[0-9]+\.xml',name) and name not in files,'file alias')
         path=folder/name
         need(not path.is_symlink() and path.is_file() and fingerprint(path)==i['sha256'],'xml hash')
-        count=0;nodes=0
-        for _,el in ET.iterparse(path,events=('end',)):
+        count=0;nodes=0;inside=False
+        for ev,el in ET.iterparse(path,events=('start','end')):
             tag=el.tag.split('}')[-1]
-            count+=int(tag=='row');nodes+=int(tag=='node');el.clear()
+            if ev=='start':
+                if tag=='node':
+                    nodes+=1;inside=True
+                    if 'xpath' in el.attrib:
+                        need(el.get('xpath')==i.get('xpath'),'foreign or noncanonical XML selector')
+                if tag=='row':
+                    need(inside,'unscoped XML row');count+=1
+            else:
+                if tag=='node':inside=False
+                el.clear()
         need(count==i['rows'] and (count>0)==(i['status']=='rows'),'row count')
-        if i['matching_tables']>1:need(nodes==1,'unknown instance selection')
+        need(nodes==1,'unknown instance selection')
         files[name]=(i['schema'],count)
     for a in groups.values():
         need(sorted(a)==[(j+1,len(a)) for j in range(len(a))],'incomplete instances')
@@ -149,6 +158,9 @@ def validate(calls,mode,doc,files,nops,device,target=False):
         need(c['start_ns']<=a+lo and b+hi<=c['end_ns'],'not robust to clock uncertainty')
         d=e['device']
         need(d in ('CPU','GPU','ANE') and d==m['device'],'unknown or conflicting device')
+        family=files[row.split('#')[0]][0].casefold()
+        for key,expected in (('ane','ANE'),('gpu','GPU')):
+            if family in FAMILIES[key]:need(d==expected,'contradictory execution schema')
         if d!=device:
             need(target and device=='ANE' and d in ('CPU','GPU'),'bad control')
             findings.append((i,d,row))

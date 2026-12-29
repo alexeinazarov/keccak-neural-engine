@@ -16,6 +16,7 @@ def ordered_pairs(mil,plan):
         fail(not ('block(' in s or '->' in s or s.endswith('{')),'nested or unknown MIL')
         if '=' not in s:
             fail(s in ('{',';') or s.startswith('return '),'unparsed body line');continue
+        fail(';' not in s.rstrip(';'),'multiple or ambiguous statements on one line')
         m=re.fullmatch(r'(.+?)\s+([A-Za-z_]\w*)\s*=\s*([A-Za-z_]\w*)\s*\(.*',s)
         fail(m and '=' not in m[1] and not m[1].endswith(',') and not re.search(r'\)\s*,\s*\w+',m[1]),'unsupported assignment')
         pairs.append((m[3],m[2]))

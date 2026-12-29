@@ -38,12 +38,12 @@ def mock(d):
              xpath=f'/trace-toc/run[@number="1"]/data/table[@schema="{name}"]'))
     idx=dict(tables=tt,toc_instances=len(tt),families=w.family_table(tt),toc_sha256=w.fingerprint(toc),
             protocol=w.VERSION,valid_record=True,mode='cpu',binary='probe',binding=h,
-            observer=dict(ready=True,matched=True,alive_after=True,tail_ping=True,count=64,phases=phases))
+            observer=dict(pre_token='b'*32,post_token='c'*32,observer_exit=0,ready=True,matched=True,alive_after=True,tail_ping=True,count=64,phases=phases))
     # Synthetic observer payloads: independent replay tests exact raw bytes and sentinels.
     raw=d/'observer-private';raw.mkdir();tokens=[]
     for token,items in [('b'*32,[dict(token='b'*32,i=0,mode='ping',phase=p) for p in 'BE']),
                         (tok,phases),('c'*32,[dict(token='c'*32,i=0,mode='ping',phase=p) for p in 'BE'])]:tokens.extend(items)
-    (raw/'observer-private.ndjson').write_text(''.join(json.dumps(dict(subsystem='org.keccak.study',category='Permutation',eventMessage=f"v2 cap={r['token']} call={r['i']} mode={r['mode']} phase={r['phase']}"))+'\n' for r in tokens))
+    (raw/'observer-private.ndjson').write_text(''.join(json.dumps(dict(eventType='signpostEvent',signpostName=('Ready' if r['mode']=='ping' else 'KnownControl'),processID=5,subsystem='org.keccak.study',category='Permutation',eventMessage=f"v2 cap={r['token']} call={r['i']} mode={r['mode']} phase={r['phase']}"))+'\n' for r in tokens))
     (raw/'observer-private.err').write_text('');put(raw/'observer-tokens.json',tokens)
     idx['observer_files']={p.name:w.fingerprint(p) for p in raw.iterdir()}
     doc=dict(schema=w.VERSION,process='p',capture=tok,binding=h,compiled='probe',ops='known-cpu-1',mode='cpu',

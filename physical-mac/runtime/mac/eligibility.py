@@ -5,7 +5,7 @@ from witness_v2 import VERSION,need,intval,fingerprint
 from mil_audit import compare
 def read(p):return json.loads(Path(p).read_text())
 def anchors(calls):
-    last=-1;cpu=-1;bounds=[]
+    last=0;cpu=0;bounds=[]
     for c in calls:
         need(c['enabled'] is True and c['enabled_end'] is True,'disabled endpoint')
         for n in ('before','after'):
@@ -27,6 +27,10 @@ def eligible(run,idx,c,folder):
     need(len(c['calls'])==32 and all(x['token']==c['capture'] and x['iteration']==i and x['exact'] is True for i,x in enumerate(c['calls'])),'wrong call sequence')
     verify_raw(folder,idx,c['capture'],idx['mode'])
     anchors(c['calls'])
+    from witness_v2 import family_table
+    need(idx['families']==family_table(idx['tables']),'stale family census')
+    skipped=[t['schema'] for t in idx['tables'] if t['status'] not in ('rows','empty')]
+    need(idx.get('unexported',[])==skipped,'undeclared table omissions')
     need(idx['families']['os']['state']=='present_rows','no app endpoint schema')
     expected={'cpu':'cpu','gpu':'gpu','predict':'ane'}[idx['mode']]
     need(idx['families'][expected]['state']=='present_rows','no instrument rows')
@@ -34,9 +38,18 @@ def eligible(run,idx,c,folder):
     if idx['mode']=='predict':need(compare(run)==read(run/'mil-comparison.json'),'MIL record stale')
 def permit(run,key,mode,template):
     from report import binding,manual,check_calls
-    from commission_state import CONTROL,TARGET,session,prefix,controls_sealed,SCHEMA
+    from commission_state import CONTROL,TARGET,session,prefix,controls_sealed,SCHEMA,require_target_release
+    if run.name==TARGET:require_target_release()
     need(template,'combined template digest')
     root=run.parent.resolve();h0=session(root);done,blocked,_=prefix(root)
+    # Recorder runs as a child of the CLI while the latter owns the session lock.
+    # This rejects a stale start in an idle session. It does not authenticate a parent.
+    from commission_state import exclusive
+    try:
+        with exclusive(root):pass
+    except ValueError as e:
+        if str(e)!='another stage is running':raise
+    else:raise ValueError('commissioning writer absent')
     need(h0['template_sha256']==template,'different template')
     build=read(root/'BUILD.json')
     need(build==read(Path(__file__).resolve().parents[1]/'BUILD.json'),'wrong review kit')

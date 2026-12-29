@@ -78,6 +78,11 @@ def filedigest(path):
 def record(run,mode,template,key):
     assert re.fullmatch('[A-Za-z0-9_-]+',key) and mode in ['cpu','gpu','predict']
     if sys.platform!='darwin':raise SystemExit('Physical Mac required')
+    from commission_state import CONTROL,TARGET,need,require_target_release
+    if run.name==TARGET:require_target_release()
+    if run.name in (CONTROL,TARGET) or (run.parent/'journal').exists():
+        expected={'cpu':'CPUCombined','gpu':'GPUCombined','predict':'Combined'}
+        need(key==expected[mode],'noncanonical commissioning capture')
     d=run/key;d.mkdir()
     target=run/'probe'
     trace=d/'activity.trace';calls=d/'traced.json'

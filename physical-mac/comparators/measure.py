@@ -21,6 +21,9 @@ def tree(p):
 
 def read(p):return json.loads(Path(p).read_text())
 def command(args):
+    # A reviewed new revision is required even if structural checks could succeed.
+    if args.backend=='coreml' and args.policy=='ne':
+        raise ValueError('NE benchmarking withheld pending physical semantic qualification and independent release review')
     b=args.batch;n=args.calls;need(1<=b<=128 and 8<=n<=100000 and n%8==0,'bad batch or call count')
     corpus=args.corpus.resolve();cm=read(corpus/'corpus.json');x=corpus/f'B{b}.x.bin';y=corpus/f'B{b}.y.bin'
     need(cm['schema']=='synthetic-heldout-v1' and all(sha(p)==cm['sha256'][p.name] and p.stat().st_size==8*b*200 for p in (x,y)),'corpus identity')
@@ -40,10 +43,21 @@ def command(args):
         model=args.model.resolve();binding=read(model.parent/'binding.json');bound['compiled_sha256']=tree(model)
         need(binding['compiled_sha256']==bound['compiled_sha256'] and binding['label']==args.layout+str(b),'different compiled model')
         if args.policy=='ne':
-            sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'mac'))
-            from commission_state import controls_sealed, TARGET, prefix
-            root=model.parent.parent;need(model.parent.name==TARGET and 'review-v32' in prefix(root)[0],'ANE benchmark only after staged target review')
-            bound['control_seal']=controls_sealed(root)
+            need((args.layout,b,binding.get('policy'))==('V',32,'CPU_AND_NE'),'wrong staged policy or layout')
+            need(model.name=='model.mlmodelc' and (model.parent/'Combined/review.json').is_file(),'missing canonical target review')
+            kit=Path(__file__).resolve().parents[1];sys.path.insert(0,str(kit))
+            import commission as gate
+            root=model.parent.parent
+            need(model.parent.name==gate.TARGET and gate.ROOT==kit,'different commissioning kit or target')
+            gate.verify(kit);gate.checked_build()
+            stages,blocked,head=gate.prefix(root)
+            need(stages==list(gate.STAGES) and blocked is None,'incomplete commissioning chain')
+            bound['control_seal']=gate.controls_sealed(root)
+            gate.all_reviews(root);gate.review_one(root,'v32')
+            from report import strict
+            strict(root/gate.TARGET,root/gate.CONTROL)  # raises on mismatch, never certifies placement
+            need(gate.prefix(root)==(stages,None,head),'review changed')
+            bound.update(commission_head=head,kit_manifest=sha(kit/'SHA256SUMS'))
         argv=[exe,model,args.layout,b,x,y,args.policy,n]
     return list(map(str,argv)),bound
 
@@ -63,7 +77,8 @@ def validate_csv(rows,backend,calls,batch):
         else:
             fields=('relative_start_ns','encode_ns','provider_ns','predict_ns','read_decode_ns','verify_ns')
             need(set(r)=={'iteration',*fields} and all(int(r[k])>=0 for k in fields) and int(r['predict_ns'])>0,'Core ML CSV schema')
-            start=int(r['relative_start_ns']);need(start>previous,'nonmonotone raw start');previous=start
+            start=int(r['relative_start_ns']);need(start>=previous,'overlapping serial service')
+            previous=start+sum(int(r[k]) for k in fields[1:])
     return True
 
 def power_context(out,phase):
@@ -79,7 +94,14 @@ def power_context(out,phase):
 
 def run(args):
     need(sys.platform=='darwin' and platform.machine()=='arm64' and os.geteuid()!=0,'non-root native Apple Silicon required')
-    argv,binding=command(args);out=args.out.absolute();need(not out.exists() and not out.is_symlink() and out.resolve()==out,'use a new absolute output')
+    argv,binding=command(args)
+    # Regenerate outside measured windows in a fresh interpreter to isolate the comparator oracle.
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        dest=Path(td)/'reference'
+        q=sp.run([sys.executable,'-B',str(Path(__file__).with_name('corpus.py')),str(dest),'--batches',str(args.batch)],timeout=120)
+        need(q.returncode==0 and all(sha(dest/f'B{args.batch}.{k}.bin')==binding[k+'_sha256'] for k in ('x','y')),'noncanonical corpus')
+    out=args.out.absolute();need(not out.exists() and not out.is_symlink() and out.resolve()==out,'use a new absolute output')
     out.mkdir(mode=0o700)
     record={'schema':'comparator-execution/1','backend':args.backend,'batch':args.batch,'calls':args.calls,'mode':args.mode,'binding':binding,'argv':argv,'placement':'NOT DEMONSTRATED','status':'started'}
     def save():

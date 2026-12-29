@@ -90,6 +90,20 @@ class Manifest(unittest.TestCase):
     def raw(self,x):return json.dumps(x).encode()
     def test_uuid_only_and_formatting(self):
         x=self.specimen();y=self.specimen('11111111-1111-4111-8111-111111111111','22222222-2222-4222-8222-222222222222');a=m.canonical(self.raw(x));b=m.canonical(self.raw(y));self.assertEqual(a['uuid_normalized_sha256'],b['uuid_normalized_sha256']);self.assertNotEqual(a['parsed_with_uuid_sha256'],b['parsed_with_uuid_sha256']);self.assertEqual(a,m.canonical(json.dumps(x,indent=2).encode()))
+    def test_uuid_spelling_preserves_raw_identity_and_disallows_alias_collision(self):
+        x=self.specimen();upper=self.specimen(*(k.upper() for k in x['itemInfoEntries']))
+        a=m.canonical(self.raw(x));b=m.canonical(self.raw(upper))
+        self.assertEqual(a['uuid_normalized_sha256'],b['uuid_normalized_sha256'])
+        self.assertNotEqual(a['parsed_with_uuid_sha256'],b['parsed_with_uuid_sha256'])
+        self.assertEqual({k:v.lower() for k,v in a['identifiers'].items()},{k:v.lower() for k,v in b['identifiers'].items()})
+        i=next(iter(x['itemInfoEntries']));duplicate=self.specimen(i,i.upper())
+        with self.assertRaisesRegex(ValueError,'duplicate uuid identity'):m.canonical(self.raw(duplicate))
+        upper['rootModelIdentifier']=upper['rootModelIdentifier'].lower()
+        with self.assertRaisesRegex(ValueError,'root model binding disagrees'):m.canonical(self.raw(upper))
+    def test_failure_diagnostics_are_closed_vocabulary(self):
+        self.assertEqual(m.schema_failure(ValueError('unexpected identifier')),'uuid_syntax')
+        self.assertEqual(m.schema_failure(ValueError('private user payload')),'other_schema_failure')
+        self.assertEqual(m.schema_failure(json.JSONDecodeError('private message','secret',0)),'invalid_json')
     def test_reject_unknown_and_root_binding(self):
         for fault in ('author','path','root','extra','missing','duplicate_uuid','version','oversize','duplicate_key'):
             x=self.specimen();ids=list(x['itemInfoEntries']);a=ids[0];b=ids[1]

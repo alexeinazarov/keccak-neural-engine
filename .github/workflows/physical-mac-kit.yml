@@ -183,6 +183,46 @@ jobs:
           for q in r["commands"].values(): q.pop("argv",None)
           with open(sys.argv[2],"x") as f: json.dump(r,f,sort_keys=True,indent=2)
           PY
+          E="$RUNNER_TEMP/compatibility-receipt/cpu-machine-evidence"
+          if [[ "$rc" == 0 && -f "$RUNNER_TEMP/explicit-cpu-local/experimental-arm" ]]; then
+            D=$("$P" -c 'import json,sys; print(json.load(open(sys.argv[1]))["binary_sha256"])' "$RUNNER_TEMP/compatibility-receipt/explicit-cpu.json")
+            cp "$RUNNER_TEMP/explicit-cpu-local/experimental-arm" "$E/explicit-experimental-arm"
+            cp "$RUNNER_TEMP/explicit-cpu-local/disasm.log" "$E/disasm-explicit-experimental-arm.log"
+            "$P" physical-mac/comparators/sha3_macho_audit.py "$E/explicit-experimental-arm" "$D" "$E/explicit-word-scan.json" --otool-text "$E/disasm-explicit-experimental-arm.log"
+          fi
+          exit "$rc"
+      - name: Fixed target compiler comparison (static only; no target execution)
+        shell: bash
+        run: |
+          set -euo pipefail
+          RUNNER_TEMP="$(cd "$RUNNER_TEMP" && pwd -P)"
+          P="$RUNNER_TEMP/keccak-venv/bin/python"
+          E="$RUNNER_TEMP/compatibility-receipt/cpu-machine-evidence"
+          # Independently inspect exact already-exported native executables.
+          for f in native native-arm; do
+            if [[ -f "$E/$f" ]]; then
+              D=$("$P" -c 'import json,sys; print(json.load(open(sys.argv[1]))["outputs"][sys.argv[2]])' "$E/build.json" "$f")
+              "$P" physical-mac/comparators/sha3_macho_audit.py "$E/$f" "$D" "$E/$f-word-scan.json" --otool-text "$E/disasm-$f.log"
+            fi
+          done
+          rc=0
+          "$P" physical-mac/comparators/fixed_target_probe.py --build "$RUNNER_TEMP/comparators" --out "$RUNNER_TEMP/fixed-cpu-local" --scope hosted-virtual || rc=$?
+          "$P" - "$RUNNER_TEMP/fixed-cpu-local" "$E" <<'PY'
+          import hashlib,json,pathlib,shutil,sys
+          src,dst=map(pathlib.Path,sys.argv[1:])
+          r=json.loads((src/"receipt.json").read_text())
+          r.get("compiler_version",{}).pop("argv",None)
+          for name,arm in r["arms"].items():
+              for q in arm["commands"].values(): q.pop("argv",None)
+              if arm["status"]=="compiled_and_inspected_only":
+                  if name not in ("negative","auto-positive","intrinsic-positive"): raise ValueError("unexpected fixed arm")
+                  for member,target,digest in ((name,"fixed-"+name,arm["binary_sha256"]),(name+"-disasm.log","disasm-fixed-"+name+".log",arm["word_scan"]["otool_sha256"])):
+                      p=src/member
+                      if not p.is_file() or p.is_symlink() or hashlib.sha256(p.read_bytes()).hexdigest()!=digest: raise ValueError("fixed arm evidence changed")
+                      shutil.copyfile(p,dst/target)
+                      if hashlib.sha256((dst/target).read_bytes()).hexdigest()!=digest: raise ValueError("fixed arm transfer changed")
+          with (dst/"fixed-cpu-static.json").open("x") as f:json.dump(r,f,indent=2,sort_keys=True);f.write("\n")
+          PY
           exit "$rc"
       - name: Preserve minimal compatibility receipt (no repository writes)
         if: always()

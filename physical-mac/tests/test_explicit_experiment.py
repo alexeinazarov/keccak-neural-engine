@@ -20,6 +20,25 @@ class Selection(unittest.TestCase):
             root=pathlib.Path(t);out=root/'new'
             with self.assertRaises(ValueError):e.execute_experiment(root,root/'prior',root,out,'hosted-virtual',True)
             run.assert_not_called();self.assertFalse(out.exists())
+    def test_output_path_guards_keep_rejecting_links_and_existing_paths(self):
+        with tempfile.TemporaryDirectory() as t:
+            root=pathlib.Path(t).resolve(strict=True); (root/'real').mkdir()
+            alias=root/'alias'; alias.symlink_to(root/'real',target_is_directory=True)
+            broken=root/'broken'; broken.symlink_to(root/'missing')
+            with patch.object(e.platform,'system',return_value='Darwin'),patch.object(e.platform,'machine',return_value='arm64'),patch.object(e.os,'geteuid',return_value=501),patch.object(e,'run_command') as run:
+                for out in (alias/'new',alias,broken,root/'real'):
+                    with self.subTest(path=out.name),self.assertRaisesRegex(ValueError,'use new output directory'):
+                        e.execute_experiment(root,root/'prior',root,out,'hosted-virtual',False)
+                run.assert_not_called();self.assertFalse((root/'real/new').exists())
+    def test_canonicalize_created_fixture_under_synthetic_alias(self):
+        with tempfile.TemporaryDirectory() as t:
+            root=pathlib.Path(t).resolve(strict=True);(root/'real').mkdir()
+            alias=root/'alias';alias.symlink_to(root/'real',target_is_directory=True)
+            with tempfile.TemporaryDirectory(dir=alias) as raw:
+                lexical=pathlib.Path(raw);canonical=lexical.resolve(strict=True)
+                self.assertNotEqual(lexical.absolute(),canonical)
+                self.assertTrue(canonical.samefile(lexical));self.assertEqual(canonical.parent,root/'real')
+                self.assertEqual((canonical/'new').resolve(),canonical/'new')
     def test_optional_extension_query_no_false_positive(self):
         # An available option query or raw output cannot rescue missing macro.
         with tempfile.TemporaryDirectory() as t:
@@ -30,7 +49,9 @@ class Selection(unittest.TestCase):
     def test_explicit_run_gate_and_current_recheck(self):
         for fault in ('none','ci_block','kernel','no_execute','native_positive','explicit_unavailable','recheck','opcode_loss','sigill'):
             with self.subTest(fault=fault),tempfile.TemporaryDirectory() as t:
-                root=pathlib.Path(t);out=root/'new';build=root/'build';build.mkdir();prior=root/'prior.json';corpus=root/'corpus';corpus.mkdir()
+                # TemporaryDirectory created this root itself. Canonicalize it before
+                # constructing security-sensitive descendants (Darwin /var alias).
+                root=pathlib.Path(t).resolve(strict=True);out=root/'new';build=root/'build';build.mkdir();prior=root/'prior.json';corpus=root/'corpus';corpus.mkdir()
                 bound={'build_sha256':'a'*64};corp={'manifest_sha256':'b'*64,'files':{}}
                 (build/'build.json').write_text(json.dumps({'sources':{'explicit_target_probe.py':e.sha(e.ROOT/'explicit_target_probe.py')}}))
                 prior.write_text(json.dumps({'schema':'built-native-oracle/1','binding':bound,'corpus':corp,'scope':'hosted-virtual','status':'exact_available_cpu_comparators; no placement claim','portable':{'status':'exact','cases':[]}}))
@@ -85,7 +106,7 @@ class Manifest(unittest.TestCase):
             with self.subTest(fault=fault),self.assertRaises((ValueError,TypeError)):m.canonical(raw)
     def test_capture_only_allowlisted_raw_and_reject_digest_mismatch(self):
         with tempfile.TemporaryDirectory() as t:
-            kit=pathlib.Path(t)/'kit';kit.mkdir();out=pathlib.Path(t)/'out';models={};packages={}
+            root=pathlib.Path(t).resolve(strict=True);kit=root/'kit';kit.mkdir();out=root/'out';models={};packages={}
             for k in sorted(m.REGENERATED):
                 d=kit/'artifacts'/k/'model.mlpackage';d.mkdir(parents=True);x=self.specimen()
                 if k=='R32':x['private']='do not export'
@@ -93,7 +114,24 @@ class Manifest(unittest.TestCase):
             evidence=json.dumps({'models':models}).encode();(kit/'package-evidence.json').write_bytes(evidence);(kit/'BUILD.json').write_text(json.dumps({'packages':packages,'package_evidence_sha256':m.sha(evidence)}))
             m.capture(kit,out,keep_raw=True);r=json.loads((out/'receipt.json').read_text());self.assertEqual(r['models']['R32']['status'],'unrecognized_schema_raw_not_exported');self.assertFalse((out/'R32.Manifest.json').exists());self.assertNotIn('do not export',(out/'receipt.json').read_text());self.assertTrue((out/'C32.Manifest.json').is_file());self.assertEqual((out/'C32.Manifest.json').read_bytes(),(kit/'artifacts/C32/model.mlpackage/Manifest.json').read_bytes())
             (kit/'artifacts/C32/model.mlpackage/Manifest.json').write_bytes(b'bad')
-            with self.assertRaises(ValueError):m.capture(kit,pathlib.Path(t)/'out2')
+            with self.assertRaises(ValueError):m.capture(kit,root/'out2')
+    def test_linked_package_and_parent_still_rejected(self):
+        with tempfile.TemporaryDirectory() as t:
+            root=pathlib.Path(t).resolve(strict=True);kit=root/'kit';kit.mkdir();models={};packages={}
+            for k in sorted(m.REGENERATED):
+                d=kit/'artifacts'/k/'model.mlpackage';d.mkdir(parents=True)
+                raw=self.raw(self.specimen());(d/'Manifest.json').write_bytes(raw)
+                packages[k]=m.tree_hash(m.files(d));models[k]={'package_sha256':packages[k],'files':m.files(d)}
+            evidence=json.dumps({'models':models}).encode();(kit/'package-evidence.json').write_bytes(evidence);(kit/'BUILD.json').write_text(json.dumps({'packages':packages,'package_evidence_sha256':m.sha(evidence)}))
+            # Same bytes behind a link must not count as an admissible package.
+            k=sorted(m.REGENERATED)[0];pkg=kit/'artifacts'/k/'model.mlpackage';real=root/'moved-package'
+            pkg.rename(real);pkg.symlink_to(real,target_is_directory=True)
+            with self.assertRaisesRegex(ValueError,'linked package path'):m.capture(kit,root/'bad1',keep_raw=True)
+            self.assertFalse(any((root/'bad1').glob('*.Manifest.json')))
+            pkg.unlink();real.rename(pkg)
+            parent=pkg.parent;actual=root/'moved-parent';parent.rename(actual);parent.symlink_to(actual,target_is_directory=True)
+            with self.assertRaisesRegex(ValueError,'linked package path'):m.capture(kit,root/'bad2',keep_raw=True)
+            self.assertFalse(any((root/'bad2').glob('*.Manifest.json')))
     def test_actual_historical_public_schema(self):
         model=PHYS.parent/'results/independent/astra-2026-12-26-61100c6-core/artifacts/W8/model.mlpackage/Manifest.json'
         self.assertIn('uuid_normalized_sha256',m.canonical(model.read_bytes()))

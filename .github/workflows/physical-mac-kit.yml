@@ -31,6 +31,10 @@ jobs:
           python -m pip install --only-binary=:all: --no-deps numpy==2.3.5
           mkdir "$RUNNER_TEMP/portable-receipt"
           python -m unittest discover -s physical-mac/tests -v 2>&1 | tee "$RUNNER_TEMP/portable-receipt/tests.txt"
+          # Deliberately reproduce Darwin-style symlinked temporary ancestry on Linux.
+          mkdir "$RUNNER_TEMP/path-alias-fixtures"
+          ln -s "$RUNNER_TEMP/path-alias-fixtures" "$RUNNER_TEMP/path-alias-temp"
+          TMPDIR="$RUNNER_TEMP/path-alias-temp" python -m unittest discover -s physical-mac/tests -v 2>&1 | tee "$RUNNER_TEMP/portable-receipt/tests-aliased-tmpdir.txt"
           bash physical-mac/comparators/check_native.sh 2>&1 | tee "$RUNNER_TEMP/portable-receipt/native.txt"
           python --version > "$RUNNER_TEMP/portable-receipt/python.txt"
           cc --version > "$RUNNER_TEMP/portable-receipt/compiler.txt"
@@ -61,6 +65,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          RUNNER_TEMP="$(cd "$RUNNER_TEMP" && pwd -P)"
           test "$(uname -m)" = arm64
           export PYTHONDONTWRITEBYTECODE=1 PYTHONOPTIMIZE= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONHASHSEED=0
           mkdir "$RUNNER_TEMP/compatibility-receipt"
@@ -133,6 +138,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          RUNNER_TEMP="$(cd "$RUNNER_TEMP" && pwd -P)"
           P="$RUNNER_TEMP/keccak-venv/bin/python"
           "$P" physical-mac/comparators/corpus.py "$RUNNER_TEMP/corpus"
           cp "$RUNNER_TEMP/corpus/corpus.json" "$RUNNER_TEMP/compatibility-receipt/comparator-corpus.json"
@@ -150,6 +156,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          RUNNER_TEMP="$(cd "$RUNNER_TEMP" && pwd -P)"
           P="$RUNNER_TEMP/keccak-venv/bin/python"
           E="$RUNNER_TEMP/compatibility-receipt/cpu-machine-evidence"
           for f in marker-control disasm-marker-control.log metal-control; do
@@ -166,6 +173,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          RUNNER_TEMP="$(cd "$RUNNER_TEMP" && pwd -P)"
           P="$RUNNER_TEMP/keccak-venv/bin/python"
           rc=0
           "$P" physical-mac/comparators/explicit_target_probe.py --build "$RUNNER_TEMP/comparators" --prior "$RUNNER_TEMP/compatibility-receipt/built-native.json" --corpus "$RUNNER_TEMP/corpus" --out "$RUNNER_TEMP/explicit-cpu-local" --scope hosted-virtual || rc=$?

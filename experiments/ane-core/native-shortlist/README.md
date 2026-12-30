@@ -1,0 +1,29 @@
+# Keccak-f[1600] native shortlist, 30 December 2026
+
+Private preparation, not a released physical-Mac kit or a GitHub result. All payloads are complete exact 24-round saved FP16 Core ML programs previously tested on Linux. External layout is W (1,25,32,64) even for H-internal designs. The original source SHA a0166f83dcf5906c64309bf0326b0506e4756b19 was recovered by a byte-identical archive. CPUCompatibility.swift is unchanged from that revision.
+
+**Primary five:** G (ten-way projection groups, compare G2); J (paired theta and low modeled traffic); I (tile routing, no concat/pad, few forks); V (unit dilation); Y (rank four, small live memory, no concat/pad). **References:** G2 (matched two-way grouping), H25 (historical anchor). **Three contingent configurations:** HA25-B32 (padding vs concat), HPC32-B32 (small-effective-kernel no-concat control), Y-W-B32 (orientation). The finite set-cover certificate establishes optimal additional counts conditional on this core set and the given 105 nonempty B32 scenario/objective rows. 79/105 exact configurations for core; 100/105 with three extras. Multiple scenarios are correlated; not a probability distribution, not actual speed nor placement. Five remaining fronts are listed in selection.json. Excluded/empty modeled worlds are not treated as physical success.
+
+## Hosted Mac compatibility
+
+Unpack, independently compare the archive digest to the delivered receipt, then run on macOS arm64 with Xcode:
+```sh
+python3 -B verify_panel.py
+python3 -B hosted_compat.py --panel core --out "$HOME/keccak-hosted-core-01"
+# expanded: include all three extras, only after review
+```
+The compatibility driver checks the sealed corpus and every program package before compiling with public tools. It emits build/load-command/symbol/disassembly logs, hashes compiled files, and runs all 2,048 exact saved raw-state oracle comparisons per model; a corrupted expectation must fail with exit 42. Every failure stays in the receipt. No new GitHub workflow has been published, no Mac execution yet. The driver has no network, upload or ANE execution behavior.
+
+## Physical measurement protocol: proposed, not released
+
+The original physical commissioning CLI hard-codes ANEControl and V32; it cannot yet select these packages safely. Preserve the existing control and evidence gates; adapt package and semantic-operation binding, never bypass them. First perform control-only commissioning on the M5 Pro, verify sensitivity for CPU, GPU and ANE, exact signpost/process matching, clock anchors/drift, trace coverage, raw trace and export schema, plan and native compiled binary identity. Then permit candidate runs only after a separately reviewed gate. Record true per-operation attribution or mark unresolved; no inference from CPU_AND_NE alone. Use same archived panel and native CPU comparators; measure wall, encode/provider/predict/decode/verify, compile, load, first use, steady state, thermal, CPU process time, hardware counter capability/units/scope, available energy/power and calibrated idle. Keep provenance of all command invocations, compiler output and file identities.
+
+Budget: core 7 models, 2 fresh compilations per model (240 s censoring limit, not expected duration), 10 warmup requests, 12 complete randomized blocks (each subject 1,024 useful states, 32 requests; equal panels), 3 independent attribution traces per subject. Interleave 8 x 6 s sustained energy windows per subject with matched idle windows if calibrated channels exist. Stop on identity drift, numerical error, broken controls, thermal change or unresolved trace association; preserve partial evidence, repeat only after documented reset. Compile/trace/export durations measured at commissioning; do not promise completion time. Estimated 45–90 min core, reserve at least 2 GB local and 50–150 MB compressed archive as planning estimates, not measured output. Expanded 10 subject timing grows roughly with number of captures, not solely arithmetic calls. A 5% uncertainty figure must refer to a specified interval/probability model; unweighted scenario coverage is not statistical probability.
+
+No physical claim, main merge, dispatch or publication is authorized by this bundle.
+
+## Telemetry revision (local preparation)
+
+The added hosted runner retains native tool capability inventory, verbose Swift invocation, both driver disassemblies, symbols, load commands, UUIDs, full compiled-file hashes and per-model public compute plans for four policies when available. It additionally runs the existing CPU-only CoreBench timing driver against the same compiled models. Its optional pinned plan dependencies are separate from exactness. Missing/partial plan data or CPU diagnostic timing failure is explicit; never a placement pass. The semantic-operation inventories were reconstructed from exact protobuf and weight bytes, separate from any runtime plan. The preregistered black-box questions are in HYPOTHESES.md. The test_telemetry.py suite simulates the control flow and checks failure behavior; no simulated result is a real native receipt. The workflow overlay uses the existing manual workflow, research branch only, no publication job, no cross-job artifact handoff, same standard macOS runner options; no actual macOS run yet.
+
+Final local qualification: independently decoded and replayed all ten frozen programs against the full 2,048-state panel, totaling 20,480 exact comparisons; the prior four full replays were reused and six remaining programs rerun. This is a separate integer interpreter, not an actual Apple runtime. The CPU timing driver adds first-call phase timings to its existing steady-state output. Plan records include a name/type-only source-operation crosswalk, deliberately not an execution witness. The local Git staging gate confirms every staged blob is byte-identical to the sealed inputs, including the binary graph format and original CRLF source tables.

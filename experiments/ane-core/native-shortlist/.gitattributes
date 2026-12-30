@@ -1,0 +1,8 @@
+# The entire panel is hash-bound; reject checkout-dependent newline transformations.
+* -text
+*.mlmodel binary
+*.bin binary
+panel.x binary
+panel.y binary
+# Frozen source tables are CRLF; do not treat their bytes as textual whitespace errors.
+*.csv -diff

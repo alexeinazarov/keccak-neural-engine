@@ -1,0 +1,86 @@
+{
+  "scope": "Linux independent integer interpreter of actual saved protobuf and weights, Nettle reference; not Apple runtime",
+  "states": 20480,
+  "models": [
+    {
+      "label": "New-G-H-B32",
+      "model_sha256": "6b1171fa69b4b6b9f0d126a790e4ddd6b8cb97ea87b6873a9033e7bb41a7b85e",
+      "states": 2048,
+      "zero_mismatches": true,
+      "input_sha256": "72ec0c56a1c00c8a5c6ce0c79ec4ebd1b9e363e46b91bf55902c6a5d1957170d",
+      "output_sha256": "fc33d050289b3ba4243606cfabe76ceae6d18081554a90e74a2a723976e1145a"
+    },
+    {
+      "label": "New-J-H-B32",
+      "model_sha256": "cb02efcbcc633ed04d29e92b20d79d18dc0c75c2d9a0bf6bc3570fcd1ead8960",
+      "states": 2048,
+      "zero_mismatches": true,
+      "input_sha256": "72ec0c56a1c00c8a5c6ce0c79ec4ebd1b9e363e46b91bf55902c6a5d1957170d",
+      "output_sha256": "fc33d050289b3ba4243606cfabe76ceae6d18081554a90e74a2a723976e1145a"
+    },
+    {
+      "label": "New-I-H-B32",
+      "model_sha256": "47338d02a543983c637703d7b31849ab3bd68c92abca9501ef0fba1abc598776",
+      "states": 2048,
+      "zero_mismatches": true,
+      "input_sha256": "72ec0c56a1c00c8a5c6ce0c79ec4ebd1b9e363e46b91bf55902c6a5d1957170d",
+      "output_sha256": "fc33d050289b3ba4243606cfabe76ceae6d18081554a90e74a2a723976e1145a"
+    },
+    {
+      "label": "New-V-H-B32",
+      "model_sha256": "c6e4294279139e191f4d0332a3a1ffc6f9b5d733ef7b5f94ef5f5c09e64a1ce1",
+      "states": 2048,
+      "zero_mismatches": true,
+      "input_sha256": "72ec0c56a1c00c8a5c6ce0c79ec4ebd1b9e363e46b91bf55902c6a5d1957170d",
+      "output_sha256": "fc33d050289b3ba4243606cfabe76ceae6d18081554a90e74a2a723976e1145a"
+    },
+    {
+      "label": "New-Y-H-B32",
+      "model_sha256": "f75c7bacb12abeff1d98121af10cb90216156ad3d8687469e69cd0679e244020",
+      "states": 2048,
+      "zero_mismatches": true,
+      "input_sha256": "72ec0c56a1c00c8a5c6ce0c79ec4ebd1b9e363e46b91bf55902c6a5d1957170d",
+      "output_sha256": "fc33d050289b3ba4243606cfabe76ceae6d18081554a90e74a2a723976e1145a"
+    },
+    {
+      "label": "New-G2-H-B32",
+      "model_sha256": "9f5cc4f85bf3f9bb56b6c4073eb5bb3366308da53103972f3fade866f33e74e3",
+      "states": 2048,
+      "zero_mismatches": true,
+      "input_sha256": "72ec0c56a1c00c8a5c6ce0c79ec4ebd1b9e363e46b91bf55902c6a5d1957170d",
+      "output_sha256": "fc33d050289b3ba4243606cfabe76ceae6d18081554a90e74a2a723976e1145a"
+    },
+    {
+      "label": "H25-B32",
+      "model_sha256": "26ef14d5273b346551bed9b75dd1cc9f7967a4864af07a5a9e29ebd741627efe",
+      "states": 2048,
+      "zero_mismatches": true,
+      "input_sha256": "72ec0c56a1c00c8a5c6ce0c79ec4ebd1b9e363e46b91bf55902c6a5d1957170d",
+      "output_sha256": "fc33d050289b3ba4243606cfabe76ceae6d18081554a90e74a2a723976e1145a"
+    },
+    {
+      "label": "HA25-B32",
+      "model_sha256": "7e32e97492c4626c874f92f414daccade3885c6e28af3cacf29a6fb8cda7d384",
+      "states": 2048,
+      "zero_mismatches": true,
+      "input_sha256": "72ec0c56a1c00c8a5c6ce0c79ec4ebd1b9e363e46b91bf55902c6a5d1957170d",
+      "output_sha256": "fc33d050289b3ba4243606cfabe76ceae6d18081554a90e74a2a723976e1145a"
+    },
+    {
+      "label": "HPC32-B32",
+      "model_sha256": "fc436edb7d0819dfdefebada1777d0df763d0764e30fb6ae56a082d589ff7272",
+      "states": 2048,
+      "zero_mismatches": true,
+      "input_sha256": "72ec0c56a1c00c8a5c6ce0c79ec4ebd1b9e363e46b91bf55902c6a5d1957170d",
+      "output_sha256": "fc33d050289b3ba4243606cfabe76ceae6d18081554a90e74a2a723976e1145a"
+    },
+    {
+      "label": "New-Y-W-B32",
+      "model_sha256": "a4b8f9838289c8266440a42ae752af536bed9d682863208841471e231657e3f2",
+      "states": 2048,
+      "zero_mismatches": true,
+      "input_sha256": "72ec0c56a1c00c8a5c6ce0c79ec4ebd1b9e363e46b91bf55902c6a5d1957170d",
+      "output_sha256": "fc33d050289b3ba4243606cfabe76ceae6d18081554a90e74a2a723976e1145a"
+    }
+  ]
+}

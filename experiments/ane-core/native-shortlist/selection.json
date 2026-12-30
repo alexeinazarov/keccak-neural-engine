@@ -1,0 +1,108 @@
+{
+  "scope": "B32 hypothetical Pareto front coverage; not a probability, no physical evidence",
+  "total": 105,
+  "base": [
+    "New-G-H-B32",
+    "New-J-H-B32",
+    "New-I-H-B32",
+    "New-V-H-B32",
+    "New-Y-H-B32",
+    "New-G2-H-B32",
+    "H25-B32"
+  ],
+  "extras": [
+    "HA25-B32",
+    "HPC32-B32",
+    "New-Y-W-B32"
+  ],
+  "optimum_by_additions": [
+    {
+      "additions": 0,
+      "covered": 79,
+      "examples": [
+        []
+      ],
+      "combinations": 1
+    },
+    {
+      "additions": 1,
+      "covered": 89,
+      "examples": [
+        [
+          "HA25-B32"
+        ]
+      ],
+      "combinations": 27
+    },
+    {
+      "additions": 2,
+      "covered": 95,
+      "examples": [
+        [
+          "HA25-B32",
+          "New-Y-W-B32"
+        ]
+      ],
+      "combinations": 351
+    },
+    {
+      "additions": 3,
+      "covered": 100,
+      "examples": [
+        [
+          "HA25-B32",
+          "HPC32-B32",
+          "New-Y-W-B32"
+        ]
+      ],
+      "combinations": 2925
+    }
+  ],
+  "uncovered": [
+    {
+      "batch": "32",
+      "world": "square13-unit",
+      "objectives": "raw",
+      "fields": "dense_MAC_state raw_act_RW",
+      "admitted": "9",
+      "pareto": "1",
+      "front": "New-V-W-B32"
+    },
+    {
+      "batch": "32",
+      "world": "M1-small-effective",
+      "objectives": "work",
+      "fields": "dense_MAC_state aligned_act_RW",
+      "admitted": "7",
+      "pareto": "1",
+      "front": "New-N-H-B32"
+    },
+    {
+      "batch": "32",
+      "world": "M1-small-effective",
+      "objectives": "raw",
+      "fields": "dense_MAC_state raw_act_RW",
+      "admitted": "7",
+      "pareto": "1",
+      "front": "New-N-H-B32"
+    },
+    {
+      "batch": "32",
+      "world": "M1-small-effective",
+      "objectives": "storage",
+      "fields": "coeff_B_per_call aligned_live_IO aligned_act_RW",
+      "admitted": "7",
+      "pareto": "1",
+      "front": "New-N-H-B32"
+    },
+    {
+      "batch": "32",
+      "world": "M1-small-effective",
+      "objectives": "joint",
+      "fields": "dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all",
+      "admitted": "7",
+      "pareto": "2",
+      "front": "HF32-B32 New-N-H-B32"
+    }
+  ]
+}

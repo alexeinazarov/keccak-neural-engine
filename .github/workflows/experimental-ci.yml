@@ -3,10 +3,10 @@ on:
   workflow_dispatch:
     inputs:
       gate:
-        description: Experimental compatibility gate; hardware-geometry builds an exact Linux matrix then runs standard macOS.
+        description: Experimental compatibility gate; hardware-geometry runs the original matrix; native-shortlist tests the frozen ten candidates/references.
         required: true
         type: choice
-        options: [experimental-linux, experimental-macos, hardware-geometry]
+        options: [experimental-linux, experimental-macos, hardware-geometry, native-shortlist]
         default: experimental-linux
       macos_runner:
         description: Standard hosted ARM64 macOS runner (ignored for Linux)
@@ -21,7 +21,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   experiment:
-    if: ${{ inputs.gate != 'hardware-geometry' }}
+    if: ${{ inputs.gate != 'hardware-geometry' && inputs.gate != 'native-shortlist' }}
     runs-on: ${{ inputs.gate == 'experimental-linux' && 'ubuntu-24.04' || inputs.macos_runner }}
     timeout-minutes: 45
     steps:
@@ -168,5 +168,47 @@ jobs:
         with:
           name: hardware-compat-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/hardware-compat/
+          if-no-files-found: warn
+          retention-days: 7
+
+  native-shortlist:
+    if: ${{ inputs.gate == 'native-shortlist' && github.ref == 'refs/heads/research/strict-ane-v2' }}
+    runs-on: ${{ inputs.macos_runner }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Verify frozen panel and simulated controller tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          ROOT="$GITHUB_WORKSPACE/experiments/ane-core/native-shortlist"
+          python -B "$ROOT/verify_panel.py"
+          python -B "$ROOT/test_telemetry.py" -v
+      - name: Prepare optional pinned compute-plan reader
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/shortlist-bootstrap"
+          python -m pip install --only-binary=:all: --require-hashes -r "$GITHUB_WORKSPACE/experiments/ane-core/native-shortlist/plan-requirements.lock" 2>&1 | tee "$RUNNER_TEMP/shortlist-bootstrap/install.log"
+          python -m pip check 2>&1 | tee "$RUNNER_TEMP/shortlist-bootstrap/check.log"
+      - name: Exact CPU-only compatibility and native telemetry
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -B "$GITHUB_WORKSPACE/experiments/ane-core/native-shortlist/hosted_compat.py" --panel expanded --out "$RUNNER_TEMP/shortlist-evidence"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: native-shortlist-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/shortlist-evidence/
+            ${{ runner.temp }}/shortlist-bootstrap/
           if-no-files-found: warn
           retention-days: 7

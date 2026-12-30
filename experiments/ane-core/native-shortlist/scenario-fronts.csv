@@ -1,0 +1,241 @@
+batch,world,objectives,fields,admitted,pareto,front
+8,all,work,dense_MAC_state aligned_act_RW,32,4,New-J-W-B8 New-U-W-B8 New-X-W-B8 New-Y-W-B8
+8,all,raw,dense_MAC_state raw_act_RW,32,6,New-J-W-B8 New-L-W-B8 New-U-W-B8 New-X-W-B8 New-Z-W-B8 New-Y-W-B8
+8,all,topology,depth forks aligned_act_RW,32,5,P25-B8 New-G-W-B8 New-J-W-B8 New-E-W-B8 New-Y-W-B8
+8,all,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,32,4,New-J-W-B8 New-U-W-B8 New-X-W-B8 New-Y-W-B8
+8,all,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,32,8,New-J-W-B8 New-L-W-B8 New-U-W-B8 New-X-W-B8 New-Z-W-B8 New-E-W-B8 New-I-W-B8 New-Y-W-B8
+8,M1-physical,work,dense_MAC_state aligned_act_RW,26,3,New-U-W-B8 New-X-W-B8 New-Y-W-B8
+8,M1-physical,raw,dense_MAC_state raw_act_RW,26,6,New-J-H-B8 New-L-W-B8 New-U-W-B8 New-X-W-B8 New-Z-W-B8 New-Y-W-B8
+8,M1-physical,topology,depth forks aligned_act_RW,26,4,New-G-H-B8 New-J-H-B8 New-E-H-B8 New-Y-W-B8
+8,M1-physical,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,26,3,New-U-W-B8 New-X-W-B8 New-Y-W-B8
+8,M1-physical,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,26,8,New-J-H-B8 New-L-W-B8 New-U-W-B8 New-X-W-B8 New-Z-W-B8 New-E-H-B8 New-I-W-B8 New-Y-W-B8
+8,M1-effective,work,dense_MAC_state aligned_act_RW,19,5,New-L-H-B8 New-N-W-B8 New-U-H-B8 New-X-H-B8 New-Y-H-B8
+8,M1-effective,raw,dense_MAC_state raw_act_RW,19,6,New-J-H-B8 New-L-H-B8 New-U-H-B8 New-X-H-B8 New-Z-H-B8 New-Y-H-B8
+8,M1-effective,topology,depth forks aligned_act_RW,19,7,New-G-H-B8 New-J-H-B8 New-N-W-B8 New-Z-H-B8 New-E-H-B8 New-V-W-B8 New-Y-H-B8
+8,M1-effective,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,19,4,New-N-W-B8 New-U-H-B8 New-X-H-B8 New-Y-H-B8
+8,M1-effective,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,19,9,New-J-H-B8 New-L-H-B8 New-N-W-B8 New-U-H-B8 New-X-H-B8 New-Z-H-B8 New-E-H-B8 New-I-H-B8 New-Y-H-B8
+8,M1-unit,work,dense_MAC_state aligned_act_RW,10,2,New-J-H-B8 New-V-W-B8
+8,M1-unit,raw,dense_MAC_state raw_act_RW,10,1,New-J-H-B8
+8,M1-unit,topology,depth forks aligned_act_RW,10,4,New-G-H-B8 New-J-H-B8 New-E-H-B8 New-V-W-B8
+8,M1-unit,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,10,2,New-J-H-B8 New-V-W-B8
+8,M1-unit,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,10,3,New-J-H-B8 New-E-H-B8 New-V-W-B8
+8,square13-unit,work,dense_MAC_state aligned_act_RW,6,1,New-V-W-B8
+8,square13-unit,raw,dense_MAC_state raw_act_RW,6,1,New-V-W-B8
+8,square13-unit,topology,depth forks aligned_act_RW,6,2,HF32-B8 New-V-W-B8
+8,square13-unit,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,6,1,New-V-W-B8
+8,square13-unit,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,6,2,HF32-B8 New-V-W-B8
+8,M1-small-physical,work,dense_MAC_state aligned_act_RW,19,2,New-U-W-B8 New-X-W-B8
+8,M1-small-physical,raw,dense_MAC_state raw_act_RW,19,5,New-L-W-B8 New-U-W-B8 New-X-W-B8 New-Z-H-B8 New-Y-H-B8
+8,M1-small-physical,topology,depth forks aligned_act_RW,19,4,New-L-W-B8 New-U-W-B8 New-I-W-B8 New-Y-H-B8
+8,M1-small-physical,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,19,2,New-U-W-B8 New-X-W-B8
+8,M1-small-physical,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,19,6,New-L-W-B8 New-U-W-B8 New-X-W-B8 New-Z-H-B8 New-I-W-B8 New-Y-H-B8
+8,M1-small-effective,work,dense_MAC_state aligned_act_RW,6,1,New-N-H-B8
+8,M1-small-effective,raw,dense_MAC_state raw_act_RW,6,1,New-N-H-B8
+8,M1-small-effective,topology,depth forks aligned_act_RW,6,3,HF32-B8 New-N-H-B8 New-V-H-B8
+8,M1-small-effective,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,6,1,New-N-H-B8
+8,M1-small-effective,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,6,2,HF32-B8 New-N-H-B8
+8,small-unit,work,dense_MAC_state aligned_act_RW,5,1,New-V-H-B8
+8,small-unit,raw,dense_MAC_state raw_act_RW,5,1,New-V-H-B8
+8,small-unit,topology,depth forks aligned_act_RW,5,2,HF32-B8 New-V-H-B8
+8,small-unit,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,5,1,New-V-H-B8
+8,small-unit,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,5,2,HF32-B8 New-V-H-B8
+8,later-small-effective,work,dense_MAC_state aligned_act_RW,7,2,New-N-H-B8 New-I-H-B8
+8,later-small-effective,raw,dense_MAC_state raw_act_RW,7,2,New-N-H-B8 New-I-H-B8
+8,later-small-effective,topology,depth forks aligned_act_RW,7,1,New-I-H-B8
+8,later-small-effective,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,7,2,New-N-H-B8 New-I-H-B8
+8,later-small-effective,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,7,2,New-N-H-B8 New-I-H-B8
+8,later15-physical,work,dense_MAC_state aligned_act_RW,26,3,New-U-W-B8 New-X-W-B8 New-Y-W-B8
+8,later15-physical,raw,dense_MAC_state raw_act_RW,26,6,New-J-H-B8 New-L-W-B8 New-U-W-B8 New-X-W-B8 New-Z-W-B8 New-Y-W-B8
+8,later15-physical,topology,depth forks aligned_act_RW,26,4,New-G-H-B8 New-J-H-B8 New-E-H-B8 New-Y-W-B8
+8,later15-physical,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,26,3,New-U-W-B8 New-X-W-B8 New-Y-W-B8
+8,later15-physical,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,26,8,New-J-H-B8 New-L-W-B8 New-U-W-B8 New-X-W-B8 New-Z-W-B8 New-E-H-B8 New-I-W-B8 New-Y-W-B8
+8,later16-physical,work,dense_MAC_state aligned_act_RW,26,3,New-U-W-B8 New-X-W-B8 New-Y-W-B8
+8,later16-physical,raw,dense_MAC_state raw_act_RW,26,6,New-J-H-B8 New-L-W-B8 New-U-W-B8 New-X-W-B8 New-Z-W-B8 New-Y-W-B8
+8,later16-physical,topology,depth forks aligned_act_RW,26,4,New-G-H-B8 New-J-H-B8 New-E-H-B8 New-Y-W-B8
+8,later16-physical,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,26,3,New-U-W-B8 New-X-W-B8 New-Y-W-B8
+8,later16-physical,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,26,8,New-J-H-B8 New-L-W-B8 New-U-W-B8 New-X-W-B8 New-Z-W-B8 New-E-H-B8 New-I-W-B8 New-Y-W-B8
+8,later16-effective,work,dense_MAC_state aligned_act_RW,20,6,New-L-H-B8 New-N-W-B8 New-U-H-B8 New-X-H-B8 New-I-W-B8 New-Y-H-B8
+8,later16-effective,raw,dense_MAC_state raw_act_RW,20,6,New-J-H-B8 New-L-H-B8 New-U-H-B8 New-X-H-B8 New-Z-H-B8 New-Y-H-B8
+8,later16-effective,topology,depth forks aligned_act_RW,20,5,New-G-H-B8 New-J-H-B8 New-E-H-B8 New-I-W-B8 New-Y-H-B8
+8,later16-effective,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,20,5,New-N-W-B8 New-U-H-B8 New-X-H-B8 New-I-W-B8 New-Y-H-B8
+8,later16-effective,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,20,9,New-J-H-B8 New-L-H-B8 New-N-W-B8 New-U-H-B8 New-X-H-B8 New-Z-H-B8 New-E-H-B8 New-I-W-B8 New-Y-H-B8
+8,no-concat,work,dense_MAC_state aligned_act_RW,9,1,New-Y-W-B8
+8,no-concat,raw,dense_MAC_state raw_act_RW,9,2,New-Z-W-B8 New-Y-W-B8
+8,no-concat,topology,depth forks aligned_act_RW,9,1,New-Y-W-B8
+8,no-concat,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,9,1,New-Y-W-B8
+8,no-concat,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,9,4,New-Z-W-B8 New-I-W-B8 New-Y-W-B8 New-D-W-B8
+8,no-concat-or-pad,work,dense_MAC_state aligned_act_RW,4,1,New-Y-W-B8
+8,no-concat-or-pad,raw,dense_MAC_state raw_act_RW,4,1,New-Y-W-B8
+8,no-concat-or-pad,topology,depth forks aligned_act_RW,4,1,New-Y-W-B8
+8,no-concat-or-pad,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,4,1,New-Y-W-B8
+8,no-concat-or-pad,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,4,2,New-I-W-B8 New-Y-W-B8
+8,no-concat-or-tile,work,dense_MAC_state aligned_act_RW,3,1,New-D-W-B8
+8,no-concat-or-tile,raw,dense_MAC_state raw_act_RW,3,1,New-D-W-B8
+8,no-concat-or-tile,topology,depth forks aligned_act_RW,3,1,New-D-W-B8
+8,no-concat-or-tile,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,3,1,New-D-W-B8
+8,no-concat-or-tile,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,3,1,New-D-W-B8
+8,no-concat-unit,work,dense_MAC_state aligned_act_RW,1,1,HP32-B8
+8,no-concat-unit,raw,dense_MAC_state raw_act_RW,1,1,HP32-B8
+8,no-concat-unit,topology,depth forks aligned_act_RW,1,1,HP32-B8
+8,no-concat-unit,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,1,1,HP32-B8
+8,no-concat-unit,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,1,1,HP32-B8
+8,no-concat-M1-small-effective,work,dense_MAC_state aligned_act_RW,1,1,HP32-B8
+8,no-concat-M1-small-effective,raw,dense_MAC_state raw_act_RW,1,1,HP32-B8
+8,no-concat-M1-small-effective,topology,depth forks aligned_act_RW,1,1,HP32-B8
+8,no-concat-M1-small-effective,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,1,1,HP32-B8
+8,no-concat-M1-small-effective,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,1,1,HP32-B8
+8,no-concat-later-small-effective,work,dense_MAC_state aligned_act_RW,2,1,New-I-H-B8
+8,no-concat-later-small-effective,raw,dense_MAC_state raw_act_RW,2,1,New-I-H-B8
+8,no-concat-later-small-effective,topology,depth forks aligned_act_RW,2,1,New-I-H-B8
+8,no-concat-later-small-effective,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,2,1,New-I-H-B8
+8,no-concat-later-small-effective,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,2,1,New-I-H-B8
+8,M1-small-effective-half-live,work,dense_MAC_state aligned_act_RW,6,1,New-N-H-B8
+8,M1-small-effective-half-live,raw,dense_MAC_state raw_act_RW,6,1,New-N-H-B8
+8,M1-small-effective-half-live,topology,depth forks aligned_act_RW,6,3,HF32-B8 New-N-H-B8 New-V-H-B8
+8,M1-small-effective-half-live,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,6,1,New-N-H-B8
+8,M1-small-effective-half-live,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,6,2,HF32-B8 New-N-H-B8
+8,half-live,work,dense_MAC_state aligned_act_RW,32,4,New-J-W-B8 New-U-W-B8 New-X-W-B8 New-Y-W-B8
+8,half-live,raw,dense_MAC_state raw_act_RW,32,6,New-J-W-B8 New-L-W-B8 New-U-W-B8 New-X-W-B8 New-Z-W-B8 New-Y-W-B8
+8,half-live,topology,depth forks aligned_act_RW,32,5,P25-B8 New-G-W-B8 New-J-W-B8 New-E-W-B8 New-Y-W-B8
+8,half-live,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,32,4,New-J-W-B8 New-U-W-B8 New-X-W-B8 New-Y-W-B8
+8,half-live,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,32,8,New-J-W-B8 New-L-W-B8 New-U-W-B8 New-X-W-B8 New-Z-W-B8 New-E-W-B8 New-I-W-B8 New-Y-W-B8
+8,rank4,work,dense_MAC_state aligned_act_RW,4,2,New-U-W-B8 New-Y-W-B8
+8,rank4,raw,dense_MAC_state raw_act_RW,4,2,New-U-W-B8 New-Y-W-B8
+8,rank4,topology,depth forks aligned_act_RW,4,1,New-Y-W-B8
+8,rank4,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,4,2,New-U-W-B8 New-Y-W-B8
+8,rank4,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,4,2,New-U-W-B8 New-Y-W-B8
+8,rank4-no-concat,work,dense_MAC_state aligned_act_RW,2,1,New-Y-W-B8
+8,rank4-no-concat,raw,dense_MAC_state raw_act_RW,2,1,New-Y-W-B8
+8,rank4-no-concat,topology,depth forks aligned_act_RW,2,1,New-Y-W-B8
+8,rank4-no-concat,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,2,1,New-Y-W-B8
+8,rank4-no-concat,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,2,1,New-Y-W-B8
+8,global16-typed,work,dense_MAC_state aligned_act_RW,0,0,
+8,global16-typed,raw,dense_MAC_state raw_act_RW,0,0,
+8,global16-typed,topology,depth forks aligned_act_RW,0,0,
+8,global16-typed,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,0,0,
+8,global16-typed,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,0,0,
+8,strict-physical,work,dense_MAC_state aligned_act_RW,0,0,
+8,strict-physical,raw,dense_MAC_state raw_act_RW,0,0,
+8,strict-physical,topology,depth forks aligned_act_RW,0,0,
+8,strict-physical,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,0,0,
+8,strict-physical,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,0,0,
+32,all,work,dense_MAC_state aligned_act_RW,45,4,New-J-H-B32 New-U-H-B32 New-X-H-B32 New-Y-H-B32
+32,all,raw,dense_MAC_state raw_act_RW,45,6,New-J-W-B32 New-L-W-B32 New-U-W-B32 New-X-W-B32 New-Z-W-B32 New-Y-W-B32
+32,all,topology,depth forks aligned_act_RW,45,13,A25-B32 D25-B32 H25-B32 P25-B32 New-G-H-B32 New-G-W-B32 New-J-H-B32 New-J-W-B32 New-E-H-B32 New-E-W-B32 New-Y-H-B32 New-Y-W-B32 New-G2-H-B32
+32,all,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,45,4,New-J-H-B32 New-U-H-B32 New-X-H-B32 New-Y-H-B32
+32,all,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,45,16,New-J-H-B32 New-J-W-B32 New-L-H-B32 New-L-W-B32 New-U-H-B32 New-U-W-B32 New-X-H-B32 New-X-W-B32 New-Z-H-B32 New-Z-W-B32 New-E-H-B32 New-E-W-B32 New-I-H-B32 New-I-W-B32 New-Y-H-B32 New-Y-W-B32
+32,M1-physical,work,dense_MAC_state aligned_act_RW,34,4,New-J-H-B32 New-U-H-B32 New-X-H-B32 New-Y-H-B32
+32,M1-physical,raw,dense_MAC_state raw_act_RW,34,6,New-J-H-B32 New-L-W-B32 New-U-W-B32 New-X-W-B32 New-Z-W-B32 New-Y-W-B32
+32,M1-physical,topology,depth forks aligned_act_RW,34,7,H25-B32 New-G-H-B32 New-J-H-B32 New-E-H-B32 New-Y-H-B32 New-Y-W-B32 New-G2-H-B32
+32,M1-physical,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,34,4,New-J-H-B32 New-U-H-B32 New-X-H-B32 New-Y-H-B32
+32,M1-physical,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,34,14,New-J-H-B32 New-L-H-B32 New-L-W-B32 New-U-H-B32 New-U-W-B32 New-X-H-B32 New-X-W-B32 New-Z-H-B32 New-Z-W-B32 New-E-H-B32 New-I-H-B32 New-I-W-B32 New-Y-H-B32 New-Y-W-B32
+32,M1-effective,work,dense_MAC_state aligned_act_RW,26,4,New-J-H-B32 New-U-H-B32 New-X-H-B32 New-Y-H-B32
+32,M1-effective,raw,dense_MAC_state raw_act_RW,26,6,New-J-H-B32 New-L-H-B32 New-U-H-B32 New-X-H-B32 New-Z-H-B32 New-Y-H-B32
+32,M1-effective,topology,depth forks aligned_act_RW,26,6,H25-B32 New-G-H-B32 New-J-H-B32 New-E-H-B32 New-Y-H-B32 New-G2-H-B32
+32,M1-effective,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,26,4,New-J-H-B32 New-U-H-B32 New-X-H-B32 New-Y-H-B32
+32,M1-effective,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,26,8,New-J-H-B32 New-L-H-B32 New-U-H-B32 New-X-H-B32 New-Z-H-B32 New-E-H-B32 New-I-H-B32 New-Y-H-B32
+32,M1-unit,work,dense_MAC_state aligned_act_RW,17,1,New-J-H-B32
+32,M1-unit,raw,dense_MAC_state raw_act_RW,17,1,New-J-H-B32
+32,M1-unit,topology,depth forks aligned_act_RW,17,5,H25-B32 New-G-H-B32 New-J-H-B32 New-E-H-B32 New-G2-H-B32
+32,M1-unit,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,17,1,New-J-H-B32
+32,M1-unit,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,17,4,F25-B32 New-J-H-B32 New-E-H-B32 New-V-W-B32
+32,square13-unit,work,dense_MAC_state aligned_act_RW,9,1,New-V-H-B32
+32,square13-unit,raw,dense_MAC_state raw_act_RW,9,1,New-V-W-B32
+32,square13-unit,topology,depth forks aligned_act_RW,9,3,F25-B32 New-V-H-B32 New-V-W-B32
+32,square13-unit,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,9,1,New-V-H-B32
+32,square13-unit,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,9,3,F25-B32 New-V-H-B32 New-V-W-B32
+32,M1-small-physical,work,dense_MAC_state aligned_act_RW,21,3,New-U-H-B32 New-X-H-B32 New-Y-H-B32
+32,M1-small-physical,raw,dense_MAC_state raw_act_RW,21,5,New-L-W-B32 New-U-W-B32 New-X-W-B32 New-Z-H-B32 New-Y-H-B32
+32,M1-small-physical,topology,depth forks aligned_act_RW,21,2,R32-B32 New-Y-H-B32
+32,M1-small-physical,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,21,3,New-U-H-B32 New-X-H-B32 New-Y-H-B32
+32,M1-small-physical,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,21,11,R32-B32 New-L-H-B32 New-L-W-B32 New-U-H-B32 New-U-W-B32 New-X-H-B32 New-X-W-B32 New-Z-H-B32 New-I-H-B32 New-I-W-B32 New-Y-H-B32
+32,M1-small-effective,work,dense_MAC_state aligned_act_RW,7,1,New-N-H-B32
+32,M1-small-effective,raw,dense_MAC_state raw_act_RW,7,1,New-N-H-B32
+32,M1-small-effective,topology,depth forks aligned_act_RW,7,3,HF32-B32 New-N-H-B32 New-V-H-B32
+32,M1-small-effective,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,7,1,New-N-H-B32
+32,M1-small-effective,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,7,2,HF32-B32 New-N-H-B32
+32,small-unit,work,dense_MAC_state aligned_act_RW,6,1,New-V-H-B32
+32,small-unit,raw,dense_MAC_state raw_act_RW,6,1,New-V-H-B32
+32,small-unit,topology,depth forks aligned_act_RW,6,2,HF32-B32 New-V-H-B32
+32,small-unit,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,6,1,New-V-H-B32
+32,small-unit,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,6,2,HF32-B32 New-V-H-B32
+32,later-small-effective,work,dense_MAC_state aligned_act_RW,8,2,New-N-H-B32 New-I-H-B32
+32,later-small-effective,raw,dense_MAC_state raw_act_RW,8,2,New-N-H-B32 New-I-H-B32
+32,later-small-effective,topology,depth forks aligned_act_RW,8,1,New-I-H-B32
+32,later-small-effective,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,8,2,New-N-H-B32 New-I-H-B32
+32,later-small-effective,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,8,2,New-N-H-B32 New-I-H-B32
+32,later15-physical,work,dense_MAC_state aligned_act_RW,34,4,New-J-H-B32 New-U-H-B32 New-X-H-B32 New-Y-H-B32
+32,later15-physical,raw,dense_MAC_state raw_act_RW,34,6,New-J-H-B32 New-L-W-B32 New-U-W-B32 New-X-W-B32 New-Z-W-B32 New-Y-W-B32
+32,later15-physical,topology,depth forks aligned_act_RW,34,7,H25-B32 New-G-H-B32 New-J-H-B32 New-E-H-B32 New-Y-H-B32 New-Y-W-B32 New-G2-H-B32
+32,later15-physical,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,34,4,New-J-H-B32 New-U-H-B32 New-X-H-B32 New-Y-H-B32
+32,later15-physical,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,34,14,New-J-H-B32 New-L-H-B32 New-L-W-B32 New-U-H-B32 New-U-W-B32 New-X-H-B32 New-X-W-B32 New-Z-H-B32 New-Z-W-B32 New-E-H-B32 New-I-H-B32 New-I-W-B32 New-Y-H-B32 New-Y-W-B32
+32,later16-physical,work,dense_MAC_state aligned_act_RW,34,4,New-J-H-B32 New-U-H-B32 New-X-H-B32 New-Y-H-B32
+32,later16-physical,raw,dense_MAC_state raw_act_RW,34,6,New-J-H-B32 New-L-W-B32 New-U-W-B32 New-X-W-B32 New-Z-W-B32 New-Y-W-B32
+32,later16-physical,topology,depth forks aligned_act_RW,34,7,H25-B32 New-G-H-B32 New-J-H-B32 New-E-H-B32 New-Y-H-B32 New-Y-W-B32 New-G2-H-B32
+32,later16-physical,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,34,4,New-J-H-B32 New-U-H-B32 New-X-H-B32 New-Y-H-B32
+32,later16-physical,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,34,14,New-J-H-B32 New-L-H-B32 New-L-W-B32 New-U-H-B32 New-U-W-B32 New-X-H-B32 New-X-W-B32 New-Z-H-B32 New-Z-W-B32 New-E-H-B32 New-I-H-B32 New-I-W-B32 New-Y-H-B32 New-Y-W-B32
+32,later16-effective,work,dense_MAC_state aligned_act_RW,27,4,New-J-H-B32 New-U-H-B32 New-X-H-B32 New-Y-H-B32
+32,later16-effective,raw,dense_MAC_state raw_act_RW,27,6,New-J-H-B32 New-L-H-B32 New-U-H-B32 New-X-H-B32 New-Z-H-B32 New-Y-H-B32
+32,later16-effective,topology,depth forks aligned_act_RW,27,6,H25-B32 New-G-H-B32 New-J-H-B32 New-E-H-B32 New-Y-H-B32 New-G2-H-B32
+32,later16-effective,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,27,4,New-J-H-B32 New-U-H-B32 New-X-H-B32 New-Y-H-B32
+32,later16-effective,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,27,9,New-J-H-B32 New-L-H-B32 New-U-H-B32 New-X-H-B32 New-Z-H-B32 New-E-H-B32 New-I-H-B32 New-I-W-B32 New-Y-H-B32
+32,no-concat,work,dense_MAC_state aligned_act_RW,12,1,New-Y-H-B32
+32,no-concat,raw,dense_MAC_state raw_act_RW,12,2,New-Z-W-B32 New-Y-W-B32
+32,no-concat,topology,depth forks aligned_act_RW,12,2,New-Y-H-B32 New-Y-W-B32
+32,no-concat,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,12,1,New-Y-H-B32
+32,no-concat,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,12,9,HA25-B32 New-Z-H-B32 New-Z-W-B32 New-I-H-B32 New-I-W-B32 New-Y-H-B32 New-Y-W-B32 New-D-H-B32 New-D-W-B32
+32,no-concat-or-pad,work,dense_MAC_state aligned_act_RW,4,1,New-Y-H-B32
+32,no-concat-or-pad,raw,dense_MAC_state raw_act_RW,4,1,New-Y-W-B32
+32,no-concat-or-pad,topology,depth forks aligned_act_RW,4,2,New-Y-H-B32 New-Y-W-B32
+32,no-concat-or-pad,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,4,1,New-Y-H-B32
+32,no-concat-or-pad,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,4,4,New-I-H-B32 New-I-W-B32 New-Y-H-B32 New-Y-W-B32
+32,no-concat-or-tile,work,dense_MAC_state aligned_act_RW,6,2,HA25-B32 New-D-H-B32
+32,no-concat-or-tile,raw,dense_MAC_state raw_act_RW,6,2,HA25-B32 New-D-W-B32
+32,no-concat-or-tile,topology,depth forks aligned_act_RW,6,3,HA25-B32 New-D-H-B32 New-D-W-B32
+32,no-concat-or-tile,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,6,2,HA25-B32 New-D-H-B32
+32,no-concat-or-tile,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,6,3,HA25-B32 New-D-H-B32 New-D-W-B32
+32,no-concat-unit,work,dense_MAC_state aligned_act_RW,4,1,HA25-B32
+32,no-concat-unit,raw,dense_MAC_state raw_act_RW,4,1,HA25-B32
+32,no-concat-unit,topology,depth forks aligned_act_RW,4,2,HA25-B32 HPC32-B32
+32,no-concat-unit,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,4,1,HA25-B32
+32,no-concat-unit,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,4,2,HA25-B32 HPC32-B32
+32,no-concat-M1-small-effective,work,dense_MAC_state aligned_act_RW,2,1,HPC32-B32
+32,no-concat-M1-small-effective,raw,dense_MAC_state raw_act_RW,2,1,HPC32-B32
+32,no-concat-M1-small-effective,topology,depth forks aligned_act_RW,2,2,HP32-B32 HPC32-B32
+32,no-concat-M1-small-effective,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,2,1,HPC32-B32
+32,no-concat-M1-small-effective,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,2,2,HP32-B32 HPC32-B32
+32,no-concat-later-small-effective,work,dense_MAC_state aligned_act_RW,3,1,New-I-H-B32
+32,no-concat-later-small-effective,raw,dense_MAC_state raw_act_RW,3,1,New-I-H-B32
+32,no-concat-later-small-effective,topology,depth forks aligned_act_RW,3,1,New-I-H-B32
+32,no-concat-later-small-effective,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,3,1,New-I-H-B32
+32,no-concat-later-small-effective,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,3,1,New-I-H-B32
+32,M1-small-effective-half-live,work,dense_MAC_state aligned_act_RW,0,0,
+32,M1-small-effective-half-live,raw,dense_MAC_state raw_act_RW,0,0,
+32,M1-small-effective-half-live,topology,depth forks aligned_act_RW,0,0,
+32,M1-small-effective-half-live,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,0,0,
+32,M1-small-effective-half-live,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,0,0,
+32,half-live,work,dense_MAC_state aligned_act_RW,6,3,New-U-H-B32 New-X-H-B32 New-Y-H-B32
+32,half-live,raw,dense_MAC_state raw_act_RW,6,3,New-U-W-B32 New-X-W-B32 New-Y-W-B32
+32,half-live,topology,depth forks aligned_act_RW,6,2,New-Y-H-B32 New-Y-W-B32
+32,half-live,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,6,3,New-U-H-B32 New-X-H-B32 New-Y-H-B32
+32,half-live,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,6,6,New-U-H-B32 New-U-W-B32 New-X-H-B32 New-X-W-B32 New-Y-H-B32 New-Y-W-B32
+32,rank4,work,dense_MAC_state aligned_act_RW,4,2,New-U-H-B32 New-Y-H-B32
+32,rank4,raw,dense_MAC_state raw_act_RW,4,2,New-U-W-B32 New-Y-W-B32
+32,rank4,topology,depth forks aligned_act_RW,4,2,New-Y-H-B32 New-Y-W-B32
+32,rank4,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,4,2,New-U-H-B32 New-Y-H-B32
+32,rank4,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,4,4,New-U-H-B32 New-U-W-B32 New-Y-H-B32 New-Y-W-B32
+32,rank4-no-concat,work,dense_MAC_state aligned_act_RW,2,1,New-Y-H-B32
+32,rank4-no-concat,raw,dense_MAC_state raw_act_RW,2,1,New-Y-W-B32
+32,rank4-no-concat,topology,depth forks aligned_act_RW,2,2,New-Y-H-B32 New-Y-W-B32
+32,rank4-no-concat,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,2,1,New-Y-H-B32
+32,rank4-no-concat,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,2,2,New-Y-H-B32 New-Y-W-B32
+32,global16-typed,work,dense_MAC_state aligned_act_RW,0,0,
+32,global16-typed,raw,dense_MAC_state raw_act_RW,0,0,
+32,global16-typed,topology,depth forks aligned_act_RW,0,0,
+32,global16-typed,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,0,0,
+32,global16-typed,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,0,0,
+32,strict-physical,work,dense_MAC_state aligned_act_RW,0,0,
+32,strict-physical,raw,dense_MAC_state raw_act_RW,0,0,
+32,strict-physical,topology,depth forks aligned_act_RW,0,0,
+32,strict-physical,storage,coeff_B_per_call aligned_live_IO aligned_act_RW,0,0,
+32,strict-physical,joint,dense_MAC_state nz_MAC_state coeff_B_per_call aligned_act_RW aligned_live_IO depth forks layout_all,0,0,

@@ -3,10 +3,10 @@ on:
   workflow_dispatch:
     inputs:
       gate:
-        description: One standard hosted runner, experimental exactness and CPU comparison
+        description: Experimental compatibility gate; hardware-geometry builds an exact Linux matrix then runs standard macOS.
         required: true
         type: choice
-        options: [experimental-linux, experimental-macos]
+        options: [experimental-linux, experimental-macos, hardware-geometry]
         default: experimental-linux
       macos_runner:
         description: Standard hosted ARM64 macOS runner (ignored for Linux)
@@ -21,6 +21,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   experiment:
+    if: ${{ inputs.gate != 'hardware-geometry' }}
     runs-on: ${{ inputs.gate == 'experimental-linux' && 'ubuntu-24.04' || inputs.macos_runner }}
     timeout-minutes: 45
     steps:
@@ -103,3 +104,69 @@ jobs:
           git diff --cached --name-only | python -c 'import sys; p=sys.argv[1]+"/"; files=sys.stdin.read().splitlines(); assert files and all(f.startswith(p) or f in {"results/latest.json","results/latest.md"} for f in files)' "$destination"
           git commit -m "Record $GATE results for run $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT" -m "Tested $GITHUB_SHA; $RESULT. Preserve verified generated evidence; never infer physical ANE execution."
           git push origin HEAD:main
+  hardware-offline:
+    if: ${{ inputs.gate == 'hardware-geometry' && github.ref == 'refs/heads/research/strict-ane-v2' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Pinned inputs and offline exact model matrix
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PYTHONDONTWRITEBYTECODE=1 PYTHONOPTIMIZE= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONHASHSEED=0
+          ROOT="$GITHUB_WORKSPACE/experiments/ane-core/hardware"
+          mkdir "$RUNNER_TEMP/pinned"
+          git archive 1d2f17575ba3ea6fb391c49b5bdc7f950f34278e | tar -xf - -C "$RUNNER_TEMP/pinned"
+          test "$(git rev-parse 1d2f17575ba3ea6fb391c49b5bdc7f950f34278e^{tree})" = af3aed2965c1a16084462015c2ccd9bcaaa80c83
+          python -m venv "$RUNNER_TEMP/venv"
+          P="$RUNNER_TEMP/venv/bin/python"
+          "$P" -m pip install --only-binary=:all: --require-hashes -r "$ROOT/requirements-linux.lock"
+          "$P" -m pip check
+          "$P" -B "$ROOT/hosted_matrix.py" "$RUNNER_TEMP/pinned" "$RUNNER_TEMP/hardware-transfer"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: hardware-transfer-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hardware-transfer/
+          if-no-files-found: warn
+          retention-days: 7
+  hardware-mac:
+    needs: hardware-offline
+    runs-on: ${{ inputs.macos_runner }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: hardware-transfer-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hardware-transfer
+      - name: Independently verify transferred models and CPU_ONLY smoke
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PYTHONDONTWRITEBYTECODE=1 PYTHONOPTIMIZE=
+          ROOT="$GITHUB_WORKSPACE/experiments/ane-core/hardware"
+          mkdir "$RUNNER_TEMP/pinned"
+          git archive 1d2f17575ba3ea6fb391c49b5bdc7f950f34278e | tar -xf - -C "$RUNNER_TEMP/pinned"
+          test "$(git rev-parse 1d2f17575ba3ea6fb391c49b5bdc7f950f34278e^{tree})" = af3aed2965c1a16084462015c2ccd9bcaaa80c83
+          python -B "$ROOT/mac_compat.py" "$RUNNER_TEMP/hardware-transfer" "$RUNNER_TEMP/hardware-compat" "$RUNNER_TEMP/pinned"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: hardware-compat-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hardware-compat/
+          if-no-files-found: warn
+          retention-days: 7

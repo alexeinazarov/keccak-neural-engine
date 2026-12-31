@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 RELOCATED = ((HERE/'BUILD.json').exists() or HERE.name!='physical-mac'
              or not (HERE.parent/'.github/workflows/experimental-ci.yml').is_file())
 PANEL = HERE / 'shortlist' if RELOCATED else HERE.parent / 'experiments/ane-core/native-shortlist'
-FULL_MANIFEST = 'a71088a0c0e07f6bf0685ecf45cdcb0442a504929b6fbf8c8b83c88e56137068'
+FULL_MANIFEST = 'cac42e14caa73b2a6f412e9c6f4a0578b3f48242363823c10548f86b8b5e1c50'
 KIT_MANIFEST = '5bbcd46831a02653e2adf05ff5b402ad20df191c48a6da5cdade59c035280820'
 VERIFIER = '1f0a68e84a09a03a00c0887ef3175ca6e7d5b2c1325f6f0affd252b922689150'
 FILES = {'verify_panel.py','index.json','independent-oracle.json','panel.x','panel.y'}
@@ -127,12 +127,61 @@ def check(proposed, subset):
          'preflight identity mismatch')
 
 
+REHEARSAL = 'physical-shortlist-rehearsal/1'
+
+
+def dry_requests(plan):
+    """Walk actual package paths and raw bytes, without a model executor."""
+    for model in plan['models']:
+        package = PANEL / model['path']
+        data = package / 'Data/com.apple.CoreML'
+        model_hash = sha((data/'model.mlmodel').read_bytes())
+        weight_hash = sha((data/'weights/weight.bin').read_bytes())
+        for call, x, y in ordered_batches(plan):
+            yield dict(label=model['label'], model_sha256=model_hash,
+                       weight_sha256=weight_hash, call=call, input=sha(x), expected=sha(y))
+
+
+def audit_requests(plan, records):
+    """Separate consumer; never use iterator data to define the expected route."""
+    stream = iter(records)
+    signatures = []
+    for model in plan['models']:
+        digest = hashlib.sha256()
+        for batch in plan['batches']:
+            want = {k:model[k] for k in ('label','model_sha256','weight_sha256')}
+            want.update({k:batch[k] for k in ('call','input','expected')})
+            raw = json.dumps(next(stream, None),sort_keys=True,allow_nan=False)
+            need(raw == json.dumps(want,sort_keys=True,allow_nan=False),
+                 f"wrong rehearsal route: {model['label']} batch {batch['call']}")
+            digest.update(raw.encode()+b'\n')
+        signatures.append(dict(label=model['label'],batches=len(plan['batches']),
+                               requests_sha256=digest.hexdigest()))
+    sentinel = object()
+    need(next(stream,sentinel) is sentinel,'extra rehearsal record')
+    return signatures
+
+
+def rehearse(subset):
+    plan = preflight(subset)
+    signatures = audit_requests(plan, dry_requests(plan))
+    return dict(schema=REHEARSAL,subset=subset,authorized=False,placement='UNRESOLVED',
+                scope='Offline routing only; no compilation, prediction, tracing or authorization',
+                model_calls_executed=0,models=signatures,
+                routes_checked=sum(m['batches'] for m in signatures))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--subset', required=True, choices=sorted(SUBSETS))
     p.add_argument('--check', type=Path, help='validate an offline plan, never execute')
+    p.add_argument('--rehearse',action='store_true',help='check all offline model/batch routes, never execute')
     a = p.parse_args()
     try:
+        if a.rehearse:
+            need(not a.check, 'choose either --check or --rehearse')
+            print(json.dumps(rehearse(a.subset), sort_keys=True, indent=2))
+            return 0
         if a.check:
             check(json.loads(a.check.read_text(),object_pairs_hook=no_duplicates), a.subset)
         print(json.dumps(preflight(a.subset), sort_keys=True, indent=2))

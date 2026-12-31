@@ -6,7 +6,7 @@ import witness_v2 as w
 def fixture():
     tok='a'*32
     files={'table-0.xml':('os-signpost',8),'table-1.xml':('synthetic-compute',8),
-           'table-2.xml':('synthetic-partition',2),'table-3.xml':('synthetic-loss',1),
+           'table-2.xml':('synthetic-partition',2),'table-3.xml':('data-loss',1),
            'table-4.xml':('synthetic-request',8)}
     mapping=[dict(segment='s'+str(j),members=[j,j+2],device='ANE',program='model',ops='ops',
                  basis='observed_partition',row='table-2.xml#'+str(j+1)) for j in range(2)]
@@ -51,6 +51,11 @@ class Gate(unittest.TestCase):
                 mod(c,d,d['marks'],d['mapping'],d['executions'])
                 with self.assertRaises(ValueError):run(c,d,f)
         for k,mod in {
+            'loss row is not a loss record':lambda c,d,m,g,e:d.update(loss_locators=['table-4.xml#1']),
+            'boolean marker':lambda c,d,m,g,e:m[0].update(end_id=True),
+            'boolean link':lambda c,d,m,g,e:e[0].update(sign_id=True),
+            'boolean iteration':lambda c,d,m,g,e:m[0].update(iteration=False),
+            'empty request':lambda c,d,m,g,e:e[0].update(request='   '),
             'dropped sign':lambda c,d,m,g,e:m.pop(),
             'heldout drift':lambda c,d,m,g,e:m[3].update(begin=3030),
             'bad clock':lambda c,d,m,g,e:c[0].update(outer_begin=109),

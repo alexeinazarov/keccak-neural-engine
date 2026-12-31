@@ -36,6 +36,27 @@ class TestShortlistAdapter(unittest.TestCase):
             self.assertTrue(all(m['batch']==32 and m['alphabet']=='signed' for m in p['models']))
             adapter.check(p, subset)
 
+    def test_rehearsal_and_bad_routes(self):
+        for subset, count in [('expanded-10/1',640),('core-7/1',448)]:
+            run = self.invoke(subset,'--rehearse')
+            self.assertEqual(run.returncode,0,run.stderr)
+            result=json.loads(run.stdout)
+            self.assertFalse(result['authorized'])
+            self.assertEqual(result['model_calls_executed'],0)
+            self.assertEqual(result['routes_checked'],count)
+            self.assertEqual(result['placement'],'UNRESOLVED')
+            self.assertEqual(len({r['requests_sha256'] for r in result['models']}),count//64)
+        p=adapter.preflight('expanded-10/1')
+        rows=list(adapter.dry_requests(p))
+        self.assertEqual(len(adapter.audit_requests(p,rows)),10)
+        g2=next(r for r in rows if r['label']=='New-G2-H-B32')
+        for bad in (rows[:8]+[dict(rows[0],call=8)]+rows[9:],
+                    [dict(g2,label=rows[0]['label'])]+rows[1:],
+                    [r for r in rows if r['label']!='New-Y-W-B32'],
+                    [dict(rows[0],call=False)]+rows[1:], rows+[None]):
+            with self.assertRaises(ValueError):
+                adapter.audit_requests(p,bad)
+
     def test_mutations(self):
         p = adapter.preflight('expanded-10/1')
         changes = [('authorized',True), ('subset','core-7/1'), ('placement','ANE'),
@@ -81,6 +102,10 @@ class TestShortlistAdapter(unittest.TestCase):
             good = run()
             self.assertEqual(good.returncode,0,good.stderr)
             self.assertEqual(good.stdout,self.invoke('expanded-10/1').stdout)
+            dry=subprocess.run([sys.executable,'-B',str(kit/'shortlist_preflight.py'),
+                                '--subset','expanded-10/1','--rehearse'],capture_output=True,timeout=30)
+            self.assertEqual(dry.returncode,0,dry.stderr)
+            self.assertEqual(json.loads(dry.stdout),adapter.rehearse('expanded-10/1'))
             verifier=kit/'shortlist/verify_panel.py'
             original=verifier.read_bytes()
             verifier.write_bytes(b'raise RuntimeError("SWAPPED CODE EXECUTED")\n')

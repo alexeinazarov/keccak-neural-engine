@@ -93,9 +93,9 @@ def calibration(calls,marks,token,mode):
     ids=set();windows=[];last=-1;hostend=-1
     for i,(c,m) in enumerate(zip(calls,marks)):
         label='Prediction' if mode=='predict' else 'KnownControl'
-        need(m['name']==label and m['iteration']==c['iteration']==i and m['mode']==mode,'signpost identity')
+        need(m['name']==label and intval(m['iteration'])==intval(c['iteration'])==i and m['mode']==mode,'signpost identity')
         need(c['enabled'] is True and c['token']==m['token']==token,'disabled or wrong capture')
-        need(intval(m['id'])>0 and m['id'] not in ids and m['end_id']==m['id'],'signpost id')
+        need(intval(m['id'])>0 and m['id'] not in ids and intval(m['end_id'])==m['id'],'signpost id')
         ids.add(m['id'])
         b,e=map(intval,(m['begin'],m['end']))
         a,s,t,z=map(intval,(c['outer_begin'],c['start_ns'],c['end_ns'],c['outer_end']))
@@ -108,6 +108,19 @@ def calibration(calls,marks,token,mode):
     lo=max(x for x,y in train);hi=min(y for x,y in train)
     need(max(x for x,y in windows)<=min(y for x,y in windows),'held-out or clock inconsistency')
     return lo,hi
+def row_family(files,x,role):
+    """Check locator bounds and rule out impossible source roles; not a decoder."""
+    f,sep,t=x.partition('#')
+    need(f in files and sep and re.fullmatch('[1-9][0-9]*',t) and int(t)<=intval(files[f][1]),'bad row')
+    schema=files[f][0].casefold()
+    if role=='sign':need(schema in FAMILIES['os'],'wrong app schema')
+    if role=='loss':need(schema in FAMILIES['loss'],'wrong loss schema')
+    if role in ('map','exec','join'):
+        need(schema not in FAMILIES['os']|FAMILIES['os_args']|FAMILIES['cpu']|FAMILIES['loss']
+             |FAMILIES['process']|FAMILIES['gpu_submit'],'unsupported evidence role')
+    if role=='map':need(schema not in FAMILIES['ane']|FAMILIES['gpu'],'hardware interval is not a map')
+    return schema
+
 def validate(calls,mode,doc,files,nops,device,target=False):
     """Check normalized traces using the whole even-call calibration uncertainty.
     Return human-review flags. No public raw semantic decoder is assumed."""
@@ -116,14 +129,8 @@ def validate(calls,mode,doc,files,nops,device,target=False):
     need(doc['compiled'] and doc['ops'] and type(nops) is int and nops>0,'unbound graph')
     roles={};signs={};used=set();origin={};maps={};executed=set()
     def loc(x,role):
-        f,sep,t=x.partition('#')
-        need(f in files and sep and re.fullmatch('[1-9][0-9]*',t) and int(t)<=files[f][1],'bad row')
+        row_family(files,x,role)
         need(roles.setdefault(x,role)==role,'cross-role reuse')
-        if role=='sign':need(files[f][0].casefold() in FAMILIES['os'],'wrong app schema')
-        if role in ('map','exec','join','loss'):
-            need(files[f][0].casefold() not in FAMILIES['os']|FAMILIES['os_args']|FAMILIES['cpu'],
-                 'app signpost or CPU sample cannot prove this role')
-        if role=='map':need(files[f][0].casefold() not in FAMILIES['ane']|FAMILIES['gpu'],'hardware interval is not a map')
         return x
     for l in doc['loss_locators']:loc(l,'loss')
     need(doc['loss_locators'],'no loss evidence')
@@ -146,8 +153,8 @@ def validate(calls,mode,doc,files,nops,device,target=False):
     for e in doc['executions']:
         i=intval(e['iteration']);need(0<=i<len(calls),'bad call')
         need(e['process']==doc['process'] and e['capture']==doc['capture'] and e['program']==doc['compiled'],'foreign execution')
-        need(e['request'] and requests.setdefault(e['request'],i)==i and iterations.setdefault(i,e['request'])==e['request'],'ambiguous request')
-        need(e['sign_id']==marks[i]['id'] and e['kind']=='completed_computation','not call-linked computation')
+        need(type(e['request']) is str and e['request'].strip() and requests.setdefault(e['request'],i)==i and iterations.setdefault(i,e['request'])==e['request'],'ambiguous request')
+        need(intval(e['sign_id'])==marks[i]['id'] and e['kind']=='completed_computation','not call-linked computation')
         row=loc(e['row'],'exec')
         need(row not in origin,'execution reused');origin[row]=i
         causal=loc(e['join_row'],'join')

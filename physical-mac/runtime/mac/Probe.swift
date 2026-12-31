@@ -12,11 +12,14 @@ let sign = OSSignposter(subsystem: "org.keccak.study", category: "Permutation")
 if args.count == 3 && args[1] == "--signpost-ping" {
     let token = args[2]
     guard token.count == 32 && token.allSatisfy({ $0.isHexDigit }) else { exit(2) }
-    if sign.isEnabled {
-        let marker = sign.beginInterval("Ready", id: sign.makeSignpostID(),
-            "v2 cap=\(token, privacy: .public) call=0 mode=ping phase=B")
-        sign.endInterval("Ready", marker, "v2 cap=\(token, privacy: .public) call=0 mode=ping phase=E")
-    }
+    // A successful process exit does not prove delivery. Tell the observer
+    // when the producer itself was disabled at either endpoint.
+    guard sign.isEnabled else { exit(78) }
+    let marker = sign.beginInterval("Ready", id: sign.makeSignpostID(),
+        "v2 cap=\(token, privacy: .public) call=0 mode=ping phase=B")
+    let enabledAtEnd = sign.isEnabled
+    sign.endInterval("Ready", marker, "v2 cap=\(token, privacy: .public) call=0 mode=ping phase=E")
+    guard enabledAtEnd else { exit(78) }
     exit(0)
 }
 func auditAnchor() -> [String:UInt64] {

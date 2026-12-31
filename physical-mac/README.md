@@ -27,6 +27,34 @@ bash "$KIT/run.sh" --out "$HOME/keccak-ordinary-01" --profile smoke \
 
 `--profile strict` and combined-template capture through the old eager launcher are disabled in this candidate. `Start Research.command` on an authenticated distribution now initializes a private commissioning session after consent and explicit template selection, not an eager strict/adaptive cohort. An unsupported Mac or rejected security prompt is a compatibility result; do not bypass OS protections.
 
+## Offline rehearsal and evidence limits
+
+From the repository root, run:
+
+```sh
+python3 -B physical-mac/shortlist_preflight.py --subset expanded-10/1 --rehearse
+```
+
+In a verified relocated kit use `python3 -B "$KIT/shortlist_preflight.py" --subset expanded-10/1 --rehearse`.
+This hashes each actual package's model and weights, walks the 64 ordered raw input and expected-output
+batches per label and reconciles each request with the independently verified plan. Expect 640 routes,
+zero predictions, `authorized=false` and `placement=UNRESOLVED`. This is not a recording or a release.
+The old launcher remains separate. Never feed these labels into its eight-fixture loop.
+
+A completed CPU or GPU computation on a measured request is sufficient to reject exclusivity even
+when some other operations remain opaque. A warm-up, sample, dispatch, device preference or overlapping
+interval is not. The independent evidence path in `request_evidence.py` requires a separately established
+request roster, producer instance, execution row, causal link, interval and observed partition.
+It cannot issue a positive placement verdict. Only synthetic tests currently provide a decoder.
+Without a qualified decoder, the standard CLI does **not** infer a negative from a proposed witness,
+and no claim of ANE-only execution follows. Do not construct decoder inputs from review annotations.
+
+The Swift readiness probe now distinguishes disabled emission (exit 78) from a sent ping with no
+matching observed pair. Both prevent progression if readiness cannot be established. A positive
+ping is not proof of trace retention. Before target use, validate the Swift build on macOS, qualify
+the decoder with real exports and matched CPU-only, mixed, and unrelated-work controls, and review
+a separate ten-model native executor. The physical hold remains in force.
+
 ## Native tool qualification before commissioning
 
 Prefer supported Apple tools. The independent [ANEForge paper](https://doi.org/10.1002/spe.70124) and

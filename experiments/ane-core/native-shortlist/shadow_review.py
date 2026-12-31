@@ -4,56 +4,31 @@ The trusted side must decode independently of the proposed witness, including
 the target identity, link, execution, marks and operation mapping. Never create
 this evidence from the witness itself. Only synthetic tests supply it today.
 """
-from dataclasses import dataclass
+from pathlib import Path
 import json
+import sys
+
+# The same filter is shipped in the Mac runtime. No second fallback policy.
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'physical-mac/runtime/mac'))
+try:
+    from request_evidence import DecodedComputation, TargetCall, fallback, select
+finally:
+    sys.path.pop(0)
 
 
-@dataclass(frozen=True)
-class DecodedComputation:
-    # Construct only for actual completed computational work, never host activity.
-    capture: str
-    process: str
-    program: str
-    ops: str
-    iteration: int
-    request: str
-    sign_id: int
-    row: str
-    join_row: str
-    segment: str
-    device: str
-    start: int
-    end: int
-    mark: dict
-    mapping: dict
-    kind: str
-
-
-def compare(doc, target, decoded=None):
-    """Compare reviewed rows, independently of global coverage or loss checks.
-
-    target is the separately established (capture, process, program, ops).
-    Findings from the trusted side survive omissions in the proposed document.
-    Even a complete match does not establish placement.
-    """
-    result = dict(placement='UNRESOLVED', findings=[], bindings='no decoder')
+def compare(doc, target, decoded=None, *, roster=None, nops=None):
+    """Negative evidence is independent of the witness and of full coverage."""
+    result = dict(placement='UNRESOLVED', exclusivity='UNRESOLVED',
+                  findings=[], bindings='no decoder')
     if decoded is None:
         return result
-    expected = {}
-    events = set()
-    for r in decoded:
-        if type(r) is not DecodedComputation:
-            raise ValueError('not a decoded computation')
-        if (r.capture, r.process, r.program, r.ops) != target:
-            continue
-        if r.kind != 'completed_computation':
-            continue
-        if r.join_row in expected or r.row in events:
-            raise ValueError('ambiguous source identity')
-        events.add(r.row)
-        expected[r.join_row] = r
-        if r.device in ('CPU', 'GPU'):
-            result['findings'].append((r.iteration, r.device, r.row))
+    if roster is None:
+        result['bindings'] = 'no independent roster'
+        return result
+    expected = select(target, roster, decoded, nops)
+    result['findings'] = fallback(expected)
+    if result['findings']:
+        result['exclusivity'] = 'REJECTED'
     result['bindings'] = 'mismatch'
     if not expected:
         return result

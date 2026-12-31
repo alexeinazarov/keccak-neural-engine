@@ -7,7 +7,7 @@ import json
 import sys
 import unittest
 
-from shadow_review import compare, DecodedComputation
+from shadow_review import compare as review, DecodedComputation, TargetCall
 from verify_panel import check_schedule, preflight
 
 ROOT = Path(__file__).resolve().parent
@@ -16,6 +16,13 @@ import witness_v2
 
 TOKEN = 'f' * 32
 TARGET = TOKEN, 'test-A', 'fixture', 'test-op-list'
+
+
+ROSTER = tuple(TargetCall(i, f'req-{i}', i+1) for i in range(32))
+
+
+def compare(doc, target, decoded=None):
+    return review(doc, target, decoded, roster=ROSTER, nops=2)
 
 
 def fixture(device='ANE'):
@@ -91,6 +98,64 @@ class Bindings(unittest.TestCase):
             changed = deepcopy(doc)
             changed['executions'][0][key] = value
             self.assertEqual(compare(changed, TARGET, source)['bindings'], 'mismatch')
+
+    def test_scoped_rejection(self):
+        for device in ('CPU', 'GPU'):
+            _, doc, _, rows = fixture(device)
+            doc['mapping'] = []
+            doc['complete_inventory'] = False
+            for witness in (doc, {}, None):
+                verdict = compare(witness, TARGET, rows[:1])
+                self.assertEqual(verdict['exclusivity'], 'REJECTED')
+                self.assertEqual(verdict['placement'], 'UNRESOLVED')
+            self.assertEqual(review(doc, TARGET, rows)['findings'], [])
+            self.assertEqual(review(doc, TARGET, rows)['bindings'], 'no independent roster')
+            for change in (dict(kind='host_dispatch'), dict(kind='cpu_sample'),
+                           dict(process='other'), dict(request='warmup'), dict(ops='stale')):
+                self.assertEqual(compare(doc, TARGET, [replace(rows[0], **change)])['exclusivity'],
+                                 'UNRESOLVED')
+
+    def test_exclude_warmup_and_keep_target(self):
+        _, doc, _, rows = fixture()
+        cpu = fixture('CPU')[-1][0]
+        warm = replace(cpu, request='warmup', row='events#33', join_row='links#33')
+        self.assertEqual(compare(doc, TARGET, rows+[warm]), compare(doc, TARGET, rows))
+        self.assertEqual(compare(doc, TARGET, [warm, cpu])['findings'], [(0,'CPU','events#1')])
+
+    def test_ambiguous_decodes_rejected(self):
+        _, doc, _, rows = fixture('CPU')
+        for change in (dict(request='req-1'), dict(iteration=False), dict(sign_id=True),
+                       dict(mark=dict(rows[0].mark, end_id=True)),
+                       dict(mapping=dict(rows[0].mapping, members=[2])),
+                       dict(mapping=dict(rows[0].mapping, basis='preferred')),
+                       dict(mapping=dict(rows[0].mapping, device='ANE')),
+                       dict(join_row='events#1'), dict(start=1)):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                compare(doc, TARGET, [replace(rows[0], **change)])
+        with self.assertRaises(ValueError):
+            compare(doc, TARGET, rows+[rows[0]])
+        for call in (TargetCall(1,'req-0',2),TargetCall(1,'req-1',1),TargetCall(True,'req-1',2)):
+            with self.assertRaises(ValueError):
+                review(doc, TARGET, rows, roster=(ROSTER[0],call), nops=2)
+
+    def test_plan_completion_is_not_attribution(self):
+        from plan_probe import audit_policy
+        src = dict(output='y',semantic_operation_count=1,
+                   operations=[dict(output='y',operator='reshape',ordinal=0)])
+        op = dict(ordinal=0,op='ios18.reshape',outputs=['y'],nested_blocks=0,
+                  preferred='MLCPUComputeDevice',supported=['MLCPUComputeDevice'])
+        text = 'func main() {\n tensor<fp16> y = reshape(x=x);\n } -> (y);\n}'
+        for mil,change,ok in [(text,{},True),(None,{},False),
+                              (text.replace('-> (y)','-> (x)'),{},False),
+                              (text,dict(preferred=None),False),
+                              (text,dict(supported=[]),False),
+                              (text,dict(query_error='unavailable'),False),
+                              (text,dict(ordinal=False),False)]:
+            entry=dict(operations=[dict(op,**change)])
+            audit_policy(entry,src,mil)
+            self.assertEqual(entry['query_status']=='complete','query_error' not in change)
+            self.assertEqual(entry['status']=='complete',ok)
+            self.assertEqual(entry['runtime_coverage'],'not measured')
 
     def test_physical_schedule(self):
         plan = preflight(ROOT)

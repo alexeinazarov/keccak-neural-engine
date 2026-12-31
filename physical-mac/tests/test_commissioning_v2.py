@@ -25,7 +25,7 @@ def mock(d):
                 join_row=f'table-4.xml#{i+1}',start=t+10,end=t+250))
         phases.extend(dict(token=tok,i=i,mode='cpu',phase=p) for p in 'BE')
     put(d/'traced.json',dict(mode='cpu',traced=True,capture=tok,protocol=w.VERSION,binding=h,calls=calls))
-    tables=[('os-signpost',64),('synthetic-compute',32),('synthetic-partition',1),('synthetic-loss',1),
+    tables=[('os-signpost',64),('synthetic-compute',32),('synthetic-partition',1),('data-loss',1),
             ('synthetic-request',32),('time-profile',1)]
     toc=d/'toc.xml'
     toc.write_text('<trace-toc><run number="1"><data>'+''.join('<table schema="'+s+'"/>' for s,n in tables)+'</data></run></trace-toc>')

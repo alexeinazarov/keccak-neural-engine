@@ -84,9 +84,31 @@ def coverage(nops,calls,ranges,xml,device,*,target=False):
         need(e['device']==device,'unknown or mismatched placement')
         seen[i].update(range(lo,hi+1))
     need(all(s==expected for s in seen),'partial call or operation coverage')
-def manual(run,sub,key,mode,device,nops,*,target=False):
+def manual(run,sub,key,mode,device,nops,*,target=False,decoder=None):
     tr,xml,calls=evidence(run,sub,key,mode)
     path=run/sub
+    # A separately qualified decoder may disprove exclusivity before any
+    # complete-map checks. No decoder is enabled by the CLI. Never accept one
+    # from a file, environment variable, annotation, or review flag.
+    if target and decoder is not None:
+        from request_evidence import target_observations
+        need(mode=='predict' and device=='ANE','unexpected observation scope')
+        ident=read(run/'binding.json')
+        need(sha(run/'binding.json')==key and ident['program']['ops']==nops,'observation binding')
+        capture=read(path/'traced.json')['capture']
+        index_digest=sha(path/'index.json')
+        trace_digest=tree(path/'activity.trace')[0]
+        observation=decoder(path/'activity.trace',path/'index.json')
+        need(sha(path/'index.json')==index_digest and tree(path/'activity.trace')[0]==trace_digest
+             and sha(path/'traced.json')==tr['workload_receipt'] and sha(run/'binding.json')==key,
+             'observation changed during decode')
+        from witness_v2 import xml_bind
+        bad=target_observations(observation,capture=capture,program=ident['compiled_sha256'],
+            ops=ident['ops_sha256'],nops=nops,count=len(calls),
+            index_digest=index_digest,trace_digest=trace_digest,files=xml_bind(path,tr))
+        if bad:
+            i,device_name,_=bad[0]
+            raise ObservedTargetFallback(f'independently decoded target computation on {device_name} at call {i}')
     q=read(path/'review.json')
     need(q.get('binding')==key and q.get('index')==sha(path/'index.json') and q.get('intervals')==sha(path/'intervals.csv'),'review unbound')
     need(q.get('method') and q.get('clock_alignment') and q.get('auditor_role'),'review must explain evidence')
@@ -100,7 +122,7 @@ def manual(run,sub,key,mode,device,nops,*,target=False):
     coverage(nops,calls,raw,xml,device,target=target)
     need(all(q.get(k) is True for k in ('complete_computational_coverage','no_event_loss','no_unresolved_partitions')),'review incomplete')
     return tr['template_sha256']
-def strict(run,control):
+def strict(run,control,*,decoder=None):
     v,k=binding(run)
     need(v['label'] in ('W8','V32') and v['policy'] in ['CPU_AND_NE','ALL'],'policy')
     h=v['host']
@@ -125,7 +147,7 @@ def strict(run,control):
         need(t==manual(control,name+'Combined',j,name.lower(),name,1),'control template mismatch')
     # Failed or unestablished calibration cannot be mistaken for target fallback.
     need(read(run/'Combined'/'index.json').get('template_sha256')==t,'target template mismatch')
-    need(t==manual(run,'Combined',k,'predict','ANE',v['program']['ops'],target=True),'target template mismatch')
+    need(t==manual(run,'Combined',k,'predict','ANE',v['program']['ops'],target=True,decoder=decoder),'target template mismatch')
     # Structural evidence validation does not interpret event payload semantics, clocks
     # or compiled partitions. Never automatically certify a physical placement pass.
     return dict(result='NOT DEMONSTRATED',review_status='INDEPENDENT REVIEW SUPPLIED AND STRUCTURAL COVERAGE CHECKED',binding=k,control=j,scope='only the 32 annotated target calls',evidence='semantic attribution and corroborated independent physical review required')

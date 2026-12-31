@@ -60,6 +60,29 @@ class Recheck(unittest.TestCase):
         self.assertEqual(result['measured_calls'],1152)
         self.assertEqual(result['unique_input_states'],256)
 
+    def test_exact_matching_and_ties(self):
+        rows = observations()
+        tied = h.summary(rows)['phase_drift']
+        self.assertEqual(tied['aligned_pairs'],0)
+        self.assertEqual(tied['changed_winner_pairs'],0)
+        for row in rows:
+            if row['label'] == h.H:
+                m=row['metrics']
+                m.update(predict_ns=20 if row['block']<6 else 3,
+                         encode_and_provider_ns=1 if row['block']>=6 else 7,
+                         read_decode_ns=1 if row['block']>=6 else 7)
+        drift=h.summary(rows)['phase_drift']
+        self.assertEqual(drift['aligned_pairs'],6)
+        self.assertEqual(drift['changed_winner_pairs'],6)
+        for pair in drift['pairs']:
+            self.assertEqual(h.design()[pair['first_block']-1],h.design()[pair['repeat_block']-1])
+        x=next(r['metrics'] for r in rows if r['label']==h.H and r['block']==0)
+        x['encode_and_provider_ns']=0
+        x['eight_call_medians_ns']=[1,1,44,44]
+        drift=h.summary(rows)['phase_drift']
+        self.assertEqual(drift['aligned_pairs'],5)
+        self.assertEqual(drift['blocks_with_both_octet_winners'],[1])
+
     def test_constant_effect_not_reversed(self):
         rows=observations()
         for row in rows:

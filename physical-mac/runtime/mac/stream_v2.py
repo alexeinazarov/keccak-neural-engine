@@ -72,17 +72,31 @@ def run(target,mode,command,d,calls):
         def snap():
             with lock:return list(rows)
         def ping(field):
+            attempts=[]
+            state.setdefault('sentinel_attempts',{})[field]=attempts
             for _ in range(7):
                 if p.poll() is not None:break
                 tok=secrets.token_hex(16)
                 r=sp.run([str(target),'--signpost-ping',tok],stdout=sp.DEVNULL,stderr=el,timeout=4)
-                if r.returncode:raise ValueError('sentinel process failed')
+                if r.returncode==78:
+                    # Streaming may still be starting. Retain the original bounded
+                    # readiness window, but never accept a disabled attempt.
+                    attempts.append('disabled')
+                    time.sleep(.80)
+                    continue
+                if r.returncode:
+                    attempts.append('producer_error')
+                    raise ValueError('sentinel process failed')
+                attempts.append('no_matching_pair')
                 for _ in range(8):
                     time.sleep(.10)
                     try:pairs(snap(),tok,'ping',1)
                     except ValueError:continue
+                    attempts[-1]='observed'
                     state[field]=tok
                     return True
+            if attempts and all(v=='disabled' for v in attempts):
+                state['failure']='sentinel_disabled_'+field
             return False
         rec={'exit':None,'reason':'observer_not_ready'}
         try:
@@ -91,8 +105,8 @@ def run(target,mode,command,d,calls):
                 rec=command()
                 state['alive_after']=p.poll() is None
                 state['tail_ping']=ping('post_token')
-                if not state['tail_ping']:state['failure']='tail_sentinel'
-            else:state['failure']='readiness_or_ndjson_schema'
+                if not state['tail_ping']:state.setdefault('failure','tail_sentinel')
+            else:state.setdefault('failure','readiness_or_ndjson_schema')
         except (ValueError,sp.TimeoutExpired,OSError) as exc:
             state['failure']=type(exc).__name__
         finally:

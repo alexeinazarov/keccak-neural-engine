@@ -59,6 +59,44 @@ def metrics(data):
                 wall_ns=int(info['wall_ns']), process_ns=int(info['process_ns']))
 
 
+def phase_drift(orders, blocks):
+    """Match by permutation, not slot in pass. Directional evidence, not causality."""
+    fields = ('predict_ns', 'encode_and_provider_ns', 'read_decode_ns')
+    def direction(a, b, field):
+        # Sign of change in H/W without rounding. Zero host phases can occur
+        # below clock resolution. Neither missing ratios nor ties count as agreement.
+        x, y = (blocks[a][k][field] for k in (H,W))
+        u, v = (blocks[b][k][field] for k in (H,W))
+        if min(x,y,u,v) <= 0:
+            return None
+        # These are integer or half-integer medians; compare exact products.
+        from fractions import Fraction
+        delta = Fraction(u)*Fraction(y) - Fraction(x)*Fraction(v)
+        return (delta>0) - (delta<0)
+
+    pairs = []
+    first = {tuple(order):i for i,order in enumerate(orders[:6])}
+    for b in range(6,12):
+        a = first[tuple(orders[b])]
+        signs = {field:direction(a,b,field) for field in fields}
+        span = [(blocks[i][H]['predict_ns'] - blocks[i][W]['predict_ns']) for i in (a,b)]
+        pairs.append(dict(first_block=a+1,repeat_block=b+1,change_H_over_W=signs,
+                          same_nonzero_direction=len(set(signs.values()))==1
+                          and signs['predict_ns'] in (-1,1),
+                          changed_winner=min(span)<0<max(span)))
+    switches = []
+    for i, block in enumerate(blocks):
+        h,w = [block[k]['eight_call_medians_ns'] for k in (H,W)]
+        need(len(h)==len(w)==4, 'incomplete octets')
+        gaps = [u-v for u,v in zip(h,w)]
+        if min(gaps)<0<max(gaps):
+            switches.append(i+1)
+    return dict(scope='Descriptive only; one guest. Not independent host trials or device attribution.',
+                pairs=pairs, aligned_pairs=sum(t['same_nonzero_direction'] for t in pairs),
+                changed_winner_pairs=sum(t['changed_winner'] for t in pairs),
+                blocks_with_both_octet_winners=switches)
+
+
 def summary(rows):
     orders = design()
     need(len(rows)==3*len(orders), 'incomplete session')
@@ -68,7 +106,8 @@ def summary(rows):
         block={}
         for pos,label in enumerate(order):
             row=rows[3*b+pos]
-            need((row['block'],row['position'],row['label'])==(b,pos,label),'mixed order')
+            need(type(row['block']) is int and type(row['position']) is int
+                 and (row['block'],row['position'],row['label'])==(b,pos,label),'mixed order')
             need(type(row['start_ns']) is int and type(row['end_ns']) is int
                  and row['end_ns']>row['start_ns']>=previous, 'overlapping launches')
             previous=row['end_ns']
@@ -88,6 +127,7 @@ def summary(rows):
                     tied_blocks=sum(t==1 for t in ratios))
 
     return dict(scope=SCOPE,blocks=len(blocks),unique_input_states=256,
+                phase_drift=phase_drift(orders,blocks),
                 measured_calls=len(rows)*CALLS,
                 pairwise={f:[paired(a,b,f) for a,b in itertools.combinations(LABELS,2)]
                           for f in ('predict_ns','service_ns')},
@@ -107,7 +147,7 @@ def seal(tree):
 
 
 def qualify(base):
-    need(sha(PANEL/'SHA256SUMS')=='a71088a0c0e07f6bf0685ecf45cdcb0442a504929b6fbf8c8b83c88e56137068',
+    need(sha(PANEL/'SHA256SUMS')=='cac42e14caa73b2a6f412e9c6f4a0578b3f48242363823c10548f86b8b5e1c50',
          'unreviewed source manifest')
     idx=verify(PANEL)
     receipt=json.loads((base/'receipt.json').read_bytes())

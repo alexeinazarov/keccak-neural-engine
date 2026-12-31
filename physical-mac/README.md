@@ -173,6 +173,65 @@ python3 comparators/fixed_target_probe.py --build /absolute/path/to/comparators 
 
 The standard hosted workflow separately preserves exact synthetic binaries and original static disassembly for these arms (when qualified), including the explicit-target binary that previously had only a digest and opcode summary. These are public-source synthetic artifacts; no physical user traces are exported automatically. The next controlled comparison can use the identical held-out raw-state corpus only once runtime eligibility is positively qualified. See the [Arm A64 cryptographic instruction reference](https://support.arm.com/documentation/100076/0100/A64-Instruction-Set-Reference/A64-Cryptographic-Algorithms/A64-Cryptographic-instructions) and [LLVM encoding definitions](https://github.com/llvm/llvm-project/blob/main/llvm/lib/Target/AArch64/AArch64InstrFormats.td).
 
+### CPU comparisons on the physical candidate (local opt-in only)
+
+Two questions require different baselines. **Does enabling the SHA-3 compiler
+feature help?** Compare the same ordinary pair implementation at
+`-mcpu=generic+nosha3` (A) and `-mcpu=generic+sha3` (B). B must contain SHA-3
+instructions in the kernel; A must contain none in the scanned code. Compare B
+with the same enabled target and explicit intrinsics (C) to assess the source
+strategy separately. This measures a compiler-target change, including any
+scheduling and register-allocation changes, not a pure per-instruction cost.
+No static scan establishes dynamic instruction retirement.
+
+**What CPU result must the accelerator beat?** Screen A/B/C, the host-targeted
+ordinary scalar and pair modes, and the host-targeted intrinsics pair if its
+own native feature checks pass. Use the fastest correct *tested* CPU mode,
+not CPU-only Core ML, as the practical baseline. Report its held-out result
+even if another mode wins on confirmation. These are whole synchronous
+permutation calls on raw states. A future comparison needs the same input and
+output boundary, including required layout conversion on the other side.
+Neither a physical target nor a hardware placement claim is enabled here.
+
+From a new trusted checkout or rebuilt, verified kit with Python 3.12 and
+Xcode on a non-root native arm64 Mac, review the plan first. The second command
+is for a separately approved quiet, AC-powered CPU session only. It never
+starts automatically, and is not part of the volunteer instructions.
+
+```bash
+python3 -B comparators/cpu_baselines.py
+# Only with operator approval, using a fresh absolute private path:
+python3 -B comparators/cpu_baselines.py --execute-cpu --out "$HOME/cpu-b32-01"
+```
+
+The runner compiles fresh local C binaries, not the binaries from GitHub
+artifacts or a previous static study. It checks the OS feature, target macros,
+raw code and disassembly, records binary and primary text digests, requires
+the canonical six-size correctness checks and corrupt-output rejections,
+and stops on an unresolved required arm. No CI, elevated execution, download,
+upload, accelerator call or fallback. The physical label is an operator
+condition, not something inferred from the CPU feature bit.
+
+* B32 means 32 raw 200-byte states per call. Each fresh driver process warms
+  up 64 times and records 256 serial calls, checking output outside the timed
+  interval. Every block includes every eligible mode. Randomized rotations
+  balance order within each stage and confirmation shard; seed 20261231.
+* Screen on the 256 synthetic B32 states with two balanced cycles. Freeze
+  the minimum median of block medians (nanoseconds per batch; ties by label)
+  and its binary digest in `selection.json`. Then confirm all modes on the
+  disjoint 2,048-state panel, eight shards of eight batches. There are five
+  or six eligible modes, hence 10 or 12 screening blocks and 40 or 48
+  confirmation blocks. Different calls on the same inputs are not independent
+  samples. These are descriptive estimates within one session, not a confidence
+  interval or a universal ranking.
+* `receipt.json` reports the frozen mode's confirmation time and rank, and
+  paired median time ratios A/B and B/C. A ratio above 1 favors the denominator.
+  Read the private power records before interpreting the numbers. Missing
+  power or thermal data are not certification. Repeat independently before
+  drawing a hardware conclusion. Reject interrupted folders. A complete
+  session includes raw CSVs, block schedules, rechecked summaries and an
+  unsigned SHA-256 inventory. Keep local compiler paths and logs private.
+
 ### Frozen ten-model shortlist: offline preflight
 
 The physical kit currently has **no ten-model execution route**. Its probe's
@@ -194,3 +253,38 @@ provides a commissioning receipt, V32 release, native execution or placement
 evidence. The historical launcher remains unchanged.
 
 The sealed kit contains a separate exact manifest-bound shortlist payload; in a relocated kit run `python -B shortlist_preflight.py --subset expanded-10/1`. Its output must match the checkout plan byte-for-byte. The existing kit inventory is checked first.
+
+### Hosted CPU timing recheck
+
+The manual `native-shortlist` job still validates all ten models first. Its new,
+separate timing check reuses the same compiled models, driver and first corpus
+shard in that job. It tests Y-H, Y-W and H25 in all six orders twice (two shuffled
+cycles; seed 20261231). The three were selected after the earlier results, so
+this is a targeted follow-up, not a population-wide ranking. Each model
+appears in each position four times; each pair runs in each relative order
+six times. A block comprises three consecutive, not simultaneous, launches.
+
+Each launch gives 32 measured B32 calls after the driver's 72 pre-timing
+calls. Each group of eight sees the same inputs. That makes 1,152 timed calls,
+but only 256 distinct states, 12 blocks and one host session per workflow.
+The summary keeps four eight-call medians per launch, paired time ratios by
+relative order, and position-specific medians. A ratio above one means the
+numerator took longer. A sign reversal is a sensitivity flag, not a statistical
+test of causation. The prediction clock covers the Core ML call. Service
+time also includes encoding, provider creation and output reading/decoding;
+verification, initial load and process startup are excluded and not silently
+folded into inference. The phase medians are not added to each other.
+
+Check the raw windows under `shortlist-bootstrap/hosted-recheck`. The stage
+fails on an incomplete or inconsistent record rather than filling gaps or
+substituting prior timing. An earlier correctness receipt remains distinct.
+Use a trusted checkout of the exact source revision and unpack the artifact
+into a new directory. The offline check reads files only, not executable code
+from the artifact:
+
+```bash
+python3 -B ci/hosted_recheck.py --replay "$ART/shortlist-evidence" "$ART/shortlist-bootstrap/hosted-recheck"
+```
+
+This does not run the local CPU target experiment, authorize a physical
+trial or demonstrate ANE placement.

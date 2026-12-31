@@ -2,6 +2,46 @@
 
 **Research status:** exact permutation implementation, the pilot investigator reported evidence consistent with ANE involvement, exclusive execution of all 24 rounds not demonstrated. This version is a candidate for independent review and Mac commissioning, not a released or physically validated product. The frozen [original kit and instructions](https://github.com/alexeinazarov/keccak-neural-engine/tree/b72f882dfd875270ce420f200226b3d70ffa4e7d/physical-mac) remain citable; their eager strict cohort is retired in this candidate.
 
+## Single entry point (local review build)
+
+From a clean checkout: `bash "physical-mac/Start Research.command"`. From a sealed kit:
+`bash "Start Research.command"`. The same launcher handles the build, preparation, controls and
+return file. From either location, append `--rehearse` to exercise routing and FP16 packing only
+(Python 3.11+, no installs, model calls or trace). This is not permission to run on a volunteer's Mac.
+
+The source build uses a fresh directory outside Git and prompts before downloading pinned wheels.
+A sealed kit can reuse its locked environment. The Mac owner separately confirms CHECK (plain)
+or RECORD (one private trace) before the live controls. These are consent prompts, not analysis steps.
+With no tracked, pre-reviewed `physical-mac/combined.tracetemplate`, the build is untraced only.
+A recording build binds the template into BUILD and the inventory. No runtime template substitution.
+An error during recording stops the run, never silently downgrades it to a plain check.
+
+The diagnostic process executes two CPU and two Metal checks outside model predictions, then
+16 matched pairs of the same compiled ANEControl graph. Each of eight inputs is run twice
+under each policy, with the opposite order on its second pair. The private key is hashed
+before launch; keep it and the policy-labelled receipt away from the reviewer until scoring.
+CPU_ONLY is a controlled CPU prediction. CPU_AND_NE is a *policy*, not a positive example of
+ANE use, CPU fallback, or a genuine split. Two predictions do not form one mixed request.
+The plain path checks outputs, not placement. The traced path also checks the observer, clocks,
+TOC, XML identity and the presence of marker text. None of those identifies all operation owners.
+The two idle intervals are controls, not timing samples. A reviewed real mixed request and
+independently validated decoder remain necessary. No control seals, target or release transitions.
+
+The local folder contains private records. Only the generated `return.json` is intended for
+owner-approved sharing. It has a closed schema with fixed status codes, source identity and counts.
+No shell transcript, filenames, logs, trace contents, process names, credentials or uploads.
+After a successful control check, `private-review-table.json` contains 32 indexed policy and
+duration rows bound to the private call file. Keep that key private until blind review ends;
+it is not a speed comparison. The hosted job separately publishes a W8 CPU smoke extract in its
+compatibility artifact. These samples do not identify device placement or OS effects.
+If startup fails before creating a result, report the short stage, not the log.
+
+For maintainers only, the manual hosted workflow uses `bash run.sh one --hosted-cpu` from
+the mounted kit. This route requires the GitHub-hosted VM signal. It compiles each of ten frozen
+packages and checks 64 distinct signed FP16 inputs against independent expected bytes per model.
+Inputs and results are bound to their ordered hashes. The native panel mode only accepts CPU_ONLY,
+plain mode, 64 calls and the reviewed [1,25,32,64] layout. It is not a physical ANE run.
+
 ## Build and compatibility vs physical experiment
 
 Use a trusted clean source revision (verify the full commit SHA), macOS 15+ on native arm64, trusted Python 3.12 and full Xcode for diagnostics. No administrator privileges are required for normal runs. Build outside the checkout:
@@ -25,7 +65,7 @@ bash "$KIT/run.sh" --out "$HOME/keccak-ordinary-01" --profile smoke \
   --venv "$HOME/keccak-kit-v2.env" --trace-scope none
 ```
 
-`--profile strict` and combined-template capture through the old eager launcher are disabled in this candidate. `Start Research.command` on an authenticated distribution now initializes a private commissioning session after consent and explicit template selection, not an eager strict/adaptive cohort. An unsupported Mac or rejected security prompt is a compatibility result; do not bypass OS protections.
+`--profile strict` and combined-template capture through the old eager launcher are disabled in this candidate. The single-entry diagnostic cannot advance the separate formal commissioning journal. An unsupported Mac or rejected security prompt is a compatibility result; do not bypass OS protections.
 
 ## Offline rehearsal and evidence limits
 
@@ -105,7 +145,7 @@ idle/negative/positive-control measurements; its undocumented counter access is 
 Do not mistake unsupported counters for zero activity. No security settings, private API or SUDO
 commands are changed or invoked by this tool. No release gate is relaxed.
 
-## Physical commissioning: sequential control-first state machine
+## Maintainer reference only: sequential control-first state machine
 
 Select a real custom combined Instruments template on the actual Mac. Inspect installed Xcode instruments and help: Core ML, Neural Engine hardware, Metal/GPU, Time Profiler, application signposts/Points of Interest, process/request identity and available event-loss tracking. No template label alone guarantees any of those data. Save the actual template file locally. If required tracks cannot coexist or cannot be decoded, report the limitation; separate recordings have diagnostic value but cannot establish same-run placement. The kit records the installed tool help and template inventory in the private session.
 

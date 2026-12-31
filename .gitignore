@@ -5,6 +5,22 @@ study/graphs/
 study/results/
 study/logs/
 *.trace
+# Local-only diagnostic files; public receipts require a separate release decision.
+Mac-controls-*/
+Mac-build.*/
+Mac-setup.*/
+observer-private/
+*.trace/
+*.tracetemplate
+!physical-mac/combined.tracetemplate
+table-*.xml
+toc.xml
+traced.json
+order.json
+private-error.txt
+private-inventory.json
+private-review-table.json
+return.json
 *.zip
 *.mlpackage/
 *.pt2

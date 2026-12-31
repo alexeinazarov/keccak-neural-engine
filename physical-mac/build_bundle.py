@@ -70,7 +70,7 @@ def build_ane_control(out_art):
              placement='UNVERIFIED',shape=[1,128,32,128]))
     return d
 
-def build(out,source_commit):
+def build(out,source_commit,control_template=None):
     import platform
     if not re.fullmatch('[a-f0-9]{40}',source_commit):raise ValueError('Expected full source SHA')
     if subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip()!=source_commit:raise ValueError('Source commit mismatch')
@@ -102,6 +102,13 @@ def build(out,source_commit):
         shutil.copy2(ROOT/'physical-mac'/n,out/n)
     from shortlist_preflight import copy_into_kit
     copy_into_kit(out)
+    shutil.copyfile(ROOT/'physical-mac/one_run.py',out/'one_run.py')
+    shutil.copyfile(ROOT/'physical-mac/evidence_extract.py',out/'evidence_extract.py')
+    shutil.copyfile(ROOT/'physical-mac/control_start.sh',out/'control_start.sh')
+    if control_template is not None:
+        if control_template.is_symlink() or not control_template.is_file() or not control_template.stat().st_size:
+            raise ValueError('Expected regular non-empty control template')
+        shutil.copyfile(control_template,out/'combined.tracetemplate')
     shutil.copytree(ROOT/'physical-mac/comparators',out/'comparators',ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
     shutil.copytree(ROOT/'study',out/'study',ignore=shutil.ignore_patterns('__pycache__','*.pyc','graphs','results','logs','.venv'))
     (out/'ci').mkdir();shutil.copy2(ROOT/'ci/variant_study.py',out/'ci/variant_study.py')
@@ -161,10 +168,14 @@ def build(out,source_commit):
     observation=build_probe(ROOT,out,source_commit)
     dump(out/'build-observation.json',observation)
     bind['build_observation_sha256']=sha(out/'build-observation.json')
+    if control_template is not None:
+        bind['control_template_sha256']=sha(out/'combined.tracetemplate')
     bind['binary_sha256']=sha(out/'bin/probe');dump(out/'BUILD.json',bind)
     entries=tree(out);(out/'SHA256SUMS').write_text(''.join(f'{v}  {k}\n' for k,v in sorted(entries.items())))
     subprocess.run([sys.executable,str(out/'verify_bundle.py'),str(out)],check=True)
     subprocess.run([sys.executable,'-B',str(out/'shortlist_preflight.py'),'--subset','expanded-10/1'],stdout=subprocess.DEVNULL,check=True)
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--source-commit',required=True);a=p.parse_args();build(a.out.resolve(),a.source_commit)
+    p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--source-commit',required=True)
+    p.add_argument('--control-template',type=Path,help='Optional operator-reviewed combined Instruments template, sealed at build time')
+    a=p.parse_args();build(a.out.resolve(),a.source_commit,a.control_template)

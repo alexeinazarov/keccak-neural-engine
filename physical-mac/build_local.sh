@@ -18,5 +18,11 @@ COMMIT="$(git -C "$ROOT" rev-parse HEAD)"
 "$OUT.env/bin/python" -m pip install --only-binary=:all: --require-hashes --index-url https://pypi.org/simple -r "$ROOT/physical-mac/requirements-mac-hashes.lock"
 "$OUT.env/bin/python" -m pip check
 export PYTHONDONTWRITEBYTECODE=1 PYTHONOPTIMIZE= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONHASHSEED=0
-"$OUT.env/bin/python" "$ROOT/physical-mac/build_bundle.py" --out "$OUT" --source-commit "$COMMIT"
+TEMPLATE="$ROOT/physical-mac/combined.tracetemplate"
+if [[ -f "$TEMPLATE" ]]; then
+  git -C "$ROOT" ls-files --error-unmatch physical-mac/combined.tracetemplate >/dev/null
+  "$OUT.env/bin/python" "$ROOT/physical-mac/build_bundle.py" --out "$OUT" --source-commit "$COMMIT" --control-template "$TEMPLATE"
+else
+  "$OUT.env/bin/python" "$ROOT/physical-mac/build_bundle.py" --out "$OUT" --source-commit "$COMMIT"
+fi
 printf 'Verified kit: %s\nReusable environment: %s\n' "$OUT" "$OUT.env"

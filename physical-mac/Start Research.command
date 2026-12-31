@@ -4,6 +4,13 @@ set -u
 umask 077
 export PATH="/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH"
 ROOT="$(cd "$(dirname "$0")" && pwd)" || exit 2
+if [[ "$#" == 1 && "$1" == --rehearse ]]; then
+  exec bash "$ROOT/run.sh" one --rehearse
+fi
+[[ "$#" == 0 ]] || { echo 'Use no arguments or --rehearse'; exit 2; }
+if [[ "${KECCAK_PREFLIGHT_ONLY:-0}" != 1 ]]; then
+  exec bash "$ROOT/control_start.sh"
+fi
 BASE="${KECCAK_OUTPUT_ROOT:-$HOME/Downloads}"
 if [[ ! -d "$BASE" ]]; then BASE="$HOME"; fi
 OUT=$(mktemp -d "$BASE/Keccak-Research.XXXXXXXX") || exit 2
@@ -54,33 +61,4 @@ if [[ "$STATUS" != READY ]]; then
   esac
   report; exit 2
 fi
-if [[ ${KECCAK_PREFLIGHT_ONLY:-0} == 1 ]]; then STATUS=PREFLIGHT_ONLY; report; exit $?; fi
-printf 'Keccak accelerator study — staged commissioning\nThis prepares a new private calibration session, not a target experiment.\nNo data is uploaded. Raw diagnostic files remain private.\nPython may download hash-pinned dependencies from PyPI.\n'
-if [[ ${KECCAK_CI:-0} != 1 ]]; then
-  printf 'Type y and press Return to consent to installing the local environment and running tests: '
-  read -r answer || answer=n
-  if [[ "$answer" != y && "$answer" != Y ]]; then STATUS=PARTICIPANT_DECLINED; report; exit 2; fi
-fi
-# Require a user-chosen real combined Instruments template, not a guessed built-in.
-TEMPLATE=${KECCAK_COMBINED_TEMPLATE:-}
-if [[ -z "$TEMPLATE" ]]; then
-  printf 'Enter the absolute path to your combined Instruments .tracetemplate file: '
-  IFS= read -r TEMPLATE || TEMPLATE=
-fi
-if [[ ! -f "$TEMPLATE" || -L "$TEMPLATE" ]]; then STATUS=COMBINED_TEMPLATE_REQUIRED; report; exit 2; fi
-VENV=${KECCAK_EXISTING_VENV:-$OUT/venv}
-if [[ -z ${KECCAK_EXISTING_VENV:-} ]]; then
-  "$PYTHON" -m venv "$VENV" || { STATUS=ENVIRONMENT_FAILED; report; exit 2; }
-  "$VENV/bin/python" -m pip install --only-binary=:all: --require-hashes --index-url https://pypi.org/simple -r "$ROOT/requirements-mac-hashes.lock" || { STATUS=ENVIRONMENT_FAILED; report; exit 2; }
-fi
-export KECCAK_PYTHON="$VENV/bin/python" PYTHONDONTWRITEBYTECODE=1
-if ! "$KECCAK_PYTHON" -m pip check; then STATUS=ENVIRONMENT_FAILED; report; exit 2; fi
-SESSION="$OUT/commissioning"
-if bash "$ROOT/run.sh" commission init --session "$SESSION" --template "$TEMPLATE"; then
-  STATUS=CALIBRATION_SESSION_CREATED
-  printf '\nPrivate session initialized. No target ran. Read the kit README for step-by-step commands.\nSession: %s\n' "$SESSION"
-else
-  STATUS=COMMISSIONING_BLOCKED
-fi
-report || exit 2
-[[ "$STATUS" == CALIBRATION_SESSION_CREATED ]] || exit 2
+STATUS=PREFLIGHT_ONLY; report; exit $?

@@ -2,7 +2,7 @@
 
 ### Helping with an M5 Pro?
 
-[Start here: one short guide for the volunteer and their AI](docs/m5-volunteer.md). The guide includes an optional fillable record. **Preparation only** until the project owner provides a reviewed release on `main` and the Mac owner agrees. No installation or troubleshooting is expected from the volunteer.
+[Start here: one short guide for the volunteer and their AI](docs/m5-volunteer.md). **Preparation only** until the project owner supplies the reviewed commit on `main` and the Mac owner agrees. The intended single entry point after checkout is `bash "physical-mac/Start Research.command"`. The operator need not run individual stages or interpret traces. No results go to Git.
 
 ### Physical M5 Pro strict-placement pilot (28 December 2026)
 

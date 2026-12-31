@@ -3,6 +3,15 @@
 set -euo pipefail
 umask 077
 ROOT="$(cd "$(dirname "$0")" && pwd)"
+if [[ "${1:-}" == one ]]; then
+  shift
+  unset PYTHONPATH PYTHONHOME PYTHONOPTIMIZE
+  export PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+  if [[ "$#" == 1 && "$1" == --rehearse ]]; then
+    exec "${KECCAK_PYTHON:-python3}" -IB "$ROOT/one_run.py" --rehearse
+  fi
+  exec "${KECCAK_PYTHON:-python3.12}" -IB "$ROOT/one_run.py" "$@"
+fi
 [[ "$(uname -s)" == Darwin && "$(uname -m)" == arm64 ]] || { echo 'Native Apple Silicon Mac required'; exit 2; }
 [[ "$(id -u)" != 0 ]] || { echo 'Do not run the entire research kit as root'; exit 2; }
 PYTHON=${KECCAK_PYTHON:-python3.12}

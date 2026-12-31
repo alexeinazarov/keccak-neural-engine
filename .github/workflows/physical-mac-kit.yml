@@ -123,6 +123,8 @@ jobs:
           "$P" -B "$MOUNT/shortlist_preflight.py" --subset expanded-10/1 > "$RUNNER_TEMP/shortlist-dmg.json"
           cmp "$R/shortlist-preflight.json" "$RUNNER_TEMP/shortlist-zip.json"
           cmp "$R/shortlist-preflight.json" "$RUNNER_TEMP/shortlist-dmg.json"
+          # Same control launcher; this mode requires GitHub's virtual guest and CPU_ONLY.
+          KECCAK_PYTHON="$P" bash "$MOUNT/run.sh" one --hosted-cpu > "$R/one-hosted-cpu.json"
           (cd "$RUNNER_TEMP"; shasum -a 256 compatibility-receipt/shortlist-preflight.json shortlist-zip.json shortlist-dmg.json > compatibility-receipt/shortlist-relocation-sha256.txt)
           KECCAK_PYTHON="$P" bash "$MOUNT/run.sh" --out "$RUNNER_TEMP/smoke-result" --venv "$RUNNER_TEMP/keccak-venv" --profile smoke
           "$P" "$MOUNT/screen_result.py" "$RUNNER_TEMP/smoke-result.zip" "$MOUNT"
@@ -176,6 +178,12 @@ jobs:
           set -euo pipefail
           # Exact CPU-only Core ML smoke at raw-state boundary, not a physical ANE measurement.
           "$RUNNER_TEMP/comparators/corebench" "$RUNNER_TEMP/smoke-result/01-W8-CPU_ONLY/model.mlmodelc" W 8 "$RUNNER_TEMP/corpus/B8.x.bin" "$RUNNER_TEMP/corpus/B8.y.bin" cpu 8 > "$RUNNER_TEMP/compatibility-receipt/coreml-cpu.csv" 2> "$RUNNER_TEMP/compatibility-receipt/coreml-cpu.stderr.txt"
+      - name: Recompute W8 statistics from restricted raw log formats
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/compatibility-receipt"
+          python -IB physical-mac/evidence_extract.py "$D" > "$D/w8-evidence.json"
       - name: Inspect explicit clang CPU target only (no experimental execution)
         shell: bash
         run: |

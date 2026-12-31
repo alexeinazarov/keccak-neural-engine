@@ -58,7 +58,7 @@ func offsets(_ a: MLMultiArray, _ dims: [Int]) throws -> [Int] {
         return r
     }
 }
-func knownControl(_ mode: String, _ traced: Bool, _ reps: Int) throws -> [[String:Any]] {
+func knownControl(_ mode: String, _ traced: Bool, _ reps: Int, token: String = captureV2) throws -> [[String:Any]] {
     let n = 1 << 20
     var use: MTLComputePipelineState?
     var queue: MTLCommandQueue?
@@ -85,7 +85,7 @@ func knownControl(_ mode: String, _ traced: Bool, _ reps: Int) throws -> [[Strin
         let clockA = traced ? auditAnchor() : [:]
         let enabled = traced && sign.isEnabled
         let outerBegin = traced ? now() : 0
-        let mark = traced ? sign.beginInterval("KnownControl",id:id,"v2 cap=\(captureV2, privacy: .public) call=\(i, privacy: .public) mode=\(args[1], privacy: .public) phase=B") : nil
+        let mark = traced ? sign.beginInterval("KnownControl",id:id,"v2 cap=\(token, privacy: .public) call=\(i, privacy: .public) mode=\(mode, privacy: .public) phase=B") : nil
         let t = now()
         var r = UInt32(i+1)
         if mode == "gpu" {
@@ -105,7 +105,7 @@ func knownControl(_ mode: String, _ traced: Bool, _ reps: Int) throws -> [[Strin
         }
         let end = now()
         let enabledEnd = traced && sign.isEnabled
-        if let m = mark { sign.endInterval("KnownControl",m,"v2 cap=\(captureV2, privacy: .public) call=\(i, privacy: .public) mode=\(args[1], privacy: .public) phase=E") }
+        if let m = mark { sign.endInterval("KnownControl",m,"v2 cap=\(token, privacy: .public) call=\(i, privacy: .public) mode=\(mode, privacy: .public) phase=E") }
         let outerEnd = traced ? now() : 0
         let clockB = traced ? auditAnchor() : [:]
         if let b = buf {
@@ -119,7 +119,7 @@ func knownControl(_ mode: String, _ traced: Bool, _ reps: Int) throws -> [[Strin
         if traced {
             rows[i]["outer_begin"] = outerBegin
             rows[i]["outer_end"] = outerEnd
-            rows[i]["token"] = captureV2
+            rows[i]["token"] = token
             rows[i]["enabled"] = enabled
             rows[i]["enabled_end"] = enabledEnd
             rows[i]["before"] = clockA
@@ -131,9 +131,23 @@ func knownControl(_ mode: String, _ traced: Bool, _ reps: Int) throws -> [[Strin
 func predictions(_ dir: URL, _ traced: Bool, _ reps: Int) throws -> [[String:Any]] {
     let path = dir.appendingPathComponent("binding.json")
     let info = try json(path)
+    let panel = args[1] == "panel-cpu", paired = args[1] == "paired"
     guard let meta = info["program"] as? [String:Any], let dims = meta["shape"] as? [Int],
-          let xname = meta["input"] as? String, let yname = meta["output"] as? String,
           let policy = info["policy"] as? String else { throw Issue.binding }
+    if panel {
+        guard !traced, reps == 64, policy == "CPU_ONLY", dims == [1,25,32,64],
+              info["schema"] as? String == "panel-cpu/1" else { throw Issue.binding }
+    }
+    var order = [Int]()
+    if paired {
+        guard reps == 32, policy == "CPU_ONLY", dims == [1,128,32,128],
+              info["label"] as? String == "ANEControl" else { throw Issue.binding }
+        let key = try json(dir.appendingPathComponent("order.json"))
+        guard let bits = key["cpu_first"] as? [Int], bits.count == 16,
+              bits.allSatisfy({ $0 == 0 || $0 == 1 }),
+              (0..<8).allSatisfy({ bits[$0] + bits[$0+8] == 1 }) else { throw Issue.binding }
+        order = bits
+    }
     let config = MLModelConfiguration()
     switch policy {
         case "CPU_ONLY":config.computeUnits = .cpuOnly
@@ -145,37 +159,58 @@ func predictions(_ dir: URL, _ traced: Bool, _ reps: Int) throws -> [[String:Any
     let begin = now()
     let model = try MLModel(contentsOf:dir.appendingPathComponent("model.mlmodelc"),configuration:config)
     let load = now()-begin
+    let desc = model.modelDescription
+    guard desc.inputDescriptionsByName.count == 1, desc.outputDescriptionsByName.count == 1,
+          let xname = desc.inputDescriptionsByName.keys.first,
+          let yname = desc.outputDescriptionsByName.keys.first else { throw Issue.shape }
+    if !panel {
+        guard meta["input"] as? String == xname, meta["output"] as? String == yname else { throw Issue.binding }
+    }
+    var alternate: MLModel?
+    if paired {
+        let cfg = MLModelConfiguration()
+        cfg.computeUnits = .cpuAndNeuralEngine
+        alternate = try MLModel(contentsOf:dir.appendingPathComponent("model.mlmodelc"),configuration:cfg)
+    }
     let x = try MLMultiArray(shape:dims.map { NSNumber(value:$0) }, dataType:.float16)
     let ix = try offsets(x,dims)
     let folder = dir.appendingPathComponent("vectors")
-    let inputs = try (0..<8).map { try Data(contentsOf:folder.appendingPathComponent("x\($0).bin")) }
-    let expected = try (0..<8).map { try Data(contentsOf:folder.appendingPathComponent("y\($0).bin")) }
+    let count = panel ? 64 : 8
+    let inputs = try (0..<count).map { try Data(contentsOf:folder.appendingPathComponent("x\($0).bin")) }
+    let expected = try (0..<count).map { try Data(contentsOf:folder.appendingPathComponent("y\($0).bin")) }
+    if panel && Set(inputs.map(digest)).count != count { throw Issue.binding }
     var rows = [[String:Any]]()
     for i in 0..<reps {
         try autoreleasepool {
-            let f = i%8
+            let f = panel ? i : (paired ? (i/2)%8 : i%8)
+            let useNEPolicy = paired && i%2 == order[i/2]
+            let active: MLModel
+            if useNEPolicy {
+                guard let other = alternate else { throw Issue.binding }
+                active = other
+            } else { active = model }
             guard inputs[f].count == 2*x.count else { throw Issue.shape }
             let ptr = x.dataPointer.assumingMemoryBound(to:UInt16.self)
             inputs[f].withUnsafeBytes { (bytes: UnsafeRawBufferPointer) in
                 for j in ix.indices { ptr[ix[j]] = bytes.loadUnaligned(fromByteOffset:2*j,as:UInt16.self) }
             }
             let feed = try MLDictionaryFeatureProvider(dictionary:[xname:MLFeatureValue(multiArray:x)])
-            if traced { paceV2(i) }
+            if traced { paceV2(paired ? i/2 : i) }
             let id = sign.makeSignpostID()
             let clockA = traced ? auditAnchor() : [:]
             let enabled = traced && sign.isEnabled
             let outerBegin = traced ? now() : 0
-            let mark = traced ? sign.beginInterval("Prediction",id:id,"v2 cap=\(captureV2, privacy: .public) call=\(i, privacy: .public) mode=\(args[1], privacy: .public) phase=B") : nil
+            let mark = traced ? sign.beginInterval("Prediction",id:id,"v2 cap=\(captureV2, privacy: .public) call=\(i, privacy: .public) mode=predict phase=B") : nil
             let t = now()
             let prediction: MLFeatureProvider
-            do { prediction = try model.prediction(from:feed) }
+            do { prediction = try active.prediction(from:feed) }
             catch {
                 if let m = mark { sign.endInterval("Prediction",m,"aborted") }
                 throw error
             }
             let end = now()
             let enabledEnd = traced && sign.isEnabled
-            if let m = mark { sign.endInterval("Prediction",m,"v2 cap=\(captureV2, privacy: .public) call=\(i, privacy: .public) mode=\(args[1], privacy: .public) phase=E") }
+            if let m = mark { sign.endInterval("Prediction",m,"v2 cap=\(captureV2, privacy: .public) call=\(i, privacy: .public) mode=predict phase=E") }
             let outerEnd = traced ? now() : 0
             let clockB = traced ? auditAnchor() : [:]
             guard let y = prediction.featureValue(for:yname)?.multiArrayValue else { throw Issue.missing }
@@ -187,7 +222,13 @@ func predictions(_ dir: URL, _ traced: Bool, _ reps: Int) throws -> [[String:Any
             }
             guard out == expected[f] else { throw Issue.value }
             rows.append(["iteration":i,"vector":f,"input":digest(inputs[f]),"actual":digest(out),
-                         "start_ns":t,"end_ns":end,"predict_ns":end-t,"load_ns":load,"exact":true])
+                         "start_ns":t,"end_ns":end,"predict_ns":end-t,"exact":true])
+            if paired {
+                rows[i]["policy"] = useNEPolicy ? "CPU_AND_NE" : "CPU_ONLY"
+            } else {
+                rows[i]["load_ns"] = load
+                if panel { rows[i]["policy"] = policy }
+            }
             if traced {
                 rows[i]["outer_begin"] = outerBegin
                 rows[i]["outer_end"] = outerEnd
@@ -203,11 +244,23 @@ func predictions(_ dir: URL, _ traced: Bool, _ reps: Int) throws -> [[String:Any
 }
 func run() throws {
     guard args.count == 6, let reps = Int(args[5]), (8...1024).contains(reps),
-          ["predict","cpu","gpu"].contains(args[1]), ["trace","plain"].contains(args[4]) else { throw Issue.usage }
+          ["predict","cpu","gpu","panel-cpu","paired"].contains(args[1]), ["trace","plain"].contains(args[4]) else { throw Issue.usage }
     let dir = URL(fileURLWithPath:args[2],isDirectory:true)
     let trace = args[4]=="trace"
     let results: [[String:Any]]
-    if args[1] == "predict" {
+    let paired = args[1] == "paired"
+    var extras = [String:[[String:Any]]]()
+    if paired {
+        guard reps == 32, !trace || sign.isEnabled else { throw Issue.usage }
+        let meta = try json(dir.appendingPathComponent("binding.json"))
+        guard meta["label"] as? String == "ANEControl", meta["policy"] as? String == "CPU_ONLY" else { throw Issue.binding }
+        if trace { Thread.sleep(forTimeInterval: 2) }
+        for kind in ["cpu","gpu"] {
+            let unique = UUID().uuidString.replacingOccurrences(of:"-",with:"").lowercased()
+            extras[kind] = try knownControl(kind,trace,2,token:unique)
+        }
+    }
+    if ["predict","panel-cpu","paired"].contains(args[1]) {
         results = try predictions(dir,trace,reps)
     } else {
         results = try knownControl(args[1],trace,reps)
@@ -216,9 +269,16 @@ func run() throws {
     guard !FileManager.default.fileExists(atPath:file.path) else { throw Issue.usage }
     let binding = try digest(Data(contentsOf:dir.appendingPathComponent("binding.json")))
     var receipt:[String:Any] = ["mode":args[1],"traced":trace,"binding":binding,"calls":results]
+    if paired {
+        if trace { Thread.sleep(forTimeInterval: 2) }
+        receipt["mode"] = "predict"
+        receipt["schema"] = "paired-calibration/1"
+        receipt["controls"] = extras
+        receipt["order_sha256"] = try digest(Data(contentsOf:dir.appendingPathComponent("order.json")))
+    }
     if trace {
         receipt["capture"] = captureV2
-        receipt["protocol"] = "strict-witness/2.1"
+        receipt["protocol"] = paired ? "paired-calibration/1" : "strict-witness/2.1"
     }
     try JSONSerialization.data(withJSONObject:receipt,options:[.sortedKeys]).write(to:file,options:.atomic)
 }
@@ -226,7 +286,7 @@ do {
     try run()
 } catch {
     // Record a bounded error classification, not an arbitrary message containing paths.
-    if args.count == 6, ["predict","cpu","gpu"].contains(args[1]) {
+    if args.count == 6, ["predict","cpu","gpu","panel-cpu","paired"].contains(args[1]) {
         let output = URL(fileURLWithPath:args[3]).deletingLastPathComponent().appendingPathComponent("\(args[1])-failure.json")
         let reason = (error as? Issue).map { String(describing:$0) } ?? "native_api_error"
         let value:[String:Any] = ["mode":args[1],"traced":args[4]=="trace","reason":reason]

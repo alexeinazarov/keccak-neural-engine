@@ -1,7 +1,40 @@
 """Explicit compatibility-only native run; separate from physical commissioning. Never uploads or claims ANE."""
 from pathlib import Path
-import argparse, subprocess, platform, os, time, json, csv, io, sys, shutil
+import argparse, subprocess, platform, os, time, json, re, sys, shutil
 from verify_panel import verify, need, sha
+HEADER='iteration,relative_start_ns,encode_ns,provider_ns,predict_ns,read_decode_ns,verify_ns'
+def natural(v):
+ need(re.fullmatch(r'0|[1-9][0-9]{0,19}',v) is not None,'not canonical unsigned integer')
+ n=int(v);need(n<2**64,'uint64 overflow');return n
+def validate_timing(b,m):
+ lines=b.decode('ascii').splitlines()
+ need(len(lines)==34 and lines[1]==HEADER,'invalid record structure')
+ fields={}
+ for pair in lines[0].split():
+  k,v=pair.split('=')
+  need(k not in fields,'duplicate key')
+  fields[k]=v
+ fixed={'policy':'cpu','layout':m['layout'],'B':str(m['batch']),'calls':'32','exact':'yes','placement':'unknown'}
+ num={'first_encode_ns','first_provider_ns','first_predict_ns','first_read_decode_ns','first_verify_ns','load_ns','wall_ns','process_ns'}
+ need(fields.keys()==set(fixed)|num,'unexpected field set')
+ need(all(fields[k]==v for k,v in fixed.items()),'header contradicts expected configuration')
+ for k in num:natural(fields[k])
+ need(int(fields['first_predict_ns'])>0,'nonpositive first prediction')
+ end=0
+ for n,line in enumerate(lines[2:]):
+  row=line.split(',');need(len(row)==7,'wrong column count')
+  j,t,a,b,c,d,e=map(natural,row)
+  need(j==n and c>0,'invalid sample')
+  need(t>=end,'overlap or clock reversal')
+  end=t+a+b+c+d+e
+  need(end<=int(fields['wall_ns']),'sample exceeds wall clock')
+
+
+def validate_positive(raw,m):
+ expected=(f"CPU_ONLY exact=yes, layout={m['layout']}, alphabet={m['alphabet']}, "
+           f"batch={m['batch']}, states={m['batch']*8}, placement=not-evaluated\n")
+ need(raw==expected.encode('ascii'),'invalid numerical receipt')
+
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True);p.add_argument('--panel',choices=('core','expanded'),default='core');a=p.parse_args()
  root=Path(__file__).resolve().parent;idx=verify(root)
@@ -41,8 +74,8 @@ def main():
    hashes={f.relative_to(model).as_posix():sha(f) for f in sorted(model.rglob('*')) if f.is_file()};need(hashes,'compiled package empty')
    for j in range(8):
     a0=[d,model,m['layout'],m['alphabet'],m['batch'],panels/f'{j}.x',panels/f'{j}.y']
-    good=run(label+f'-panel-{j}',a0);need(b'CPU_ONLY exact=yes' in good,'missing numerical receipt')
-   neg=run(label+'-negative',[d,model,m['layout'],m['alphabet'],m['batch'],panels/'0.x',panels/'bad.y'],expected=42);need(b'oracle mismatch' in neg,'negative not numerical')
+    good=run(label+f'-panel-{j}',a0);validate_positive(good,m)
+   neg=run(label+'-negative',[d,model,m['layout'],m['alphabet'],m['batch'],panels/'0.x',panels/'bad.y'],expected=42);need(neg==b'oracle mismatch\n','negative not numerical')
    # Separate telemetry from exactness. A plan or timing failure is retained, not an ANE inference.
    plan_output=folder/'compute-plan.json'
    run(label+'-compute-plan',[sys.executable,'-B',root/'plan_probe.py',model,plan_output,(root/m['path']).parent/'semantic-operations.json'],timeout=180,required=False)
@@ -52,8 +85,7 @@ def main():
    phase_status=commands[-1]['status'];valid=False
    if phase_status==0:
     try:
-     lines=timed.decode().splitlines();header='iteration,relative_start_ns,encode_ns,provider_ns,predict_ns,read_decode_ns,verify_ns';begin=lines.index(header)
-     rr=list(csv.DictReader(io.StringIO('\n'.join(lines[begin:]))));need(len(rr)==32 and all(int(v['iteration'])==j and int(v['predict_ns'])>0 for j,v in enumerate(rr)),'invalid timing rows')
+     validate_timing(timed,m)
      valid=True
     except (ValueError,KeyError,UnicodeError):pass
    diagnostics.append(dict(label=label,plan_exit=plan_status,plan_sha256=sha(plan_output) if plan_output.is_file() else None,cpu_timing_exit=phase_status,cpu_timing_valid=valid,bench_binary_sha256=sha(bench),bench_source_sha256=sha(root/'CoreBench.swift'),scope='virtual CPU timing only; no physical placement'))

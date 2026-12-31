@@ -172,3 +172,25 @@ python3 comparators/fixed_target_probe.py --build /absolute/path/to/comparators 
 ```
 
 The standard hosted workflow separately preserves exact synthetic binaries and original static disassembly for these arms (when qualified), including the explicit-target binary that previously had only a digest and opcode summary. These are public-source synthetic artifacts; no physical user traces are exported automatically. The next controlled comparison can use the identical held-out raw-state corpus only once runtime eligibility is positively qualified. See the [Arm A64 cryptographic instruction reference](https://support.arm.com/documentation/100076/0100/A64-Instruction-Set-Reference/A64-Cryptographic-Algorithms/A64-Cryptographic-instructions) and [LLVM encoding definitions](https://github.com/llvm/llvm-project/blob/main/llvm/lib/Target/AArch64/AArch64InstrFormats.td).
+
+### Frozen ten-model shortlist: offline preflight
+
+The physical kit currently has **no ten-model execution route**. Its probe's
+historical eight-fixture loop is not a valid runner for the 64 distinct B32
+shortlist calls. The separate version-1 adapter reads the exact frozen public
+shortlist package inventory and canonical raw oracle corpus, checks all 64
+ordered input/output hashes without modulo reuse, and records the signed W
+tensor boundary. It launches nothing and can run on Linux:
+
+```sh
+python -B physical-mac/shortlist_preflight.py --subset expanded-10/1 > shortlist-plan.json
+python -B physical-mac/shortlist_preflight.py --subset expanded-10/1 --check shortlist-plan.json
+```
+
+The optional `core-7/1` is a distinct subset, not a substitute for
+`expanded-10/1`. Every plan explicitly leaves authorization false and placement
+unresolved. Neither this tool nor a matching offline plan
+provides a commissioning receipt, V32 release, native execution or placement
+evidence. The historical launcher remains unchanged.
+
+The sealed kit contains a separate exact manifest-bound shortlist payload; in a relocated kit run `python -B shortlist_preflight.py --subset expanded-10/1`. Its output must match the checkout plan byte-for-byte. The existing kit inventory is checked first.

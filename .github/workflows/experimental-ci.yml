@@ -66,7 +66,7 @@ jobs:
           retention-days: 7
   publish-evidence:
     needs: experiment
-    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/main' && github.actor == github.repository_owner && (needs.experiment.result == 'success' || needs.experiment.result == 'failure') }}
+    if: ${{ always() && !cancelled() && inputs.gate != 'native-shortlist' && inputs.gate != 'hardware-geometry' && github.ref == 'refs/heads/main' && github.actor == github.repository_owner && (needs.experiment.result == 'success' || needs.experiment.result == 'failure') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     permissions:
@@ -172,7 +172,9 @@ jobs:
           retention-days: 7
 
   native-shortlist:
-    if: ${{ inputs.gate == 'native-shortlist' && github.ref == 'refs/heads/research/strict-ane-v2' }}
+    if: ${{ inputs.gate == 'native-shortlist' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/research/strict-ane-v2') }}
+    permissions:
+      contents: read
     runs-on: ${{ inputs.macos_runner }}
     timeout-minutes: 60
     steps:
@@ -190,6 +192,9 @@ jobs:
           ROOT="$GITHUB_WORKSPACE/experiments/ane-core/native-shortlist"
           python -B "$ROOT/verify_panel.py"
           python -B "$ROOT/test_telemetry.py" -v
+          python -B "$GITHUB_WORKSPACE/physical-mac/tests/test_shortlist_adapter.py" -v
+          mkdir -p "$RUNNER_TEMP/shortlist-bootstrap"
+          python -B "$GITHUB_WORKSPACE/physical-mac/shortlist_preflight.py" --subset expanded-10/1 > "$RUNNER_TEMP/shortlist-bootstrap/offline-preflight.json"
       - name: Prepare optional pinned compute-plan reader
         continue-on-error: true
         shell: bash

@@ -27,8 +27,12 @@ class Test(unittest.TestCase):
      if kind=='plan':rc=2
      else:Path(args[-2]).write_text('{"placement":"not evaluated","fake":true}')
     elif args[0].endswith('/cpu-compat'):
-     if args[-1].endswith('bad.y'):
-      rc=0 if kind=='negative' else 42;stdout.write(b'oracle mismatch\n')
+     if args[-1].endswith(('bad.y','bad-tail.y')):
+      if args[-1].endswith('bad-tail.y'):
+       self.assertEqual(Path(args[-2]).read_bytes(),(ROOT/'panel.x').read_bytes()[-51200:])
+       expected=bytearray((ROOT/'panel.y').read_bytes()[-51200:]);expected[-1]^=1
+       self.assertEqual(Path(args[-1]).read_bytes(),expected)
+      rc=0 if kind=='negative' or (kind=='tail' and args[-1].endswith('bad-tail.y')) else 42;stdout.write(b'oracle mismatch\n')
      else:
       states=8 if kind=='short' else 256
       stdout.write(f'CPU_ONLY exact=yes, layout=W, alphabet=signed, batch=32, states={states}, placement=not-evaluated\n'.encode())
@@ -38,13 +42,13 @@ class Test(unittest.TestCase):
     else:stdout.write(b'FAKE TOOL OUTPUT\n')
     return subprocess.CompletedProcess(args,rc)
    with patch.object(hosted_compat.platform,'system',return_value='Darwin'),patch.object(hosted_compat.platform,'machine',return_value='arm64'),patch.object(hosted_compat.os,'getuid',return_value=501),patch.object(hosted_compat.subprocess,'run',side_effect=invoke),patch.object(sys,'argv',['hosted_compat.py','--panel',panel,'--out',str(out)]):
-    if kind in ('compile','negative','short'):
+    if kind in ('compile','negative','short','tail'):
      with self.assertRaises(ValueError):hosted_compat.main()
     else:hosted_compat.main()
    r=json.loads((out/'receipt.json').read_text())
    expected=7 if panel=='core' else 10
    if kind=='compile':self.assertEqual(len(r['results']),expected-1);self.assertEqual(len(r['failures']),1)
-   elif kind in ('negative','short'):self.assertEqual(len(r['results']),0);self.assertEqual(len(r['failures']),expected)
+   elif kind in ('negative','short','tail'):self.assertEqual(len(r['results']),0);self.assertEqual(len(r['failures']),expected)
    else:self.assertEqual(len(r['results']),expected);self.assertFalse(r['failures'])
    self.assertTrue(all(x['placement']=='not evaluated' for x in r['results']))
    if kind in ('normal','bad-time'):
@@ -66,6 +70,7 @@ class Test(unittest.TestCase):
  def test_core(self):self.simulate('normal','core')
  def test_expanded(self):self.simulate('normal','expanded')
  def test_compile_failure(self):self.simulate('compile','expanded')
+ def test_bad_tail(self):self.simulate('tail','core')
  def test_bad_negative(self):self.simulate('negative','core')
  def test_plan_unavailable(self):self.simulate('plan','expanded')
 if __name__=='__main__':unittest.main()

@@ -100,6 +100,8 @@ def build(out,source_commit):
     shutil.copytree(ROOT/'physical-mac/runtime/mac',out/'mac',ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
     for n in ('launch.py','run.sh','README.md','verify_bundle.py','receipt.py','import_result.py','protocol.py','screen_result.py','Start Research.command','requirements-mac-hashes.lock','commission.py','package_evidence.py'):
         shutil.copy2(ROOT/'physical-mac'/n,out/n)
+    from shortlist_preflight import copy_into_kit
+    copy_into_kit(out)
     shutil.copytree(ROOT/'physical-mac/comparators',out/'comparators',ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
     shutil.copytree(ROOT/'study',out/'study',ignore=shutil.ignore_patterns('__pycache__','*.pyc','graphs','results','logs','.venv'))
     (out/'ci').mkdir();shutil.copy2(ROOT/'ci/variant_study.py',out/'ci/variant_study.py')
@@ -162,6 +164,7 @@ def build(out,source_commit):
     bind['binary_sha256']=sha(out/'bin/probe');dump(out/'BUILD.json',bind)
     entries=tree(out);(out/'SHA256SUMS').write_text(''.join(f'{v}  {k}\n' for k,v in sorted(entries.items())))
     subprocess.run([sys.executable,str(out/'verify_bundle.py'),str(out)],check=True)
+    subprocess.run([sys.executable,'-B',str(out/'shortlist_preflight.py'),'--subset','expanded-10/1'],stdout=subprocess.DEVNULL,check=True)
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--source-commit',required=True);a=p.parse_args();build(a.out.resolve(),a.source_commit)

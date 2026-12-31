@@ -63,6 +63,7 @@ def main():
  panels=out/'corpus';panels.mkdir();raw=(root/'panel.x').read_bytes();y=(root/'panel.y').read_bytes()
  for j in range(8):
   for suffix,z in [('x',raw),('y',y)]: (panels/f'{j}.{suffix}').write_bytes(z[j*51200:(j+1)*51200])
+ tail=bytearray((panels/'7.y').read_bytes());tail[-1]^=1;(panels/'bad-tail.y').write_bytes(tail)
  bad=bytearray((panels/'0.y').read_bytes());bad[0]^=1;(panels/'bad.y').write_bytes(bad)
  for m in idx['models']:
   if a.panel=='core' and m['role']=='contingent':continue
@@ -76,6 +77,7 @@ def main():
     a0=[d,model,m['layout'],m['alphabet'],m['batch'],panels/f'{j}.x',panels/f'{j}.y']
     good=run(label+f'-panel-{j}',a0);validate_positive(good,m)
    neg=run(label+'-negative',[d,model,m['layout'],m['alphabet'],m['batch'],panels/'0.x',panels/'bad.y'],expected=42);need(neg==b'oracle mismatch\n','negative not numerical')
+   tail_neg=run(label+'-negative-tail',[d,model,m['layout'],m['alphabet'],m['batch'],panels/'7.x',panels/'bad-tail.y'],expected=42);need(tail_neg==b'oracle mismatch\n','tail negative not numerical')
    # Separate telemetry from exactness. A plan or timing failure is retained, not an ANE inference.
    plan_output=folder/'compute-plan.json'
    run(label+'-compute-plan',[sys.executable,'-B',root/'plan_probe.py',model,plan_output,(root/m['path']).parent/'semantic-operations.json'],timeout=180,required=False)
@@ -90,7 +92,7 @@ def main():
     except (ValueError,KeyError,UnicodeError):pass
    diagnostics.append(dict(label=label,plan_exit=plan_status,plan_sha256=sha(plan_output) if plan_output.is_file() else None,cpu_timing_exit=phase_status,cpu_timing_valid=valid,bench_binary_sha256=sha(bench),bench_source_sha256=sha(root/'CoreBench.swift'),scope='virtual CPU timing only; no physical placement'))
    need(hashes=={f.relative_to(model).as_posix():sha(f) for f in sorted(model.rglob('*')) if f.is_file()},'compiled package changed after diagnostics')
-   results.append(dict(label=label,exact_states=2048,negative_rejected=True,compiled_files=hashes,source_model_sha256=m['model_sha256'],driver_sha256=sha(d),driver_source_sha256=sha(root/'CPUCompatibility.swift'),placement='not evaluated'));dump()
+   results.append(dict(label=label,exact_states=2048,negative_rejected=True,tail_negative_rejected=True,compiled_files=hashes,source_model_sha256=m['model_sha256'],driver_sha256=sha(d),driver_source_sha256=sha(root/'CPUCompatibility.swift'),placement='not evaluated'));dump()
   except Exception as e:
    fail.append(dict(label=label,error=type(e).__name__,reason=str(e)));dump()
  expected_count=7 if a.panel=='core' else 10

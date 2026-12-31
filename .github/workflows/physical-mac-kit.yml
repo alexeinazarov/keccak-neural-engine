@@ -117,6 +117,13 @@ jobs:
           trap 'hdiutil detach -quiet "$MOUNT" || true' EXIT
           "$P" physical-mac/verify_bundle.py "$MOUNT"
           cmp "$MOUNT/SHA256SUMS" "$ZIP_DIR/keccak-mac-kit/SHA256SUMS"
+          R="$RUNNER_TEMP/compatibility-receipt"
+          "$P" -B physical-mac/shortlist_preflight.py --subset expanded-10/1 > "$R/shortlist-preflight.json"
+          "$P" -B "$ZIP_DIR/keccak-mac-kit/shortlist_preflight.py" --subset expanded-10/1 > "$RUNNER_TEMP/shortlist-zip.json"
+          "$P" -B "$MOUNT/shortlist_preflight.py" --subset expanded-10/1 > "$RUNNER_TEMP/shortlist-dmg.json"
+          cmp "$R/shortlist-preflight.json" "$RUNNER_TEMP/shortlist-zip.json"
+          cmp "$R/shortlist-preflight.json" "$RUNNER_TEMP/shortlist-dmg.json"
+          (cd "$RUNNER_TEMP"; shasum -a 256 compatibility-receipt/shortlist-preflight.json shortlist-zip.json shortlist-dmg.json > compatibility-receipt/shortlist-relocation-sha256.txt)
           KECCAK_PYTHON="$P" bash "$MOUNT/run.sh" --out "$RUNNER_TEMP/smoke-result" --venv "$RUNNER_TEMP/keccak-venv" --profile smoke
           "$P" "$MOUNT/screen_result.py" "$RUNNER_TEMP/smoke-result.zip" "$MOUNT"
           mkdir "$RUNNER_TEMP/launcher preflight"

@@ -1,5 +1,9 @@
 # Keccak Neural Engine
 
+### Helping with an M5 Pro?
+
+[Start here: one short guide for the volunteer and their AI](docs/m5-volunteer.md). The guide includes an optional fillable record. **Preparation only** until the project owner provides a reviewed release on `main` and the Mac owner agrees. No installation or troubleshooting is expected from the volunteer.
+
 ### Physical M5 Pro strict-placement pilot (28 December 2026)
 
 Many thanks to [@pirajoke](https://github.com/pirajoke/keccak-neural-engine) for the substantial physical-device testing, hardware-identification correction, and careful preservation of experimental results on an M5 Pro. The [original strict-run contribution](https://github.com/pirajoke/keccak-neural-engine/commit/48e2aa5a9ac11901d461530416dcada90c9050fc) used the [frozen source `b72f882d`](https://github.com/alexeinazarov/keccak-neural-engine/tree/b72f882dfd875270ce420f200226b3d70ffa4e7d). Control, W8 and V32 each reported 72/72 exact native predictions. Warm untraced median prediction durations for W8 and V32 were 240.1045 and 308.6875 µs per batch, respectively. The contributor reported model-labelled Neural Engine intervals in all 32 traced calls for each target; exclusive execution of all 24 Keccak-f[1600] rounds on the ANE remains **not demonstrated**. The report below distinguishes observed correctness, conditional attribution and experimental limitations.

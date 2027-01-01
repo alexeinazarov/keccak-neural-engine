@@ -292,9 +292,22 @@ func timingFixture(_ root:URL) throws {
             }
             rows.append(row);previous=z
         }
-        let gpu:[Obj]=(0..<2).map{ i in
-            ["command_label":tags["gpu"]!+"-"+String(i),"completed":true,
-             "start_ns":start,"end_ns":start+30,"commit_before_ns":start+10,"wait_return_ns":start+20]
+        // Avoid an older Swift constraint solver inferring a mixed-type
+        // dictionary inside a generic map closure. All original values stay exact.
+        var gpu=[Obj]()
+        for i in 0..<2 {
+            let label:String=tags["gpu"]!+"-"+String(i)
+            let end:UInt64=start+30
+            let submit:UInt64=start+10
+            let returned:UInt64=start+20
+            var g=Obj()
+            g["command_label"]=label
+            g["completed"]=true
+            g["start_ns"]=start
+            g["end_ns"]=end
+            g["commit_before_ns"]=submit
+            g["wait_return_ns"]=returned
+            gpu.append(g)
         }
         return ["session":"SECRET_SESSION","pass_id":tags["id"]!,"binding":"SECRET_CELL","traced":traced,
                 "order_sha256":digest,"producer_first_uptime_ns":start,"producer_last_uptime_ns":previous+100,
@@ -304,6 +317,25 @@ func timingFixture(_ root:URL) throws {
     let plain=try object(dir.appendingPathComponent("plain.json"))
     try save(dir.appendingPathComponent("record.json"),pass(true,(plain["producer_last_uptime_ns"] as! UInt64)+100))
     let traced=try object(dir.appendingPathComponent("record.json"))
+    // Check equivalence of the revised fixture payload after its real JSON roundtrip.
+    for (doc,tags) in [(plain,plainTags),(traced,recordTags)] {
+        guard let start=doc["producer_first_uptime_ns"] as? UInt64,
+              let controls=doc["controls"] as? [String:[Obj]],let gpu=controls["gpu"],gpu.count==2 else {
+            throw Stop.invalid
+        }
+        let expectedKeys:Set<String>=["command_label","completed","start_ns","end_ns",
+                                      "commit_before_ns","wait_return_ns"]
+        for (i,g) in gpu.enumerated() {
+            let expectedLabel=tags["gpu"]!+"-"+String(i)
+            try require(Set(g.keys)==expectedKeys)
+            try require(g["command_label"] as? String==expectedLabel)
+            try require(g["completed"] as? Bool==true)
+            try require(g["start_ns"] as? UInt64==start)
+            try require(g["end_ns"] as? UInt64==start+30)
+            try require(g["commit_before_ns"] as? UInt64==start+10)
+            try require(g["wait_return_ns"] as? UInt64==start+20)
+        }
+    }
     let timing=VerboseTiming()
     try checkTiming(plain,cell,dir,false,verbose:timing)
     let unchanged=dir.appendingPathComponent("unflagged");try folder(unchanged)
@@ -498,6 +530,22 @@ def compiler_locations(log):
     return result
 
 
+def compiler_categories(log):
+    """Recognize only fixed Swift diagnostics at a known source location."""
+    prefix = re.compile(rb"(?:^|/)(?:MacControl\.swift|Probe\.swift|main\.swift):\d{1,6}:\d{1,6}:\s*error:\s*")
+    with log.open("rb") as f:
+        # A partial final line or an oversized diagnostic cannot authorize a category.
+        raw = f.read(1024**2+1)
+    if len(raw)>1024**2:
+        raw = raw[:1024**2].rsplit(b"\n",1)[0]
+    for line in raw.split(b"\n")[:-1]:
+        m = prefix.search(line)
+        if m and line[m.end():].startswith(
+                b"the compiler is unable to type-check this expression in reasonable time"):
+            return ["EXPRESSION_TYPECHECK_COMPLEXITY"]
+    return []
+
+
 def native(root, receipt):
     if platform.system() != "Darwin" or platform.machine() != "arm64":
         raise ValueError("native Apple Silicon Mac required")
@@ -558,6 +606,9 @@ def native(root, receipt):
                     item["status"]="FAILED"
                 if item["status"]!="PASS":
                     item["source_locations"]=compiler_locations(log)
+                    if name in ("APP_TYPECHECK","HELPER_TYPECHECK","FIXTURE_COMPILE"):
+                        categories=compiler_categories(log)
+                        if categories:item["compiler_categories"]=categories
             except subprocess.TimeoutExpired:
                 item["status"]="TIMEOUT"
             except OSError:

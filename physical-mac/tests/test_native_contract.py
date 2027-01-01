@@ -39,7 +39,7 @@ class NativeContract(unittest.TestCase):
             contract.harness(app.replace("func profileKey(","func renamedKey("),helper)
 
     def test_native_dispatch_receipts(self):
-        for fault in ("none","helper","timeout","wrong-output"):
+        for fault in ("none","helper","timeout","wrong-output","constraint"):
             with self.subTest(fault=fault),tempfile.TemporaryDirectory() as td:
                 receipt=Path(td)/'receipt.json'
                 calls=[]
@@ -47,6 +47,9 @@ class NativeContract(unittest.TestCase):
                     calls.append(cmd)
                     if fault=="helper" and cmd[-1].endswith("Probe.swift"):
                         stdout.write(b"/local/private/Probe.swift:123:9: error: PRIVATE_MESSAGE\n")
+                        return SimpleNamespace(returncode=1)
+                    if fault=="constraint" and cmd[-1]=="fixture":
+                        stdout.write(b"/local/private/main.swift:1107:13: error: the compiler is unable to type-check this expression in reasonable time; PRIVATE_MESSAGE\n")
                         return SimpleNamespace(returncode=1)
                     if fault=="timeout" and cmd[-1]=="known.air":
                         raise subprocess.TimeoutExpired(cmd,kw["timeout"])
@@ -74,12 +77,19 @@ class NativeContract(unittest.TestCase):
                     self.assertEqual(result["status"],"STOPPED")
                     expected={"helper":("HELPER_TYPECHECK","FAILED"),
                               "timeout":("METAL_COMPILE","TIMEOUT"),
-                              "wrong-output":("FIXTURE_RUN","FAILED")}[fault]
+                              "wrong-output":("FIXTURE_RUN","FAILED"),
+                              "constraint":("FIXTURE_COMPILE","FAILED")}[fault]
                     last=result["stages"][-1]
                     self.assertEqual((last["stage"],last["status"]),expected)
                     if fault=="helper":
                         self.assertEqual(last["source_locations"],[
                             dict(file="Probe.swift",line=123,column=9,kind="error")])
+                    if fault=="constraint":
+                        self.assertEqual(last["source_locations"],[
+                            dict(file="main.swift",line=1107,column=13,kind="error")])
+                        self.assertEqual(last["compiler_categories"],["EXPRESSION_TYPECHECK_COMPLEXITY"])
+                    else:
+                        self.assertNotIn("compiler_categories",last)
 
     def test_non_native_refusal(self):
         with tempfile.TemporaryDirectory() as td,\

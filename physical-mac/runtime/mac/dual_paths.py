@@ -331,6 +331,66 @@ def identity_projection(value,explanation):
     return result
 
 
+
+METADATA_MATCHES=('event_type_matches','scope_matches','name_matches','category_matches','subsystem_matches')
+METADATA_COUNTS=('expected_rows','observed_rows',*METADATA_MATCHES,'complete_metadata_rows',
+                 'metadata_mismatch_rows','metadata_unresolved_rows','metadata_display_conflict_rows')
+METADATA_SPELLINGS={'event_type_spellings':('BEGIN','END','EVENT','INTERVAL_BEGIN','INTERVAL_END','START','STOP','OTHER','UNRESOLVED'),
+                    'scope_spellings':('PROCESS','THREAD','SYSTEM','GLOBAL','OTHER','UNRESOLVED')}
+
+
+def metadata_projection(value,explanation):
+    basis='RAW_SIGNPOST_METADATA_DIAGNOSTIC_ONLY'
+    need(type(value) is dict and value.get('basis')==basis)
+    state=value.get('state')
+    count=value.get('projection_count')
+    views=value.get('projections')
+    need(type(state) is str and state in IDENTITY_STATES and uint(count,16)
+         and type(views) is list and len(views)==count)
+    tables=explanation.get('tables',[])
+    need(type(tables) is list and len(tables)<=512)
+    exact=[t.get('ordinal') for t in tables if type(t) is dict and type(t.get('reference_decode')) is dict
+           and t['reference_decode'].get('state')=='EXACT_64_TYPED_SCALARS_AGREE_ONLY']
+    need(all(uint(x,512) and x>0 for x in exact))
+    cohort=set(exact);need(len(cohort)==len(exact))
+    result=dict(state=state,basis=basis,projection_count=count,projections=[])
+    seen=set()
+    for v in views:
+        need(type(v) is dict)
+        ordinal=v.get('ordinal');st=v.get('state')
+        need(uint(ordinal,512) and ordinal>0 and ordinal in cohort and ordinal not in seen
+             and type(st) is str and st in IDENTITY_STATES)
+        seen.add(ordinal)
+        entry=dict(ordinal=ordinal,state=st)
+        for k in METADATA_COUNTS:
+            need(uint(v.get(k),64));entry[k]=v[k]
+        n=entry['observed_rows'];complete=entry['complete_metadata_rows']
+        mismatch=entry['metadata_mismatch_rows'];unresolved=entry['metadata_unresolved_rows']
+        matches=[entry[k] for k in METADATA_MATCHES]
+        need(entry['expected_rows']==64 and all(entry[k]<=n for k in METADATA_COUNTS[2:])
+             and max(0,sum(matches)-4*n)<=complete<=min(matches)
+             and complete+mismatch+unresolved==n and entry['metadata_display_conflict_rows']<=mismatch)
+        for k,spellings in METADATA_SPELLINGS.items():
+            raw=v.get(k)
+            need(type(raw) is dict and set(raw)==set(spellings)
+                 and all(uint(raw[x],n) for x in spellings) and sum(raw.values())==n)
+            entry[k]={x:raw[x] for x in spellings}
+        events=entry['event_type_spellings'];scope=entry['scope_spellings']
+        need(entry['event_type_matches']<=events['BEGIN']+events['END']
+             and entry['scope_matches']<=scope['PROCESS'])
+        if st in ('UNAVAILABLE','SCOPE_LIMIT'):need(n==0)
+        else:
+            need(n==64 and st==('MISMATCH' if mismatch else 'MATCHED' if complete==64 else 'UNRESOLVED'))
+            if st=='MATCHED':need(events['BEGIN']==events['END']==32 and scope['PROCESS']==64)
+        result['projections'].append(entry)
+    if views:
+        need(explanation.get('state')=='STRUCTURAL_ONLY' and seen==cohort)
+        states={v['state'] for v in result['projections']}
+        need(state==next(s for s in ('MISMATCH','SCOPE_LIMIT','UNAVAILABLE','UNRESOLVED','MATCHED') if s in states))
+    else:need(state in ('UNAVAILABLE','SCOPE_LIMIT'))
+    return result
+
+
 def typed_roster(explanation):
     """Check every message projection independently; never pool endpoint candidates.
 
@@ -460,6 +520,7 @@ def typed_lane(d,idx,receipt,sha,explain,*,audit=None):
         need([(x.get('ordinal'),x.get('rows')) for x in explanation['tables']]==
              [(x['toc_ordinal'],x['rows']) for x in selected])
     audit_call(audit,'projection_identity',(idx,receipt,explanation))
+    audit_call(audit,'projection_metadata',(idx,receipt,explanation))
     audit_call(audit,'typed_roster_invoked',None)
     result,roster=typed_roster(explanation)
     need(sha(d/'toc.xml')==stamp)
@@ -487,7 +548,7 @@ def invoke_export(invoke,trace,path,log,limit,selector=None):
     return res
 
 
-def native_lane(d,trace,idx,receipt,sha,invoke,summarize,reader):
+def native_lane(d,trace,idx,receipt,sha,invoke,summarize,reader,*,proof=None):
     """Independent exact schema export; never alter original census or record again."""
     limit=time.monotonic()+NATIVE_SECONDS
     work=d/'native-interval-export';work.mkdir(mode=0o700)
@@ -541,6 +602,9 @@ def native_lane(d,trace,idx,receipt,sha,invoke,summarize,reader):
         need(type(pair) in (tuple,list) and len(pair)==2 and all(uint(x) for x in pair) and pair[0]<pair[1])
         ordered.append(pair)
     need(all(a[1]<=b[0] for a,b in zip(ordered,ordered[1:])))
+    # In-memory digest of the actual validated input for the final marker
+    # binding recheck. Never publish private artifact digests.
+    if proof is not None:proof.update(toc_sha256=stamp,xml_sha256=table['sha256'])
     # Never publish interval times, token, process identity or raw rows.
     return result,tuple((i,k) for i in sorted(private) for k in 'BE'),dict(zip(range(32),map(tuple,ordered)))
 
@@ -674,6 +738,7 @@ class DualPaths:
             before_calls=dict(toc={'state':'NOT_OBSERVED'},exports=[],typed_roster={'state':'NOT_REACHED'}))
         self._audit_export_lines=0
         self.native_module=None
+        self.native_proof={}
         self.enabled=False
         self._own_file=False
         self._flush()
@@ -772,6 +837,20 @@ class DualPaths:
             self.data['projection_identity']=result
             self._flush()
             self._log(f'Projection identity diagnostics: {result["state"]}; projections={result["projection_count"]}; no attribution claim.')
+        elif event=='projection_metadata':
+            result=dict(state='UNAVAILABLE',basis='RAW_SIGNPOST_METADATA_DIAGNOSTIC_ONLY',
+                        projection_count=0,projections=[])
+            try:
+                self._bound_source('projection_metadata.py','projection_identity.py')
+                from projection_metadata import inspect_metadata
+                idx,receipt,explanation=value
+                returned=inspect_metadata(self.d,deepcopy(idx),deepcopy(receipt),self.sha,deepcopy(explanation))
+                result=metadata_projection(returned,explanation)
+            except Exception:
+                pass
+            self.data['projection_metadata']=result
+            self._flush()
+            self._log(f'Projection metadata diagnostics: {result["state"]}; projections={result["projection_count"]}; no attribution claim.')
         elif event=='typed_roster_invoked':
             if 'call_attempted' in before['typed_roster']:
                 before['typed_roster']['call_attempted']=True
@@ -845,6 +924,7 @@ class DualPaths:
         self._log('Typed XML reader: independent message-projection check on the saved trace.')
         typed_tokens=native_tokens=()
         private_roster={}
+        self.native_proof={}
         try:
             self._bound_source('marker_explain.py','message_refs.py')
             from marker_explain import explain
@@ -861,7 +941,7 @@ class DualPaths:
             self._log(f'Native interval reader: independent export from the same trace, bounded to {NATIVE_SECONDS}s.')
             try:
                 native,native_tokens,private_roster=native_lane(self.d,trace,idx,receipt,self.sha,self.invoke,self.summarize,
-                                                  self.native_module.read_intervals)
+                                                  self.native_module.read_intervals,proof=self.native_proof)
             except Exception as e:
                 native={'state':failure(e)}
         else:

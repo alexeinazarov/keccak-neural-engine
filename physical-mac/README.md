@@ -44,9 +44,42 @@ is not Developer ID signing or notarization. Respect Gatekeeper. Never disable a
 The optional hosted workflow input `trace_calibration` also exercises the relocated app
 with eight CPU-only control calls and attempts one short W8 CPU-only trace in a separate process.
 The branch tests actual installed template names and CLI support, bracketing the workload
-with independent observer pings. Only a fixed aggregate `recorder-summary.json` is retained,
-not the VM trace. Nonzero exit means a recording requirement failed. Even a complete set
-of 64 marker payloads plus Core ML table rows is transport evidence, not request attribution.
+with independent observer pings. The workflow retains fixed aggregate receipts, not the VM trace.
+
+**Read the two decisions separately.** The original recorder still exits nonzero when a
+strict recording requirement fails. On the structured XML path, `ROW_LITERAL_GAP` describes
+the old plain-text test. Read `marker_calibration` in the same CI notice to see whether
+the structured messages passed their own test, and `marker_next` to see what was missing.
+If that test passes but `marker_coreml=EMPTY`, the trace has verified application markers
+but no exported Core ML rows. Do not retry the same job just to obtain a green check.
+
+The separate versioned
+`marker-calibration.json` is only a hosted CPU marker check: it requires the complete filtered
+68-record observer body (including the two sentinel pairs), the exact `finished=1,count=68` footer
+or an independently verified existing strict observer frame,
+64 ordered markers in each complete XML message projection, matching raw process/thread PID and
+receipt signpost IDs, exact event phase/type, scope, name, category and subsystem, and equality of all
+32 raw numeric interval endpoint pairs across every complete XML view and the custom native view.
+It rechecks already saved private inputs, never starts a second recording. Unknown metadata,
+missing evidence, conflicting projections or changed private bytes keep this decision unresolved.
+`python3 -IB physical-mac/marker_calibration.py --check <compatibility-receipt-dir>` independently
+recomputes the retained marker decision and checks the exact aggregate file bindings; exit 0 means
+a documented matching marker-only result, not a fresh raw examination or archive authentication.
+Use `--replay` instead of `--check` to examine older aggregate pairs without a recorded marker result.
+No recorder exit, legacy strict qualification, or physical eligibility is overridden.
+The observed footer does not report event loss; numeric equality does not establish clock units,
+epoch or alignment to the host clock; native PID may remain unbound. Even complete markers and
+Core ML rows do not establish device placement or request attribution.
+
+The optional `inner-point-diagnostics.json` counts rows between each pair of prediction
+markers, separately for each XML table. For exactly two intervening rows it reports how
+often both PID paths match the producer, the two inner IDs agree, the times are strictly
+inside the outer pair and ordered, and the event types read as begin and end. Use
+`joint_pid_time_id_begin_end_pairs` for the count meeting **all** these conditions.
+`joint_coreml_subsystem_hint_pairs` also requires a known Core ML subsystem spelling on
+both rows. That is a label, not evidence that a specific device executed the prediction.
+This optional check uses the same exports and cannot affect either decision.
+
 The workflow retains a synthetic review app for seven days, not a public release.
 
 From a clean checkout: `bash "physical-mac/Start Research.command"`. From a sealed kit:

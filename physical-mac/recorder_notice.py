@@ -244,6 +244,17 @@ def notice(path):
     if doc.get('coverage') in ('PARTIAL','SELECTED_ONLY'):fields['coverage']=doc['coverage']
     if doc.get('stream') in ('REPLAY_ERROR','COHORT_CONFLICT','MATCHED','INVENTORY_ERROR'):fields['stream']=doc['stream']
     fields.update(failure_details(doc))
+    # Reproduce the separate versioned marker receipt from its exact paired
+    # aggregates. A malformed, missing or stale receipt cannot imply success.
+    try:
+        # Isolated Python (-I) does not add the script directory.
+        root=str(Path(__file__).resolve().parent)
+        if root not in sys.path:sys.path.insert(0,root)
+        from marker_calibration import check_receipt,fields as marker_fields
+        if path.name=='recorder-summary.json' and doc:
+            fields.update(marker_fields(check_receipt(path.parent)))
+    except Exception:
+        pass
     return "::notice title=Hosted CPU recorder::"+' '.join(f'{k}={v}' for k,v in fields.items())
 
 

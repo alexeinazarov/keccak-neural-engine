@@ -92,6 +92,61 @@ from telemetry_diag import Journal,Stop,diagnose,screen,category
 def count_tokens(d,xml,token):
     return screen(d,xml,token)
 
+def recheck_marker_inputs(d,trace,calls,receipt_stamp,receipt,index,report,native_proof,*,index_stamp=None):
+    """Revisit already retained inputs only. No new trace, observer or tool.
+    The observer replay is separate from the strict footer refusal.
+    """
+    from marker_calibration import observer_kind,same
+    from observer_census import observe
+    from stream_v2 import diagnose_completion_raw,verify_raw
+    if not receipt or not index or receipt_stamp is None:return 'NOT_RECHECKED'
+    try:
+        need(trace.is_dir() and not trace.is_symlink() and calls.is_file() and not calls.is_symlink()
+             and sha(calls)==receipt_stamp and same(read(calls),receipt),'marker receipt changed')
+        ip=d/'index.json';toc=d/'toc.xml'
+        need(same(read(ip),index) and toc.is_file() and not toc.is_symlink()
+             and sha(toc)==index['toc_sha256'],'marker index changed')
+        stamp=sha(ip)
+        import hashlib
+        canonical=(json.dumps(index,sort_keys=True,indent=2,allow_nan=False)+'\n').encode()
+        need(index_stamp is not None and stamp==index_stamp==hashlib.sha256(canonical).hexdigest(),
+             'marker index bytes changed')
+        native=d/'native-interval-export';ntoc=native/'toc.xml';nxml=native/'table-0.xml'
+        def check_native():
+            need(native.is_dir() and not native.is_symlink() and ntoc.is_file() and not ntoc.is_symlink()
+                 and nxml.is_file() and not nxml.is_symlink()
+                 and sha(ntoc)==native_proof['toc_sha256']==index['toc_sha256']
+                 and sha(nxml)==native_proof['xml_sha256'],'marker native XML changed')
+        check_native()
+        root=ET.parse(toc).getroot()
+        verify_instances(root,index['tables'])
+        selected=[t for t in index['tables'] if t['schema'].casefold() in FAMILIES['os']]
+        need(bool(selected),'marker message exports missing')
+        xml_bind(d,{'tables':selected},require_selector_echo=True,hosted_toc=root)
+        # Replay the exact filtered 68-record body, all producer/sentinel/live
+        # checks and observer inventory again, with the observed count spelling.
+        obs=d/'observer-private'
+        need(files(obs,obs)==index['observer_files'],'marker observer inventory changed')
+        kind=observer_kind(report)
+        _check_bound_stream(d,index,receipt,{},
+            lambda folder,idx,token,mode,p:(diagnose_completion_raw(folder,idx,token,mode,progress=p)
+                if kind=='FINISHED_COUNT_BODY_ONLY' else verify_raw(folder,idx,token,mode,progress=p,hosted=True)))
+        screen=observe(d,index,receipt,paired=False)
+        need(same(screen,report['observer_screen']) and observer_kind(dict(report,observer_screen=screen))==kind,
+             'marker observer completion shape changed')
+        need(files(obs,obs)==index['observer_files'] and sha(calls)==receipt_stamp
+             and sha(ip)==stamp and sha(toc)==index['toc_sha256'],'marker private inputs changed')
+        # Final individual message digests, including empty selections, bind
+        # the previous typed/identity/metadata/interval passes to the same XML.
+        for t in selected:
+            path=d/t['file']
+            need(path.is_file() and not path.is_symlink() and sha(path)==t['sha256'],'marker XML changed')
+        check_native()
+        return 'RECHECKED'
+    except Exception:
+        return 'RECHECK_FAILED'
+
+
 def run(t,j):
     report=j.data
     need(platform.system()=='Darwin' and platform.machine()=='arm64' and os.geteuid()!=0,'host')
@@ -144,7 +199,7 @@ def run(t,j):
     obsdir=d/'observer-private';obsdir.mkdir(mode=0o700)
     calls=d/'traced.json';trace=d/'activity.trace';probe=src/'probe'
     record=None
-    verified_receipt=retained_index=None
+    verified_receipt=retained_index=verified_receipt_stamp=None
     try:
         j.mark('OBSERVER_START')
         def once():
@@ -204,6 +259,7 @@ def run(t,j):
             if not trace.is_dir():
                 j.mark('RECORD_CHECK');raise Stop('NO_TRACE')
             verified_receipt=receipt
+            verified_receipt_stamp=stamp
         except Exception as e:
             report['producer_error']=dict(stage=report['phase'],reason=category(e))
             j.flush()
@@ -232,11 +288,75 @@ def run(t,j):
         exc=sys.exc_info()[0]
         try:
             if dual is not None:
+                index_stamp=None
+                try:
+                    if retained_index is not None and read(d/'index.json')==retained_index:
+                        index_stamp=sha(d/'index.json')
+                except Exception:pass
                 dual.finish(trace,record,report.get('record_attempts',0),verified_receipt,retained_index,
                             interrupted=exc is not None and not issubclass(exc,Exception))
+                # Ephemeral inputs only; keep private provenance outside the
+                # legacy Journal and never infer it from a downloaded JSON.
+                j.marker_dual=dual.data
+                if dual.data.get('recording')=='ONE_SAVED_TRACE' and retained_index is not None:
+                    j.inner_context=(dual,d,retained_index,verified_receipt)
+                j.marker_binding='NOT_RECHECKED'
+                if (dual.data.get('projection_metadata',{}).get('state')=='MATCHED'
+                    and dual.data.get('interval_clock',{}).get('state')=='RAW_NUMERIC_EQUALITY'
+                    and (report.get('frame_replay',{}).get('state')=='EXACT_68_CHECKS_PASSED'
+                         or report.get('stream')=='MATCHED')):
+                    dual._log('Marker-only calibration: rechecking saved private evidence; no new recording.')
+                    j.marker_binding=recheck_marker_inputs(d,trace,calls,verified_receipt_stamp,
+                                                           verified_receipt,retained_index,report,dual.native_proof,
+                                                           index_stamp=index_stamp)
         except Exception:
             # A diagnostic failure cannot replace the original recorder outcome.
             pass
+
+
+def inner_point_diagnostics(context):
+    """Independent post-decision descriptive audit of the same saved exports."""
+    from copy import deepcopy
+    basis='BOUND_POINT_ROW_CONTAINMENT_AND_RAW_IDENTITY_ONLY'
+    out=dict(state='UNAVAILABLE',basis=basis,projection_count=0,projections=[],
+             placement='UNRESOLVED',event_loss='UNKNOWN',request_device_link='UNVERIFIED')
+    try:
+        dual,d,index,receipt=context
+        dual._bound_source('inner_point_check.py')
+        from inner_point_check import inspect_inner_points,PAIR_KEYS
+        raw=inspect_inner_points(d,deepcopy(index),deepcopy(receipt),sha)
+        from marker_calibration import integer
+        need(type(raw) is dict and all(raw.get(k)==out[k] for k in ('basis','placement','event_loss','request_device_link')),
+             'inner audit scope')
+        state=raw['state'];count=raw['projection_count'];views=raw['projections']
+        need(state in ('DESCRIPTIVE_ONLY','PARTIAL','UNAVAILABLE','SCOPE_LIMIT') and integer(count,0,16)
+             and type(views) is list and len(views)==count,'inner audit shape')
+        allowed={t['toc_ordinal'] for t in index['tables'] if t['schema'].casefold() in FAMILIES['os']}
+        clean=[];seen=set()
+        for v in views:
+            ordinal=v['ordinal'];status=v['state']
+            need(integer(ordinal,1,512) and ordinal in allowed and ordinal not in seen
+                 and status in ('DESCRIPTIVE_ONLY','UNAVAILABLE','SCOPE_LIMIT'),'inner audit projection')
+            seen.add(ordinal)
+            entry=dict(ordinal=ordinal,state=status,calls=32)
+            need(integer(v['calls'],32,32),'inner audit calls')
+            keys=('gaps_zero','gaps_one','gaps_two','gaps_more')
+            for k in keys:
+                need(integer(v[k],0,32),'inner audit gaps');entry[k]=v[k]
+            need(sum(entry[k] for k in keys)==32,'inner audit gaps sum')
+            if status=='DESCRIPTIVE_ONLY':
+                pairs=v['pair_counts'];cap=entry['gaps_two']
+                need(type(pairs) is dict and set(pairs)==set(PAIR_KEYS) and pairs['pairs_checked']==cap
+                     and all(integer(pairs[k],0,cap) for k in PAIR_KEYS),'inner audit pair counts')
+                entry['pair_counts']={k:pairs[k] for k in PAIR_KEYS}
+            clean.append(entry)
+        checked=sum(v['state']=='DESCRIPTIVE_ONLY' for v in clean)
+        if clean:need(state==('DESCRIPTIVE_ONLY' if checked==count else 'PARTIAL' if checked else 'UNAVAILABLE'),
+                      'inner audit disposition')
+        else:need(state in ('UNAVAILABLE','SCOPE_LIMIT'),'inner audit empty')
+        out.update(state=state,projection_count=count,projections=clean)
+    except Exception:pass
+    return out
 
 
 def main():
@@ -257,6 +377,25 @@ def main():
     except BaseException as e:
         j.stop(e)
         rc=2
+    # Separate marker-only receipt and status. Errors here must not change
+    # the legacy outcome, its JSON, or its exit code.
+    try:
+        from marker_calibration import make_receipt,fields
+        marker=make_receipt(d,j.data,getattr(j,'marker_dual',{}),getattr(j,'marker_binding','NOT_RECHECKED'))
+        write_once(d/'marker-calibration.json',marker)
+        j._safe(j._emit,'Marker-only calibration: '+' '.join(f'{k}={v}' for k,v in fields(marker).items()))
+    except Exception:
+        try:j._safe(j._emit,'Marker-only calibration unavailable; legacy recorder status retained.')
+        except Exception:pass
+    # The descriptive inner-point lane runs AFTER the marker decision.
+    # No exception, unavailable field or result enters either verdict.
+    if hasattr(j,'inner_context'):
+        try:
+            inner=inner_point_diagnostics(j.inner_context)
+            write_once(d/'inner-point-diagnostics.json',inner)
+            try:j._safe(j._emit,f'Inner point audit: {inner["state"]}; projections={inner["projection_count"]}; no attribution.')
+            except Exception:pass
+        except Exception:pass
     j.finish_console(rc==0)
     print(json.dumps({k:j.data[k] for k in ('phase','state','transport')},sort_keys=True))
     return rc

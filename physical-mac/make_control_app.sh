@@ -18,10 +18,26 @@ mkdir -p "$D" "$C/MacOS" "$C/Helpers"
 cp "$KIT/bin/probe" "$C/Helpers/probe"
 chmod 755 "$C/Helpers/probe"
 cp -R "$KIT/artifacts/ANEControl/vectors" "$D/vectors"
+cp "$KIT/artifacts/ANEControl/ops.json" "$D/control-ops.json"
+mkdir -m 700 "$OUT/private-build"
+AUDIT="$OUT/private-build"
+/usr/bin/xcrun --sdk macosx --show-sdk-version >"$AUDIT/sdk.txt"
+/usr/bin/xcrun swiftc --version >"$AUDIT/swift.txt"
+/usr/bin/xcrun xcodebuild -version >"$AUDIT/xcode.txt"
 # Compile the fixed synthetic calibration graph only. No target model is bundled.
-/usr/bin/xcrun coremlcompiler compile "$KIT/artifacts/ANEControl/model.mlpackage" "$D"
+/usr/bin/xcrun coremlcompiler compile "$KIT/artifacts/ANEControl/model.mlpackage" "$D" >"$AUDIT/compile.log" 2>&1
 test -d "$D/model.mlmodelc"
-/usr/bin/xcrun --sdk macosx swiftc -swift-version 5 -target arm64-apple-macos15.0 -O -framework AppKit -framework CryptoKit "$ROOT/MacControl.swift" -o "$C/MacOS/MacControl"
+# Build host dependency, never installed on the volunteer machine.
+/usr/bin/xcrun --sdk macosx metal -c "$ROOT/known.metal" -o "$OUT/known.air" >"$AUDIT/metal.log" 2>&1
+/usr/bin/xcrun --sdk macosx metallib "$OUT/known.air" -o "$D/known.metallib" >"$AUDIT/metallib.log" 2>&1
+test -s "$D/known.metallib"
+/usr/bin/xcrun --sdk macosx swiftc -v -g -Xlinker -map -Xlinker "$AUDIT/app.map" -swift-version 5 -target arm64-apple-macos15.0 -O -framework AppKit -framework CryptoKit -framework CoreML -framework Metal "$ROOT/MacControl.swift" -o "$AUDIT/MacControl" >"$AUDIT/driver.log" 2>&1
+if [[ ! -d "$AUDIT/MacControl.dSYM" ]]; then
+  /usr/bin/xcrun dsymutil "$AUDIT/MacControl" -o "$AUDIT/MacControl.dSYM"
+fi
+cp "$AUDIT/MacControl" "$C/MacOS/MacControl"
+/usr/bin/xcrun dwarfdump --uuid "$C/MacOS/MacControl" >"$AUDIT/app.uuid"
+/usr/bin/xcrun dwarfdump --uuid "$AUDIT/MacControl.dSYM" >"$AUDIT/dsym.uuid"
 # macOS uses the ad-hoc signature for local validation only. Never change OS trust settings.
 /usr/bin/codesign --verify --strict "$C/Helpers/probe"
 "$PY" -IB - "$KIT" "$C" "$ROOT" <<'PY'
@@ -42,15 +58,27 @@ need(sha(root/'runtime/mac/Probe.swift')==obs['probe_source'] and obs['dsym_uuid
 g=json.loads((kit/'artifacts/ANEControl/build.json').read_text())
 need(g['package_sha256']==b['packages']['ANEControl'] and g['stats']['shape']==[1,128,32,128])
 save(d/'binding.json',dict(label='ANEControl',policy='CPU_ONLY',program=g['stats'],
-                          package_sha256=g['package_sha256']))
+                          package_sha256=g['package_sha256'],metal_sha256=sha(d/'known.metallib')))
 need(not any(p.is_symlink() for p in d.rglob('*')))
-manifest=dict(source=b['source_commit'],probe=sha(c/'Helpers/probe'),
+audit=c.parent.parent/'private-build'
+app_id=(audit/'app.uuid').read_text().split()
+debug_id=(audit/'dsym.uuid').read_text().split()
+need(len(app_id)>2 and app_id[:3]==debug_id[:3] and app_id[0]=='UUID:')
+manifest=dict(build_sdk=(audit/'sdk.txt').read_text().strip(),
+              app_uuid=app_id[1],app_driver=sha(audit/'driver.log'),
+              app_link_map_sha256=sha(audit/'app.map'),profile='CHECK',source=b['source_commit'],build_observation=b['build_observation_sha256'],
+              package_sha256=g['package_sha256'],metal_source=sha(root/'known.metal'),probe=sha(c/'Helpers/probe'),
               app_source=sha(root/'MacControl.swift'),link_observed=obs['actual_ld_exact'],
               files={p.relative_to(d).as_posix():sha(p) for p in d.rglob('*') if p.is_file()})
 if 'control_template_sha256' in b:
     need(obs['actual_ld_exact'] is True and sha(kit/'combined.tracetemplate')==b['control_template_sha256'])
     shutil.copyfile(kit/'combined.tracetemplate',r/'combined.tracetemplate')
     manifest['template']=b['control_template_sha256']
+    manifest['profile']='RECORD'
+    # Capture an exact build tuple. Separate qualification of this tuple is mandatory.
+    import subprocess
+    manifest['toolchain']=subprocess.check_output(['/usr/bin/xcrun','xcodebuild','-version']).decode().strip()
+    manifest['os_build']=subprocess.check_output(['/usr/bin/sw_vers','-buildVersion']).decode().strip()
 save(r/'manifest.json',manifest)
 info=dict(CFBundleExecutable='MacControl',CFBundleIdentifier='org.keccak.study.MacControl',
           CFBundlePackageType='APPL',CFBundleName='Mac Control',CFBundleVersion='1',

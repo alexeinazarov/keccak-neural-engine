@@ -1,0 +1,111 @@
+"""Portable checks of native contract wiring; no Swift compiler or process launch."""
+from pathlib import Path
+import json
+import subprocess
+import sys
+import tempfile
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+import native_contract as contract
+import recorder_notice as notice
+
+
+class NativeContract(unittest.TestCase):
+    def test_extract_exact_source(self):
+        app,helper=((ROOT/name).read_text() for name in contract.SOURCES[:2])
+        fixture=contract.harness(app,helper)
+        for a,b in (("func profileKey(","func devices("),
+                    ("final class XMLScreen:","// Supplementary measurements run after the workload.")):
+            self.assertIn(contract.fragment(app,a,b),fixture)
+        self.assertIn(contract.fragment(helper,"struct RunTicket {","// In the paired diagnostic only."),fixture)
+        for name in ("clean","extra","split","missingEcho","staleLabel","emptyCore","interrupted"):
+            self.assertIn('"'+name+'"',fixture)
+        self.assertFalse(any(x in fixture for x in ("import CoreML","import AppKit","Process()","/usr/bin/")))
+        with self.assertRaises(ValueError):
+            contract.harness(app.replace("func profileKey(","func renamedKey("),helper)
+
+    def test_native_dispatch_receipts(self):
+        for fault in ("none","helper","timeout","wrong-output"):
+            with self.subTest(fault=fault),tempfile.TemporaryDirectory() as td:
+                receipt=Path(td)/'receipt.json'
+                calls=[]
+                def run(cmd,*,cwd,stdout,**kw):
+                    calls.append(cmd)
+                    if fault=="helper" and cmd[-1].endswith("Probe.swift"):
+                        stdout.write(b"/local/private/Probe.swift:123:9: error: PRIVATE_MESSAGE\n")
+                        return SimpleNamespace(returncode=1)
+                    if fault=="timeout" and cmd[-1]=="known.air":
+                        raise subprocess.TimeoutExpired(cmd,kw["timeout"])
+                    if cmd[-1]=="known.metallib":
+                        (cwd/"known.metallib").write_bytes(b"fixture")
+                    if Path(cmd[0]).name=="fixture":
+                        stdout.write(contract.SUCCESS if fault!="wrong-output" else b"PRIVATE_MESSAGE")
+                    return SimpleNamespace(returncode=0)
+                with patch.object(contract.platform,'system',return_value='Darwin'),\
+                     patch.object(contract.platform,'machine',return_value='arm64'),\
+                     patch.object(contract.os,'umask'),patch.object(contract.subprocess,'run',side_effect=run):
+                    rc=contract.native(ROOT,receipt)
+                result=json.loads(receipt.read_text())
+                self.assertEqual(result['placement'],'UNRESOLVED')
+                self.assertEqual(result['hardware_calls'],0)
+                self.assertNotIn('PRIVATE_MESSAGE',json.dumps(result))
+                self.assertNotIn('/local/private',json.dumps(result))
+                if fault=="none":
+                    self.assertEqual(rc,0)
+                    self.assertEqual(result["status"],"PASS")
+                    self.assertEqual([x["stage"] for x in result["stages"]],list(contract.STAGES))
+                    self.assertEqual(len(calls),6)
+                else:
+                    self.assertEqual(rc,2)
+                    self.assertEqual(result["status"],"STOPPED")
+                    expected={"helper":("HELPER_TYPECHECK","FAILED"),
+                              "timeout":("METAL_COMPILE","TIMEOUT"),
+                              "wrong-output":("FIXTURE_RUN","FAILED")}[fault]
+                    last=result["stages"][-1]
+                    self.assertEqual((last["stage"],last["status"]),expected)
+                    if fault=="helper":
+                        self.assertEqual(last["source_locations"],[
+                            dict(file="Probe.swift",line=123,column=9,kind="error")])
+
+    def test_non_native_refusal(self):
+        with tempfile.TemporaryDirectory() as td,\
+             patch.object(contract.platform,'system',return_value='Linux'),\
+             patch.object(contract.subprocess,'run') as invoked:
+            p=Path(td)/"receipt.json"
+            with self.assertRaisesRegex(ValueError,'Apple Silicon'):
+                contract.native(ROOT,p)
+            invoked.assert_not_called()
+            self.assertFalse(p.exists())
+
+
+class RecorderNotice(unittest.TestCase):
+    def test_pass_failure_and_untrusted_fields(self):
+        with tempfile.TemporaryDirectory() as td:
+            p=Path(td)/'receipt.json'
+            base=dict(schema='hosted-recorder/2',scope='HOSTED_W8_CPU',
+                      phase='ROW_SCREEN_ONLY',state='DIAGNOSTIC_ONLY',
+                      transport='UNRESOLVED',exact_cpu_calls=32,stream_endpoints=64,
+                      marker_distinct=64)
+            for doc,contains in [(base,'phase=ROW_SCREEN_ONLY state=DIAGNOSTIC_ONLY'),
+                    (dict(base,phase='TABLE_COVERAGE',state='STOPPED',reason='COVERAGE'),
+                     'state=STOPPED transport=UNRESOLVED reason=COVERAGE'),
+                    (dict(base,state='UNKNOWN\n::error::PRIVATE_MESSAGE',phase=['PRIVATE_MESSAGE'],
+                          reason='PRIVATE_MESSAGE',exact_cpu_calls=True,
+                          stream_endpoints=65,marker_distinct=-4), 'state=UNKNOWN')]:
+                p.write_text(json.dumps(doc))
+                result=notice.notice(p)
+                self.assertIn(contains,result)
+                self.assertEqual(result.count('::notice'),1)
+                self.assertNotIn('\n',result)
+                self.assertNotIn('PRIVATE_MESSAGE',result)
+                if type(doc['exact_cpu_calls']) is bool:
+                    self.assertIn('exact_cpu_calls=-1 stream_endpoints=-1 marker_distinct=-1',result)
+            p.write_text('{"scope":"HOSTED_W8_CPU","phase":"PRECHECK","phase":"RECORD"}')
+            self.assertIn('phase=UNKNOWN',notice.notice(p))
+            p.write_text('malformed')
+            self.assertIn('state=UNKNOWN',notice.notice(p))
+            self.assertIn('state=UNKNOWN',notice.notice(Path(td)/'missing.json'))

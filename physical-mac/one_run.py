@@ -79,6 +79,20 @@ def verify_64(receipt, key, vectors):
     need(len({c['input'] for c in receipt['calls']}) == 64, 'repeated tensor')
 
 
+def verify_timing_cell(data,key):
+    # Existing vector and exactness checks do not distinguish timing series.
+    cells=data['calls']
+    need(len(cells)==64 and all(c.get('cell_binding')==key for c in cells),'wrong timing series')
+    need('gap_before_ns' not in cells[0],'foreign first gap')
+    post=('after_call_ns','read_ns','compare_ns','digest_ns')
+    pre=('between_ns','pack_ns','provider_ns','pacing_window_ns','before_call_ns')
+    for a,b in zip(cells,cells[1:]):
+        gap=b['start_ns']-a['end_ns']
+        parts=[a[k] for k in post]+[b[k] for k in pre]
+        need(all(type(v) is int and v>=0 for v in parts),'invalid phase')
+        need(type(b.get('gap_before_ns')) is int and b['gap_before_ns']==gap==sum(parts),'unreconciled gap')
+
+
 def plan_panel(work):
     plan = panel.preflight(SUBSET)
     panel.check(plan, SUBSET)
@@ -132,6 +146,7 @@ def hosted(work, plan, vectors, build):
                    stdout=log, stderr=sp.STDOUT, check=True, timeout=240)
         data = read(cell/'calls.json')
         verify_64(data, key, vectors)
+        verify_timing_cell(data,key)
         need(directory_hash(compiled) == stamp and sha(cell/'binding.json') == key
              and sha(probe) == build['binary_sha256'], 'hosted identity changed')
         result.append(dict(label=m['label'], compiled_sha256=stamp, binding=key,
@@ -181,15 +196,18 @@ def check_pair(receipt, key, order, order_hash, expected, *, traced=True):
         anchors(timeline)
 
 
-def inspect_transport(d, idx, receipt):
+def inspect_transport(d, idx, receipt, *, diagnostic=None):
     """Reconcile observer and retained XML tokens. Never infer operation placement."""
-    from stream_v2 import verify_raw, pairs, RX, normalized
+    from stream_v2 import verify_raw, pairs
+    from observer_census import observe
     from witness_v2 import verify_instances, xml_bind, FAMILIES
     need(idx['valid_record'] and idx['status']=='enumerated' and
          idx['workload_receipt']==sha(d/'traced.json') and
          sha(d/'toc.xml')==idx['toc_sha256'], 'missing trace or TOC')
-    verify_instances(ET.parse(d/'toc.xml').getroot(),idx['tables'])
-    xml = xml_bind(d,idx)
+    toc=ET.parse(d/'toc.xml').getroot()
+    verify_instances(toc,idx['tables'])
+    need(len(list(toc.iter('run')))==1,'multiple trace runs')
+    xml = xml_bind(d,idx,require_selector_echo=True)
     obs=idx['observer']
     need(not obs.get('failure') and all(obs.get(k) is True for k in
          ('ready','alive_after','tail_ping','matched')), 'observer failed')
@@ -199,31 +217,32 @@ def inspect_transport(d, idx, receipt):
         pairs(tokens,receipt['controls'][mode][0]['token'],mode,2)
     identities={receipt['capture']:'predict', **{
         receipt['controls'][m][0]['token']:m for m in ('cpu','gpu')}}
-    pids=set()
-    with (d/'observer-private/observer-private.ndjson').open('rb') as raw:
-        for line in raw:
-            row=normalized(line)
-            if row and row['token'] in identities:
-                pid=json.loads(line).get('processID')
-                need(row['mode']==identities[row['token']] and type(pid) is int and pid>0,
-                     'control producer')
-                pids.add(pid)
-    need(len(pids)==1,'different observer processes')
-    # A presence screen only. Some Xcode versions split arguments across rows.
-    # Such exports require interpretation; never synthesize an endpoint.
-    hits = []
-    for name,(schema,_) in xml.items():
-        if schema not in FAMILIES['os'] | FAMILIES['os_args']:
-            continue
-        for _, el in ET.iterparse(d/name,events=('end',)):
-            for val in [el.text or '', *el.attrib.values()]:
-                for t,i,mode,ph in RX.findall(val):
-                    if t == receipt['capture'] and mode=='predict':
-                        hits.append((int(i),ph))
-            el.clear()
-    need(len(hits)==64 and set(hits)=={(i,ph) for i in range(32) for ph in 'BE'},
-         'trace marker text incomplete or duplicated')
-    return len(hits)
+    need(observe(d,idx,receipt,paired=True)['state']=='STRUCTURE_ONLY',
+         'observer cohort order or identity unresolved')
+    from telemetry_diag import screen,complete
+    need(len(identities)==3,'overlapping capture tokens')
+    locations=[]
+    screens={}
+    for tok,mode in identities.items():
+        count=32 if mode=='predict' else 2
+        screens[mode]=screen(d,xml,tok,mode,count,locators=locations)
+    distinct_rows=len({(x[0],x[1]) for x in locations})
+    marker_tables=len({x[0] for x in locations})
+    # Retain transport counts even for an unqualified union. No decoder or
+    # device claim follows from matching row literals across projections.
+    if diagnostic is not None:
+        diagnostic.update(binding='LITERALS_ONLY',placement='UNRESOLVED',
+                          marker_tables_with_literals=marker_tables,
+                          literal_locations=len(locations),distinct_rows=distinct_rows,
+                          per_mode=screens)
+    need(all(complete(screens[m],32 if m=='predict' else 2) for m in screens),
+         'trace marker literals unresolved')
+    # The same ordinal in different files identifies distinct rows; a row
+    # reused across roles is invalid. The narrow profile also requires
+    # the complete cohort to be in ONE marker-bearing table, as in Swift.
+    need(len(locations)==distinct_rows==72,'trace marker row reused across roles')
+    need(marker_tables==1,'multiple marker-bearing tables; profile unqualified')
+    return 64
 
 
 def controls(work, build, *, traced, phase):
@@ -288,16 +307,23 @@ def controls(work, build, *, traced, phase):
              valid_record=rec['exit']==0 and trace.is_dir() and calls.is_file())
     write_once(d/'capture.json',idx)
     need(idx['valid_record'],'control capture failed')
+    phase[0]='CONTROL_OUTPUTS'
+    receipt=read(calls)
+    check_pair(receipt,key,order,order_hash,read(cell/'vectors/expected.json'))
+    # Retain this private, bounded observation even when export is interrupted.
+    from observer_census import observe
+    write_once(d/'private-observer-screen.json',observe(d,idx,receipt,paired=True))
     phase[0]='EXPORT'
     idx.update(record.census(d,trace))
     write_once(d/'index.json',idx)
     need(binding(cell)[1]==key and sha(cell/'order.json')==order_hash
          and sha(template)==idx['template_sha256'],'changed during capture')
-    phase[0]='CONTROL_OUTPUTS'
-    receipt=read(calls)
-    check_pair(receipt,key,order,order_hash,read(cell/'vectors/expected.json'))
     phase[0]='MARKER_CHECK'
-    n=inspect_transport(d,idx,receipt)
+    screening={}
+    try:
+        n=inspect_transport(d,idx,receipt,diagnostic=screening)
+    finally:
+        if screening:write_once(d/'private-xml-screen.json',screening)
     return dict(calls=32,matched_pairs=16,xml_prediction_tokens=n,
                 known_cpu=2,known_gpu=2,mixed_request='NOT ESTABLISHED',
                 exclusive_ane='NOT DEMONSTRATED',event_loss='UNKNOWN',

@@ -66,6 +66,14 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
+      - name: Native Swift and Metal synthetic contract (no hardware execution)
+        if: ${{ inputs.trace_calibration }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          T="$(cd "$RUNNER_TEMP" && pwd -P)"
+          mkdir -p "$T/compatibility-receipt"
+          KECCAK_PYTHON=python3.12 bash physical-mac/native_check.sh "$T/compatibility-receipt/native-contract.json"
       - name: Pinned environment and native build (virtual host)
         shell: bash
         run: |
@@ -73,7 +81,7 @@ jobs:
           RUNNER_TEMP="$(cd "$RUNNER_TEMP" && pwd -P)"
           test "$(uname -m)" = arm64
           export PYTHONDONTWRITEBYTECODE=1 PYTHONOPTIMIZE= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONHASHSEED=0
-          mkdir "$RUNNER_TEMP/compatibility-receipt"
+          mkdir -p "$RUNNER_TEMP/compatibility-receipt"
           python physical-mac/runtime/mac/native_tooling.py --scope hosted-virtual --out "$RUNNER_TEMP/native-tooling"
           cp "$RUNNER_TEMP/native-tooling/inventory.json" "$RUNNER_TEMP/compatibility-receipt/native-tooling.json"
           python -m venv "$RUNNER_TEMP/keccak-venv"
@@ -268,7 +276,11 @@ jobs:
         run: |
           set -euo pipefail
           T="$(cd "$RUNNER_TEMP" && pwd -P)"
-          "$T/keccak-venv/bin/python" -IB physical-mac/hosted_trace_check.py "$T"
+          P="$T/keccak-venv/bin/python"
+          rc=0
+          "$P" -IB physical-mac/hosted_trace_check.py "$T" || rc=$?
+          "$P" -IB physical-mac/recorder_notice.py "$T/compatibility-receipt/recorder-summary.json" || true
+          exit "$rc"
       - name: Preserve minimal compatibility receipt (no repository writes)
         if: always()
         shell: bash

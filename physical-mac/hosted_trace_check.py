@@ -21,7 +21,7 @@ from native_tooling import exact_template
 
 
 def choose(templates, tools, usage):
-    need(exact_template(templates,'Core ML'),'Core ML template not listed')
+    if not exact_template(templates,'Core ML'):raise Stop('NO_TEMPLATE')
     args=['--template','Core ML']
     for name in ('os_signpost','os_signposts','OS Signpost','os_signpost Interval'):
         if exact_template(tools,name) and re.search(r'(?<!\S)--instrument(?:\s|$)',usage):
@@ -46,22 +46,13 @@ def check_stream(d,idx,receipt):
     return 64
 
 
+from telemetry_diag import Journal,Stop,diagnose,screen
+
 def count_tokens(d,xml,token):
-    # Version 1 accepts literal payloads only. Not a mapping of execution to operations.
-    hits=[]
-    for name,(schema,_) in xml.items():
-        if schema not in FAMILIES['os']|FAMILIES['os_args']: continue
-        for _,el in ET.iterparse(d/name,events=('end',)):
-            for val in [el.text or '',*el.attrib.values()]:
-                for t,i,mode,phase in RX.findall(val):
-                    if t==token and mode=='predict':hits.append((int(i),phase))
-            el.clear()
-    expected={(i,k) for i in range(32) for k in 'BE'}
-    return dict(marker_distinct=len(set(hits)&expected),marker_duplicates=len(hits)-len(set(hits)),
-                unexpected_markers=len(set(hits)-expected))
+    return screen(d,xml,token)
 
-
-def run(t,report):
+def run(t,j):
+    report=j.data
     need(platform.system()=='Darwin' and platform.machine()=='arm64' and os.geteuid()!=0,'host')
     runner.require_vm()
     need(t==Path(os.environ['RUNNER_TEMP']).resolve() and not t.is_relative_to(ROOT.parent),'workspace')
@@ -78,13 +69,15 @@ def run(t,report):
     sys.path[:0]=[str(kit),str(kit/'study'),str(kit/'ci'),str(kit/'mac')]
     from report import binding,check_calls
     from record import census,invoke
+    from telemetry_diag import tool_state
     from stream_v2 import run as observe
     meta,key=binding(src)
     need(meta['label']=='W8' and meta['policy']=='CPU_ONLY' and
          meta['package_sha256']==env['packages']['W8'],'control policy')
     check_calls(src,src/'untraced.json',key,72,False,'predict')
-    report['phase']='TEMPLATE'
+    j.mark('TEMPLATE')
     def listing(*argv):
+        j.mark({('list','templates'):'LIST_TEMPLATES',('list','instruments'):'LIST_INSTRUMENTS',('help','record'):'HELP_RECORD'}[argv])
         return sp.check_output(['/usr/bin/xcrun','xctrace',*argv],text=True,
                                stderr=sp.STDOUT,timeout=20)
     options=choose(listing('list','templates'),listing('list','instruments'),listing('help','record'))
@@ -93,43 +86,41 @@ def run(t,report):
     d.mkdir(mode=0o700)
     obsdir=d/'observer-private';obsdir.mkdir(mode=0o700)
     calls=d/'traced.json';trace=d/'activity.trace';probe=src/'probe'
-    report['phase']='OBSERVER_START'
+    j.mark('OBSERVER_START')
     def once():
-        report['phase']='RECORD'
         report['record_attempts']=1
-        return invoke(['/usr/bin/xcrun','xctrace','record',*options,'--output',str(trace),
+        j.mark('RECORD')
+        result=invoke(['/usr/bin/xcrun','xctrace','record',*options,'--output',str(trace),
                        '--time-limit','45s','--launch','--',str(probe),'predict',str(src),
                        str(calls),'trace','32'],d/'record.log',80)
-    record,observer=observe(probe,'predict',once,obsdir,calls)
+        report.update(record_ms=int(1000*result['elapsed']),record_result=tool_state(result,trace.is_dir()))
+        j.mark('OBSERVER_TAIL')
+        return result
+    # One readiness attempt. Allow the consumer a short, fixed startup interval.
+    record,observer=observe(probe,'predict',once,obsdir,calls,ping_attempts=1)
     report.update(pre_ping=observer.get('ready') is True,post_ping=observer.get('tail_ping') is True,
                   trace_present=trace.is_dir(),receipt_present=calls.is_file())
-    need(record['exit']==0 and trace.is_dir() and calls.is_file(),'recording failed')
-    report['phase']='VERIFY_OUTPUTS'
+    for ping_key in ('pre_token','post_token'):
+        attempts=observer.get('sentinel_attempts',{}).get(ping_key,[])
+        report[ping_key.split('_')[0]+'_ping_result']=next((q for q in
+           ('observed','disabled','producer_error','no_matching_pair') if q in attempts),'unknown')
+    if not report['record_attempts']:
+        j.mark('OBSERVER_START')
+        raise Stop('PRE_PING')
+    j.mark('RECORD_CHECK')
+    if record.get('reason')=='timeout':raise Stop('TIMEOUT')
+    if record['exit']!=0:raise Stop('RECORD_FAILED')
+    if not trace.is_dir():raise Stop('NO_TRACE')
+    if not calls.is_file():raise Stop('NO_RECEIPT')
+    j.mark('VERIFY_OUTPUTS')
     need(binding(src)[1]==key and sha(probe)==env['binary_sha256'],'binding changed')
     rows=check_calls(src,calls,key,32,True,'predict')
+    j.mark('CLOCK_ANCHORS')
     anchors(rows)
     report['exact_cpu_calls']=32
+    j.mark('RECEIPT')
     receipt=read(calls)
-    report['phase']='EXPORT'
-    idx=census(d,trace,seconds=140)
-    idx.update(observer=observer,observer_files=files(obsdir,obsdir))
-    write_once(d/'index.json',idx)
-    need(idx['status']=='enumerated' and sha(d/'toc.xml')==idx['toc_sha256'],'no TOC')
-    verify_instances(ET.parse(d/'toc.xml').getroot(),idx['tables'])
-    report['phase']='TABLES'
-    xml=xml_bind(d,idx)
-    families=family_table(idx['tables'])
-    report['row_counts']={k:families[k]['observed_rows'] for k in ('coreml','os','process','loss')}
-    report.update(count_tokens(d,xml,receipt['capture']))
-    report['phase']='ENDPOINTS'
-    report['stream_endpoints']=check_stream(d,idx,receipt)
-    report['process_matches_observer']=True
-    need(report['marker_distinct']==64 and not report['marker_duplicates']
-         and not report['unexpected_markers'],'incomplete XML marker transport')
-    report['phase']='COREML_ROWS'
-    need(report['row_counts']['coreml']>0,'no Core ML table')
-    report.update(phase='TRANSPORT_ONLY',transport='OBSERVED')
-
+    diagnose(d,trace,receipt,observer,j,census,files,write_once,check_stream,sha)
 
 def main():
     os.umask(0o077)
@@ -137,16 +128,16 @@ def main():
     need(len(sys.argv)==2 and Path(sys.argv[1])==t and not t.is_relative_to(ROOT.parent),'unexpected root')
     d=t/'compatibility-receipt'
     need(d.is_dir() and not d.is_symlink(),'private output')
-    obj=dict(schema='hosted-recorder/1',phase='PRECHECK',record_attempts=0,
-             transport='UNRESOLVED',request_device_link='UNVERIFIED',placement='UNRESOLVED',
-             event_loss='UNKNOWN',scope='hosted CPU-only calibration')
+    path=d/'recorder-summary.json'
+    if path.exists() or path.is_symlink():return 2
+    j=Journal(path)
     try:
-        run(t,obj)
+        run(t,j)
         rc=0
-    except Exception:
+    except BaseException as e:
+        j.stop(e)
         rc=2
-    write_once(d/'recorder-summary.json',obj)
-    print(json.dumps(obj,sort_keys=True))
+    print(json.dumps({k:j.data[k] for k in ('phase','state','transport')},sort_keys=True))
     return rc
 
 

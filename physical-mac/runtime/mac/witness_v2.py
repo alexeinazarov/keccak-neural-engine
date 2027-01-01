@@ -51,12 +51,14 @@ def verify_instances(toc,items):
         r,s,n=i['run'],i['schema'],intval(i['instance'])
         ident=(r,s,n);need(ident in ids and ident not in seen,'TOC instance');seen.add(ident)
         need(all(i.get(k)==v for k,v in ids[ident].items()),'TOC identity changed')
+        need(i['matching_tables']==sum(1 for rr,ss,_ in ids if rr==r and ss==s),'instance multiplicity')
         if i['status']=='outside_filter':continue
+        need(i['status']!='unrecognized_schema','unsupported selector')
         xpath=f'/trace-toc/run[@number="{r}"]/data/table[@schema="{s}"]'
         if i['matching_tables']>1:xpath+=f'[{n}]'
-        need(i['xpath']==xpath,'ambiguous XPath')
+        need(i.get('xpath')==xpath,'ambiguous XPath')
     need(len(seen)==len(ids)>0,'incomplete TOC')
-def xml_bind(folder,index):
+def xml_bind(folder,index,*,require_selector_echo=False):
     # Limit to files in the recorder folder. Recheck even the empty tables.
     files={};seen=set();groups=defaultdict(list)
     for i in index['tables']:
@@ -74,6 +76,8 @@ def xml_bind(folder,index):
             if ev=='start':
                 if tag=='node':
                     nodes+=1;inside=True
+                    if require_selector_echo:
+                        need('xpath' in el.attrib,'missing XML selector echo')
                     if 'xpath' in el.attrib:
                         need(el.get('xpath')==i.get('xpath'),'foreign or noncanonical XML selector')
                 if tag=='row':

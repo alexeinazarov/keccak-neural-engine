@@ -188,7 +188,16 @@ class Panel(unittest.TestCase):
                 rows=[]
                 for i in range(64):
                     dig=lambda a:hashlib.sha256((cell/'vectors'/f'{a}{i}.bin').read_bytes()).hexdigest()
-                    rows.append(event(i,10*i,dig('x'),dig('y'),i,'CPU_ONLY',None))
+                    # Synthetic host timeline: prediction=3 ns, gap=17 ns.
+                    # Post-call phases sum to 8, subsequent pre-call phases to 9.
+                    # These are chosen fixtures, not a reconstruction of actual hardware timings.
+                    row=event(i,20*i,dig('x'),dig('y'),i,'CPU_ONLY',None)
+                    row.update(cell_binding=key,after_call_ns=1,read_ns=3,compare_ns=1,
+                               digest_ns=3,pack_ns=3,provider_ns=2,
+                               pacing_window_ns=0,pacing_request_ns=0,before_call_ns=1)
+                    if i:
+                        row.update(between_ns=3,gap_before_ns=17)
+                    rows.append(row)
                 data=dict(calls=rows,mode='panel-cpu',traced=False,binding=key)
                 r.write_once(Path(args[3]),data)
             with patch.object(r,'ROOT',w),patch.object(r,'require_vm'),patch.object(r.sp,'run',side_effect=run):
@@ -210,6 +219,37 @@ class Panel(unittest.TestCase):
                 elif problem=='binding':bad['binding']='unbound'
                 with self.assertRaises(ValueError,msg=problem):
                     r.verify_64(bad,data['binding'],vectors)
+
+            # The input/output checks alone cannot distinguish timing series for
+            # different models that process the same vectors.
+            other=r.read(w/'model-01/calls.json')
+            self.assertNotEqual(data['binding'],other['binding'])
+            r.verify_timing_cell(data,data['binding'])
+            r.verify_timing_cell(other,other['binding'])
+            swapped=deepcopy(data)
+            swapped['calls']=deepcopy(other['calls'])
+            r.verify_64(swapped,data['binding'],vectors)
+            with self.assertRaisesRegex(ValueError,'wrong timing series'):
+                r.verify_timing_cell(swapped,data['binding'])
+
+            # Keep all prediction timestamps and digests exact. Only attack the
+            # adjacent phase reconciliation, including its nonnegative type gate.
+            for field,value,reason in (
+                    ('digest_ns',4,'unreconciled gap'),
+                    ('gap_before_ns',18,'unreconciled gap'),
+                    ('read_ns',True,'invalid phase'),
+                    ('between_ns',-1,'invalid phase')):
+                with self.subTest(field=field,value=value):
+                    broken=deepcopy(data)
+                    broken['calls'][1][field]=value
+                    r.verify_64(broken,data['binding'],vectors)
+                    with self.assertRaisesRegex(ValueError,reason):
+                        r.verify_timing_cell(broken,data['binding'])
+            first=deepcopy(data)
+            first['calls'][0]['gap_before_ns']=17
+            r.verify_64(first,data['binding'],vectors)
+            with self.assertRaisesRegex(ValueError,'foreign first gap'):
+                r.verify_timing_cell(first,data['binding'])
 
 
 if __name__=='__main__':unittest.main()

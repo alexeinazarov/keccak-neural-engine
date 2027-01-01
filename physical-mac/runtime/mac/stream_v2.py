@@ -8,7 +8,7 @@ def normalized(line):
     try:v=json.loads(line)
     except ValueError:return None
     if not isinstance(v,dict) or v.get('subsystem')!='org.keccak.study' or v.get('category')!='Permutation':return None
-    m=RX.search(v.get('eventMessage') or '')
+    m=RX.fullmatch(v.get('eventMessage') or '')
     if not m:return None
     tok,n,mode,phase=m.groups()
     return dict(token=tok,i=int(n),mode=mode,phase=phase)
@@ -54,7 +54,7 @@ def verify_raw(folder,index,capture,mode):
         return False
     need(ping_in(rows[:loc[0]],obs.get('pre_token')) and ping_in(rows[loc[-1]+1:],obs.get('post_token')),'observer sentinel not observed before and after workload')
     return True
-def run(target,mode,command,d,calls):
+def run(target,mode,command,d,calls,*,ping_attempts=7):
     if sys.platform!='darwin':raise RuntimeError('Darwin observer only')
     cmd=['/usr/bin/log','stream','--signpost','--style','ndjson','--predicate',PRED]
     rows=[];lock=threading.Lock();state={'schema':'observer/2.2-local','argv':cmd,'ready':False,'matched':False}
@@ -74,7 +74,7 @@ def run(target,mode,command,d,calls):
         def ping(field):
             attempts=[]
             state.setdefault('sentinel_attempts',{})[field]=attempts
-            for _ in range(7):
+            for _ in range(ping_attempts):
                 if p.poll() is not None:break
                 tok=secrets.token_hex(16)
                 r=sp.run([str(target),'--signpost-ping',tok],stdout=sp.DEVNULL,stderr=el,timeout=4)
@@ -100,6 +100,7 @@ def run(target,mode,command,d,calls):
             return False
         rec={'exit':None,'reason':'observer_not_ready'}
         try:
+            if ping_attempts==1:time.sleep(1)
             state['ready']=ping('pre_token')
             if state['ready']:
                 rec=command()

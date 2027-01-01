@@ -29,14 +29,26 @@ def invoke(args,log,seconds):
             return dict(exit=rc,elapsed=time.monotonic()-start)
         except sp.TimeoutExpired:return dict(exit=None,reason='timeout',elapsed=time.monotonic()-start)
         except OSError as e:return dict(exit=None,reason=type(e).__name__,elapsed=time.monotonic()-start)
-def census(d,trace,seconds=180):
+def census(d,trace,seconds=180,*,journal=None,profile='full'):
+    from telemetry_diag import order,tool_state,Stop
+    if profile not in ('full','primary'):raise ValueError('bad profile')
+    def stage(code):
+        if journal:journal.mark(code)
+    stage('TOC_EXPORT')
     start=time.monotonic();toc=d/'toc.xml'
     base=['xcrun','xctrace','export','--input',str(trace)]
     res=invoke(base+['--toc','--output',str(toc)],d/'toc.log',min(30,seconds))
     out=dict(toc=res,tables=[])
+    if journal:
+        journal.data.update(toc_result=tool_state(res,toc.is_file()),toc_elapsed_ms=int(1000*res['elapsed']),
+                            toc_limit_ms=min(30,seconds)*1000)
+        journal.flush()
     if res['exit']!=0 or not toc.exists():out['status']='toc_failed';return out
+    stage('TOC_PARSE')
+    if toc.stat().st_size>16*1024**2:raise Stop('SCOPE_LIMIT')
     try:root=ET.parse(toc).getroot()
     except ET.ParseError:out['status']='toc_parse_failed';return out
+    stage('TOC_ENUM')
     files=[]
     for run in root.iter('run'):
         rid=run.get('number','')
@@ -45,28 +57,74 @@ def census(d,trace,seconds=180):
             files.append((priority(s),rid,s))
     out['status']='enumerated' if files else 'no_tables_discovered'
     from witness_v2 import VERSION, family_table, identities
+    if journal:
+        journal.data.update(instances=len(files))
+        if len(files)>512:raise Stop('SCOPE_LIMIT')
+    stage('TOC_HASH')
     out.update(protocol=VERSION,toc_sha256=filedigest(toc),toc_instances=len(files))
+    stage('TOC_IDENTITIES')
     table_ids=identities(root)
     seq=collections.Counter()
-    for i,(prio,rid,s) in enumerate(sorted(files)):
+    optional_end=None
+    if profile=='primary':files.sort(key=lambda t:(order(t[2]),t))
+    else:files.sort()
+    for i,(prio,rid,s) in enumerate(files):
         seq[rid,s]+=1
         item=dict(schema=s,run=rid,matching_tables=files.count((prio,rid,s)),instance=seq[rid,s])
         item.update(table_ids[rid,s,item['instance']])
         out['tables'].append(item)
-        if not (rid.isdigit() and re.fullmatch('[a-zA-Z0-9._-]+',s)):item['status']='unrecognized_schema';continue
-        if prio==100:item['status']='outside_filter';continue
-        remaining=seconds-(time.monotonic()-start)
-        if remaining<1:item['status']='time_omitted';continue
-        if shutil.disk_usage(d).free<1024**3:item['status']='disk_omitted';continue
+        if not (re.fullmatch('[0-9]{1,9}',rid) and re.fullmatch('[a-zA-Z0-9._-]+',s)):
+            item['status']='unrecognized_schema'
+            if journal:journal.item(item)
+            continue
+        if prio==100:
+            item['status']='outside_filter'
+            if journal:journal.item(item)
+            continue
         p=d/f'table-{i}.xml';xpath=f'/trace-toc/run[@number="{rid}"]/data/table[@schema="{s}"]'
         if item['matching_tables']>1:xpath+='['+str(item['instance'])+']'
-        item['xpath']=xpath
-        result=invoke(base+['--xpath',xpath,'--output',str(p)],d/f'table-{i}.log',min(40,remaining))
-        item['export']=result
-        if result['exit']!=0 or not p.exists():item['status']='export_failed';continue
-        item['file']=p.name;item['sha256']=filedigest(p)
-        try:item.update(summarize(p))
-        except (ET.ParseError,OSError) as exc:item.update(status='parse_failed',reason=type(exc).__name__)
+        item.update(xpath=xpath,status='planned')
+        if journal:journal.item(item)
+        # One monotonic budget including TOC. Optional work has a separate ceiling.
+        if profile=='primary' and order(s)==3 and optional_end is None:
+            optional_end=min(start+seconds,time.monotonic()+30)
+        deadline=optional_end if profile=='primary' and order(s)==3 else start+seconds
+        stage('TABLE_ADMISSION')
+        remaining=deadline-time.monotonic()
+        item.update(budget_left_ms=int(remaining*1000),timeout_cap='optional' if deadline<start+seconds else 'global')
+        if remaining<1:item['status']='time_omitted'
+        else:
+            item['low_space']=shutil.disk_usage(d).free<1024**3
+            if item['low_space']:item['status']='disk_omitted'
+        if item['status']!='planned':
+            if journal:journal.outcome(item)
+            continue
+        stage('TABLE_EXPORT')
+        remaining=deadline-time.monotonic()
+        if remaining<1:
+            item.update(status='time_omitted',budget_left_ms=int(remaining*1000))
+            if journal:journal.outcome(item)
+            continue
+        limit=min(40,remaining)
+        item.update(status='running',limit_ms=int(limit*1000),budget_left_ms=int(remaining*1000))
+        if limit<remaining:item['timeout_cap']='per_table'
+        if journal:journal.outcome(item)
+        result=invoke(base+['--xpath',xpath,'--output',str(p)],d/f'table-{i}.log',limit)
+        item.update(export=result,elapsed_ms=int(1000*result['elapsed']),tool_state=tool_state(result,p.is_file()))
+        if item['tool_state']!='ok':item['status']='export_failed'
+        else:
+            stage('TABLE_BYTES')
+            item.update(file=p.name,bytes=p.stat().st_size)
+            if item['bytes']>256*1024**2:item['status']='oversize'
+            else:
+                stage('TABLE_HASH')
+                item['sha256']=filedigest(p)
+                stage('TABLE_PARSE')
+                try:item.update(summarize(p))
+                except (ET.ParseError,OSError) as exc:item.update(status='parse_failed',reason=type(exc).__name__)
+        if journal:journal.outcome(item)
+    stage('CENSUS_SUMMARY')
+    if journal:journal.data.update(census_ms=int(1000*(time.monotonic()-start)))
     out['families']=family_table(out['tables'])
     out['missing_families']=[k for k,v in out['families'].items() if v['state']=='absent']
     out['loss_status']='unknown'

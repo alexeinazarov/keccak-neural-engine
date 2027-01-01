@@ -5,6 +5,7 @@ unchanged. A bounded sibling receipt contains only fixed states and counts.
 No model/accelerator attribution follows from either path or their agreement.
 """
 import json
+from copy import deepcopy
 import os
 from pathlib import Path
 import re
@@ -80,9 +81,265 @@ def status_for_exports(tables):
     return 'INCOMPLETE'
 
 
+# These are schema names, not an asserted data-source/binding graph. In
+# particular the singular built-in interval table remains OUTSIDE the existing
+# typed message lane, even when it has rows.
+AUDIT_SCHEMAS={
+    'os-signpost':'POINT_SCHEMA',
+    'os-signpost-arg':'ARGUMENT_SCHEMA',
+    'os-signpost-interval':'BUILTIN_INTERVAL_SINGULAR',
+    'os-signpost-intervals':'BUILTIN_INTERVAL_PLURAL',
+    'ossignpostintervals':'ALTERNATE_INTERVAL_SCHEMA',
+    SCHEMA:'CUSTOM_INTERVAL_SCHEMA',
+    'coreml-os-signpost':'COREML_SCHEMA',
+    'core-ml-os-signpost':'COREML_SCHEMA',
+}
+AUDIT_ATTRIBUTE_KEYS={
+    'subsystem':('subsystem',),
+    'category':('category',),
+    'signpost_name':('name','signpost-name','signpost_name'),
+    'target_pid':('target-pid',),
+}
+AUDIT_EXPORT_STATES=set('unrecognized_schema outside_filter planned running rows empty time_omitted disk_omitted export_failed oversize parse_failed'.split())
+AUDIT_SEQUENCES=('EXPECTED','INCOMPLETE','REORDERED','DUPLICATED')
+AUDIT_LINE_LIMIT=32
+
+
+def enum(value,known):
+    return value if type(value) is str and value in known else 'UNKNOWN'
+
+
+def bounded(value,cap):
+    return value if uint(value,cap) else None
+
+
+def shape_schema(value):
+    name=value.casefold() if type(value) is str and len(value)<=128 else ''
+    return dict(schema=name,role=AUDIT_SCHEMAS[name],schema_spelling='CANONICAL' if name==value else 'CASE_VARIANT',
+                typed_message_lane=name in FAMILIES['os']) if name in AUDIT_SCHEMAS else None
+
+
+def attribute_relation(attrs,keys,expected):
+    a=[attrs[k] for k in keys if k in attrs]
+    if not a:return 'ABSENT'
+    if len(a)!=1 or type(a[0]) is not str or len(a[0])>256:return 'UNKNOWN'
+    value=a[0]
+    quoted=len(value)>=2 and value[0] in ('"',"'") and value[-1]==value[0]
+    scalar=value[1:-1] if quoted else value
+    suffix='_QUOTED' if quoted else '_UNQUOTED'
+    # ALL is an explicit spelling, not established effective scope.
+    # Do NOT infer wildcard/parameter expression behavior or decode escapes.
+    if scalar=='ALL':return 'ALL'+suffix
+    if not scalar or not scalar.isprintable() or scalar[0] in ('?','*','"',"'",'(','['):
+        return 'UNKNOWN'
+    if expected is not None and scalar==expected:return 'MATCH'+suffix
+    if expected is None:return 'UNKNOWN'
+    if keys==('target-pid',) and not re.fullmatch('[1-9][0-9]{0,9}',scalar):return 'UNKNOWN'
+    return 'OTHER'+suffix
+
+
+def audit_toc(root,producer_pid=None):
+    """Project the actual parsed TOC before strict identity validation.
+
+    Labels identify exactly equal parsed attribute maps (including schema)
+    WITHIN this one directory, not the same stored events or modeler bindings.
+    No raw attributes, digests, selector, run IDs, or names are returned.
+    """
+    result=dict(state='INVALID',table_count=0,views=[],other_schema_tables=0,
+                attribute_equality='EXACT_PARSED_ATTRIBUTE_MAP_LOCAL_LABELS_ONLY',
+                filter_relation='LEXICAL_EQUALITY_ONLY_EFFECTIVE_FILTER_UNPROVEN',
+                attribution='UNRESOLVED')
+    if not isinstance(root,ET.Element) or root.tag!='trace-toc':return result
+    runs=root.findall('run')
+    if len(runs)!=1 or len(runs[0].findall('data'))!=1:return result
+    tables=runs[0].findall('./data/table')
+    if len(tables)>512:return dict(result,state='SCOPE_LIMIT',table_count=None)
+    result['table_count']=len(tables)
+    labels={}
+    probe={'subsystem':'org.keccak.study','category':'Permutation','signpost_name':'Prediction',
+           'target_pid':str(producer_pid) if uint(producer_pid,2**32-1) and producer_pid else None}
+    for ordinal,t in enumerate(tables,1):
+        info=shape_schema(t.get('schema'))
+        if info is None:
+            result['other_schema_tables']+=1
+            continue
+        key=tuple(sorted(t.attrib.items()))
+        label=labels.setdefault(key,len(labels)+1)
+        result['views'].append(dict(info,ordinal=ordinal,attribute_set=label,
+            attribute_count=len(t.attrib) if len(t.attrib)<=512 else None,
+            attributes={k:attribute_relation(t.attrib,keys,probe[k]) for k,keys in AUDIT_ATTRIBUTE_KEYS.items()}))
+    result['state']='OBSERVED_SHAPE_ONLY'
+    return result
+
+
+def audit_export(item):
+    if type(item) is not dict:return None
+    info=shape_schema(item.get('schema'))
+    ordinal=item.get('toc_ordinal')
+    if info is None or not uint(ordinal,512) or ordinal==0:return None
+    state=enum(item.get('status'),AUDIT_EXPORT_STATES)
+    rows=bounded(item.get('rows'),256*1024**2)
+    if state not in ('rows','empty') or rows is None or (rows>0)!=(state=='rows'):
+        rows=None
+    return dict(info,ordinal=ordinal,export_state=state,rows=rows,
+                count_scope='PARSED_XML_ROWS_BEFORE_BIND_NOT_EVENTS')
+
+
+def count_and_order(value,rows):
+    """Only finite bounded diagnostic fields, with consistency of per-call
+    counts if available. A shape check does not validate row identity."""
+    result=dict(rows=None,sequence='UNKNOWN',per_call_shape='UNAVAILABLE')
+    if type(value) is not dict or rows is None:return result
+    count=bounded(value.get('rows'),rows)
+    if count is None:return dict(result,per_call_shape='INVALID')
+    per=value.get('per_call')
+    if (type(per) is not list or len(per)!=32 or
+        any(type(pair) is not list or len(pair)!=2 or not all(uint(x,rows) for x in pair) for pair in per)
+        or sum(x for p in per for x in p)!=count):
+        return dict(result,per_call_shape='INVALID')
+    claim=enum(value.get('sequence'),AUDIT_SEQUENCES)
+    result=dict(rows=count,sequence='UNKNOWN',sequence_claim=claim,per_call_shape='COUNTS_CONSISTENT',
+                locator_order='UNAVAILABLE')
+    indices=value.get('row_indices_per_call')
+    if indices is None:return result
+    result['locator_order']='INVALID'
+    if type(indices) is not list or len(indices)!=32:return result
+    locations=[];omitted=0
+    for i,pair in enumerate(indices):
+        if type(pair) is not list or len(pair)!=2:return result
+        for k,loc in enumerate(pair):
+            if (type(loc) is not list or len(loc)!=min(per[i][k],4)
+                or any(not uint(x,rows) or x==0 for x in loc)
+                or any(a>=b for a,b in zip(loc,loc[1:]))):return result
+            locations.extend((x,(i,'BE'[k])) for x in loc)
+            omitted+=per[i][k]-len(loc)
+    if (type(value.get('row_indices_omitted')) is not int or value['row_indices_omitted']!=omitted
+        or len({x for x,_ in locations})!=len(locations)):return result
+    if omitted:return dict(result,locator_order='TRUNCATED')
+    seq=[q for _,q in sorted(locations)]
+    order='INCOMPLETE'
+    unique=list(dict.fromkeys(seq))
+    if tuple(seq)==EXPECTED:order='EXPECTED'
+    elif any(a>b for a,b in zip(unique,unique[1:])):order='REORDERED'
+    elif len(unique)!=len(seq):order='DUPLICATED'
+    return dict(result,locator_order=order,sequence=order if order==claim else 'UNKNOWN')
+
+
+def audit_explanation(explanation):
+    """Inspect actual argument shape, without running typed_roster or repairing
+    malformed input. Projection-local counts only; no row values or timestamps."""
+    result=dict(argument_shape='OTHER',state='UNKNOWN',table_shape='UNAVAILABLE',table_count=None,
+                views=[],count_scope='PER_PROJECTION_ROWS_NOT_EVENTS')
+    if type(explanation) is not dict:return result
+    result.update(argument_shape='DICT',state=enum(explanation.get('state'),
+        ('STRUCTURAL_ONLY','SCOPE_LIMIT','UNBOUND_TOKEN','UNAVAILABLE')))
+    tables=explanation.get('tables')
+    if type(tables) is not list:return result
+    if len(tables)>512:return dict(result,table_shape='SCOPE_LIMIT')
+    result.update(table_shape='LIST',table_count=len(tables))
+    for pos,t in enumerate(tables,1):
+        v=dict(input_position=pos,shape='OTHER',ordinal=None,rows=None)
+        result['views'].append(v)
+        if type(t) is not dict:continue
+        ordinal=bounded(t.get('ordinal'),512)
+        rows=bounded(t.get('rows'),TYPED_ROWS)
+        v.update(shape='DICT',ordinal=ordinal if ordinal else None,rows=rows)
+        flags=t.get('row_flags')
+        v['token_rows']=bounded(flags.get('TOKEN',0),rows) if rows is not None and type(flags) is dict else None
+        display=t.get('display_fmt')
+        if type(display) is dict:
+            v['display_state']=enum(display.get('state'),('EXACT_64_DISPLAY_TEXT_ONLY','INCOMPLETE_OR_CONFLICT'))
+            v['display_slot']=count_and_order(display.get('slot'),rows)
+            v['display_isolated']=count_and_order(display.get('isolated'),rows)
+        ref=t.get('reference_decode')
+        if type(ref) is not dict:
+            v['reference_state']='UNAVAILABLE'
+            continue
+        v['reference_state']=enum(ref.get('state'),('UNAVAILABLE','SCOPE_LIMIT',
+            'EXACT_64_TYPED_SCALARS_AGREE_ONLY','INCOMPLETE_OR_CONFLICT'))
+        counts=('display_rows','direct_agree_rows','reference_assisted_agree_rows','contradictory_rows',
+                'unresolved_rows','possible_own_indirect_rows')
+        for k in counts:v[k]=bounded(ref.get(k),rows) if rows is not None else None
+        v['typed_agreement']=count_and_order(ref.get('typed_agreement'),rows)
+        reported=[v[k] for k in counts]
+        typed=v['typed_agreement']['rows']
+        v['count_validation']=('UNAVAILABLE' if any(x is None for x in (*reported,typed)) else
+            'CONSISTENT' if sum(reported[1:5])==reported[0] and sum(reported[1:3])==typed else 'INCONSISTENT')
+    return result
+
+
+def audit_call(audit,event,value):
+    if audit is not None:
+        try:audit(event,value)
+        except Exception:pass
+
+
+IDENTITY_STATES=('MATCHED','MISMATCH','UNRESOLVED','UNAVAILABLE','SCOPE_LIMIT')
+IDENTITY_COUNTS=('expected_rows','observed_rows','direct_pid_matches','thread_pid_matches',
+    'both_pid_matches','pid_mismatch_rows','pid_unresolved_rows','signpost_id_matches',
+    'signpost_id_mismatch_rows','signpost_id_unresolved_rows','complete_identity_rows')
+
+
+def identity_projection(value,explanation):
+    basis='RAW_PROCESS_IDENTITY_DIAGNOSTIC_ONLY'
+    need(type(value) is dict and value.get('basis')==basis)
+    state=value.get('state')
+    count=value.get('projection_count')
+    views=value.get('projections')
+    need(type(state) is str and state in IDENTITY_STATES and uint(count,16)
+         and type(views) is list and len(views)==count)
+    tables=explanation.get('tables',[])
+    need(type(tables) is list and len(tables)<=512)
+    exact=[t.get('ordinal') for t in tables if type(t) is dict and type(t.get('reference_decode')) is dict
+           and t['reference_decode'].get('state')=='EXACT_64_TYPED_SCALARS_AGREE_ONLY']
+    need(all(uint(x,512) and x>0 for x in exact))
+    cohort=set(exact)
+    need(len(cohort)==len(exact))
+    result=dict(state=state,basis=basis,projection_count=count,projections=[])
+    seen=set()
+    for v in views:
+        need(type(v) is dict)
+        ordinal=v.get('ordinal')
+        st=v.get('state')
+        need(uint(ordinal,512) and ordinal>0 and ordinal in cohort and ordinal not in seen
+             and type(st) is str and st in IDENTITY_STATES)
+        seen.add(ordinal)
+        entry=dict(ordinal=ordinal,state=st)
+        for k in IDENTITY_COUNTS:
+            need(uint(v.get(k),64))
+            entry[k]=v[k]
+        n=entry['observed_rows']
+        need(entry['expected_rows']==64 and all(entry[k]<=n for k in IDENTITY_COUNTS[2:]))
+        direct,thread,both=(entry[k] for k in ('direct_pid_matches','thread_pid_matches','both_pid_matches'))
+        sid=entry['signpost_id_matches'];complete=entry['complete_identity_rows']
+        need(max(0,direct+thread-n)<=both<=min(direct,thread)
+             and max(0,both+sid-n)<=complete<=min(both,sid)
+             and both+entry['pid_mismatch_rows']+entry['pid_unresolved_rows']==n
+             and sid+entry['signpost_id_mismatch_rows']+entry['signpost_id_unresolved_rows']==n)
+        mismatch=entry['pid_mismatch_rows']+entry['signpost_id_mismatch_rows']
+        if st in ('UNAVAILABLE','SCOPE_LIMIT'):
+            need(n==0)
+        else:
+            need(n==64 and st==('MISMATCH' if mismatch else 'MATCHED' if complete==64 else 'UNRESOLVED'))
+        result['projections'].append(entry)
+    if views:
+        need(explanation.get('state')=='STRUCTURAL_ONLY' and seen==cohort)
+        states={v['state'] for v in result['projections']}
+        need(state==next(s for s in ('MISMATCH','SCOPE_LIMIT','UNAVAILABLE','UNRESOLVED','MATCHED') if s in states))
+    else:
+        need(state in ('UNAVAILABLE','SCOPE_LIMIT'))
+    return result
+
+
 def typed_roster(explanation):
-    """Project only fixed diagnostic fields. A display/typed agreement is not a trace event ID."""
+    """Check every message projection independently; never pool endpoint candidates.
+
+    Multiple complete tables may repeat the expected roster. Their row counts
+    describe projections, not extra events; no table is privileged or merged.
+    """
     result=dict(state='UNAVAILABLE',recognized_tables=0,exact_tables=0,endpoints=0,
+                projected_endpoint_rows=0,exact_table_ordinals=[],
+                roster_relation='NO_EXACT_PROJECTION',count_scope='PER_PROJECTION_ROWS_NOT_EVENTS',
                 direct_agree_rows=0,reference_assisted_agree_rows=0,
                 contradictory_rows=0,unresolved_rows=0)
     if explanation.get('state')=='SCOPE_LIMIT':
@@ -92,8 +349,11 @@ def typed_roster(explanation):
         return result,()
     tables=explanation['tables']
     need(type(tables) is list and len(tables)<=512)
-    exact=[];other_own=False;unknown=False;conflict=False;limited=False
+    exact=[];ordinals=set();other_own=False;unknown=False;conflict=False;limited=False
     for table in tables:
+        ordinal=table.get('ordinal')
+        need(uint(ordinal,512) and ordinal>0 and ordinal not in ordinals)
+        ordinals.add(ordinal)
         rows=table['rows']
         need(uint(rows,TYPED_ROWS))
         own=table.get('row_flags',{}).get('TOKEN',0)
@@ -116,12 +376,16 @@ def typed_roster(explanation):
         agree=ref['typed_agreement']
         n=agree['rows']
         need(uint(n,rows))
-        result['endpoints']+=n
+        display=ref.get('display_rows')
+        need(uint(display,rows) and sum(ref[k] for k in ('direct_agree_rows','reference_assisted_agree_rows',
+             'contradictory_rows','unresolved_rows'))==display
+             and n==ref['direct_agree_rows']+ref['reference_assisted_agree_rows'])
+        result['projected_endpoint_rows']+=n
         indirect=ref.get('possible_own_indirect_rows')
         need(uint(indirect,rows))
         conflict|=bool(ref['contradictory_rows'])
         if state!='EXACT_64_TYPED_SCALARS_AGREE_ONLY':
-            other_own|=bool(own or n or indirect)
+            other_own|=bool(own or n or indirect or display)
             continue
         # Independently validate the complete sequence, including the row
         # locators, not merely a positive string or a set of reconstructed IDs.
@@ -142,23 +406,32 @@ def typed_roster(explanation):
                 need(type(x) is list and len(x)==1 and uint(x[0],rows) and x[0]>0)
                 locations.append(x[0])
         need(all(a<b for a,b in zip(locations,locations[1:])))
-        exact.append(table)
+        exact.append(ordinal)
     result['exact_tables']=len(exact)
-    if conflict or len(exact)>1 or (exact and other_own):
+    result['exact_table_ordinals']=sorted(exact)
+    if conflict or (exact and other_own):
         result['state']='CONFLICT'
-    elif len(exact)==1 and not unknown:
+        result['roster_relation']='CONTRADICTORY_OR_EXTRA_OWN_ROWS'
+    elif exact and not unknown:
         result['state']='EXACT_64_TYPED_SCALARS_AGREE_ONLY'
+        result['roster_relation']=('ONE_EXACT_PROJECTION' if len(exact)==1 else
+                                   'MULTIPLE_EXACT_PROJECTIONS_SAME_ROSTER')
+        # All exact tables independently checked against EXPECTED. Return that
+        # single logical roster once. This does not identify common trace events.
+        result['endpoints']=len(EXPECTED)
         return result,EXPECTED
     elif limited:
         result['state']='SCOPE_LIMIT'
+        result['roster_relation']='UNRESOLVED_PROJECTION'
     elif result['recognized_tables']:
         result['state']='INCOMPLETE'
+        if unknown:result['roster_relation']='UNRESOLVED_PROJECTION'
     else:
         result['state']='UNAVAILABLE'
     return result,()
 
 
-def typed_lane(d,idx,receipt,sha,explain):
+def typed_lane(d,idx,receipt,sha,explain,*,audit=None):
     if not idx or idx.get('status')!='enumerated':raise LaneError('MISSING')
     root,_,stamp=toc_info(d/'toc.xml',sha,idx['toc_sha256'])
     verify_instances(root,idx['tables'])
@@ -177,7 +450,18 @@ def typed_lane(d,idx,receipt,sha,explain):
     if total_bytes>TYPED_CAP or total_rows>TYPED_ROWS:raise LaneError('SCOPE_LIMIT')
     xml_bind(d,{'tables':selected},require_selector_echo=True,hosted_toc=root)
     if total_rows==0:raise LaneError('EMPTY')
-    result,roster=typed_roster(explain(d,selected,receipt['capture'],root,sha))
+    audit_call(audit,'explain_inputs',selected)
+    explanation=explain(d,selected,receipt['capture'],root,sha)
+    audit_call(audit,'typed_roster',explanation)
+    if explanation.get('state')=='STRUCTURAL_ONLY':
+        # The independently decoded table roster must be exactly the selected
+        # bound roster. In particular a repeated table cannot count as a
+        # second complete projection.
+        need([(x.get('ordinal'),x.get('rows')) for x in explanation['tables']]==
+             [(x['toc_ordinal'],x['rows']) for x in selected])
+    audit_call(audit,'projection_identity',(idx,receipt,explanation))
+    audit_call(audit,'typed_roster_invoked',None)
+    result,roster=typed_roster(explanation)
     need(sha(d/'toc.xml')==stamp)
     result.update(message_tables=len(selected),argument_tables_not_joined=len(args))
     return result,roster
@@ -281,30 +565,101 @@ OS_TABLES_INCOMPLETE FILE_UNBOUND ROW_COUNT_INVALID XML_BIND_INVALID TYPED_UNAVA
 TYPED_ROSTER_INVALID TYPED_LOCATORS_INVALID TYPED_CONFLICT_OR_UNAVAILABLE TIME_TAG_UNSUPPORTED
 TIME_REFERENCE_UNSUPPORTED TIME_SHAPE_UNSUPPORTED TIME_ID_UNSUPPORTED TIME_TEXT_INVALID TIME_LAYOUT_CHANGED
 TIME_COLUMN_AMBIGUOUS TIME_TYPE_UNPROVEN TIME_ROW_LAYOUT_INVALID TIME_ROW_COUNT_CHANGED TIME_ORDER_INVALID
-XML_MALFORMED COMPARISON_UNAVAILABLE""".split())
+XML_MALFORMED COMPARISON_UNAVAILABLE PROJECTION_LIMIT""".split())
 
 
-def clock_projection(value):
+CLOCK_COUNTS=('equal_start_values','equal_end_values','equal_interval_pairs','mismatched_interval_pairs')
+CLOCK_STATES=('RAW_NUMERIC_EQUALITY','RAW_NUMERIC_MISMATCH')
+
+
+def clock_counts(value):
+    need(type(value) is dict and value.get('state') in CLOCK_STATES
+         and type(value.get('compared_calls')) is int and value['compared_calls']==32)
+    result=dict(state=value['state'],compared_calls=32)
+    for k in CLOCK_COUNTS:
+        need(uint(value.get(k),32))
+        result[k]=value[k]
+    a,b,p=(result[k] for k in CLOCK_COUNTS[:3])
+    need(max(0,a+b-32)<=p<=min(a,b) and result['mismatched_interval_pairs']==32-p
+         and (result['state']=='RAW_NUMERIC_EQUALITY')==(p==32))
+    return result
+
+
+def clock_projection(value,exact_ordinals):
     fixed=dict(basis='RAW_NUMERIC_SAME_TRACE_PROJECTIONS_ONLY',unit_equivalence='NOT_ESTABLISHED',
                epoch_equivalence='NOT_ESTABLISHED',native_provenance='CALLER_BOUND_ROSTER',
                placement='UNRESOLVED',request_device_link='UNVERIFIED',event_loss='UNKNOWN')
     need(type(value) is dict and all(value.get(k)==v for k,v in fixed.items()))
     state=value.get('state')
-    need(state in ('NOT_COMPARABLE','RAW_NUMERIC_EQUALITY','RAW_NUMERIC_MISMATCH'))
-    result=dict(fixed,state=state,compared_calls=value.get('compared_calls'))
+    count=value.get('projection_count')
+    compared=value.get('all_projections_compared')
+    need(state in ('NOT_COMPARABLE',*CLOCK_STATES) and uint(count,16) and type(compared) is bool
+         and type(exact_ordinals) is list and all(uint(i,512) and i>0 for i in exact_ordinals)
+         and sorted(set(exact_ordinals))==exact_ordinals)
+    result=dict(fixed,state=state,compared_calls=value.get('compared_calls'),
+                projection_count=count,all_projections_compared=compared)
     need(type(result['compared_calls']) is int)
+    a=value.get('comparisons_to_native',[])
+    b=value.get('comparisons_between_projections',[])
+    statuses=value.get('projection_statuses',[])
+    need(type(statuses) is list and len(statuses)<=16)
+    checked={}
+    for item in statuses:
+        ordinal=item.get('ordinal')
+        st=item.get('state')
+        need(uint(ordinal,512) and ordinal in exact_ordinals and ordinal not in checked
+             and st in ('RAW_VALUES_READ','NOT_COMPARABLE'))
+        entry=dict(ordinal=ordinal,state=st)
+        if st=='NOT_COMPARABLE':
+            reason=item.get('reason')
+            need(type(reason) is str and reason in CLOCK_REASONS)
+            entry['reason']=reason
+        else:
+            need('reason' not in item)
+        checked[ordinal]=entry
+    result['projection_statuses']=[checked[i] for i in sorted(checked)]
     if state=='NOT_COMPARABLE':
         reason=value.get('reason')
-        need(result['compared_calls']==0 and type(reason) is str and reason in CLOCK_REASONS)
-        return dict(result,reason=reason)
-    need(result['compared_calls']==32 and value.get('single_run_checked') is True)
-    for k in ('equal_start_values','equal_end_values','equal_interval_pairs','mismatched_interval_pairs'):
-        need(uint(value.get(k),32))
-        result[k]=value[k]
-    a,b,p=(result[k] for k in ('equal_start_values','equal_end_values','equal_interval_pairs'))
-    need(max(0,a+b-32)<=p<=min(a,b) and result['mismatched_interval_pairs']==32-p
-         and (state=='RAW_NUMERIC_EQUALITY')==(p==32))
-    return dict(result,single_run_checked=True)
+        need(result['compared_calls']==0 and not compared and type(reason) is str and reason in CLOCK_REASONS
+             and a==[] and b==[] and not any(k in value for k in CLOCK_COUNTS))
+        return dict(result,reason=reason,comparisons_to_native=[],comparisons_between_projections=[])
+    need(result['compared_calls']==32 and compared and value.get('single_run_checked') is True
+         and count==len(exact_ordinals)>0 and set(checked)==set(exact_ordinals)
+         and all(x['state']=='RAW_VALUES_READ' for x in checked.values())
+         and type(a) is list and len(a)==count
+         and type(b) is list and len(b)==count*(count-1)//2)
+    by_native={};between={}
+    for item in a:
+        ordinal=item.get('ordinal')
+        need(uint(ordinal,512) and ordinal in exact_ordinals and ordinal not in by_native)
+        by_native[ordinal]=dict(ordinal=ordinal,**clock_counts(item))
+    for item in b:
+        left,right=item.get('left_ordinal'),item.get('right_ordinal')
+        need(uint(left,512) and uint(right,512) and left in exact_ordinals and right in exact_ordinals
+             and left!=right)
+        left,right=sorted((left,right))
+        need((left,right) not in between)
+        between[left,right]=dict(left_ordinal=left,right_ordinal=right,**clock_counts(item))
+    need(set(by_native)==set(exact_ordinals)
+         and set(between)=={(i,j) for i in exact_ordinals for j in exact_ordinals if i<j})
+    # Pairwise equality counts on the same 32 calls must satisfy Hamming
+    # distance triangle bounds via the native roster. This is purely numeric
+    # consistency, not a timebase or event-identity inference.
+    for (i,j),peer in between.items():
+        for k in CLOCK_COUNTS[:3]:
+            u,v=by_native[i][k],by_native[j][k]
+            need(max(0,u+v-32)<=peer[k]<=32-abs(u-v))
+    all_equal=all(x['state']=='RAW_NUMERIC_EQUALITY' for x in (*by_native.values(),*between.values()))
+    need((state=='RAW_NUMERIC_EQUALITY')==all_equal)
+    if count==1:
+        counts=clock_counts(value)
+        need(all(counts[k]==by_native[exact_ordinals[0]][k] for k in (*CLOCK_COUNTS,'state','compared_calls')))
+        result.update(counts)
+    else:
+        need(not any(k in value for k in CLOCK_COUNTS)) # no pooled interval counts
+    return dict(result,single_run_checked=True,
+                comparisons_to_native=[by_native[i] for i in exact_ordinals],
+                comparisons_between_projections=[between[k] for k in sorted(between)])
 
 
 class DualPaths:
@@ -315,7 +670,9 @@ class DualPaths:
             recording='PENDING',record_attempts=0,placement='UNRESOLVED',event_loss='UNKNOWN',
             request_device_link='UNVERIFIED',typed={'state':'PENDING'},
             native={'prepare':'PENDING','state':'PENDING'},
-            comparison=compare({},(),{},()),interval_clock={'state':'NOT_COMPARABLE'})
+            comparison=compare({},(),{},()),interval_clock={'state':'NOT_COMPARABLE'},
+            before_calls=dict(toc={'state':'NOT_OBSERVED'},exports=[],typed_roster={'state':'NOT_REACHED'}))
+        self._audit_export_lines=0
         self.native_module=None
         self.enabled=False
         self._own_file=False
@@ -339,6 +696,87 @@ class DualPaths:
             self._own_file=True
         except Exception:
             self._log('Optional dual-path aggregate unavailable; strict receipt unchanged.')
+
+    def census_boundary(self,event,value,producer_pid=None):
+        # Called from the base census without changing any decisions there.
+        before=self.data['before_calls']
+        if event=='toc':
+            snapshot=audit_toc(value,producer_pid)
+            before['toc']=snapshot
+            self._flush()
+            self._log(f'Before TOC validation: {snapshot["state"]}; tables={snapshot["table_count"]}, '
+                      f'known views={len(snapshot["views"])}; schema and local attribute labels, not bindings.')
+            for v in snapshot['views'][:AUDIT_LINE_LIMIT]:
+                a=v['attributes']
+                self._log(f'TOC view ordinal={v["ordinal"]} schema={v["schema"]} role={v["role"]} '
+                          f'attribute_set={v["attribute_set"]} subsystem={a["subsystem"]} '
+                          f'category={a["category"]} name={a["signpost_name"]} target_pid={a["target_pid"]}.')
+            if len(snapshot['views'])>AUDIT_LINE_LIMIT:self._log('Remaining TOC views retained in the sibling receipt.')
+        elif event=='toc_status':
+            before['toc']={'state':enum(value,('EXPORT_FAILED','PARSE_FAILED','SCOPE_LIMIT'))}
+            self._flush()
+            self._log(f'Before TOC validation: {before["toc"]["state"]}.')
+        elif event=='export':
+            entry=audit_export(value)
+            if entry is None:return
+            if len(before['exports'])>=512:return
+            before['exports'].append(entry)
+            self._flush()
+            if self._audit_export_lines<AUDIT_LINE_LIMIT:
+                self._audit_export_lines+=1
+                self._log(f'Before XML bind: ordinal={entry["ordinal"]} schema={entry["schema"]} '
+                          f'export={entry["export_state"]} parsed_rows={entry["rows"]}.')
+            elif self._audit_export_lines==AUDIT_LINE_LIMIT:
+                self._audit_export_lines+=1
+                self._log('Remaining known exports retained in the sibling receipt.')
+
+    def typed_boundary(self,event,value):
+        before=self.data['before_calls']
+        if event=='explain_inputs':
+            before['explain_inputs']=[x for t in value if (x:=audit_export(t)) is not None]
+            self._flush()
+            self._log(f'Before explain: {len(before["explain_inputs"])} bound message-lane views; see sibling receipt order.')
+        elif event=='typed_roster':
+            snapshot=audit_explanation(value)
+            snapshot['call_attempted']=False
+            before['typed_roster']=snapshot
+            self._flush()
+            self._log(f'Before typed_roster: argument={snapshot["argument_shape"]}, state={snapshot["state"]}, '
+                      f'table_shape={snapshot["table_shape"]}, tables={snapshot["table_count"]}; no event pooling.')
+            for v in snapshot['views'][:AUDIT_LINE_LIMIT]:
+                typed=v.get('typed_agreement',{})
+                slot=v.get('display_slot',{})
+                self._log(f'Typed argument view input_position={v["input_position"]}, ordinal={v["ordinal"]}, '
+                          f'rows={v["rows"]}, token_rows={v.get("token_rows")}, display_slot_rows={slot.get("rows")}, '
+                          f'display_isolated_rows={v.get("display_isolated",{}).get("rows")}, '
+                          f'display_order={slot.get("sequence","UNKNOWN")}, reference_state={v.get("reference_state","UNKNOWN")}, '
+                          f'ref_display_rows={v.get("display_rows")}, typed_rows={typed.get("rows")}, '
+                          f'direct={v.get("direct_agree_rows")}, assisted={v.get("reference_assisted_agree_rows")}, '
+                          f'contradictions={v.get("contradictory_rows")}, unresolved={v.get("unresolved_rows")}, '
+                          f'typed_order={typed.get("sequence","UNKNOWN")}, '
+                          f'count_validation={v.get("count_validation","UNAVAILABLE")}.')
+            if len(snapshot['views'])>AUDIT_LINE_LIMIT:self._log('Remaining typed argument views retained in the sibling receipt.')
+        elif event=='projection_identity':
+            result=dict(state='UNAVAILABLE',basis='RAW_PROCESS_IDENTITY_DIAGNOSTIC_ONLY',
+                        projection_count=0,projections=[])
+            try:
+                self._bound_source('projection_identity.py')
+                from projection_identity import inspect_identity
+                idx,receipt,explanation=value
+                # A defect in the optional checker must not edit the actual
+                # arguments about to enter typed_roster.
+                returned=inspect_identity(self.d,deepcopy(idx),deepcopy(receipt),self.sha,deepcopy(explanation))
+                result=identity_projection(returned,explanation)
+            except Exception:
+                pass
+            self.data['projection_identity']=result
+            self._flush()
+            self._log(f'Projection identity diagnostics: {result["state"]}; projections={result["projection_count"]}; no attribution claim.')
+        elif event=='typed_roster_invoked':
+            if 'call_attempted' in before['typed_roster']:
+                before['typed_roster']['call_attempted']=True
+                self._flush()
+            self._log('Invoking typed_roster on the preceding argument.')
 
     def _bound_source(self,*names):
         if self.source is None or self.kit is None:return # isolated test doubles
@@ -410,11 +848,13 @@ class DualPaths:
         try:
             self._bound_source('marker_explain.py','message_refs.py')
             from marker_explain import explain
-            typed,typed_tokens=typed_lane(self.d,idx,receipt,self.sha,explain)
+            typed,typed_tokens=typed_lane(self.d,idx,receipt,self.sha,explain,audit=self.typed_boundary)
         except Exception as e:
             typed={'state':failure(e)}
         self.data['typed']=typed
-        self._log(f'Typed XML reader: {typed["state"]}.')
+        self._log(f'Typed XML reader: {typed["state"]}; exact projections={typed.get("exact_tables",0)}, '
+                  f'projected endpoint rows={typed.get("projected_endpoint_rows",0)}, '
+                  f'comparable endpoint roster={typed.get("endpoints",0)}; not pooled event counts.')
         self._flush()
         prepare=self.data['native']['prepare']
         if self.enabled:
@@ -437,10 +877,13 @@ class DualPaths:
                 self._bound_source('interval_clock_check.py')
                 from interval_clock_check import compare_intervals
                 value=compare_intervals(self.d,idx,receipt,self.sha,private_roster)
-                self.data['interval_clock']=clock_projection(value)
+                self.data['interval_clock']=clock_projection(value,typed['exact_table_ordinals'])
             except Exception as e:
                 self.data['interval_clock']={'state':failure(e)}
-            self._log(f'Interval clock cross-check: {self.data["interval_clock"]["state"]}.')
+            clock=self.data['interval_clock']
+            self._log(f'Interval clock cross-check: {clock["state"]}; projections={clock.get("projection_count",0)}, '
+                      f'native comparisons={len(clock.get("comparisons_to_native",[]))}, '
+                      f'peer comparisons={len(clock.get("comparisons_between_projections",[]))}; no timing-equivalence claim.')
         self._log(f'Dual-path comparison: {self.data["comparison"]["state"]}; no timing-equivalence or device claim.')
         self._flush()
         if self._own_file:self._log('Optional receipt is dual-path-diagnostics.json in the compatibility artifact.')

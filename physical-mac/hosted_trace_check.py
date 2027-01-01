@@ -217,6 +217,11 @@ def run(t,j):
             return check_stream(folder,index,data,progress=report)
         def tracked_census(*args,**kwargs):
             nonlocal retained_index
+            if dual is not None:
+                # The boundary receives the actual parsed TOC and finished
+                # index entries, before any strict or optional decoder call.
+                kwargs['audit']=lambda event,value:dual.census_boundary(
+                    event,value,verified_receipt.get('producer_pid') if verified_receipt else None)
             retained_index=census(*args,**kwargs)
             return retained_index
         diagnose(d,trace,receipt,observer,j,tracked_census,files,write_once,measured_stream,sha)

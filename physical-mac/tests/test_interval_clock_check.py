@@ -63,6 +63,98 @@ class IntervalClock(unittest.TestCase):
             self.assertEqual(result['epoch_equivalence'],'NOT_ESTABLISHED')
             return result
 
+    def compare_multiple(self,*,fault=None):
+        # A standalone 64-row table and a second 138-row projection with
+        # independent local ID definitions among unrelated row elements.
+        with tempfile.TemporaryDirectory() as td:
+            from witness_v2 import identities
+            from test_message12 import row12
+            from test_marker_explain import fmt
+            d=Path(td)
+            first=rows64();second=rows64()
+            for group in (first,second):
+                for i,row in enumerate(group):
+                    event=ET.Element('event-time',id=str(1000+i),fmt=PRIVATE)
+                    event.text=str(native()[i//2][i%2]);row[0]=event
+            if fault=='one-start':
+                second[14][0].text=str(int(second[14][0].text)+1)
+            if fault in ('second-shift','both-shift'):
+                for row in second:row[0].text=str(int(row[0].text)+1000)
+                if fault=='both-shift':
+                    for row in first:row[0].text=str(int(row[0].text)+1000)
+            if fault=='reference':
+                second[3][0].attrib.clear();second[3][0].set('ref','1000');second[3][0].text=None
+            if fault=='partial':
+                second.pop()
+            if fault=='duplicate':
+                second[63]=second[62]
+            toc,items=construct(d,first)
+            ET.SubElement(toc.find('run/data'),'table',schema='os-signpost')
+            ET.ElementTree(toc).write(d/'toc.xml')
+            ids=identities(toc)
+            t=items[1];t.update(ids['1','os-signpost',1]);t['matching_tables']=2;t['xpath']+='[1]'
+            p=d/t['file'];one=ET.parse(p)
+            decl=one.getroot().find('node/schema')
+            ET.SubElement(decl[0],'engineering-type').text='event-time'
+            ET.SubElement(decl[11],'engineering-type').text='os-log-metadata'
+            one.write(p);t.update(sha256=host.sha(p),bytes=p.stat().st_size)
+            root=ET.fromstring(ET.tostring(one.getroot()))
+            node=root.find('node');node.set('xpath','//trace-toc[1]/run[1]/data[1]/table[4]')
+            for old in node.findall('row'):node.remove(old)
+            if fault=='type-wrong':node.find('schema')[0].find('engineering-type').text='sample-time'
+            # unrelated rows at distinct positions do not affect locator identity.
+            for i,r in enumerate(second):
+                node.append(row12(fmt('unrelated','sentinel')))
+                node.append(r)
+            for _ in range(10):node.append(row12(fmt('unrelated','sentinel')))
+            other=d/'table-3.xml';ET.ElementTree(root).write(other)
+            items.append(dict(schema='os-signpost',run='1',instance=2,matching_tables=2,
+                              **ids['1','os-signpost',2],status='rows',rows=len(node.findall('row')),
+                              file=other.name,sha256=host.sha(other),bytes=other.stat().st_size,
+                              export={'exit':0},xpath=t['xpath'][:-3]+'[2]'))
+            idx=dict(status='enumerated',tables=items,toc_sha256=host.sha(d/'toc.xml'))
+            if fault=='stale':other.write_text(PRIVATE)
+            result=clock.compare_intervals(d,idx,dict(capture=TOKEN),host.sha,native())
+            for x in (TOKEN,PRIVATE,str(START),'/tmp/'):self.assertNotIn(x,json.dumps(result))
+            return result
+
+    def test_all_projections_equal_without_pooling(self):
+        r=self.compare_multiple()
+        self.assertEqual(r['state'],'RAW_NUMERIC_EQUALITY')
+        self.assertTrue(r['all_projections_compared'])
+        self.assertEqual(r['projection_count'],2)
+        self.assertEqual(r['compared_calls'],32)
+        self.assertNotIn('equal_interval_pairs',r)
+        self.assertEqual([(t['ordinal'],t['equal_interval_pairs']) for t in r['comparisons_to_native']],[(2,32),(4,32)])
+        self.assertEqual([(t['left_ordinal'],t['right_ordinal'],t['equal_interval_pairs'])
+                          for t in r['comparisons_between_projections']],[(2,4,32)])
+
+    def test_one_projection_mismatches_and_shared_shift(self):
+        for fault,expected in [('one-start',(32,31,31)),('second-shift',(32,0,0)),('both-shift',(0,0,32))]:
+            with self.subTest(fault=fault):
+                r=self.compare_multiple(fault=fault)
+                self.assertEqual(r['state'],'RAW_NUMERIC_MISMATCH')
+                self.assertTrue(r['all_projections_compared'])
+                a,b=r['comparisons_to_native'];c=r['comparisons_between_projections'][0]
+                self.assertEqual((a['equal_interval_pairs'],b['equal_interval_pairs'],c['equal_interval_pairs']),expected)
+                if fault=='one-start':self.assertEqual((b['equal_start_values'],b['equal_end_values']),(31,32))
+
+    def test_no_selection_after_projection_failure(self):
+        for fault,reason in [('reference','TIME_REFERENCE_UNSUPPORTED'),('type-wrong','TIME_TYPE_UNPROVEN'),
+                             ('partial','TYPED_CONFLICT_OR_UNAVAILABLE'),('duplicate','TYPED_CONFLICT_OR_UNAVAILABLE'),
+                             ('stale','STALE_DIGEST')]:
+            with self.subTest(fault=fault):
+                r=self.compare_multiple(fault=fault)
+                self.assertEqual(r['state'],'NOT_COMPARABLE')
+                self.assertEqual(r['reason'],reason)
+                self.assertEqual(r['compared_calls'],0)
+                self.assertFalse(r['all_projections_compared'])
+                self.assertEqual(r['comparisons_to_native'],[])
+                self.assertEqual(r['comparisons_between_projections'],[])
+                if fault in ('reference','type-wrong'):
+                    self.assertEqual(r['projection_statuses'],[dict(ordinal=2,state='RAW_VALUES_READ'),
+                        dict(ordinal=4,state='NOT_COMPARABLE',reason=reason)])
+
     def test_equal_and_differential_mismatch(self):
         a=self.compare()
         self.assertEqual(a['state'],'RAW_NUMERIC_EQUALITY')

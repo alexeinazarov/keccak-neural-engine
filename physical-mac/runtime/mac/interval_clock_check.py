@@ -6,6 +6,7 @@ Neither units nor a common epoch are inferred from numeric equality.
 """
 from pathlib import Path
 import re
+from itertools import combinations
 import xml.etree.ElementTree as ET
 from witness_v2 import FAMILIES, verify_instances, xml_bind
 from marker_explain import explain, declaration, MESSAGE_PROFILES
@@ -14,6 +15,7 @@ from message_refs import identifier
 TOC_CAP=16*1024**2
 XML_CAP=64*1024**2
 ROWS_CAP=32768
+PROJECTION_CAP=16
 UINT=re.compile(r'0|[1-9][0-9]{0,19}')
 
 
@@ -52,18 +54,27 @@ def digest(path,wanted,sha):
     need(type(wanted) is str and sha(path)==wanted,'STALE_DIGEST')
 
 
-def locate(result):
+def locate(result,selected):
     need(result.get('state')=='STRUCTURAL_ONLY',
          'SCOPE_LIMIT' if result.get('state')=='SCOPE_LIMIT' else 'TYPED_UNAVAILABLE')
-    exact=[];other=False
-    for t in result['tables']:
+    entries=result['tables']
+    need(type(entries) is list and len(entries)==len(selected),'TYPED_CONFLICT_OR_UNAVAILABLE')
+    expected={t['toc_ordinal']:t['rows'] for t in selected}
+    seen=set();exact=[];other=False
+    for t in entries:
+        ordinal=t.get('ordinal')
+        need(type(ordinal) is int and ordinal in expected and ordinal not in seen and
+             type(t.get('rows')) is int and t['rows']==expected[ordinal],
+             'TYPED_CONFLICT_OR_UNAVAILABLE')
+        seen.add(ordinal)
         r=t.get('reference_decode')
         if type(r) is not dict:
             other|=t['rows']>0
             continue
         if r['state']!='EXACT_64_TYPED_SCALARS_AGREE_ONLY':
             other|=bool(t.get('row_flags',{}).get('TOKEN',0) or r.get('possible_own_indirect_rows',0)
-                        or r.get('typed_agreement',{}).get('rows',0))
+                        or r.get('typed_agreement',{}).get('rows',0) or r.get('contradictory_rows',0)
+                        or r.get('unresolved_rows',0))
             other|=r['state'] in ('UNAVAILABLE','SCOPE_LIMIT') and t['rows']>0
             continue
         a=r['typed_agreement']
@@ -88,8 +99,9 @@ def locate(result):
                 locations.append(one[0])
         need(all(a<b for a,b in zip(locations,locations[1:])),'TYPED_LOCATORS_INVALID')
         exact.append((t['ordinal'],t['profile'],locations))
-    need(len(exact)==1 and not other,'TYPED_CONFLICT_OR_UNAVAILABLE')
-    return exact[0]
+    need(exact and not other and seen==set(expected),'TYPED_CONFLICT_OR_UNAVAILABLE')
+    need(len(exact)<=PROJECTION_CAP,'PROJECTION_LIMIT')
+    return sorted(exact,key=lambda x:x[0])
 
 
 def raw_time(e):
@@ -138,12 +150,25 @@ def extract(path,item,profile,locations,sha):
     return pairs
 
 
+def compare_values(a,b):
+    # Both vectors are already checked exact 32-call ordered rosters.
+    # Deliberately compare B/E values directly, not the durations or a fitted shift.
+    start=sum(x[0]==y[0] for x,y in zip(a,b))
+    end=sum(x[1]==y[1] for x,y in zip(a,b))
+    both=sum(tuple(x)==tuple(y) for x,y in zip(a,b))
+    return dict(state='RAW_NUMERIC_EQUALITY' if both==32 else 'RAW_NUMERIC_MISMATCH',
+                compared_calls=32,equal_start_values=start,equal_end_values=end,
+                equal_interval_pairs=both,mismatched_interval_pairs=32-both)
+
+
 def compare_intervals(folder,idx,receipt,sha,native_roster):
     """Fixed aggregate only. No underlying timing values or identities escape."""
     result=dict(state='NOT_COMPARABLE',basis='RAW_NUMERIC_SAME_TRACE_PROJECTIONS_ONLY',
                 unit_equivalence='NOT_ESTABLISHED',epoch_equivalence='NOT_ESTABLISHED',
                 native_provenance='CALLER_BOUND_ROSTER',placement='UNRESOLVED',
-                request_device_link='UNVERIFIED',event_loss='UNKNOWN',compared_calls=0)
+                request_device_link='UNVERIFIED',event_loss='UNKNOWN',compared_calls=0,
+                projection_count=0,all_projections_compared=False,projection_statuses=[],
+                comparisons_to_native=[],comparisons_between_projections=[])
     try:
         native=native_values(native_roster)
         folder=Path(folder)
@@ -175,21 +200,42 @@ def compare_intervals(folder,idx,receipt,sha,native_roster):
         except (ValueError,TypeError,KeyError):
             for t in selected:digest(folder/t['file'],t['sha256'],sha)
             raise NotComparable('XML_BIND_INVALID')
-        ordinal,profile,locations=locate(explain(folder,selected,token,root,sha))
-        matches=[t for t in selected if t['toc_ordinal']==ordinal]
-        need(len(matches)==1,'TYPED_LOCATORS_INVALID')
-        item=matches[0]
-        observed=extract(folder/item['file'],item,profile,locations,sha)
-        # Recheck the entire selected inventory after reading both projections.
+        projections=locate(explain(folder,selected,token,root,sha),selected)
+        result['projection_count']=len(projections)
+        observed=[];failures=[]
+        for ordinal,profile,locations in projections:
+            matches=[t for t in selected if t['toc_ordinal']==ordinal]
+            need(len(matches)==1,'TYPED_LOCATORS_INVALID')
+            item=matches[0]
+            try:
+                values=extract(folder/item['file'],item,profile,locations,sha)
+                observed.append((ordinal,values))
+                result['projection_statuses'].append(dict(ordinal=ordinal,state='RAW_VALUES_READ'))
+            except NotComparable as e:
+                failures.append(e.args[0])
+                result['projection_statuses'].append(dict(ordinal=ordinal,state='NOT_COMPARABLE',reason=e.args[0]))
+            except ET.ParseError:
+                failures.append('XML_MALFORMED')
+                result['projection_statuses'].append(dict(ordinal=ordinal,state='NOT_COMPARABLE',reason='XML_MALFORMED'))
+            except Exception:
+                failures.append('COMPARISON_UNAVAILABLE')
+                result['projection_statuses'].append(dict(ordinal=ordinal,state='NOT_COMPARABLE',reason='COMPARISON_UNAVAILABLE'))
+        # No cherry picking: even if one projection could be read, never compare a
+        # surviving subset. Recheck all bound bytes, including empty tables.
         digest(toc,idx['toc_sha256'],sha)
         for t in selected:digest(folder/t['file'],t['sha256'],sha)
-        start=sum(a[0]==b[0] for a,b in zip(observed,native))
-        end=sum(a[1]==b[1] for a,b in zip(observed,native))
-        both=sum(tuple(a)==tuple(b) for a,b in zip(observed,native))
-        result.update(state='RAW_NUMERIC_EQUALITY' if both==32 else 'RAW_NUMERIC_MISMATCH',
-                      compared_calls=32,equal_start_values=start,equal_end_values=end,
-                      equal_interval_pairs=both,mismatched_interval_pairs=32-both,
-                      single_run_checked=True)
+        if failures:raise NotComparable(failures[0])
+        need(len(observed)==len(projections),'TYPED_CONFLICT_OR_UNAVAILABLE')
+        to_native=[dict(ordinal=o,**compare_values(values,native)) for o,values in observed]
+        between=[dict(left_ordinal=o,right_ordinal=p,**compare_values(a,b))
+                 for (o,a),(p,b) in combinations(observed,2)]
+        exact=all(t['state']=='RAW_NUMERIC_EQUALITY' for t in to_native+between)
+        result.update(state='RAW_NUMERIC_EQUALITY' if exact else 'RAW_NUMERIC_MISMATCH',
+                      compared_calls=32,single_run_checked=True,all_projections_compared=True,
+                      comparisons_to_native=to_native,comparisons_between_projections=between)
+        # Backwards compatibility only for the single-table case; never pool counts.
+        if len(observed)==1:
+            result.update({k:v for k,v in to_native[0].items() if k!='ordinal'})
     except NotComparable as e:result['reason']=e.args[0]
     except ET.ParseError:result['reason']='XML_MALFORMED'
     except Exception:result['reason']='COMPARISON_UNAVAILABLE'

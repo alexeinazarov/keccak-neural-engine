@@ -3,6 +3,7 @@ from contextlib import redirect_stdout,redirect_stderr
 from io import StringIO
 from pathlib import Path
 from unittest.mock import patch
+from copy import deepcopy
 import json
 import sys
 import tempfile
@@ -21,34 +22,59 @@ RECEIPT=dict(capture=CAP,producer_pid=11)
 PRIVATE='PRIVATE\n::error::secret'
 ROSTER={i:(100*i,100*i+99) for i in range(32)}
 
-def fixture(d,*,native=True):
+def fixture(d,*,native=True,projections=1):
     d.mkdir();(d/'activity.trace').mkdir()
     schema='os-signpost'
     toc=ET.Element('trace-toc');data=ET.SubElement(ET.SubElement(toc,'run',number='1'),'data')
-    ET.SubElement(data,'table',schema=schema)
+    for _ in range(projections):ET.SubElement(data,'table',schema=schema)
     if native:ET.SubElement(data,'table',schema=dp.SCHEMA)
     ET.ElementTree(toc).write(d/'toc.xml')
-    ids=dp.identities(toc)
-    xpath='/trace-toc/run[@number="1"]/data/table[@schema="os-signpost"]'
-    node=ET.Element('node',xpath=xpath);ET.SubElement(node,'schema',name=schema)
-    for i in range(64):ET.SubElement(node,'row')
-    ET.ElementTree(node).write(d/'table-0.xml')
-    table=dict(run='1',schema=schema,instance=1,matching_tables=1,**ids['1',schema,1],
-               xpath=xpath,file='table-0.xml',status='rows',rows=64,
-               sha256=host.sha(d/'table-0.xml'),export={'exit':0})
-    tables=[table]
+    ids=dp.identities(toc);tables=[]
+    for i in range(projections):
+        xpath='/trace-toc/run[@number="1"]/data/table[@schema="os-signpost"]'
+        if projections>1:xpath+=f'[{i+1}]'
+        node=ET.Element('node',xpath=xpath);ET.SubElement(node,'schema',name=schema)
+        rows=64 if i==0 else 138
+        for _ in range(rows):ET.SubElement(node,'row')
+        path=d/f'table-{i}.xml';ET.ElementTree(node).write(path)
+        tables.append(dict(run='1',schema=schema,instance=i+1,matching_tables=projections,**ids['1',schema,i+1],
+                           xpath=xpath,file=path.name,status='rows',rows=rows,
+                           sha256=host.sha(path),export={'exit':0}))
     if native:tables.append(dict(run='1',schema=dp.SCHEMA,instance=1,matching_tables=1,
                                   status='outside_filter',**ids['1',dp.SCHEMA,1]))
     return dict(status='enumerated',toc_sha256=host.sha(d/'toc.xml'),tables=tables)
 
-def explanation(*args):
-    agree=dict(rows=64,sequence='EXPECTED',per_call=[[1,1] for _ in range(32)],
-               row_indices_per_call=[[[2*i+1],[2*i+2]] for i in range(32)],row_indices_omitted=0)
-    return dict(state='STRUCTURAL_ONLY',tables=[dict(rows=64,row_flags=dict(TOKEN=64),**{
-        'reference_decode':dict(state='EXACT_64_TYPED_SCALARS_AGREE_ONLY',typed_agreement=agree,
-            direct_agree_rows=32,reference_assisted_agree_rows=32,contradictory_rows=0,
-            unresolved_rows=0,possible_own_indirect_rows=0,display_rows=64,noncanonical_id_occurrences=0,
-            shadowed_id_occurrences=0), 'private':PRIVATE})])
+def explanation(*args,projections=1):
+    result=[]
+    for i in range(projections):
+        offset=0 if i==0 else 74
+        agree=dict(rows=64,sequence='EXPECTED',per_call=[[1,1] for _ in range(32)],
+                   row_indices_per_call=[[[2*j+1+offset],[2*j+2+offset]] for j in range(32)],row_indices_omitted=0)
+        result.append(dict(ordinal=i+1,rows=64+offset,row_flags=dict(TOKEN=64),**{
+            'reference_decode':dict(state='EXACT_64_TYPED_SCALARS_AGREE_ONLY',typed_agreement=agree,
+                direct_agree_rows=1,reference_assisted_agree_rows=63,contradictory_rows=0,
+                unresolved_rows=0,possible_own_indirect_rows=0,display_rows=64,noncanonical_id_occurrences=0,
+                shadowed_id_occurrences=0), 'private':PRIVATE}))
+    return dict(state='STRUCTURAL_ONLY',tables=result)
+
+def clock_fixture(projections=1,mismatch=True):
+    full=dict(state='RAW_NUMERIC_EQUALITY',compared_calls=32,equal_start_values=32,equal_end_values=32,
+              equal_interval_pairs=32,mismatched_interval_pairs=0)
+    partial=dict(state='RAW_NUMERIC_MISMATCH',compared_calls=32,equal_start_values=30,equal_end_values=31,
+                 equal_interval_pairs=29,mismatched_interval_pairs=3)
+    bad=partial if mismatch else full
+    a=[dict(full if i!=projections else bad,ordinal=i) for i in range(1,projections+1)]
+    b=[dict(bad if j==projections else full,left_ordinal=i,right_ordinal=j)
+       for i in range(1,projections+1) for j in range(i+1,projections+1)]
+    result=dict(state=bad['state'],basis='RAW_NUMERIC_SAME_TRACE_PROJECTIONS_ONLY',
+        unit_equivalence='NOT_ESTABLISHED',epoch_equivalence='NOT_ESTABLISHED',
+        native_provenance='CALLER_BOUND_ROSTER',placement='UNRESOLVED',request_device_link='UNVERIFIED',
+        event_loss='UNKNOWN',compared_calls=32,single_run_checked=True,
+        projection_count=projections,all_projections_compared=True,comparisons_to_native=a,
+        comparisons_between_projections=b,projection_statuses=[dict(ordinal=i,state='RAW_VALUES_READ')
+                for i in range(1,projections+1)],private=PRIVATE)
+    if projections==1:result.update(bad)
+    return result
 
 def native_module(prepare_failure=False):
     def prepare(d,usage):
@@ -66,10 +92,10 @@ def summarize(p):
 
 class DualPaths(unittest.TestCase):
     def trial(self,*,typed_error=False,native_error=False,prepare_error=False,missing_schema=False,record_error=False,
-              missing_receipt=False,clock_error=False):
+              missing_receipt=False,clock_error=False,projections=1,mismatch=True):
         with tempfile.TemporaryDirectory() as tmp:
             t=Path(tmp).resolve();(t/'compatibility-receipt').mkdir()
-            d=t/'trace-calibration-private';idx=fixture(d,native=not missing_schema);trace=d/'activity.trace'
+            d=t/'trace-calibration-private';idx=fixture(d,native=not missing_schema,projections=projections);trace=d/'activity.trace'
             sibling=t/'compatibility-receipt/dual-path-diagnostics.json'
             calls=[];typed_calls=[];clock_calls=[]
             def invoke(args,log,seconds):
@@ -92,16 +118,12 @@ class DualPaths(unittest.TestCase):
             def marker(*a):
                 typed_calls.append(True)
                 if typed_error:raise ValueError(PRIVATE)
-                return explanation()
+                return explanation(projections=projections)
             def clock(*args):
                 clock_calls.append(True)
                 self.assertEqual(args[-1],ROSTER)
                 if clock_error:raise ValueError(PRIVATE)
-                return dict(state='RAW_NUMERIC_MISMATCH',basis='RAW_NUMERIC_SAME_TRACE_PROJECTIONS_ONLY',
-                    unit_equivalence='NOT_ESTABLISHED',epoch_equivalence='NOT_ESTABLISHED',
-                    native_provenance='CALLER_BOUND_ROSTER',placement='UNRESOLVED',request_device_link='UNVERIFIED',
-                    event_loss='UNKNOWN',compared_calls=32,equal_start_values=30,equal_end_values=31,
-                    equal_interval_pairs=29,mismatched_interval_pairs=3,single_run_checked=True,private=PRIVATE)
+                return clock_fixture(projections,mismatch)
             modules={'marker_explain':types.SimpleNamespace(explain=marker),
                      'native_intervals':native_module(prepare_error),
                      'interval_clock_check':types.SimpleNamespace(compare_intervals=clock)}
@@ -157,6 +179,63 @@ class DualPaths(unittest.TestCase):
         self.assertEqual((n,c),(1,1))
         self.assertEqual(clock_fail['interval_clock']['state'],'INVALID')
         self.assertEqual(clock_fail['comparison']['state'],'ROSTER_MATCH_PROCESS_UNBOUND')
+    def test_two_independent_projections_same_roster(self):
+        for mismatch in (False,True):
+            data,n,c=self.trial(projections=2,mismatch=mismatch)
+            self.assertEqual((n,c),(1,1))
+            self.assertEqual(data['typed']['state'],'EXACT_64_TYPED_SCALARS_AGREE_ONLY')
+            self.assertEqual(data['typed']['roster_relation'],'MULTIPLE_EXACT_PROJECTIONS_SAME_ROSTER')
+            self.assertEqual(data['typed']['exact_table_ordinals'],[1,2])
+            self.assertEqual(data['typed']['projected_endpoint_rows'],128)
+            self.assertEqual(data['typed']['endpoints'],64)
+            self.assertEqual(data['native']['state'],'UNBOUND_PROCESS')
+            self.assertEqual(data['comparison']['state'],'ROSTER_MATCH_PROCESS_UNBOUND')
+            clock=data['interval_clock']
+            self.assertEqual(clock['state'],'RAW_NUMERIC_MISMATCH' if mismatch else 'RAW_NUMERIC_EQUALITY')
+            self.assertEqual(len(clock['comparisons_to_native']),2)
+            self.assertEqual(len(clock['comparisons_between_projections']),1)
+            self.assertNotIn('equal_interval_pairs',clock)
+            self.assertEqual(clock['compared_calls'],32)
+
+    def test_extra_own_rows_vs_duplicate_exact_projections(self):
+        exact=explanation(projections=2)
+        table=deepcopy(exact['tables'][0])
+        table['ordinal']=3
+        partial=table['reference_decode']
+        partial.update(state='INCOMPLETE_OR_CONFLICT',direct_agree_rows=0,reference_assisted_agree_rows=0,
+                       display_rows=1,unresolved_rows=1,typed_agreement={'rows':0})
+        table['row_flags']['TOKEN']=1
+        exact['tables'].append(table)
+        data,roster=dp.typed_roster(exact)
+        self.assertEqual((data['state'],roster),('CONFLICT',()))
+        self.assertEqual(data['endpoints'],0)
+        self.assertEqual(data['projected_endpoint_rows'],128)
+        exact['tables'][-1]['reference_decode']={'state':'UNAVAILABLE'}
+        data,roster=dp.typed_roster(exact)
+        self.assertEqual((data['state'],roster),('INCOMPLETE',()))
+        exact['tables'][-1]=deepcopy(exact['tables'][0]) # duplicated identity, not a projection
+        with self.assertRaises(dp.LaneError):dp.typed_roster(exact)
+
+    def test_clock_matrix_coverage_and_no_pooled_counts(self):
+        result=clock_fixture(2)
+        for modify in (
+            lambda v:v['comparisons_between_projections'].clear(),
+            lambda v:v.update(state='RAW_NUMERIC_EQUALITY'),
+            lambda v:v.update(equal_interval_pairs=61),
+            lambda v:v['comparisons_to_native'][1].update(ordinal=1),
+            lambda v:v['projection_statuses'][1].update(state='NOT_COMPARABLE',reason='TIME_TAG_UNSUPPORTED'),
+            lambda v:v['comparisons_between_projections'][0].update(state='RAW_NUMERIC_EQUALITY',
+                         equal_start_values=32,equal_end_values=32,equal_interval_pairs=32,mismatched_interval_pairs=0)):
+            bad=deepcopy(result);modify(bad)
+            with self.assertRaises(dp.LaneError):dp.clock_projection(bad,[1,2])
+        fixed=clock_fixture(2)
+        fixed.update(state='NOT_COMPARABLE',compared_calls=0,all_projections_compared=False,
+                     comparisons_to_native=[],comparisons_between_projections=[],reason='TIME_TAG_UNSUPPORTED',
+                     projection_statuses=[dict(ordinal=1,state='RAW_VALUES_READ'),
+                       dict(ordinal=2,state='NOT_COMPARABLE',reason='TIME_TAG_UNSUPPORTED')])
+        self.assertEqual(dp.clock_projection(fixed,[1,2])['compared_calls'],0)
+        self.assertEqual(dp.clock_projection(fixed,[1,2])['projection_statuses'][1]['reason'],'TIME_TAG_UNSUPPORTED')
+
     def test_missing_and_failed_no_retry(self):
         for opts,state,attempt in [(dict(prepare_error=True),'NOT_REQUESTED',0),
                                     (dict(missing_schema=True),'NOT_LISTED',0),

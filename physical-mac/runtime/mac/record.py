@@ -29,11 +29,17 @@ def invoke(args,log,seconds):
             return dict(exit=rc,elapsed=time.monotonic()-start)
         except sp.TimeoutExpired:return dict(exit=None,reason='timeout',elapsed=time.monotonic()-start)
         except OSError as e:return dict(exit=None,reason=type(e).__name__,elapsed=time.monotonic()-start)
-def census(d,trace,seconds=180,*,journal=None,profile='full',secondary=30):
+def census(d,trace,seconds=180,*,journal=None,profile='full',secondary=30,audit=None):
     from telemetry_diag import order,tool_state,Stop
     if profile not in ('full','primary'):raise ValueError('bad profile')
     def stage(code):
         if journal:journal.mark(code)
+    def boundary(event,value):
+        # Optional hosted-only shape observer. It cannot change an export's
+        # disposition, timing policy, or original exception.
+        if audit is not None:
+            try:audit(event,value)
+            except Exception:pass
     stage('TOC_EXPORT')
     start=time.monotonic();toc=d/'toc.xml'
     base=['xcrun','xctrace','export','--input',str(trace)]
@@ -43,11 +49,18 @@ def census(d,trace,seconds=180,*,journal=None,profile='full',secondary=30):
         journal.data.update(toc_result=tool_state(res,toc.is_file()),toc_elapsed_ms=int(1000*res['elapsed']),
                             toc_limit_ms=min(30,seconds)*1000)
         journal.flush()
-    if res['exit']!=0 or not toc.exists():out['status']='toc_failed';return out
+    if res['exit']!=0 or not toc.exists():
+        boundary('toc_status','EXPORT_FAILED')
+        out['status']='toc_failed';return out
     stage('TOC_PARSE')
-    if toc.stat().st_size>16*1024**2:raise Stop('SCOPE_LIMIT')
+    if toc.stat().st_size>16*1024**2:
+        boundary('toc_status','SCOPE_LIMIT')
+        raise Stop('SCOPE_LIMIT')
     try:root=ET.parse(toc).getroot()
-    except ET.ParseError:out['status']='toc_parse_failed';return out
+    except ET.ParseError:
+        boundary('toc_status','PARSE_FAILED')
+        out['status']='toc_parse_failed';return out
+    boundary('toc',root)
     stage('TOC_ENUM')
     files=[]
     for run in root.iter('run'):
@@ -76,10 +89,12 @@ def census(d,trace,seconds=180,*,journal=None,profile='full',secondary=30):
         out['tables'].append(item)
         if not (re.fullmatch('[0-9]{1,9}',rid) and re.fullmatch('[a-zA-Z0-9._-]+',s)):
             item['status']='unrecognized_schema'
+            boundary('export',item)
             if journal:journal.item(item)
             continue
         if prio==100:
             item['status']='outside_filter'
+            boundary('export',item)
             if journal:journal.item(item)
             continue
         p=d/f'table-{i}.xml';xpath=f'/trace-toc/run[@number="{rid}"]/data/table[@schema="{s}"]'
@@ -98,12 +113,14 @@ def census(d,trace,seconds=180,*,journal=None,profile='full',secondary=30):
             item['low_space']=shutil.disk_usage(d).free<1024**3
             if item['low_space']:item['status']='disk_omitted'
         if item['status']!='planned':
+            boundary('export',item)
             if journal:journal.outcome(item)
             continue
         stage('TABLE_EXPORT')
         remaining=deadline-time.monotonic()
         if remaining<1:
             item.update(status='time_omitted',budget_left_ms=int(remaining*1000))
+            boundary('export',item)
             if journal:journal.outcome(item)
             continue
         limit=min(40,remaining)
@@ -123,6 +140,7 @@ def census(d,trace,seconds=180,*,journal=None,profile='full',secondary=30):
                 stage('TABLE_PARSE')
                 try:item.update(summarize(p))
                 except (ET.ParseError,OSError) as exc:item.update(status='parse_failed',reason=type(exc).__name__)
+        boundary('export',item)
         if journal:journal.outcome(item)
     stage('CENSUS_SUMMARY')
     if journal:journal.data.update(census_ms=int(1000*(time.monotonic()-start)))

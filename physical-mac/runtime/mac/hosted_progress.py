@@ -2,6 +2,9 @@
 import time
 from telemetry_diag import Journal
 
+# Parent-process deadline only: the Instruments recording limit remains 45 s.
+RECORD_TOOL_TIMEOUT_SECONDS=150
+
 # Fixed messages, not trace/command names. A stage is announced BEFORE its
 # checks finish; none of these announcements attests completion.
 STAGES={
@@ -11,7 +14,7 @@ STAGES={
     'LIST_INSTRUMENTS':'Inspecting available instrument names.',
     'HELP_RECORD':'Checking the recorder command capabilities.',
     'OBSERVER_START':'Starting the independent signpost observer.',
-    'RECORD':'Recording the fixed CPU control (tool deadline 80 s).',
+    'RECORD':f'Recording the fixed CPU control (tool deadline {RECORD_TOOL_TIMEOUT_SECONDS} s).',
     'OBSERVER_TAIL':'Checking the terminal observer sentinel.',
     'RECORD_CHECK':'Checking recording and receipt availability.',
     'VERIFY_OUTPUTS':'Verifying exact control outputs.',

@@ -88,6 +88,7 @@ def check_stream(d,idx,receipt,*,progress=None):
 
 
 from telemetry_diag import Journal,Stop,diagnose,screen,category
+from hosted_progress import RECORD_TOOL_TIMEOUT_SECONDS
 
 def count_tokens(d,xml,token):
     return screen(d,xml,token)
@@ -208,7 +209,7 @@ def run(t,j):
             j.mark('RECORD')
             result=invoke(['/usr/bin/xcrun','xctrace','record',*options,'--output',str(trace),
                            '--time-limit','45s','--launch','--',str(probe),'predict',str(src),
-                           str(calls),'trace','32'],d/'record.log',80)
+                           str(calls),'trace','32'],d/'record.log',RECORD_TOOL_TIMEOUT_SECONDS)
             report.update(record_ms=int(1000*result['elapsed']),record_result=tool_state(result,trace.is_dir()))
             j.mark('OBSERVER_TAIL')
             return result

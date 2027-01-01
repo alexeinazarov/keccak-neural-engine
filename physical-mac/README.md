@@ -4,6 +4,21 @@
 
 ## Single entry point (local review build)
 
+**Development preview, not a distribution release.** From Git, the launcher builds a native
+`Mac Control.app` and runs the relocated copy after a CPU-only package check. The packaged
+app itself calls neither Git nor Python. A build with no sealed template explicitly offers
+only an untraced control check. A full recording requires full Xcode, the exact approved
+template and consent on the Mac. No target models are inside the app. A local test signature
+is not Developer ID signing or notarization. Respect Gatekeeper. Never disable a platform check.
+
+The optional hosted workflow input `trace_calibration` also exercises the relocated app
+with eight CPU-only control calls and attempts one short W8 CPU-only trace in a separate process.
+The branch tests actual installed template names and CLI support, bracketing the workload
+with independent observer pings. Only a fixed aggregate `recorder-summary.json` is retained,
+not the VM trace. Nonzero exit means a recording requirement failed. Even a complete set
+of 64 marker payloads plus Core ML table rows is transport evidence, not request attribution.
+The workflow retains a synthetic review app for seven days, not a public release.
+
 From a clean checkout: `bash "physical-mac/Start Research.command"`. From a sealed kit:
 `bash "Start Research.command"`. The same launcher handles the build, preparation, controls and
 return file. From either location, append `--rehearse` to exercise routing and FP16 packing only

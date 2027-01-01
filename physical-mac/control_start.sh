@@ -24,7 +24,7 @@ if [[ ! -f "$ROOT/BUILD.json" ]]; then
   # The source route always builds outside the checkout.
   [[ -f "$ROOT/build_local.sh" ]] || stop 'Source builder missing.'
   git -C "$ROOT" rev-parse --verify HEAD || stop 'Clean checkout required.'
-  echo 'Local build: download pinned Python wheels from PyPI into a private environment.'
+  echo 'Local build: pinned wheels from PyPI; build and verify an app with eight synthetic CPU-only control predictions.'
   printf 'Type BUILD to approve that setup, or Return to cancel: '
   IFS= read -r answer || exit 2
   [[ "$answer" == BUILD ]] || stop 'Setup declined.'
@@ -33,6 +33,8 @@ if [[ ! -f "$ROOT/BUILD.json" ]]; then
   echo "Private build directory: $B"
   bash "$ROOT/build_local.sh" "$KIT" >"$B/build.log" 2>&1 || stop 'Build failed. Keep build.log private; do not retry automatically.'
   export KECCAK_PYTHON="$KIT.env/bin/python"
+  bash "$ROOT/make_control_app.sh" "$KIT" "$B/built-app" >"$B/app.log" 2>&1 || stop 'App build or CPU verification failed. Keep app.log private.'
+  exec "$B/built-app/relocated test/Mac Control.app/Contents/MacOS/MacControl"
 else
   KIT="$ROOT"
   "$PYTHON" -IB "$KIT/verify_bundle.py" "$KIT" || stop 'Kit verification failed.'

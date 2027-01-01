@@ -2,6 +2,11 @@ name: Build and verify physical Mac research kit (manual)
 on:
   workflow_dispatch:
     inputs:
+      trace_calibration:
+        description: One CPU-only Instruments collection check on a hosted VM; no raw trace upload
+        required: false
+        type: boolean
+        default: false
       macos_runner:
         description: Standard hosted ARM64 macOS runner (compatibility only)
         required: true
@@ -101,6 +106,7 @@ jobs:
           if-no-files-found: error
           retention-days: 7
       - name: CPU-only VM smoke, relocated ZIP and mounted disk image
+        id: smokecheck
         shell: bash
         run: |
           set -euo pipefail
@@ -239,6 +245,30 @@ jobs:
           with (dst/"fixed-cpu-static.json").open("x") as f:json.dump(r,f,indent=2,sort_keys=True);f.write("\n")
           PY
           exit "$rc"
+      - name: Assemble a native no-Git control app and exercise the relocated CPU path
+        id: appcheck
+        if: ${{ inputs.trace_calibration }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          T="$(cd "$RUNNER_TEMP" && pwd -P)"
+          KECCAK_PYTHON="$T/keccak-venv/bin/python" bash physical-mac/make_control_app.sh "$T/keccak-mac-kit" "$T/app-check"
+          cp "$T/app-check/app-review.json" "$T/compatibility-receipt/"
+      - name: Retain the synthetic development app for review only
+        if: ${{ inputs.trace_calibration && steps.appcheck.outcome == 'success' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: mac-control-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/app-check/Mac-Control-development.zip
+          retention-days: 7
+          if-no-files-found: error
+      - name: Calibrate Instruments on a single known CPU-only control
+        if: ${{ !cancelled() && inputs.trace_calibration && steps.smokecheck.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          T="$(cd "$RUNNER_TEMP" && pwd -P)"
+          "$T/keccak-venv/bin/python" -IB physical-mac/hosted_trace_check.py "$T"
       - name: Preserve minimal compatibility receipt (no repository writes)
         if: always()
         shell: bash

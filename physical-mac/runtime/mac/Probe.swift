@@ -277,6 +277,7 @@ func run() throws {
         receipt["order_sha256"] = try digest(Data(contentsOf:dir.appendingPathComponent("order.json")))
     }
     if trace {
+        receipt["producer_pid"] = ProcessInfo.processInfo.processIdentifier
         receipt["capture"] = captureV2
         receipt["protocol"] = paired ? "paired-calibration/1" : "strict-witness/2.1"
     }

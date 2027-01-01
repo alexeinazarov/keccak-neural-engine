@@ -57,6 +57,16 @@ class TwelveColumn(unittest.TestCase):
                 self.assertNotIn(x,json.dumps(r))
             return r['tables'][0],diag.screen(d,files,TOKEN)
 
+    def test_schema_diagnostics_do_not_print_unknown_values(self):
+        a,_=self.examine([],layout='9args')
+        self.assertEqual(a['profile'],'UNRECOGNIZED')
+        roles=a['declaration']['declared_roles']
+        self.assertEqual(roles[:3],[['OTHER','ABSENT']]*3)
+        self.assertEqual(roles[-1],['VALUE','ABSENT'])
+        self.assertEqual(len(roles),9)
+        b,_=self.examine([],layout='changed')
+        self.assertEqual(b['declaration']['declared_roles'][0],['OTHER','ABSENT'])
+
     def test_exact_display_with_opaque_children(self):
         rows=[row12(opaque(i,k)) for i in range(32) for k in 'BE']
         a,strict=self.examine(rows)

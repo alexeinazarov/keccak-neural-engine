@@ -89,25 +89,38 @@ def completion_candidate(shape):
                     for key in VOLUME_KEYS))
 
 
-def _fixed_records(source,progress,completion):
-    """Parse only the fixed frame, never search/skip arbitrary lines."""
-    def take():
-        line=source.readline(LINE+1)
-        if len(line)>LINE or not line.endswith(b'\n'):raise ValueError('frame size')
-        return line
-    progress['raw_gate']='ENVELOPE_HEADER'
-    header=take()
-    if not banner_ok(header):raise ValueError('unrecognized stream banner')
+def _take_line(source):
+    line=source.readline(LINE+1)
+    if len(line)>LINE or not line.endswith(b'\n'):raise ValueError('frame size')
+    return line
+
+
+def _exact_body(source,progress):
     progress['raw_gate']='RECORDS'
     for _ in range(68):
-        line=take()
+        line=_take_line(source)
         obj=json.loads(line.decode('utf-8'),object_pairs_hook=unique,
                        parse_constant=finite,parse_float=finite)
         if not isinstance(obj,dict) or not isinstance(obj.get('eventMessage'),str):
-            raise ValueError('framed record')
+            raise ValueError('hosted record')
         yield line
+
+
+def hosted_body_records(source,*,progress):
+    """The already supported unframed 68-record hosted profile, not a search."""
+    yield from _exact_body(source,progress)
+    progress['raw_gate']='ENVELOPE_TAIL'
+    if source.read(1):raise ValueError('unrecognized stream tail')
+
+
+def _fixed_records(source,progress,completion):
+    """Parse only the fixed frame, never search/skip arbitrary lines."""
+    progress['raw_gate']='ENVELOPE_HEADER'
+    header=_take_line(source)
+    if not banner_ok(header):raise ValueError('unrecognized stream banner')
+    yield from _exact_body(source,progress)
     progress['raw_gate']='ENVELOPE'
-    shape=frame_shape(header,take(),take())
+    shape=frame_shape(header,_take_line(source),_take_line(source))
     if not (completion_candidate(shape) if completion else shape==VALID_FRAME):
         raise ValueError('unrecognized stream envelope')
     progress['raw_gate']='ENVELOPE_TAIL'

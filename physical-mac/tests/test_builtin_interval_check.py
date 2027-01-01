@@ -52,6 +52,42 @@ def interval_root():
     return root
 
 
+# Synthetic 16-column declaration matching only the released #48 *column
+# pattern*. All values, unknown mnemonic spellings and IDs below are fixtures,
+# not a reconstruction of raw Apple XML.
+def endpoint_layout(x):
+    node=x.find('./node')
+    decl=node.find('schema');decl.clear();decl.set('name',check.SCHEMA)
+    fields=(('start','start-time'),('duration','duration'),('unknown-3','string'),
+            ('name','string'),('category','category'),('subsystem','subsystem'),
+            ('identifier','os-signpost-identifier'),('process','process'),('unknown-process','process'),
+            ('start-thread','thread'),('end-thread','thread'),
+            *((f'unknown-{n}','opaque') for n in range(12,17)))
+    for field in fields:column(decl,*field)
+    for i,row in enumerate(node.findall('row')):
+        row.clear()
+        ET.SubElement(row,'start-time').text=str(START+20*i if i<32 else START+1000+i*20)
+        ET.SubElement(row,'duration').text='10'
+        if i==0:ET.SubElement(row,'string',id='90').text='Prediction'
+        else:ET.SubElement(row,'string',ref='90')
+        ET.SubElement(row,'string').text='Prediction' if i<32 else 'NOT_PUBLIC'
+        ET.SubElement(row,'category').text='Permutation'
+        ET.SubElement(row,'subsystem').text='org.keccak.study'
+        ET.SubElement(row,'os-signpost-identifier').text=str(SID+i)
+        if i==0:
+            process(row,'process',PID,id='50')
+            process(row,'process',1,id='60')  # unknown role, deliberately foreign
+            for thread_id in ('61','62'):
+                thread=ET.SubElement(row,'thread',id=thread_id)
+                ET.SubElement(thread,'process',ref='50')
+        else:
+            ET.SubElement(row,'process',ref='50')
+            ET.SubElement(row,'process',ref='60')
+            ET.SubElement(row,'thread',ref='61')
+            ET.SubElement(row,'thread',ref='62')
+        for _ in range(5):ET.SubElement(row,'opaque')
+
+
 def prepare(d,builtin_change=None,native_change=None,point_change=None):
     a,b=good(12,74,1),good(13,0,2)
     if point_change:point_change(a,b)
@@ -127,6 +163,119 @@ class Builtin(unittest.TestCase):
         n=r['native']
         self.assertEqual((n['capture_call_time_calls'],n['direct_pid_capture_call_time_calls']),(32,0))
         self.assertEqual(legacy['native']['state'],'UNBOUND_PROCESS')
+    def test_observed_layout_typed_endpoint_paths_and_name(self):
+        q=self.inspect(builtin_change=endpoint_layout)[0]['builtin'][0]
+        self.assertEqual((q['rows'],q['column_count']),(69,16))
+        self.assertEqual((q['columns'][8]['mnemonic'],q['columns'][8]['engineering_type']),('OTHER','PROCESS'))
+        self.assertEqual((q['columns'][9]['mnemonic'],q['columns'][10]['mnemonic']),('START_THREAD','END_THREAD'))
+        self.assertEqual(q['columns'][3],dict(position=4,mnemonic='NAME',engineering_type='STRING'))
+        self.assertEqual(q['thread_pid_rows'],0);self.assertEqual(q['both_pid_id_time_calls'],0)
+        for k in ('start_thread_pid_rows','end_thread_pid_rows','start_thread_pid_match_rows',
+                  'end_thread_pid_match_rows','both_endpoint_thread_pid_match_rows'):
+            self.assertEqual(q[k],69,k)
+        for k in ('start_thread_pid_id_time_calls','end_thread_pid_id_time_calls',
+                  'both_endpoint_thread_pid_id_time_calls','direct_and_both_endpoint_thread_pid_id_time_calls'):
+            self.assertEqual(q[k],32,k)
+        self.assertEqual(q['name_match_rows'],32)
+        self.assertEqual(q['name_id_time_calls'],32)
+        self.assertEqual(q['metadata_id_time_calls'],0) # no scope, never inferred
+        self.assertEqual(q['endpoint_pid_conflicting_time_calls'],0)
+
+    def test_both_endpoints_can_reference_same_earlier_closed_thread(self):
+        def edit(x):
+            endpoint_layout(x)
+            for row in x.findall('./node/row'):
+                row[10].clear();row[10].set('ref','61')
+        q=self.inspect(builtin_change=edit)[0]['builtin'][0]
+        self.assertEqual(q['direct_and_both_endpoint_thread_pid_id_time_calls'],32)
+        self.assertEqual(q['both_endpoint_thread_pid_match_rows'],69)
+
+    def test_endpoint_conflicting_pid_even_via_prior_thread_reference(self):
+        for pos,match,other in ((9,'start_thread_pid_match_rows','end_thread_pid_match_rows'),
+                               (10,'end_thread_pid_match_rows','start_thread_pid_match_rows')):
+            with self.subTest(position=pos):
+                def edit(x):
+                    endpoint_layout(x)
+                    p=x.findall('./node/row')[0][pos][0];p.clear()
+                    ET.SubElement(p,'pid').text='1'
+                q=self.inspect(builtin_change=edit)[0]['builtin'][0]
+                self.assertEqual((q[match],q[other]),(0,69))
+                self.assertEqual(q['direct_pid_match_rows'],69)
+                self.assertEqual(q['unique_time_calls'],32)
+                self.assertEqual(q['conflicting_time_calls'],32)
+                self.assertEqual(q['endpoint_pid_conflicting_time_calls'],32)
+                for k in ('id_time_calls','direct_pid_id_time_calls','start_thread_pid_id_time_calls',
+                          'end_thread_pid_id_time_calls','both_endpoint_thread_pid_id_time_calls',
+                          'direct_and_both_endpoint_thread_pid_id_time_calls','name_id_time_calls'):
+                    self.assertEqual(q[k],0,k)
+
+    def test_unrelated_foreign_endpoint_not_attributed_to_matched_call(self):
+        def edit(x):
+            endpoint_layout(x)
+            row=x.findall('./node/row')[-1];row[10].clear()
+            ET.SubElement(ET.SubElement(row[10],'process'),'pid').text='1'
+        q=self.inspect(builtin_change=edit)[0]['builtin'][0]
+        self.assertEqual(q['end_thread_pid_match_rows'],68)
+        self.assertEqual(q['endpoint_pid_conflicting_time_calls'],0)
+        self.assertEqual(q['direct_and_both_endpoint_thread_pid_id_time_calls'],32)
+
+    def test_endpoint_unresolved_is_not_imputed_from_direct_pid(self):
+        for fault in ('unknown_process_ref','bad_thread_type','wrong_target_type','fmt_only_pid',
+                      'forward_thread_ref','own_ref_as_raw_number'):
+            with self.subTest(fault=fault):
+                def edit(x):
+                    endpoint_layout(x)
+                    rows=x.findall('./node/row')
+                    if fault=='unknown_process_ref':rows[0][9][0].set('ref','60')
+                    if fault=='bad_thread_type':x.find('./node/schema')[9].find('engineering-type').text='process'
+                    if fault=='wrong_target_type':rows[0][9][0].set('ref','90')
+                    if fault=='fmt_only_pid':
+                        p=rows[0][9][0];p.clear()
+                        ET.SubElement(p,'pid',fmt=str(PID))
+                    if fault=='forward_thread_ref':
+                        rows[0][9].clear();rows[0][9].set('ref','62')
+                        # All later rows still use unknown 61; no inference.
+                    if fault=='own_ref_as_raw_number':
+                        rows[0][9][0].set('ref',str(PID))
+                q=self.inspect(builtin_change=edit)[0]['builtin'][0]
+                self.assertEqual((q['start_thread_pid_rows'],q['start_thread_pid_id_time_calls']),(0,0))
+                self.assertEqual(q['end_thread_pid_id_time_calls'],32)
+                self.assertEqual(q['direct_pid_id_time_calls'],32)
+                self.assertEqual(q['both_endpoint_thread_pid_id_time_calls'],0)
+                self.assertEqual(q['direct_and_both_endpoint_thread_pid_id_time_calls'],0)
+                self.assertEqual(q['endpoint_pid_conflicting_time_calls'],0)
+
+    def test_name_string_requires_declared_exact_name_column_and_approved_reference(self):
+        for fault in ('different_name','unknown_column','wrong_declared_type','unknown_source_ref'):
+            with self.subTest(fault=fault):
+                def edit(x):
+                    endpoint_layout(x);rows=x.findall('./node/row');decl=x.find('./node/schema')
+                    if fault=='different_name':
+                        rows[0][3].text='NOT_PUBLIC'
+                    if fault=='unknown_column':
+                        decl[3].find('mnemonic').text='unknown-name'
+                    if fault=='wrong_declared_type':
+                        decl[3].find('engineering-type').text='uint64'
+                    if fault=='unknown_source_ref':
+                        for row in rows[:32]:row[3].clear();row[3].set('ref','90')
+                q=self.inspect(builtin_change=edit)[0]['builtin'][0]
+                self.assertEqual(q['name_id_time_calls'],31 if fault=='different_name' else 0)
+                self.assertEqual(q['id_time_calls'],31 if fault=='different_name' else 32)
+                self.assertEqual(q['metadata_id_time_calls'],0)
+                self.assertEqual(q['conflicting_time_calls'],1 if fault=='different_name' else 0)
+
+    def test_explicit_endpoint_process_column_names_are_labels_only(self):
+        def edit(x):
+            endpoint_layout(x);decl=x.find('./node/schema')
+            decl[8].find('mnemonic').text='start-process'
+            decl[11].find('mnemonic').text='end-process'
+            decl[11].find('engineering-type').text='process'
+            for row in x.findall('./node/row'):
+                row[11].clear();row[11].tag='process';ET.SubElement(row[11],'pid').text='1'
+        q=self.inspect(builtin_change=edit)[0]['builtin'][0]
+        self.assertEqual([q['columns'][i]['mnemonic'] for i in (8,11)],['START_PROCESS','END_PROCESS'])
+        self.assertEqual(q['direct_and_both_endpoint_thread_pid_id_time_calls'],32)
+
     def test_native_thread_bound_and_contradiction_separate(self):
         for direct in (False,True):
             for pid in (PID,1):

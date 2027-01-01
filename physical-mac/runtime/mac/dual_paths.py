@@ -248,7 +248,7 @@ def audit_explanation(explanation):
         v['token_rows']=bounded(flags.get('TOKEN',0),rows) if rows is not None and type(flags) is dict else None
         display=t.get('display_fmt')
         if type(display) is dict:
-            v['display_state']=enum(display.get('state'),('EXACT_64_DISPLAY_TEXT_ONLY','INCOMPLETE_OR_CONFLICT'))
+            v['display_state']=enum(display.get('state'),('EXACT_64_DISPLAY_TEXT_ONLY','EXACT_64_PADDED_DISPLAY_ONLY','INCOMPLETE_OR_CONFLICT'))
             v['display_slot']=count_and_order(display.get('slot'),rows)
             v['display_isolated']=count_and_order(display.get('isolated'),rows)
         ref=t.get('reference_decode')
@@ -976,5 +976,41 @@ class DualPaths:
                       f'native comparisons={len(clock.get("comparisons_to_native",[]))}, '
                       f'peer comparisons={len(clock.get("comparisons_between_projections",[]))}; no timing-equivalence claim.')
         self._log(f'Dual-path comparison: {self.data["comparison"]["state"]}; no timing-equivalence or device claim.')
+        # Re-read native and built-in XML without the point message decoder.
+        # Never pass the audit-only handle after native refusal. Keep results
+        # separate: a corroborating view never changes the original verdict.
+        try:
+            self._bound_source('native_interval_join.py','builtin_interval_check.py','native_intervals.py')
+            from native_interval_join import inspect_native_interval_join
+            joined=inspect_native_interval_join(self.d,idx,receipt,self.sha,self.native_proof,
+                                                 receipt_stamp=getattr(self,'receipt_stamp',None))
+            self.data['native_to_builtin']=joined
+            self._log(f'Native to built-in (independent of point text): {joined["state"]}; '
+                      f'native={joined["native"]["state"]}; no attribution.')
+            for v in joined['builtin']:
+                self._log(f'Native to built-in table={v["ordinal"]}: state={v["state"]}; '
+                          f'rows={v["rows"]}; timed rows={v["time_rows"]}; '
+                          f'unique times={v["unique_time_calls"]}; ID and direct PID={v["direct_pid_id_time_calls"]}; '
+                          f'plus both endpoint PIDs={v["direct_and_both_endpoint_thread_pid_id_time_calls"]}; '
+                          f'plus name/category/subsystem={v["joint_known_metadata_id_time_calls"]}; '
+                          f'conflicting candidates={v["conflicting_time_calls"]}.')
+        except Exception:
+            self.data['native_to_builtin']={'state':'UNAVAILABLE'}
+        # Independent private-byte sampling diagnostic, no additional exports
+        # or capture, never changes strict or marker eligibility.
+        try:
+            self._bound_source('coreml_cpu_samples.py','native_intervals.py')
+            from coreml_cpu_samples import inspect_cpu_samples
+            samples=inspect_cpu_samples(self.d,idx,receipt,self.sha,private_roster,self.data['interval_clock'])
+            self.data['coreml_cpu_samples']=samples
+            self._log(f'Core ML CPU stack samples: {samples["state"]}; '
+                      f'views={len(samples["projections"])}; no Activity-event or device claim.')
+            for v in samples['projections']:
+                self._log(f'CPU sample view ordinal={v["ordinal"]}: state={v["state"]}; '
+                          f'rows={v.get("rows")}; same-PID framework={v.get("same_pid_coreml_image")}; '
+                          f'public-selector spelling={v.get("same_pid_prediction_selector")}; '
+                          f'raw-window framework={v.get("same_pid_coreml_image_raw_inside")}.')
+        except Exception:
+            self.data['coreml_cpu_samples']={'state':'UNAVAILABLE'}
         self._flush()
         if self._own_file:self._log('Optional receipt is dual-path-diagnostics.json in the compatibility artifact.')

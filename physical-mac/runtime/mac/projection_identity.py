@@ -68,7 +68,7 @@ def table_out(ordinal,state='UNAVAILABLE'):
 
 def row_locators(table):
     r=table['reference_decode'];a=r['typed_agreement'];rows=table['rows']
-    need(table['profile'] in MESSAGE_PROFILES and table['display_fmt']['state']=='EXACT_64_DISPLAY_TEXT_ONLY'
+    need(table['profile'] in MESSAGE_PROFILES and table['display_fmt']['state'] in ('EXACT_64_DISPLAY_TEXT_ONLY','EXACT_64_PADDED_DISPLAY_ONLY')
          and count(rows,MAX_ROWS) and rows>=64
          and a['rows']==a['unique']==64 and a['sequence']=='EXPECTED'
          and a['complete_call_pairs']==32 and a['row_indices_omitted']==0

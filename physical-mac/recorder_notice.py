@@ -207,6 +207,51 @@ def failure_details(doc):
     return out
 
 
+def interval_notice(folder,doc,marker):
+    """Report one unambiguous view, only after reproducing the bounded receipts.
+
+    These are the built-in view's PID counts, not a way to repair a missing
+    process column in the separate custom/native view or to infer placement.
+    Never import from the receipt directory or interpolate an Apple string.
+    """
+    import os
+    import marker_calibration as mc
+    import hosted_assessment as ha
+    mac=str(Path(__file__).resolve().parent/'runtime'/'mac')
+    if mac not in sys.path:sys.path.insert(0,mac)
+    saved,_=mc.bounded_document(folder/'hosted-assessment.json',256*1024)
+    expected={}
+    for key,(filename,cap) in ha.SOURCES.items():
+        path=folder/filename
+        if key not in ('recorder','marker','dual','builtin') and not path.exists():continue
+        value,_=mc.bounded_document(path,cap)
+        if key=='panel':
+            source=value['source']
+            mc.need(isinstance(source,str) and source==os.environ.get('GITHUB_SHA',source))
+            value=ha.remember_panel(folder,source)
+        expected[key]=value
+    mc.need(mc.same(doc,expected['recorder']) and mc.same(marker,expected['marker']))
+    result=ha.capture(folder,expected,marker['private_binding'])
+    mc.need(mc.same(saved,result) and result['marker_assessment']=='MATCHED_STRUCTURED_MARKERS_ONLY'
+            and not result['inconsistencies'])
+    check=result['checks']['interval_layout']
+    mc.need(check['state']=='OBSERVED')
+    views=check['builtin']
+    if len(views)!=1:return {'builtin_views':len(views)}
+    view=views[0]
+    mc.need(view['state']=='BOUND_ROWS')
+    # No addition across tables. A null count means that the reader did not
+    # measure the required fields, not that zero events matched.
+    fields=dict(builtin_table=view['ordinal'])
+    for k,out in [('direct_pid_id_numeric_calls','builtin_direct_pid_id_time_calls'),
+                  ('direct_and_split_pid_id_numeric_calls','builtin_direct_and_endpoint_pid_id_time_calls'),
+                  ('conflicting_calls','builtin_conflicting_time_calls')]:
+        v=view[k]
+        mc.need(v is None or mc.integer(v,0,32))
+        fields[out]='UNMEASURED' if v is None else v
+    return fields
+
+
 def notice(path):
     doc={}
     try:
@@ -252,7 +297,13 @@ def notice(path):
         if root not in sys.path:sys.path.insert(0,root)
         from marker_calibration import check_receipt,fields as marker_fields
         if path.name=='recorder-summary.json' and doc:
-            fields.update(marker_fields(check_receipt(path.parent)))
+            marker=check_receipt(path.parent)
+            fields.update(marker_fields(marker))
+            try:fields.update(interval_notice(path.parent,doc,marker))
+            except Exception:
+                # Missing or stale optional evidence must not hide either
+                # of the independent, already reproduced decisions.
+                fields['builtin_interval_check']='UNVERIFIED'
     except Exception:
         pass
     return "::notice title=Hosted CPU recorder::"+' '.join(f'{k}={v}' for k,v in fields.items())

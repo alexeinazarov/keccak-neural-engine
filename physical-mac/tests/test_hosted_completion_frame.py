@@ -129,11 +129,11 @@ class CompletionFrame(unittest.TestCase):
                 self.assertEqual(progress['frame_replay'],dict(state='REJECTED',gate='ENVELOPE',event_loss='UNKNOWN'))
 
     def test_strict_faults_not_hidden_inside_diagnostic(self):
-        early={'argv':'FILTER','stderr':'STDERR','exit':'EXIT','hash':'INVENTORY',
+        early={'argv':'FILTER','stderr':'STDERR','exit':'EXIT','exit_bool':'EXIT','hash':'INVENTORY',
                'banner':'ENVELOPE_HEADER','metadata':'RECORDS','body_duplicate_key':'RECORDS'}
         late={'pid_set':'PID_SET','wrong_pid':'WORKLOAD_PID','ping_pid':'COHORT','tokens':'DERIVATION',
               'phase':'PHASES','reorder':'PHASES','foreign':'PHASES','sentinel':'SENTINELS',
-              'live':'LIVE_FLAGS','exit_bool':'EXIT','tail':'ENVELOPE_TAIL','record_count':'ENVELOPE'}
+              'live':'LIVE_FLAGS','tail':'ENVELOPE_TAIL','record_count':'ENVELOPE'}
         for fault,gate in {**early,**late}.items():
             with self.subTest(fault=fault),tempfile.TemporaryDirectory() as tmp:
                 d=Path(tmp);index,receipt=fixture(d,fault=fault)
@@ -143,6 +143,64 @@ class CompletionFrame(unittest.TestCase):
                 else:
                     self.assertEqual(progress['raw_gate'],'ENVELOPE')
                     self.assertEqual(progress['frame_replay'],dict(state='REJECTED',gate=gate,event_loss='UNKNOWN'))
+
+    def test_hosted_strict_envelope_and_unframed_require_same_context(self):
+        # The old strict branch accepted boolean exit status even when framed.
+        # With unframed NDJSON it skipped argv/filter and stderr verification.
+        # Verify the actual host.check_stream entry, not injected gate results.
+        for framed in (False,True):
+            for fault,gate in ((None,'VERIFIED'),('argv','FILTER'),('stderr','STDERR'),
+                               ('exit_bool','EXIT'),('exit_float','EXIT')):
+                with self.subTest(framed=framed,fault=fault),tempfile.TemporaryDirectory() as tmp:
+                    d=Path(tmp);index,receipt=fixture(d,b'{"count":68,"dropped":0}\n',fault=fault)
+                    if fault=='exit_float':index['observer']['observer_exit']=0.0
+                    obs=d/'observer-private';raw=obs/'observer-private.ndjson'
+                    if not framed:raw.write_bytes(b''.join(raw.read_bytes().splitlines(keepends=True)[1:69]))
+                    index['observer_files']=host.files(obs,obs)
+                    if fault is None:
+                        progress={}
+                        self.assertEqual(host.check_stream(d,index,receipt,progress=progress),64)
+                    else:progress=self.rejected(d,index,receipt)
+                    self.assertEqual(progress,dict(raw_gate=gate))
+
+    def test_unframed_hosted_body_byte_and_record_shape(self):
+        for fault,gate in (('duplicate','RECORDS'),('nonfinite','RECORDS'),('oversize','RECORDS'),
+                           ('foreign','RECORDS'),('short','RECORDS'),('no_final_lf','RECORDS'),
+                           ('extra_blank','ENVELOPE_TAIL'),('extra_record','ENVELOPE_TAIL'),
+                           ('token_bytes','INVENTORY')):
+            with self.subTest(fault=fault),tempfile.TemporaryDirectory() as tmp:
+                d=Path(tmp);index,receipt=fixture(d,b'{"count":68,"dropped":0}\n')
+                obs=d/'observer-private';raw=obs/'observer-private.ndjson'
+                rows=raw.read_bytes().splitlines(keepends=True)[1:69]
+                if fault=='duplicate':rows[2]=rows[2].replace(b'"processID": 11',b'"processID": 11, "processID": 11')
+                if fault=='nonfinite':rows[2]=rows[2].replace(b'}',b', "unused": NaN}')
+                if fault=='oversize':rows[2]=rows[2].replace(b'}',b', "unused": "'+b'x'*(1024**2)+b'"}')
+                if fault=='foreign':rows[2]=rows[2].replace(b'Permutation',b'Other')
+                if fault=='short':rows.pop()
+                if fault=='no_final_lf':rows[-1]=rows[-1].rstrip(b'\n')
+                if fault=='extra_blank':rows.append(b'\n')
+                if fault=='extra_record':rows.append(rows[-1])
+                if fault=='token_bytes':(obs/'observer-tokens.json').write_bytes(b' '*(1024**2+1))
+                raw.write_bytes(b''.join(rows))
+                index['observer_files']=host.files(obs,obs)
+                self.assertEqual(self.rejected(d,index,receipt),dict(raw_gate=gate))
+
+    def test_hosted_inventory_rechecked_after_body(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d=Path(tmp);index,receipt=fixture(d,b'{"count":68,"dropped":0}\n')
+            token_file=d/'observer-private/observer-tokens.json'
+            normalize=sv.normalized
+            changed=False
+            def change_after_read(line):
+                nonlocal changed
+                row=normalize(line)
+                if row and row['token']==AFTER and row['phase']=='E':
+                    token_file.write_bytes(token_file.read_bytes()+b' ')
+                    changed=True
+                return row
+            with patch.object(sv,'normalized',side_effect=change_after_read):
+                self.assertEqual(self.rejected(d,index,receipt),dict(raw_gate='INVENTORY'))
+            self.assertTrue(changed)
 
     def test_final_inventory_recheck(self):
         with tempfile.TemporaryDirectory() as tmp:

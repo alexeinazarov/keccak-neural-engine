@@ -34,22 +34,31 @@ def _replay_raw(folder,index,capture,mode,*,progress=None,hosted=False,completio
     if progress is None:progress={}
     progress['raw_gate']='INVENTORY'
     d=Path(folder)/'observer-private';need(d.is_dir() and not d.is_symlink(),'observer directory unavailable')
-    expected=index.get('observer_files',{})
-    need(set(expected)=={'observer-private.ndjson','observer-private.err','observer-tokens.json'} and {p.name for p in d.iterdir()}==set(expected),'observer inventory')
-    for name,h in expected.items():
-        p=d/name;need(p.is_file() and not p.is_symlink() and fingerprint(p)==h,'observer digest')
+    expected_files=index.get('observer_files',{})
+    need(set(expected_files)=={'observer-private.ndjson','observer-private.err','observer-tokens.json'},'observer inventory')
+    def check_inventory():
+        need(d.is_dir() and not d.is_symlink() and {p.name for p in d.iterdir()}==set(expected_files),'observer inventory')
+        for name,h in expected_files.items():
+            p=d/name;need(p.is_file() and not p.is_symlink(),'observer file')
+            if hosted:
+                # The exact hosted cohort is bounded before hashing as well as
+                # parsing. The physical replay retains its existing contract.
+                cap=128*1024**2 if name=='observer-private.ndjson' else 1024**2
+                need(p.stat().st_size<=cap,'hosted observer file too large')
+            need(fingerprint(p)==h,'observer digest')
+    check_inventory()
     raw=d/'observer-private.ndjson';need(raw.stat().st_size<=128*1024**2,'observer XML/NDJSON too large for bounded replay')
     # Explicit, uncommissioned transport profile. Unknown variants require local review.
     obs=index['observer'];rows=[];pids=set()
     progress['raw_gate']='EXIT'
     need(obs.get('observer_exit') in (0,-signal.SIGINT,130),'observer exit')
-    if completion:need(type(obs.get('observer_exit')) is int,'diagnostic observer exit type')
+    if hosted:need(type(obs.get('observer_exit')) is int,'hosted observer exit type')
     progress['raw_gate']='RECORDS'
     with raw.open('rb') as f:
         framed=hosted and f.peek(1).startswith(b'Filtering the log data using ')
         if completion:need(framed,'diagnostic requires fixed hosted frame')
-        if framed:
-            from observer_census import hosted_records,completion_records
+        if hosted:
+            from observer_census import hosted_records,completion_records,hosted_body_records
             progress['raw_gate']='FILTER'
             need(mode=='predict' and obs.get('argv')==[
                 '/usr/bin/log','stream','--signpost','--style','ndjson','--predicate',PRED],
@@ -57,12 +66,14 @@ def _replay_raw(folder,index,capture,mode,*,progress=None,hosted=False,completio
             progress['raw_gate']='STDERR'
             need((d/'observer-private.err').stat().st_size==0,'unresolved observer diagnostics')
         source=(completion_records(f,progress=progress) if completion else
-                hosted_records(f,progress=progress) if framed else f)
+                hosted_records(f,progress=progress) if framed else
+                hosted_body_records(f,progress=progress) if hosted else f)
+        if hosted:progress['raw_gate']='RECORDS'
         for line in source:
             obj=json.loads(line)
             need(isinstance(obj,dict),'observer record type')
             row=normalized(line)
-            if framed:need(row is not None,'foreign record in frame')
+            if hosted:need(row is not None,'foreign record in hosted body')
             if row is None:continue
             expected={'predict':'Prediction','cpu':'KnownControl','gpu':'KnownControl','ping':'Ready'}[row['mode']]
             need(obj.get('eventType')=='signpostEvent' and obj.get('signpostName')==expected,'unexpected observer event')
@@ -86,6 +97,9 @@ def _replay_raw(folder,index,capture,mode,*,progress=None,hosted=False,completio
         return False
     progress['raw_gate']='SENTINELS'
     need(ping_in(rows[:loc[0]],obs.get('pre_token')) and ping_in(rows[loc[-1]+1:],obs.get('post_token')),'observer sentinel not observed before and after workload')
+    if hosted:
+        progress['raw_gate']='INVENTORY'
+        check_inventory()
     return True
 def run(target,mode,command,d,calls,*,ping_attempts=7):
     if sys.platform!='darwin':raise RuntimeError('Darwin observer only')

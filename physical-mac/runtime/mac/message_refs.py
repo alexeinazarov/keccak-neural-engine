@@ -182,7 +182,7 @@ class MessageReferences:
                 flags.add('NESTED_DIRECT')
                 value,status=semantic(c,role,self.token)
                 flags.add(status)
-                target['parts'].append(dict(direct=value,role=role,direct_status=status))
+                target['parts'].append(dict(direct=value,role=role,direct_status=status,raw=bool(c.text)))
                 if 'id' not in c.attrib:continue
                 d=self.defs.get(c.get('id'))
                 if d is None or d['shadow'] or d['start']!=self.positions.get(c):continue
@@ -195,6 +195,7 @@ class MessageReferences:
                 else:
                     d['kind']='APPROVED_SCALAR'
                     d['value']=value
+                    d['raw']=bool(c.text)
         finally:
             self.in_row=False
             self.positions={}
@@ -238,12 +239,16 @@ class MessageReferences:
             flags=row['flags']
             if len(row['parts'])!=5:
                 unresolved+=1;row_flags.update(flags);continue
-            values=[];has_ref=False
+            values=[];has_ref=False;raw=True
             for part in row['parts']:
-                if 'direct' in part:value=part['direct']
+                if 'direct' in part:
+                    value=part['direct']
+                    raw=raw and part['raw']
                 else:
                     has_ref=True;value,reason=self.resolve(part)
                     outcome[reason]+=1;flags.add(reason)
+                    if reason=='RESOLVED_PRIOR_SCALAR':
+                        raw=raw and self.defs[part['ref']]['raw']
                     relation=self.source_relation(part)
                     if relation:relations[relation]+=1
                 values.append(value)
@@ -255,12 +260,17 @@ class MessageReferences:
                 flags.add('TYPED_UNRESOLVED');unresolved+=1
             else:
                 flags.add('REFERENCE_ASSISTED_AGREES' if has_ref else 'DIRECT_TYPED_AGREES')
+                # Report what the typed reader needed; refs inherit the source
+                # leaf's channel. No text, intern ID or token is retained.
+                flags.add('ALL_FIVE_TEXT_BACKED' if raw else 'DEPENDS_ON_LEAF_FMT')
                 if has_ref:assisted+=1
                 else:direct+=1
                 locations.append((row['row'],row['q']))
             row_flags.update(flags)
         result=summary(locations)
-        exact=(display_state=='EXACT_64_DISPLAY_TEXT_ONLY' and result['sequence']=='EXPECTED'
+        padded=(display_state=='EXACT_64_PADDED_DISPLAY_ONLY' and self.engineering=='MATCH'
+                and row_flags['ALL_FIVE_TEXT_BACKED']==64 and not row_flags['DEPENDS_ON_LEAF_FMT'])
+        exact=((display_state=='EXACT_64_DISPLAY_TEXT_ONLY' or padded) and result['sequence']=='EXPECTED'
                and len(self.rows)==64 and not self.invalid_ids and not self.shadows
                and self.engineering!='CONFLICT' and not possible_rows
                and not contradiction and not unresolved)

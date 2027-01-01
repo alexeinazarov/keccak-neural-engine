@@ -105,6 +105,73 @@ of the outer duration: below 25%, 25% to below 50%, 50% to below 75%, and
 75% to below 100%. These are ratios within one XML table, not a measure of
 how much work ran on any given device.
 
+**Which process field?** For the built-in interval table, inspect
+`direct_pid_id_time_calls` first: each match has a unique start/end pair,
+the producer's signpost ID and its direct process ID. If this table declares
+`start-thread` and `end-thread`, the additional
+`direct_and_both_endpoint_thread_pid_id_time_calls` count also requires the
+nested process IDs from both endpoints. These are PID comparisons, not a
+claim that the two threads have the same thread ID. A contradictory PID
+disqualifies the match. The older `both_pid_id_time_calls` field requires
+a single `thread` column; its zero does not mean the separate endpoint
+threads disagreed. Do not copy any of these results into the custom table.
+Older archives without endpoint counters cannot supply them retrospectively.
+The GitHub notice now reports `builtin_direct_pid_id_time_calls` and
+`builtin_direct_and_endpoint_pid_id_time_calls` on a single, rechecked view.
+The second value requires matching direct, start-thread and end-thread process
+IDs along with the same signpost ID and times. UNMEASURED is not a mismatch.
+For multiple views, read each projection in the JSON file instead of summing.
+
+**When a formatter changes.** On macOS 26, #49 showed a gap between the
+capture prefix and the token, but the original XML was not retained. The
+13-column reader tests a bounded form of horizontal argument padding as
+a separate hypothesis. It requires an exact whole-field display, the declared
+engineering type, and all five original typed text values to agree, including
+the source of every interned reference. Format-only leaves, mixed canonical
+and padded rosters, duplicate endpoints and contradictory metadata do not
+qualify. The legacy flat-literal result and strict exit remain independent.
+
+`native_to_builtin` in `dual-path-diagnostics.json` is a second test on the
+same recording. It rechecks the verified call receipt, index, native roster
+and built-in XML without needing to decode the point display. It compares
+raw start and end values, signpost ID, process ID, and start and end thread
+owners. Use `joint_known_metadata_id_time_calls` for the additional name,
+category and subsystem check, not scope or physical execution. A repeated
+time is ambiguous. If any row lacks readable time the comparison is
+unmeasured. Neither this path nor the point path can repair missing data
+in the other; the two counts must not be added.
+
+**Check the evidence behind the counts.** The final hosted recheck now verifies
+the full selected table inventory, selector echoes, row counts and file digests,
+including empty exports, rather than only the point views. It refuses a changed
+file even if no marker came from that table. The hosted observer checks command,
+integer exit status, empty stderr, exact body and file identities even without
+a banner. A completion count without a dropped-event field is not a report of
+zero lost events. A table with unavailable data does not contradict a positive
+result unless both assertions concern the same observable fields.
+
+For a structured message, `reference_decode.row_flags` counts agreeing rows whose
+five values all came from text (`ALL_FIVE_TEXT_BACKED`) separately from those
+requiring at least one display-only leaf (`DEPENDS_ON_LEAF_FMT`). An interned
+reference inherits its definition's channel. `declaration.declared_roles` lists
+recognized field names and engineering types only. Unknown columns stay OTHER;
+a shifted value column does not authorize an argument join.
+
+**CPU samples are independent of Core ML Activity.** Inspect
+`dual-path-diagnostics.json` → `coreml_cpu_samples`. For each bound Time Profiler
+view, first check its status, layout and the number of rows for which direct and
+thread PIDs both match. Only those rows can contribute a confirmed CoreML image
+in a sampled stack (exact framework name and system path). A name-only hint, a
+matching public selector spelling, the first frame and a raw timestamp inside
+a marker window are different counts. Do not sum overlapping views. When
+`raw_time_relation` is NOT_COMPARABLE, all window counts are unavailable, not
+evidence of zero. Samples cannot establish the fraction of time spent computing,
+which device executed a model, or that a missing Activity event never occurred.
+This uses existing XML; no new tracing permission or raw upload is requested.
+See Apple's [Core ML instrument overview](https://developer.apple.com/videos/play/wwdc2022/10027/)
+and [sample-based CPU profiling](https://developer.apple.com/videos/play/wwdc2025/308/).
+The XML reader is a local interpretation of observed layouts, not an Apple API guarantee.
+
 The workflow retains a synthetic review app for seven days, not a public release.
 
 From a clean checkout: `bash "physical-mac/Start Research.command"`. From a sealed kit:

@@ -5,6 +5,7 @@ from io import StringIO
 from pathlib import Path
 import json
 import subprocess
+import xml.etree.ElementTree as ET
 import sys
 import tempfile
 import unittest
@@ -109,6 +110,29 @@ class MarkerCalibration(unittest.TestCase):
     def raw_replay(self,root,strict,strict_observer=False,fault=None):
         d=root/'trace-calibration-private'
         idx=xml_fixture(d,native=False,projections=2)
+        # Include the reported empty Core ML table, argument view and an
+        # optional sample export, not just point messages.
+        tree=ET.parse(d/'toc.xml')
+        schemas=['coreml-os-signpost']
+        if fault in ('table-3.xml','table-4.xml','extra','bad-ordinal','bad-exit'):
+            schemas.extend(('os-signpost-arg','time-profile'))
+        for i,schema in enumerate(schemas,2):
+            ET.SubElement(tree.find('run/data'),'table',schema=schema)
+            xpath=f'/trace-toc/run[@number="1"]/data/table[@schema="{schema}"]'
+            node=ET.Element('node',xpath=xpath);ET.SubElement(node,'schema',name=schema)
+            rows=0 if i==2 else 1
+            if rows:ET.SubElement(node,'row')
+            p=d/f'table-{i}.xml';ET.ElementTree(node).write(p)
+            t=dict(run='1',schema=schema,instance=1,matching_tables=1,**dp.identities(tree.getroot())['1',schema,1],
+                   xpath=xpath,file=p.name,status='rows' if rows else 'empty',rows=rows,
+                   sha256=host.sha(p),export={'exit':0})
+            idx['tables'].append(t)
+            if i>=3:
+                strict['tables'].append(dict(ordinal=i+1,run=1,family=host.family(schema),rows=1,status='rows'))
+                strict['instances']+=1
+        tree.write(d/'toc.xml');idx['toc_sha256']=host.sha(d/'toc.xml')
+        if fault=='bad-exit':idx['tables'][-1]['export']['exit']=False
+        if fault=='bad-ordinal':strict['tables'][-1]['ordinal']=3
         obs,receipt=observer_fixture(d,b'{"count":68,"dropped":0}\n' if strict_observer else b'{"finished":1,"count":68}\n')
         idx.update(obs)
         calls=d/'traced.json';host.write_once(calls,receipt);stamp=host.sha(calls)
@@ -117,7 +141,7 @@ class MarkerCalibration(unittest.TestCase):
         (native/'toc.xml').write_bytes((d/'toc.xml').read_bytes())
         (native/'table-0.xml').write_text('<node/>')
         proof=dict(toc_sha256=host.sha(native/'toc.xml'),xml_sha256=host.sha(native/'table-0.xml'))
-        if fault:
+        if fault and fault not in ('extra','bad-exit','bad-ordinal'):
             p=d/fault;p.write_bytes(p.read_bytes()+b' ')
         return host.recheck_marker_inputs(d,d/'activity.trace',calls,stamp,receipt,idx,strict,proof,index_stamp=index_stamp)
 
@@ -129,6 +153,13 @@ class MarkerCalibration(unittest.TestCase):
                     a,_=inputs(strict_observer)
                     self.assertEqual(self.raw_replay(Path(tmp),a,strict_observer,fault),
                                      'RECHECKED' if fault is None else 'RECHECK_FAILED')
+
+    def test_private_recheck_all_selected_exports(self):
+        for fault in ('extra','bad-exit','bad-ordinal','table-2.xml','table-3.xml','table-4.xml'):
+            with self.subTest(fault=fault),tempfile.TemporaryDirectory() as tmp:
+                a,_=inputs()
+                self.assertEqual(self.raw_replay(Path(tmp),a,fault=fault),
+                                 'RECHECKED' if fault=='extra' else 'RECHECK_FAILED')
 
     def test_existing_entry_keeps_strict_exit_and_separate_check_cli(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -66,6 +66,20 @@ class References(unittest.TestCase):
         self.assertEqual(strict['marker_distinct'],0)
         self.assertEqual(strict['ambiguous_fields'],64)
 
+    def test_text_origin_survives_scalar_interning(self):
+        for role,n in [(None,0),(0,64),(1,64),(4,32)]:
+            with self.subTest(role=role):
+                rows=rows64()
+                if role is not None:
+                    leaf=rows[0][-1][role]
+                    leaf.set('fmt',leaf.text);leaf.text=None
+                t,legacy=self.examine(rows,engineering='os-log-metadata')
+                dec=t['reference_decode']
+                self.assertEqual(dec['state'],'EXACT_64_TYPED_SCALARS_AGREE_ONLY')
+                self.assertEqual(dec['row_flags'].get('ALL_FIVE_TEXT_BACKED',0),64-n)
+                self.assertEqual(dec['row_flags'].get('DEPENDS_ON_LEAF_FMT',0),n)
+                self.assertEqual(legacy['marker_distinct'],0)
+
     def test_reference_refusals(self):
         for fault,reason in [('missing','UNRESOLVED_LOCAL'),('forward','FORWARD_OR_UNCLOSED'),
                             ('wrong-tag','WRONG_TAG'),('wrong-role','WRONG_ROLE'),

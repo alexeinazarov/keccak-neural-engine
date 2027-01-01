@@ -87,7 +87,7 @@ def check_stream(d,idx,receipt,*,progress=None):
     return n
 
 
-from telemetry_diag import Journal,Stop,diagnose,screen,category
+from telemetry_diag import Journal,Stop,diagnose,screen,category,family
 from hosted_progress import RECORD_TOOL_TIMEOUT_SECONDS
 
 def count_tokens(d,xml,token):
@@ -121,9 +121,22 @@ def recheck_marker_inputs(d,trace,calls,receipt_stamp,receipt,index,report,nativ
         check_native()
         root=ET.parse(toc).getroot()
         verify_instances(root,index['tables'])
-        selected=[t for t in index['tables'] if t['schema'].casefold() in FAMILIES['os']]
-        need(bool(selected),'marker message exports missing')
-        xml_bind(d,{'tables':selected},require_selector_echo=True,hosted_toc=root)
+        # Recheck what the receipt actually cites. The public table catalogue
+        # and empty Core ML count matter too, even though only point rows can
+        # contribute typed markers. Never transfer an identity across tables.
+        selected=[t for t in index['tables'] if t['status']!='outside_filter']
+        need(any(t['schema'].casefold() in FAMILIES['os'] for t in selected),'no point XML')
+        need(0<len(index['tables'])==len(report['tables'])==report['instances']<=512,
+             'marker table count changed')
+        for t,public in zip(index['tables'],report['tables']):
+            summary=dict(ordinal=t['toc_ordinal'],run=int(t['run']),family=family(t['schema']),status=t['status'])
+            if t['status']!='outside_filter':
+                need(type(t['export']['exit']) is int and t['export']['exit']==0,'table exit')
+                summary['rows']=t['rows']
+            else:
+                need(summary['family'] not in ('os','coreml','os_args'),'excluded primary')
+            need(same({k:public[k] for k in summary},summary),'table catalogue mismatch')
+        xml_bind(d,index,require_selector_echo=True,hosted_toc=root)
         # Replay the exact filtered 68-record body, all producer/sentinel/live
         # checks and observer inventory again, with the observed count spelling.
         obs=d/'observer-private'
@@ -137,7 +150,7 @@ def recheck_marker_inputs(d,trace,calls,receipt_stamp,receipt,index,report,nativ
              'marker observer completion shape changed')
         need(files(obs,obs)==index['observer_files'] and sha(calls)==receipt_stamp
              and sha(ip)==stamp and sha(toc)==index['toc_sha256'],'marker private inputs changed')
-        # Final individual message digests, including empty selections, bind
+        # Final individual export digests, including empty selections, bind
         # the previous typed/identity/metadata/interval passes to the same XML.
         for t in selected:
             path=d/t['file']
@@ -300,6 +313,7 @@ def run(t,j):
                     if retained_index is not None and read(d/'index.json')==retained_index:
                         index_stamp=sha(d/'index.json')
                 except Exception:pass
+                dual.receipt_stamp=verified_receipt_stamp
                 dual.finish(trace,record,report.get('record_attempts',0),verified_receipt,retained_index,
                             interrupted=exc is not None and not issubclass(exc,Exception))
                 # Ephemeral inputs only; keep private provenance outside the

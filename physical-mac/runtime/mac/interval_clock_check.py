@@ -78,7 +78,7 @@ def locate(result,selected):
             other|=r['state'] in ('UNAVAILABLE','SCOPE_LIMIT') and t['rows']>0
             continue
         a=r['typed_agreement']
-        need(t.get('profile') in MESSAGE_PROFILES and t.get('display_fmt',{}).get('state')=='EXACT_64_DISPLAY_TEXT_ONLY'
+        need(t.get('profile') in MESSAGE_PROFILES and t.get('display_fmt',{}).get('state') in ('EXACT_64_DISPLAY_TEXT_ONLY','EXACT_64_PADDED_DISPLAY_ONLY')
              and a.get('rows')==a.get('unique')==64 and a.get('duplicates')==a.get('missing_candidates')==0
              and a.get('complete_call_pairs')==32 and a.get('sequence')=='EXPECTED'
              and type(a.get('per_call')) is list and len(a['per_call'])==32

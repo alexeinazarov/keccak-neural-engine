@@ -187,8 +187,25 @@ def evaluate(strict,dual,*,live_binding='REPLAY_ONLY'):
         need(1<=len(ordinals)<=16 and typed['projected_endpoint_rows']==64*len(ordinals))
         # The alternative branch replaces one representation obstruction,
         # not arbitrary extra flat/literal hits or unresolved ambiguities.
+        # A padded display does not contribute a flat prefix+token hit.
+        # Admit a separate homogeneous representation only after independent
+        # exact ordered raw scalar reconstruction on every projection.
+        padded=[t for t in msg['tables'] if t['ordinal'] in ordinals and
+                t.get('display_fmt',{}).get('state')=='EXACT_64_PADDED_DISPLAY_ONLY']
+        expected_bad=64*len(ordinals)
+        if padded:
+            need(len(padded)==len(ordinals))
+            for t in padded:
+                need(t['profile']=='MESSAGE')
+                exact_fields(t['row_flags'],dict(TOKEN_HORIZONTAL_PADDING=64,TOKEN=64,
+                    PREFIX_TOKEN_NOT_CONTIGUOUS_IN_ROW=64,CARRIER_FMT_TOKEN_WITH_CHILDREN=64))
+                exact_fields(t['display_fmt']['row_flags'],dict(ISOLATED_PADDED_FMT=64,MESSAGE_FMT_ARGUMENT_PADDING=64))
+                ref=t['reference_decode']
+                need(ref['engineering_type']=='MATCH' and same(ref['row_flags']['ALL_FIVE_TEXT_BACKED'],64)
+                     and same(ref['row_flags'].get('DEPENDS_ON_LEAF_FMT',0),0))
+            expected_bad=0
         exact_fields(strict,dict(marker_distinct=0,marker_duplicates=0,marker_tables_with_literals=0,
-                                 unexpected_markers=64*len(ordinals),ambiguous_fields=64*len(ordinals)))
+                                 unexpected_markers=expected_bad,ambiguous_fields=expected_bad))
         need(all(same(t['audit']['flat'],0) and same(t['audit']['field_hits'],0)
                  for t in relevant))
         result['projections']=len(ordinals);result['endpoint_roster']=64

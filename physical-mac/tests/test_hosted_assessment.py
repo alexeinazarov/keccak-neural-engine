@@ -37,7 +37,7 @@ def cohort():
 
 
 class Assessment(unittest.TestCase):
-    def entry(self,mutate=None,changed_file=False,inner_fail=False,builtin=None,builtin_module=None):
+    def entry(self,mutate=None,changed_file=False,inner_fail=False,builtin=None,builtin_module=None,inspect=None):
         with tempfile.TemporaryDirectory() as tmp:
             t=Path(tmp).resolve();folder=t/'compatibility-receipt';folder.mkdir()
             a,b,inner,panel=cohort()
@@ -72,6 +72,7 @@ class Assessment(unittest.TestCase):
             self.assertEqual(doc['placement'],'UNRESOLVED')
             self.assertEqual(doc['event_loss'],'UNKNOWN')
             self.assertIn('Hosted assessment:',log.getvalue())
+            if inspect:inspect(folder)
             return doc,log.getvalue()
 
     def test_existing_entry_displays_modern_and_legacy_results_together(self):
@@ -124,6 +125,64 @@ class Assessment(unittest.TestCase):
             result=ha.capture(d,dict(panel=context),'NOT_RECHECKED')
             self.assertEqual(result['checks']['plain_panel']['state'],'INCONSISTENT')
             self.assertEqual(result['checks']['recording']['state'],'NOT_MEASURED')
+
+    def test_split_endpoint_process_projection_without_legacy_promotion(self):
+        import builtin_interval_check as bi
+        t=bi.table_out(87,'BOUND_ROWS')
+        labels=[('START','START_TIME'),('DURATION','DURATION'),('IDENTIFIER','OS_SIGNPOST_IDENTIFIER'),
+                ('PROCESS','PROCESS'),('START_THREAD','THREAD'),('END_THREAD','THREAD')]
+        t.update(columns=[dict(position=i,mnemonic=m,engineering_type=e) for i,(m,e) in enumerate(labels,1)],
+                 column_count=len(labels),rows=69,time_rows=69,direct_pid_rows=69,direct_pid_match_rows=69,
+                 identifier_rows=69,unique_time_calls=32,id_time_calls=32,direct_pid_id_time_calls=32,
+                 start_thread_pid_rows=69,end_thread_pid_rows=68,start_thread_pid_match_rows=67,
+                 end_thread_pid_match_rows=66,both_endpoint_thread_pid_match_rows=65,
+                 start_thread_pid_id_time_calls=32,end_thread_pid_id_time_calls=31,
+                 both_endpoint_thread_pid_id_time_calls=31,direct_and_both_endpoint_thread_pid_id_time_calls=31)
+        value=dict(state='DESCRIPTIVE_ONLY',scope=bi.SCOPE,point_state='MATCHED',point_projections=2,
+                   builtin=[t],native=None)
+        def check_notice(folder):
+            import subprocess
+            env=dict(host.os.environ,GITHUB_SHA=SOURCE)
+            def notice():
+                return subprocess.check_output([sys.executable,'-IB',str(Path(host.__file__).with_name('recorder_notice.py')),
+                                                str(folder/'recorder-summary.json')],env=env,text=True)
+            out=notice()
+            self.assertIn('native_process_binding=UNBOUND',out)
+            self.assertIn('builtin_direct_pid_id_time_calls=32',out)
+            self.assertIn('builtin_direct_and_endpoint_pid_id_time_calls=31',out)
+            self.assertIn('builtin_table=87',out)
+            for name in ('builtin-interval-diagnostics.json','hosted-assessment.json','inner-point-diagnostics.json'):
+                path=folder/name;before=path.read_bytes()
+                if name=='hosted-assessment.json':
+                    changed=host.read(path)
+                    changed['checks']['interval_layout']['builtin'][0]['direct_pid_id_numeric_calls']=SECRET
+                    path.write_text(json.dumps(changed))
+                else:path.write_bytes(before+b' ')
+                result=notice()
+                self.assertIn('builtin_interval_check=UNVERIFIED',result)
+                self.assertIn('native_process_binding=UNBOUND',result)
+                self.assertNotIn('builtin_direct_pid_id_time_calls=',result)
+                self.assertNotIn('PRIVATE',result)
+                path.write_bytes(before)
+        r,log=self.entry(builtin=value,inspect=check_notice)
+        x=r['checks']['interval_layout']['builtin'][0]
+        self.assertEqual(x['direct_pid_id_numeric_calls'],32)
+        self.assertEqual(x['direct_and_split_pid_id_numeric_calls'],31)
+        self.assertFalse(x['single_thread_listed'])
+        self.assertTrue(x['split_threads_listed'])
+        self.assertEqual(r['checks']['native_pid']['state'],'BLOCKED')
+        self.assertIn('plus both endpoint threads=31',log)
+        for k,bad in [('direct_and_both_endpoint_thread_pid_id_time_calls',32),
+                      ('start_thread_pid_rows',66),('both_endpoint_thread_pid_match_rows',60),
+                      ('endpoint_pid_conflicting_time_calls',1),('name_id_time_calls',1)]:
+            v=deepcopy(value);v['builtin'][0][k]=bad
+            with self.subTest(k=k),self.assertRaises(ValueError):ha.project_builtin(v)
+        v=deepcopy(value)
+        for k in (*bi.ENDPOINT_ROWS,*bi.ENDPOINT_CALLS):del v['builtin'][0][k]
+        self.assertNotIn('start_thread_pid_rows',ha.project_builtin(v)['builtin'][0])
+        with self.assertRaises(ValueError):ha.project_builtin(v,{87},set())
+        v['builtin'][0]['start_thread_pid_rows']=0
+        with self.assertRaises(ValueError):ha.project_builtin(v)
 
     def test_native_missing_fields_vs_explicit_conflict(self):
         # The source-bound reader itself has separate raw XML tests; here
@@ -196,3 +255,92 @@ class Assessment(unittest.TestCase):
         r,_=self.entry(impossible)
         self.assertEqual(r['checks']['inner_points']['state'],'INCONSISTENT')
         self.assertEqual(r['marker_assessment'],'MATCHED_STRUCTURED_MARKERS_ONLY')
+
+    def test_strict_explanation_scope_limit_is_not_a_dual_contradiction(self):
+        for explanation in (None,{'state':'UNAVAILABLE','reason':'INVALID'},{'state':'SCOPE_LIMIT'}):
+            def unavailable(a,b,i):
+                if explanation is None:a.pop('marker_explanation')
+                else:a['marker_explanation']=explanation
+            with self.subTest(explanation=explanation):
+                r,_=self.entry(unavailable)
+                self.assertEqual(r['checks']['structured_xml']['state'],'NOT_MEASURED')
+                self.assertEqual(r['checks']['structured_xml']['reported_endpoints'],64)
+                self.assertEqual(r['checks']['xml_pid_ids']['state'],'NOT_MEASURED')
+                self.assertEqual(r['checks']['raw_clock']['state'],'NOT_MEASURED')
+                self.assertEqual(r['marker_assessment'],'UNRESOLVED')
+                self.assertEqual(r['checks']['observer_body']['records'],68)
+
+    def test_native_pid_can_be_bound_without_comparable_xml(self):
+        def native_only(a,b,i):
+            a['marker_explanation']={'state':'SCOPE_LIMIT'}
+            b['typed']=dict(state='INCOMPLETE')
+            b['comparison']['state']='NOT_COMPARABLE'
+            b['interval_clock']=dict(state='NOT_COMPARABLE')
+            b['native'].update(state='DIAGNOSTIC_MATCHED',pid_bound=32)
+        r,_=self.entry(native_only)
+        self.assertEqual(r['checks']['native_pid']['state'],'SUPPORTED')
+        self.assertEqual(r['checks']['native_roster']['state'],'NOT_MEASURED')
+        self.assertEqual(r['checks']['raw_clock']['state'],'NOT_MEASURED')
+        self.assertEqual(r['marker_assessment'],'UNRESOLVED')
+
+    def test_clock_requires_positive_native_and_saved_trace_claims(self):
+        def native_conflict(a,b,i):b['native']['state']='FOREIGN_OR_CONFLICT'
+        r,_=self.entry(native_conflict)
+        self.assertEqual(r['checks']['native_roster']['state'],'BLOCKED')
+        self.assertEqual(r['checks']['raw_clock']['reason'],'NATIVE_ROSTER_REQUIRED_FOR_CLOCK_COMPARISON')
+        self.assertEqual(r['checks']['raw_clock']['state'],'INCONSISTENT')
+        self.assertEqual(r['checks']['xml_pid_ids']['state'],'SUPPORTED')
+        def bad_rows(a,b,i):
+            b['native'].update(state='DIAGNOSTIC_MATCHED',pid_bound=32,rows=31)
+            b['comparison']['state']='ROSTER_MATCH_DIAGNOSTIC_ONLY'
+        r,_=self.entry(bad_rows)
+        self.assertEqual(r['checks']['native_pid']['state'],'INCONSISTENT')
+        self.assertEqual(r['checks']['raw_clock']['state'],'INCONSISTENT')
+        def timeout_claim(a,b,i):
+            a['record_result']='timeout';b['recording']='TIMEOUT'
+        r,_=self.entry(timeout_claim)
+        self.assertEqual(r['checks']['recording']['reason'],'PARENT_TIMEOUT')
+        self.assertTrue({'structured_xml','xml_pid_ids','xml_metadata','native_roster','raw_clock'}<=set(r['inconsistencies']))
+        self.assertEqual(r['checks']['plain_panel']['state'],'OBSERVED')
+
+    def test_native_layout_and_validated_numeric_roster_cross_checks(self):
+        import builtin_interval_check as bi
+        cols=[('START','START_TIME'),('DURATION','DURATION'),('CAPTURE_B','STRING'),
+              ('CAPTURE_E','STRING'),('CALL_B','UINT64'),('CALL_E','UINT64')]
+        native=bi.table_out(4,'BOUND_ROWS')
+        native.update(rows=32,column_count=len(cols),
+                      columns=[dict(position=i+1,mnemonic=k,engineering_type=v) for i,(k,v) in enumerate(cols)],
+                      time_rows=32,private_capture_call_rows=32,unique_time_calls=31,capture_call_time_calls=31)
+        value=dict(state='DESCRIPTIVE_ONLY',scope=bi.SCOPE,point_state='MATCHED',point_projections=2,builtin=[],native=native)
+        r,_=self.entry(builtin=value)
+        self.assertEqual(r['checks']['raw_clock']['reason'],'NATIVE_LAYOUT_NUMERIC_CONTRADICTION')
+        self.assertEqual(r['checks']['raw_clock']['state'],'INCONSISTENT')
+        self.assertEqual(r['checks']['marker_only']['state'],'SUPPORTED')
+        self.assertEqual(r['marker_assessment'],'UNRESOLVED')
+        # Fully decoded consistent times, but a claimed direct process field
+        # cannot bind a native layout whose declaration has no PROCESS column.
+        native.update(unique_time_calls=32,capture_call_time_calls=32)
+        def claimed(a,b,i):
+            b['native'].update(state='DIAGNOSTIC_MATCHED',pid_bound=32)
+            b['comparison']['state']='ROSTER_MATCH_DIAGNOSTIC_ONLY'
+        r,_=self.entry(claimed,builtin=value)
+        self.assertEqual(r['checks']['native_pid']['reason'],'NATIVE_PID_DECLARATION_CONTRADICTION')
+        self.assertEqual(r['checks']['native_pid']['state'],'INCONSISTENT')
+        self.assertEqual(r['marker_assessment'],'UNRESOLVED')
+        self.assertEqual(r['checks']['raw_clock']['state'],'SUPPORTED')
+        # Missing optional raw numeric interpretation is NOT a refutation.
+        native.update(time_rows=0,unique_time_calls=0,capture_call_time_calls=0)
+        r,_=self.entry(builtin=value)
+        self.assertEqual(r['checks']['raw_clock']['state'],'SUPPORTED')
+        self.assertEqual(r['marker_assessment'],'MATCHED_STRUCTURED_MARKERS_ONLY')
+        # Even with decoded native times, do not cross-compare independently
+        # unavailable point values. Explicit disagreement in exact point count
+        # (both lanes claim complete cohort) is different.
+        native['time_rows']=32;value.update(point_state='UNRESOLVED',point_projections=0)
+        r,_=self.entry(builtin=value)
+        self.assertEqual(r['checks']['raw_clock']['state'],'SUPPORTED')
+        self.assertEqual(r['marker_assessment'],'MATCHED_STRUCTURED_MARKERS_ONLY')
+        value.update(point_state='MATCHED',point_projections=1)
+        r,_=self.entry(builtin=value)
+        self.assertEqual(r['checks']['interval_layout']['reason'],'POINT_PROJECTION_COHORT_CONTRADICTION')
+        self.assertEqual(r['marker_assessment'],'UNRESOLVED')

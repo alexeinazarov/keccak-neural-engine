@@ -24,22 +24,31 @@ MAX_BYTES=16*1024**2
 MAX_TOTAL=64*1024**2
 MAX_PROJECTIONS=16
 MAX_COLS=64
-NAMES=('start','duration','end','process','thread','start-thread','end-thread','identifier','signpost-id',
+NAMES=('start','duration','end','process','thread','start-thread','end-thread','start-process','end-process','identifier','signpost-id',
        'name','signpost-name','subsystem','category','scope','capture-b','capture-e','call-b','call-e')
 TYPES=('start-time','event-time','end-time','duration','process','thread','pid','string','uint64',
        'os-signpost-identifier','signpost-name','subsystem','category')
+# Independent endpoint roles must not overwrite the old single THREAD slot.
+# Keep the new count family version-detectable in archived summaries.
+ENDPOINT_ROWS=('start_thread_pid_rows','end_thread_pid_rows',
+               'start_thread_pid_match_rows','end_thread_pid_match_rows',
+               'both_endpoint_thread_pid_match_rows','name_match_rows')
+ENDPOINT_CALLS=('start_thread_pid_id_time_calls','end_thread_pid_id_time_calls',
+                'both_endpoint_thread_pid_id_time_calls','direct_and_both_endpoint_thread_pid_id_time_calls',
+                'endpoint_pid_conflicting_time_calls','name_id_time_calls')
 ROW_COUNTS=('time_rows','identifier_rows','direct_pid_rows','thread_pid_rows','direct_pid_match_rows',
-            'thread_pid_match_rows','metadata_match_rows','private_capture_call_rows','native_pid_conflicting_rows')
+            'thread_pid_match_rows','metadata_match_rows','private_capture_call_rows','native_pid_conflicting_rows',*ENDPOINT_ROWS)
 CALL_COUNTS=('unique_time_calls','ambiguous_time_calls','id_time_calls','direct_pid_id_time_calls',
              'thread_pid_id_time_calls','both_pid_id_time_calls','metadata_id_time_calls','conflicting_time_calls',
              'capture_call_time_calls','direct_pid_capture_call_time_calls','thread_pid_capture_call_time_calls',
-             'both_pid_capture_call_time_calls')
+             'both_pid_capture_call_time_calls',*ENDPOINT_CALLS)
 META={'name':'Prediction','subsystem':'org.keccak.study','category':'Permutation','scope':'Process'}
 # Only explicit mnemonic + engineering type establishes an admissible role.
 FIELD_TYPES={'start':{'start-time','event-time'},'duration':{'duration'},
              'end':{'start-time','event-time','end-time'},'process':{'process'},'thread':{'thread'},
+             'start-thread':{'thread'},'end-thread':{'thread'},
              'identifier':{'os-signpost-identifier'},'signpost-id':{'os-signpost-identifier'},
-             'name':{'signpost-name'},'signpost-name':{'signpost-name'},'subsystem':{'subsystem'},
+             'name':{'signpost-name','string'},'signpost-name':{'signpost-name'},'subsystem':{'subsystem'},
              'category':{'category'},'scope':{'string'},'capture-b':{'string'},'capture-e':{'string'},
              'call-b':{'string','uint64'},'call-e':{'string','uint64'}}
 
@@ -79,6 +88,10 @@ def columns(declaration,out):
 def semantic_role(name,typ):
     if typ is None:return None
     if name in ('process','thread'):return name
+    # The observed built-in endpoint columns each declare thread. They may
+    # refer to the same previously closed typed thread or process definition,
+    # but their observations remain two different row positions.
+    if name in ('start-thread','end-thread'):return 'thread'
     if name in ('identifier','signpost-id'):return 'os-signpost-identifier'
     return None
 
@@ -195,7 +208,7 @@ def observations(path,item,capture,sha,out):
         for e,(name,typ) in zip(row,layout):
             ir=semantic_role(name,typ);sr=scalar_role(name,typ)
             iv=visit(e,ir,identities);sv=scalar_visit(e,sr,typ,scalars,capture)
-            if ir is not None:v[ir]=iv
+            if ir is not None:v[name if name in ('start-thread','end-thread') else ir]=iv
             if sr is not None:v[name if name not in ('name','signpost-name') else 'name']=sv
             elif name in ('start','duration','end'):v[name]=None
         v['time']=times(v)
@@ -214,13 +227,20 @@ def count_matches(decoded,out,pid,sids,point,*,native=False):
         out['thread_pid_rows']+=int(v.get('thread') is not None)
         out['direct_pid_match_rows']+=int(v.get('process')==pid)
         out['thread_pid_match_rows']+=int(v.get('thread')==pid)
+        start=v.get('start-thread');end=v.get('end-thread')
+        out['start_thread_pid_rows']+=int(start is not None)
+        out['end_thread_pid_rows']+=int(end is not None)
+        out['start_thread_pid_match_rows']+=int(start==pid)
+        out['end_thread_pid_match_rows']+=int(end==pid)
+        out['both_endpoint_thread_pid_match_rows']+=int(start==end==pid)
+        out['name_match_rows']+=int(v.get('name') is True)
         out['metadata_match_rows']+=int(all(v.get(k) is True for k in META))
         own=(v.get('capture-b') is True and v.get('capture-e') is True
              and v.get('call-b') is not None and v.get('call-b')==v.get('call-e') and v['call-b']<32)
         out['private_capture_call_rows']+=int(own)
         if native and own:
             out['native_pid_conflicting_rows']+=int(any(v.get(k) is not None and v[k]!=pid
-                                                        for k in ('process','thread')))
+                                                        for k in ('process','thread','start-thread','end-thread')))
     if out['native_pid_conflicting_rows']:out['state']='INCONSISTENT'
     # No unique interval claim if a malformed/unknown time could hide a
     # duplicate candidate. No cross-view merging or counting orphan times.
@@ -234,9 +254,12 @@ def count_matches(decoded,out,pid,sids,point,*,native=False):
         v=candidates[0];out['unique_time_calls']+=1
         sid=v.get('os-signpost-identifier')
         direct=v.get('process');thread=v.get('thread')
+        start=v.get('start-thread');end=v.get('end-thread')
+        endpoint_conflict=any(raw is not None and raw!=pid for raw in (start,end))
+        out['endpoint_pid_conflicting_time_calls']+=int(endpoint_conflict)
         meta_conflict=any(v.get(k) is False for k in META)
         contradiction=(direct is not None and direct!=pid or thread is not None and thread!=pid or
-                       sid is not None and sid!=sids[i] or meta_conflict or
+                       endpoint_conflict or sid is not None and sid!=sids[i] or meta_conflict or
                        any(v.get(k) is False for k in ('capture-b','capture-e')) or
                        any(v.get(k) is not None and v[k]!=i for k in ('call-b','call-e')))
         if contradiction:out['conflicting_time_calls']+=1;continue
@@ -247,6 +270,11 @@ def count_matches(decoded,out,pid,sids,point,*,native=False):
             out['direct_pid_id_time_calls']+=int(direct==pid)
             out['thread_pid_id_time_calls']+=int(thread==pid)
             out['both_pid_id_time_calls']+=int(direct==thread==pid)
+            out['start_thread_pid_id_time_calls']+=int(start==pid)
+            out['end_thread_pid_id_time_calls']+=int(end==pid)
+            out['both_endpoint_thread_pid_id_time_calls']+=int(start==end==pid)
+            out['direct_and_both_endpoint_thread_pid_id_time_calls']+=int(direct==start==end==pid)
+            out['name_id_time_calls']+=int(v.get('name') is True)
             out['metadata_id_time_calls']+=int(all(v.get(k) is True for k in META))
         if (v.get('capture-b') is True and v.get('capture-e') is True and
                 v.get('call-b')==v.get('call-e')==i):

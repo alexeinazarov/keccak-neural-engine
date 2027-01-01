@@ -193,6 +193,20 @@ def canonical_display(s,token):
     return None
 
 
+# #49 observed padding after cap= and a noncanonical remainder, not
+# its exact spelling. Recognize one bounded *candidate* display family
+# only on the 13-column view. Do not normalize the input. All five scalar
+# definitions (including referenced values) must later agree as raw text.
+PADDED=re.compile(r'v2 cap=([ \t]{1,8})([a-f0-9]{32})([ \t]{1,9})call=([ \t]{0,8})'
+                  r'(0|[1-9][0-9]?)([ \t]{1,9})mode=predict phase=([BE])')
+
+
+def padded_display(s,token):
+    m=PADDED.fullmatch(s)
+    if m and m[2]==token and int(m[5])<32:return int(m[5]),m[7]
+    return None
+
+
 def display_shape(row,layout,token):
     """Observe direct, canonical fmt in an exactly declared MESSAGE field.
 
@@ -222,6 +236,16 @@ def display_shape(row,layout,token):
         return flags,None,None
     m=MARK.fullmatch(val)
     q=canonical_display(val,token)
+    padded=False
+    if q is None and layout[0]=='MESSAGE' and known and PREFIX in val and token in val:
+        q=padded_display(val,token)
+        padded=q is not None
+        if not padded:
+            # Closed diagnostic flags for a shape outside the tested family.
+            # No messages, tokens, digits, or unknown label values exported.
+            for key,pattern in (('CALL',r' call=[ \t]{0,8}(?:0|[1-9][0-9]?)(?=[ \t])'),
+                                ('MODE',r' mode=predict phase=[BE]$')):
+                if re.search(pattern,val):flags.add('PAD_HINT_'+key)
     if q is None:
         if m:
             if m[1]!=token:flags.add('MESSAGE_FMT_WRONG_TOKEN')
@@ -237,9 +261,9 @@ def display_shape(row,layout,token):
             if val.count(PREFIX)>1 or val.count(token)>1:flags.add('MESSAGE_FMT_REPEATED_SPINE')
             if any(x[1]!=token for x in CAPTURE.finditer(val)):flags.add('MESSAGE_FMT_WRONG_TOKEN')
         return flags,None,None
-    flags.add('MESSAGE_FMT_CANONICAL')
+    flags.add('MESSAGE_FMT_ARGUMENT_PADDING' if padded else 'MESSAGE_FMT_CANONICAL')
     if not known:flags.add('CANONICAL_FMT_OTHER_TAG')
-    isolated=known
+    isolated=known and (not padded or not (carrier.text or "").strip())
     if 'ref' in carrier.attrib or set(carrier.attrib)-{'id','fmt'}:
         flags.add('MESSAGE_MIXED_OR_UNKNOWN_ATTRIBUTES');isolated=False
 
@@ -312,7 +336,7 @@ def display_shape(row,layout,token):
             flags.add('OTHER_COLUMN_CAPTURE_TEXT');isolated=False
     if carrier.tail and (token in carrier.tail or CAPTURE.search(carrier.tail)):
         flags.add('OTHER_COLUMN_CAPTURE_TEXT');isolated=False
-    if isolated:flags.add('ISOLATED_CANONICAL_FMT')
+    if isolated:flags.add('ISOLATED_PADDED_FMT' if padded else 'ISOLATED_CANONICAL_FMT')
     else:flags.add('CANONICAL_FMT_NOT_ISOLATED')
     return flags,q,q if isolated else None
 
@@ -425,7 +449,18 @@ def column_shape(e,schema):
     cols=e.findall('col')
     declared=[c.findtext('mnemonic','') if len(c.findall('mnemonic'))==1 else '' for c in cols]
     expected=names.split()
-    return dict(columns=len(cols),expected_columns=len(expected),
+    # A shifted argument field is not a license to guess its neighbours.
+    # Return declared roles only from the fixed known vocabulary.
+    allowed=set(expected)|{'event-time','uint64','string','os-signpost-identifier',
+        'os-log-metadata','argument','narrative-text','signpost-name','signpost-id',
+        'argument-name','scope','type','index','thread','process','pid'}
+    def safe(col,key):
+        row=col.findall(key)
+        if not row:return 'ABSENT'
+        if len(row)!=1 or len(row[0]) or row[0].text not in allowed:return 'OTHER'
+        return row[0].text.upper().replace('-','_')
+    roles=[[safe(c,'mnemonic'),safe(c,'engineering-type')] for c in cols] if len(cols)<=64 else []
+    return dict(columns=len(cols),expected_columns=len(expected),declared_roles=roles,
                 matching_positions=sum(a==b for a,b in zip(expected,declared)),
                 target_mnemonic_positions=[i for i,n in enumerate(declared,1)
                                            if n in {expected[j-1] for j in positions}])
@@ -497,10 +532,13 @@ def inspect(path,item,token,toc,sha):
         # accounted for in the direct slot, with no rejected extra slot candidates.
         own=flags['TOKEN']
         exact=isolated['sequence']==slot['sequence']=='EXPECTED' and own==slot['rows']
+        kind='INCOMPLETE_OR_CONFLICT'
+        if exact and not display_flags['MESSAGE_FMT_ARGUMENT_PADDING']:kind='EXACT_64_DISPLAY_TEXT_ONLY'
+        if exact and display_flags['ISOLATED_PADDED_FMT']==64:kind='EXACT_64_PADDED_DISPLAY_ONLY'
         result['display_fmt']=dict(scope='DIRECT_DECLARED_MESSAGE_FMT_TEXT_ONLY',row_flags=dict(display_flags),
                                   slot=slot,isolated=isolated,own_token_rows=own,
                                   token_rows_without_canonical_slot=own-slot['rows'],
-                                  state='EXACT_64_DISPLAY_TEXT_ONLY' if exact else 'INCOMPLETE_OR_CONFLICT')
+                                  state=kind)
         result['reference_decode']=ref_scope.finish(result['display_fmt']['state'],display_summary)
     return result
 

@@ -110,7 +110,13 @@ def project_builtin(value,allowed_builtin=None,allowed_native=None):
         for i,col in enumerate(cols,1):
             mc.need(mc.same(col['position'],i) and col['mnemonic'] in names and col['engineering_type'] in types)
             clean.append(dict(position=i,mnemonic=col['mnemonic'],engineering_type=col['engineering_type']))
-        counts={k:integer(t[k],0,rows if k in bi.ROW_COUNTS else 32) for k in (*bi.ROW_COUNTS,*bi.CALL_COUNTS)}
+        extra=set(getattr(bi,'ENDPOINT_ROWS',()))|set(getattr(bi,'ENDPOINT_CALLS',()))
+        # Previous receipts contain NONE of the split thread counters. Do
+        # not coerce those missing observations to zero on historical replay.
+        extended=bool(extra and extra.intersection(t))
+        if allowed is not None or extended:mc.need(extra<=set(t))
+        counts={k:integer(t[k],0,rows if k in bi.ROW_COUNTS else 32)
+                for k in (*bi.ROW_COUNTS,*bi.CALL_COUNTS) if extended or k not in extra}
         if st not in ('BOUND_ROWS','INCONSISTENT'):mc.need(not any(counts.values()))
         conflicts=counts.get('native_pid_conflicting_rows',0)
         mc.need((st=='INCONSISTENT')==(is_native and conflicts>0) and (is_native or conflicts==0))
@@ -125,7 +131,25 @@ def project_builtin(value,allowed_builtin=None,allowed_native=None):
             mc.need(direct<=base_count and thread<=base_count
                     and max(0,direct+thread-base_count)<=q['both_pid_'+base+'_calls']<=min(direct,thread))
         mc.need(q['metadata_id_time_calls']<=q['id_time_calls'])
-        if point=='UNRESOLVED':mc.need(not any(q[k] for k in bi.CALL_COUNTS))
+        if extended:
+            def intersection(x,y,z,scope):
+                mc.need(max(0,x+y-scope)<=z<=min(x,y))
+            roles={c['mnemonic'] for c in clean if c['engineering_type']=='THREAD'}
+            for role in ('start_thread','end_thread'):
+                n=q[role+'_pid_rows'];matched=q[role+'_pid_match_rows']
+                mc.need(matched<=n and q[role+'_pid_id_time_calls']<=matched)
+                if role.upper() not in roles:mc.need(n==0)
+            intersection(q['start_thread_pid_match_rows'],q['end_thread_pid_match_rows'],
+                         q['both_endpoint_thread_pid_match_rows'],rows)
+            both=q['both_endpoint_thread_pid_id_time_calls']
+            intersection(q['start_thread_pid_id_time_calls'],q['end_thread_pid_id_time_calls'],
+                         both,q['id_time_calls'])
+            intersection(q['direct_pid_id_time_calls'],both,
+                         q['direct_and_both_endpoint_thread_pid_id_time_calls'],q['id_time_calls'])
+            mc.need(both<=q['both_endpoint_thread_pid_match_rows']
+                and q['endpoint_pid_conflicting_time_calls']<=q['conflicting_time_calls']
+                and q['name_id_time_calls']<=min(q['name_match_rows'],q['id_time_calls']))
+        if point=='UNRESOLVED':mc.need(not any(q.get(k,0) for k in bi.CALL_COUNTS))
         return dict(ordinal=ordinal,state=st,rows=rows,column_count=width,columns=clean,**counts)
     rows=value['builtin'];mc.need(type(rows) is list and len(rows)<=16)
     builtin=[table(t,allowed_builtin) for t in rows]
@@ -289,12 +313,51 @@ def assess(docs,states,bindings,live_binding):
         missing('event_loss','GLOBAL_LOSS_UNKNOWN_NOT_INFERRED_FROM_FILTERED_COUNT',footer_loss_scope=scope)
     run('event_loss',loss)
 
+    def same_capture_claim():
+        # A reported positive raw lane can only originate after finish() has
+        # accepted one saved recording and its producer receipt. This is a
+        # consistency check, not a reconstruction of private provenance.
+        mc.exact_fields(dual,dict(schema='hosted-dual-path/1',scope='SAME_HOSTED_CPU_CONTROL_CAPTURE',
+            recording='ONE_SAVED_TRACE',record_attempts=1,placement='UNRESOLVED',
+            request_device_link='UNVERIFIED',event_loss='UNKNOWN'))
+        if strict:
+            mc.exact_fields(strict,dict(record_attempts=1,record_result='ok',trace_present=True,
+                                        receipt_present=True,exact_cpu_calls=32))
+            mc.need('producer_error' not in strict)
+
+    def native_reader_claim():
+        same_capture_claim()
+        n=dual['native'];st=n['state']
+        mc.need(st in ('UNBOUND_PROCESS','DIAGNOSTIC_MATCHED'))
+        mc.exact_fields(n,dict(prepare='BUILT',rows=32,matched=32))
+        count=integer(n['pid_bound'],0,32)
+        mc.need((count==32)==(st=='DIAGNOSTIC_MATCHED'))
+        return count
+
+    def complete_native_claim():
+        count=native_reader_claim()
+        mc.exact_fields(dual['comparison'],dict(basis='ENDPOINT_ROSTER_ONLY',timing_equivalence='NOT_ESTABLISHED',
+                 state='ROSTER_MATCH_PROCESS_UNBOUND' if count<32 else 'ROSTER_MATCH_DIAGNOSTIC_ONLY'))
+        return count
+
     context=dict(msg=None,ordinals=[],exact=False)
     def typed():
         if not require('recorder','structured_xml'):return
         e=strict.get('marker_explanation')
-        if e is None:
-            if dual.get('typed',{}).get('state')==EXACT:mc.need(False)
+        if e is None or type(e) is dict and e.get('state') in ('UNAVAILABLE','SCOPE_LIMIT','UNBOUND_TOKEN'):
+            # The strict explanation also includes argument tables and may
+            # never run (or exceed its scope) while the independent message
+            # lane does succeed. Absence of corroboration is not contradiction.
+            claim=dual.get('typed',{})
+            if claim.get('state')==EXACT:
+                same_capture_claim()
+                ordinals=claim['exact_table_ordinals']
+                mc.need(type(ordinals) is list and 1<=len(ordinals)<=16
+                    and all(mc.integer(n,1,512) for n in ordinals) and sorted(set(ordinals))==ordinals)
+                mc.exact_fields(claim,dict(exact_tables=len(ordinals),endpoints=64,
+                    projected_endpoint_rows=64*len(ordinals),contradictory_rows=0,unresolved_rows=0))
+                return missing('structured_xml','STRICT_EXPLANATION_UNAVAILABLE_DUAL_UNCORROBORATED',
+                               reported_projections=len(ordinals),reported_endpoints=64)
             return missing('structured_xml','NO_STRUCTURED_EXPLANATION')
         mc.exact_fields(e,dict(state='STRUCTURAL_ONLY',scope='PER_TABLE_NOT_EVENT_OR_DEVICE'))
         primary=[t for t in tables if t['family'] in ('os','os_args')]
@@ -308,7 +371,8 @@ def assess(docs,states,bindings,live_binding):
         if not require('dual','structured_xml'):return
         mc.need(mc.same(value,dual['typed']))
         facts=dict(projections=len(context['ordinals']),projected_rows=value['projected_endpoint_rows'],endpoints=value['endpoints'])
-        if context['exact']:matched('structured_xml','SAME_LOGICAL_ROSTER_PER_VIEW',**facts)
+        if context['exact']:
+            same_capture_claim();matched('structured_xml','SAME_LOGICAL_ROSTER_PER_VIEW',**facts)
         elif value['state']=='CONFLICT':blocked('structured_xml','CONTRADICTORY_PROJECTIONS',**facts)
         else:missing('structured_xml','INCOMPLETE_TYPED_ROSTER',**facts)
     run('structured_xml',typed)
@@ -328,6 +392,7 @@ def assess(docs,states,bindings,live_binding):
         result=getattr(dp,validator_name)(value,msg)
         facts=dict(projections=[dict(ordinal=x['ordinal'],complete=x[count_key],observed=x['observed_rows'])
                                  for x in result['projections']])
+        if result['state'] in ('MATCHED','MISMATCH'):same_capture_claim()
         if result['state']=='MISMATCH':blocked(name,'MEASURED_CONTRADICTION',**facts)
         elif result['state']=='MATCHED' and context['exact']:matched(name,'ALL_EXPECTED_PROJECTIONS_MATCH',**facts)
         else:missing(name,'UNRESOLVED_OR_UNBOUND_COHORT',**facts)
@@ -350,19 +415,24 @@ def assess(docs,states,bindings,live_binding):
         n=dual.get('native',{});st=n.get('state')
         if st in UNMEASURED or st is None:return missing('native_roster','NOT_COMPARABLE')
         if st in ('FOREIGN_OR_CONFLICT','AMBIGUOUS_TABLE','PROVENANCE_ERROR'):return blocked('native_roster','NATIVE_CONFLICT')
-        mc.need(st in ('UNBOUND_PROCESS','DIAGNOSTIC_MATCHED'))
-        mc.exact_fields(n,dict(prepare='BUILT',rows=32,matched=32))
-        mc.exact_fields(dual['comparison'],dict(basis='ENDPOINT_ROSTER_ONLY',timing_equivalence='NOT_ESTABLISHED',
-                 state='ROSTER_MATCH_PROCESS_UNBOUND' if st=='UNBOUND_PROCESS' else 'ROSTER_MATCH_DIAGNOSTIC_ONLY'))
-        if context['exact']:matched('native_roster','MATCHED_ROSTER_ONLY',intervals=32)
-        else:missing('native_roster','UNBOUND_XML_COHORT')
+        native_reader_claim()
+        if context['exact']:
+            complete_native_claim()
+            matched('native_roster','MATCHED_ROSTER_ONLY',intervals=32)
+        else:
+            c=dual['comparison']
+            mc.exact_fields(c,dict(basis='ENDPOINT_ROSTER_ONLY',timing_equivalence='NOT_ESTABLISHED'))
+            if c['state'] in ('MISMATCH','CONFLICT_REPORTED'):
+                return blocked('native_roster','XML_NATIVE_COMPARISON_CONFLICT',reported_intervals=32)
+            if c['state']!='NOT_COMPARABLE':complete_native_claim()
+            missing('native_roster','UNBOUND_XML_COHORT',reported_intervals=32)
     run('native_roster',native)
     def native_pid():
         if not require('dual','native_pid'):return
         n=dual.get('native',{});st=n.get('state')
         if st=='FOREIGN_OR_CONFLICT':return missing('native_pid','NATIVE_CONFLICT_PREVENTED_PID_BIND')
         if st not in ('UNBOUND_PROCESS','DIAGNOSTIC_MATCHED'):return missing('native_pid','NOT_MEASURED')
-        count=integer(n['pid_bound'],0,32);mc.need((count==32)==(st=='DIAGNOSTIC_MATCHED'))
+        count=native_reader_claim()
         if count==32:matched('native_pid','NATIVE_PROCESS_BOUND',bound=count)
         else:blocked('native_pid','NATIVE_PROCESS_UNBOUND',bound=count,required=32)
     run('native_pid',native_pid)
@@ -374,6 +444,11 @@ def assess(docs,states,bindings,live_binding):
         ordinals=context['ordinals'] or dual.get('typed',{}).get('exact_table_ordinals',[])
         result=clock_projection(value,ordinals)
         if st=='NOT_COMPARABLE':return missing('raw_clock',result['reason'])
+        # The matrix validator alone cannot establish that a complete native
+        # roster ever existed. Refuse positive comparisons on a rejected or
+        # malformed native recording, even when the pair-count matrix fits.
+        try:complete_native_claim()
+        except Exception:return emit('raw_clock','INCONSISTENT','NATIVE_ROSTER_REQUIRED_FOR_CLOCK_COMPARISON')
         facts=dict(calls=result['compared_calls'],native_comparisons=len(result['comparisons_to_native']),
                    peer_comparisons=len(result['comparisons_between_projections']))
         if st=='RAW_NUMERIC_MISMATCH':blocked('raw_clock','NUMERIC_MISMATCH',**facts)
@@ -458,6 +533,23 @@ def assess(docs,states,bindings,live_binding):
                     unique_numeric_calls=t['unique_time_calls'],ambiguous_numeric_calls=t['ambiguous_time_calls'],
                     pid_id_numeric_calls=t['both_pid_id_time_calls'],conflicting_calls=t['conflicting_time_calls'])
                for t in value['builtin']]
+        for t,summary in zip(value['builtin'],built):
+            # Preserve the old single THREAD statistic. It is not the same
+            # field as Instruments' two endpoint threads. Do not invent 0/32
+            # when a layout, column or measurement was not available.
+            full=t['state']=='BOUND_ROWS' and value['point_state']=='MATCHED' and t['rows']==t['time_rows']
+            roles={(c['mnemonic'],c['engineering_type']) for c in t['columns']}
+            direct=('PROCESS','PROCESS') in roles
+            split={('START_THREAD','THREAD'),('END_THREAD','THREAD')}<=roles
+            readable=full and direct and any((k,'OS_SIGNPOST_IDENTIFIER') in roles for k in ('IDENTIFIER','SIGNPOST_ID'))
+            summary.update(direct_pid_id_numeric_calls=t['direct_pid_id_time_calls'] if readable else None,
+                single_thread_listed=('THREAD','THREAD') in roles,split_threads_listed=split,
+                direct_and_split_pid_id_numeric_calls=t.get('direct_and_both_endpoint_thread_pid_id_time_calls')
+                    if readable and split else None,endpoint_conflicts=t.get('endpoint_pid_conflicting_time_calls')
+                    if full and split else None)
+        point_disagree=(context['exact'] and value['point_state']=='MATCHED'
+                        and value['point_projections']!=len(context['ordinals']))
+        same_points=(context['exact'] and value['point_state']=='MATCHED' and not point_disagree)
         n=value['native'];native=None
         if n is not None:
             cols=n['columns']
@@ -479,8 +571,31 @@ def assess(docs,states,bindings,live_binding):
                        ('direct_pid_rows','thread_pid_rows','direct_pid_matches','thread_pid_matches','native_pid_conflicting_rows')})
             elif full:
                 checks['native_pid']['process_fields']=native['process_fields']
-        observed('interval_layout','BOUND_DECLARATIONS_AND_NUMERIC_CORRESPONDENCES_NOT_ATTRIBUTION',
-                 builtin=built,native=native,point_projections=value['point_projections'])
+                # The native reader's sole positive PID binding basis is a
+                # direct "process" column. An absent direct declaration in a
+                # fully enumerated same-table layout contradicts bound=32;
+                # a thread match cannot substitute for it.
+                if (checks['native_pid']['state']=='SUPPORTED'
+                    and not any(c['mnemonic']=='PROCESS' for c in cols)):
+                    emit('native_pid','INCONSISTENT','NATIVE_PID_DECLARATION_CONTRADICTION',
+                         process_fields=native['process_fields'])
+            if full and dual.get('native',{}).get('state') in ('UNBOUND_PROCESS','DIAGNOSTIC_MATCHED') and n['rows']!=32:
+                emit('native_roster','INCONSISTENT','NATIVE_LAYOUT_ROW_CONTRADICTION',observed_rows=n['rows'])
+                if checks['raw_clock']['state']=='SUPPORTED':
+                    emit('raw_clock','INCONSISTENT','NATIVE_LAYOUT_ROW_CONTRADICTION')
+            # Independent point re-read + every native interval time decoded
+            # is required before comparing this optional view with the clock
+            # equality claim. Unknown layout or time decoding does not refute
+            # equality; a complete numeric view with unmatched/duplicate
+            # pairs does. Do not equate this with host-clock equivalence.
+            elif (full and same_points and n['rows']==n['time_rows']==32
+                    and checks['raw_clock']['state']=='SUPPORTED'
+                    and (n['unique_time_calls']!=32 or n['ambiguous_time_calls']!=0)):
+                emit('raw_clock','INCONSISTENT','NATIVE_LAYOUT_NUMERIC_CONTRADICTION',
+                     unique_numeric_calls=n['unique_time_calls'],ambiguous_numeric_calls=n['ambiguous_time_calls'])
+        facts=dict(builtin=built,native=native,point_projections=value['point_projections'])
+        if point_disagree:emit('interval_layout','INCONSISTENT','POINT_PROJECTION_COHORT_CONTRADICTION',**facts)
+        else:observed('interval_layout','BOUND_DECLARATIONS_AND_NUMERIC_CORRESPONDENCES_NOT_ATTRIBUTION',**facts)
     run('interval_layout',interval_layout)
 
 
@@ -520,11 +635,15 @@ def assess(docs,states,bindings,live_binding):
     if checks['legacy']['state']=='BLOCKED' and checks['legacy']['reason'] not in ('ROW_LITERAL_GAP','TIMEOUT','NO_COREML_ROWS','NO_COREML_TABLE'):
         remaining.append('legacy')
     marker_state=checks['marker_only']
-    native_contradiction=checks['native_pid']['reason']=='NATIVE_PID_EXPLICIT_CONTRADICTION'
-    marker_matched=marker_state['state']=='SUPPORTED' and not native_contradiction
+    cross_reasons=('NATIVE_PID_EXPLICIT_CONTRADICTION','NATIVE_PID_DECLARATION_CONTRADICTION',
+                   'NATIVE_LAYOUT_ROW_CONTRADICTION','NATIVE_LAYOUT_NUMERIC_CONTRADICTION',
+                   'POINT_PROJECTION_COHORT_CONTRADICTION')
+    cross=next((checks[k]['reason'] for k in ('native_pid','native_roster','raw_clock','interval_layout')
+                if checks[k]['reason'] in cross_reasons),None)
+    marker_matched=marker_state['state']=='SUPPORTED' and cross is None
     assessment=dict(schema=SCHEMA,scope='HOSTED_CPU_SAME_SESSION_AGGREGATES_ONLY',
         marker_assessment='MATCHED_STRUCTURED_MARKERS_ONLY' if marker_matched else 'UNRESOLVED',
-        marker_requirement='NATIVE_PID_EXPLICIT_CONTRADICTION' if native_contradiction else
+        marker_requirement=cross if cross is not None else
             'NONE' if marker_matched else marker_state['reason'],legacy_compatibility_gaps=old,
         remaining_measured_blocks=remaining,not_measured=unmeasured,inconsistencies=inconsistent,
         source_states=states,aggregate_binding=bindings,checks=checks,
@@ -542,12 +661,18 @@ def console(result):
     def group(key):return ','.join(result[key]) or 'NONE'
     c=result['checks'];xml=c['structured_xml'];body=c['observer_body'];pid=c['native_pid'];core=c['coreml']
     builtin=','.join(str(v['rows']) for v in c['interval_layout'].get('builtin',[])) or 'N/A'
+    def per_view(key):
+        return ','.join(str(t[key]) if t.get(key) is not None else 'N/A'
+                        for t in c['interval_layout'].get('builtin',[])) or 'N/A'
+    direct=per_view('direct_pid_id_numeric_calls')
+    endpoints=per_view('direct_and_split_pid_id_numeric_calls')
     return (f'Marker={result["marker_assessment"]}; marker requirement={result["marker_requirement"]}; '
             f'XML endpoints={xml.get("endpoints","N/A")} projections={xml.get("projections","N/A")}; '
             f'XML PID/IDs={c["xml_pid_ids"]["state"]}; metadata={c["xml_metadata"]["state"]}; '
             f'observer={body["reason"]} records={body.get("records","N/A")}; '
             f'native PID={pid.get("bound","N/A")}/32 ({pid["reason"]}, {pid.get("process_fields","NOT_ESTABLISHED")}); Core ML rows={core.get("rows","N/A")}; '
             f'raw interval agreement={c["raw_clock"]["state"]}; built-in rows/view={builtin}; '
+            f'built-in ID+time+process={direct}; plus both endpoint threads={endpoints}; '
             f'legacy compatibility={group("legacy_compatibility_gaps")}; '
             f'remaining measured blocks={group("remaining_measured_blocks")}; '
             f'not measured={group("not_measured")}; inconsistencies={group("inconsistencies")}; '

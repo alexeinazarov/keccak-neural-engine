@@ -3,6 +3,7 @@ import AppKit
 import CoreML
 import Metal
 import Foundation
+import CoreFoundation
 import CryptoKit
 import Darwin
 
@@ -246,6 +247,262 @@ func small(_ file:URL) throws ->String {
     try String(contentsOf:file,encoding:.utf8).trimmingCharacters(in:.whitespacesAndNewlines)
 }
 // Counts are structural. Literal fields cannot certify event identity or chronology.
+// Verbose mode only: spelling hints from declared names and XML shape, not an Apple decoder.
+let verboseHints:[String:[String]]=[
+    "scheduler":["scheduler","scheduling","schedule","context-switch","contextswitch"],
+    "thread_state":["thread-state","thread-status","run-state","threadstate"],
+    "wait":["wait","waiting","wait-reason","blocked","block-reason","wakeup","wake-up"],
+    "backtrace":["backtrace","stacktrace","call-stack","callstack","stack"],
+    "process":["process","pid","processid","process-id"],
+    "thread":["thread","tid","threadid","thread-id"]
+]
+func verboseKinds(_ name:String)->Set<String> {
+    guard name.utf8.count<=128 else {return []}
+    let normalized=name.lowercased().split(whereSeparator:{!$0.isASCII || (!$0.isLetter && !$0.isNumber)}).joined(separator:"-")
+    let bounded="-"+normalized+"-"
+    return Set(verboseHints.keys.filter{key in
+        verboseHints[key]!.contains(where:{bounded.contains("-"+$0+"-")})
+    })
+}
+// Collect counts only. Schema/column spellings and values are never emitted.
+final class VerboseColumns {
+    private var schema=0,col=0,mnemonic=0
+    private var text="",long=false
+    private var columns=[Set<String>](),seen=[Bool]()
+    private var slots=Set<String>(),refs=Set<String>(),fmts=Set<String>(),texts=Set<String>()
+    private var direct=Set<String>(),directDepth=0
+    private var slotCounts=[String:Int](),refCounts=[String:Int](),fmtCounts=[String:Int](),textCounts=[String:Int]()
+    private var overflow=false,mismatch=false
+    func start(_ tag:String,_ d:Int,_ node:Int,_ row:Int,_ field:Int,_ attrs:[String:String]) {
+        if tag=="schema" && d==node+1 {schema=d}
+        else if schema>0 && d==schema+1 && tag=="col" {
+            if columns.count>=128 {overflow=true;return}
+            columns.append([]);seen.append(false);col=d
+        } else if col>0 && d==col+1 && tag=="mnemonic" {
+            if seen.last==true {mismatch=true}
+            mnemonic=d;text="";long=false
+        }
+        if mnemonic>0 && d>mnemonic {mismatch=true}
+        if row>0 && d==row && tag=="row" {slots=[];refs=[];fmts=[];texts=[]}
+        else if row>0 && d==row+1 && field>0 && field<=columns.count {
+            let kinds=columns[field-1]
+            direct=kinds;directDepth=d
+            slots.formUnion(kinds)
+            if attrs["ref"] != nil {refs.formUnion(kinds)}
+            if let fmt=attrs["fmt"],!fmt.isEmpty {fmts.formUnion(kinds)}
+        }
+    }
+    func characters(_ value:String,_ depth:Int) {
+        if directDepth==depth && depth>0 && !direct.isEmpty &&
+            !value.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty {texts.formUnion(direct)}
+        if mnemonic==depth && mnemonic>0 && !long {
+            if text.utf8.count+value.utf8.count<=128 {text+=value}
+            else {long=true;text=""}
+        }
+    }
+    func end(_ tag:String,_ d:Int,_ row:Int,_ field:Int) {
+        if directDepth==d {directDepth=0;direct=[]}
+        if mnemonic==d && tag=="mnemonic" {
+            if !columns.isEmpty && !long {columns[columns.count-1]=verboseKinds(text);seen[seen.count-1]=true}
+            else {mismatch=true}
+            mnemonic=0;text=""
+        }
+        if col==d && tag=="col" {col=0}
+        if schema==d && tag=="schema" {schema=0}
+        if row>0 && d==row && tag=="row" {
+            if field != columns.count {mismatch=true}
+            for k in slots {slotCounts[k,default:0]+=1}
+            for k in refs {refCounts[k,default:0]+=1}
+            for k in fmts {fmtCounts[k,default:0]+=1}
+            for k in texts {textCounts[k,default:0]+=1}
+        }
+    }
+    var evidence:Obj {
+        guard !overflow,!columns.isEmpty,!mismatch,seen.allSatisfy({$0}) else {
+            return ["state":overflow ? "COLUMN_LIMIT":(columns.isEmpty ? "NO_DECLARED_MNEMONICS":"LAYOUT_UNRESOLVED")]
+        }
+        var counts=[String:Obj]()
+        for key in verboseHints.keys {
+            let n=columns.filter{$0.contains(key)}.count
+            if n>0 {
+                counts[key]=["declared_columns":n,"rows_with_column_slot":slotCounts[key,default:0],
+                             "rows_with_direct_ref":refCounts[key,default:0],"rows_with_direct_fmt":fmtCounts[key,default:0],
+                             "rows_with_direct_text":textCounts[key,default:0]]
+            }
+        }
+        return ["state":"STRUCTURE_ONLY","hints":counts]
+    }
+}
+func verboseTrace(_ rows:[Obj],_ columns:[Int:Obj],_ returned:Set<Int>,_ reconciled:Bool)->Obj {
+    let exported=rows.filter{$0["status"] as? String=="exported"}
+    let bound=exported.filter{$0["selector_echo"] as? Bool==true && $0["rows"] is Int}
+    var families=[String:Obj]()
+    for key in verboseHints.keys.sorted() {
+        let advertised=rows.indices.filter{verboseKinds(rows[$0]["schema"] as? String ?? "").contains(key)}
+        let selected=advertised.filter{rows[$0]["xpath"] is String}
+        let parsed=advertised.filter{rows[$0]["status"] as? String=="exported" && rows[$0]["rows"] is Int}
+        let candidates=parsed.filter{rows[$0]["selector_echo"] as? Bool==true}
+        var states=[String:Int]()
+        let known=["planned","outside_filter","exported","time_omitted","disk_omitted","oversize",
+                   "parse_or_selector_failure","xml_open_failed","unrecognized_schema","export_failed","export_timeout"]
+        for i in advertised {
+            let code=rows[i]["status"] as? String ?? ""
+            states[known.contains(code) ? code:"UNKNOWN",default:0]+=1
+        }
+        var fieldTables=0,fieldCols=0,fieldSlots=0,fieldRefs=0,fieldFmts=0,fieldTexts=0
+        for (i,detail) in columns where rows.indices.contains(i) &&
+            rows[i]["status"] as? String=="exported" && rows[i]["selector_echo"] as? Bool==true {
+            guard let h=detail["hints"] as? [String:Obj],let values=h[key] else {continue}
+            fieldTables+=1;fieldCols+=values["declared_columns"] as? Int ?? 0
+            fieldSlots+=values["rows_with_column_slot"] as? Int ?? 0
+            fieldRefs+=values["rows_with_direct_ref"] as? Int ?? 0
+            fieldFmts+=values["rows_with_direct_fmt"] as? Int ?? 0
+            fieldTexts+=values["rows_with_direct_text"] as? Int ?? 0
+        }
+        families[key]=["toc_name_hint_tables":advertised.count,"selected_name_hint_tables":selected.count,
+                       "diagnostic_only_name_hint_tables":selected.filter{rows[$0]["diagnostic_only"] as? Bool==true}.count,
+                       "tool_success_name_hint_tables":advertised.filter{returned.contains($0)}.count,
+                       "parsed_name_hint_tables":parsed.count,"selector_echo_name_hint_tables":candidates.count,
+                       "empty_name_hint_tables":candidates.filter{rows[$0]["rows"] as? Int==0}.count,
+                       "nonempty_name_hint_tables":candidates.filter{(rows[$0]["rows"] as? Int ?? 0)>0}.count,
+                       "row_elements_in_echo_name_hint_tables":candidates.reduce(0){$0+(rows[$1]["rows"] as? Int ?? 0)},
+                       "name_hint_status_counts":states,
+                       "tables_with_mnemonic_hint":fieldTables,"declared_mnemonic_hint_columns":fieldCols,
+                       "row_slots_in_mnemonic_hint_tables":fieldSlots,
+                       "rows_with_direct_ref_in_hint_fields":fieldRefs,"rows_with_direct_fmt_in_hint_fields":fieldFmts,
+                       "rows_with_direct_text_in_hint_fields":fieldTexts]
+    }
+    var columnStates=[String:Int]()
+    for (i,v) in columns where rows.indices.contains(i) && rows[i]["selector_echo"] as? Bool==true {
+        let state=v["state"] as? String ?? ""
+        columnStates[["STRUCTURE_ONLY","COLUMN_LIMIT","NO_DECLARED_MNEMONICS","LAYOUT_UNRESOLVED"].contains(state) ? state:"UNKNOWN",default:0]+=1
+    }
+    return ["toc_reconciled":reconciled,"toc_table_instances":rows.count,
+            "tool_success_instances":returned.count,"parsed_export_instances":exported.filter{$0["rows"] is Int}.count,
+            "selector_echo_instances":bound.count,"column_scan_status_counts":columnStates,
+            "hints_overlap":true,"counts_mean":"XML_STRUCTURE_AND_NAME_HINTS_ONLY",
+            "hints":families,"request_device_join":"UNVERIFIED","placement":"UNRESOLVED","event_loss":"UNKNOWN",
+            "limitation":"Counts are provisional until toc_reconciled is true. Not a semantic decoder. Empty, absent, unselected, timed-out or rejected tables do not prove missing activity. References are opaque. Rows may describe unrelated processes or repeated projections."]
+}
+struct ControlOptions {
+    let package:Bool,verbose:Bool
+    static func parse(_ args:[String])->ControlOptions? {
+        if args.isEmpty {return ControlOptions(package:false,verbose:false)}
+        if args==["--package-test"] {return ControlOptions(package:true,verbose:false)}
+        if args==["--vvv"] {return ControlOptions(package:false,verbose:true)}
+        if args==["--vvv","--package-test"] || args==["--package-test","--vvv"] {
+            return ControlOptions(package:true,verbose:true)
+        }
+        return nil
+    }
+}
+func verboseHost(_ flag:Int32?)->String {
+    flag==1 ? "HYPERVISOR_FLAG_SET":(flag==0 ? "HYPERVISOR_FLAG_CLEAR":"HYPERVISOR_STATUS_UNAVAILABLE")
+}
+// No coercion of JSON booleans, floating point, negatives or out-of-range values.
+func verboseUInt(_ value:Any?)->UInt64? {
+    guard let n=value as? NSNumber,CFGetTypeID(n) != CFBooleanGetTypeID(),
+          ["c","C","s","S","i","I","l","L","q","Q"].contains(String(cString:n.objCType))
+          else {return nil}
+    return UInt64(n.stringValue)
+}
+func verboseTrue(_ value:Any?)->Bool {
+    guard let n=value as? NSNumber,CFGetTypeID(n)==CFBooleanGetTypeID() else {return false}
+    return n.boolValue
+}
+func verboseGapCPU(_ value:Any?,_ wall:UInt64)->Obj {
+    guard let sample=value as? Obj,sample["status"] as? String=="SAMPLED",
+          let lower=verboseUInt(sample["elapsed_lower_ns"]),let upper=verboseUInt(sample["elapsed_upper_ns"]),
+          let process=verboseUInt(sample["process_ns"]),let caller=verboseUInt(sample["thread_ns"]),
+          lower<=upper,upper<=wall,caller<=upper else {
+        return ["status":"UNKNOWN"]
+    }
+    return ["status":"SAMPLED","process_ns":process,"caller_ns":caller,
+            "elapsed_lower_ns":lower,"elapsed_upper_ns":upper,
+            "process_exceeds_wall":process>wall,"flat_is_not_zero_work":true]
+}
+let verboseCounterKeys:[String:String]=[
+    "voluntary_switches":"voluntary_switches_raw","involuntary_switches":"involuntary_switches_raw",
+    "minor_faults":"minor_faults_raw","major_faults":"major_faults_raw"
+]
+func verboseCounters(_ rows:[Obj],_ first:UInt64,_ last:UInt64)->Obj {
+    var samples=[Obj](),previous=first,problem="NONE"
+    for r in rows {
+        guard let a=verboseUInt(r["start_ns"]),let z=verboseUInt(r["end_ns"]),first<=a,a<z,z<=last else {
+            problem="SAMPLE_CLOCK_UNRESOLVED";break
+        }
+        for side in ["host_before","host_after"] {
+            guard let h=r[side] as? Obj,verboseTrue(h["rusage_ok"]),
+                  let lo=verboseUInt(h["lo_ns"]),let hi=verboseUInt(h["hi_ns"]) else {
+                problem="MISSING_OR_INVALID_SAMPLE";break
+            }
+            guard previous<=lo,lo<=hi,hi<=last,side=="host_before" ? hi<=a:lo>=z else {
+                problem="SAMPLE_CLOCK_UNRESOLVED";break
+            }
+            previous=hi;samples.append(h)
+        }
+        if problem != "NONE" {break}
+    }
+    let complete=rows.count==32 && samples.count==64 && problem=="NONE"
+    var counters=[String:Obj]()
+    for (name,key) in verboseCounterKeys {
+        let sequence=samples.compactMap{verboseUInt($0[key])}
+        guard complete,sequence.count==64 else {
+            counters[name]=["status":"INCOMPLETE","valid_counter_values":sequence.count]
+            continue
+        }
+        guard let lo=sequence.first,let hi=sequence.last else {continue}
+        var increments=[UInt64](),valid=true
+        for (a,b) in zip(sequence,sequence.dropFirst()) {
+            if b<a {valid=false;break}
+            increments.append(b-a)
+        }
+        guard valid,hi>=lo,let smallest=increments.min(),let largest=increments.max() else {
+            counters[name]=["status":"UNKNOWN_NONMONOTONE","valid_counter_values":64]
+            continue
+        }
+        let change=hi-lo
+        counters[name]=["status":change==0 ? "FLAT_UNINFORMATIVE":"CHANGED","valid_counter_values":64,
+                         "min_variation_from_first":UInt64(0),"max_variation_from_first":change,
+                         "min_adjacent_delta":smallest,"max_adjacent_delta":largest]
+    }
+    return ["scope":"PROCESS_WIDE_GETRUSAGE_SELF","expected_samples":64,
+            "valid_prefix_samples":samples.count,"sample_state":complete ? "COMPLETE":(problem=="NONE" ? "INCOMPLETE":problem),
+            "counters":counters,"limitation":"Cumulative process-wide counters, not a caller or per-gap event trace. Flat, incomplete, or unknown cannot establish zero switches or faults."]
+}
+final class VerboseTiming {
+    private var passes=[String:Obj]()
+    func accept(_ step:String,_ rows:[Obj],_ first:UInt64,_ last:UInt64,
+                _ after:Int,_ wall:UInt64,_ pacingTotal:UInt64,_ parts:[String:UInt64]) {
+        guard step=="plain" || step=="record" else {return}
+        if passes[step] != nil {passes[step]=["status":"DUPLICATE_RECONCILIATION"];return}
+        guard rows.count==32,after>=0,after<31,
+              let request=verboseUInt(rows[after+1]["pacing_request_ns"]),
+              let pace=parts["pacing_window_ns"] else {
+            passes[step]=["status":"UNRESOLVED"];return
+        }
+        let gap:Obj=["after_call_zero_based":after,"before_call_zero_based":after+1,"wall_ns":wall,
+                     "pacing_requested_ns":request,"pacing_window_ns":pace,
+                     "cpu":verboseGapCPU(rows[after+1]["gap_cpu"],wall)]
+        passes[step]=["status":"TIMING_RECONCILED","calls":32,"largest_gap":gap,
+                      "total_requested_pacing_ns":pacingTotal,
+                      "process_counter_variation":verboseCounters(rows,first,last),
+                      "limitation":"Gap CPU is an interior, bracketed sample, not the entire gap. Process CPU may exceed wall on multiple cores. Caller CPU and the explicit pacing window do not establish device work, blocking, or scheduler causes."]
+    }
+    var evidence:Obj {
+        ["plain":passes["plain"] ?? ["status":"NOT_RECONCILED"],
+         "record":passes["record"] ?? ["status":"NOT_RECONCILED"]]
+    }
+}
+func verboseReport(_ state:String,_ host:String,_ stage:String,_ trace:Obj?,_ timing:VerboseTiming?=nil)->Obj {
+    ["schema":"native-verbose/1","scope":"CONTROL_ONLY","mode":state,"host":host,"stopped_or_finished_at":stage,
+     "recording_scope":trace==nil ? (state=="PACKAGE" ? "PACKAGE_TEST_NO_TRACE":(state=="CHECK" ? "NO_RECORDING_TEMPLATE":"NO_TRACE_REPORT")):"SAME_CONTROL_TRACE_ONLY",
+     "trace":trace ?? ["status":"NOT_INSPECTED"],
+     "host_timing":timing?.evidence ?? VerboseTiming().evidence,
+     "placement":"UNRESOLVED","event_loss":"UNKNOWN","request_device_join":"UNVERIFIED",
+     "host_limit":"A virtualized guest may not expose physical scheduler or accelerator telemetry. The hypervisor flag does not establish missing hardware features. No trace in package-test mode; do not treat it as a physical measurement.",
+     "capture_limit":"No extra recording, permissions, capture profile or export budget. Verbose mode prioritizes candidate names within the optional export budget; candidate-only exports may compete for time but never satisfy strict gates. Table names, row counts, and mnemonic spellings are not event or process attribution."]
+}
 final class XMLScreen:NSObject, XMLParserDelegate {
     let selector:String
     let wanted:Set<String>
@@ -260,6 +517,7 @@ final class XMLScreen:NSObject, XMLParserDelegate {
         self.init(x,messages)
         binding=expected
     }
+    var verboseColumns:VerboseColumns?
     var nodes=0,depth=0,node=0,row=0,rows=0,column=0,ambiguous=0
     var value="",format="",eligible=false,echo=false
     var loc=[Obj]()
@@ -308,6 +566,7 @@ final class XMLScreen:NSObject, XMLParserDelegate {
             column+=1;value="";format=attrs["fmt"] ?? ""
             eligible=["message","eventMessage","argument","data","payload"].contains(tag)
         } else if row>0 && depth>row+1 {eligible=false}
+        verboseColumns?.start(tag,depth,node,row,column,attrs)
         if row>0 && depth>row {
             if let ref=attrs["ref"] {
                 guard attrs.count==1,!ref.isEmpty else {reject(p);return}
@@ -318,6 +577,7 @@ final class XMLScreen:NSObject, XMLParserDelegate {
         }
     }
     func parser(_ p:XMLParser,foundCharacters s:String) {
+        verboseColumns?.characters(s,depth)
         if row>0 && depth>row && !s.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty {
             guard referenceDepth==0 else {reject(p);return}
             content=true
@@ -331,6 +591,7 @@ final class XMLScreen:NSObject, XMLParserDelegate {
         }
     }
     func parser(_ p:XMLParser,didEndElement tag:String,namespaceURI:String?,qualifiedName:String?) {
+        verboseColumns?.end(tag,depth,row,column)
         if row>0 && depth>row && depth==leafDepth && !leafTooLong {
             let ids=Set([leafText,leafFormat]).intersection(labels)
             for x in ids.sorted() where echoes.count<256 {
@@ -415,7 +676,14 @@ struct ExportAllowance {
         return o
     }
 }
-func exportTables(_ d:URL,_ trace:URL,_ xcrun:URL,_ stage:inout String,_ wanted:Set<String>) throws {
+func exportTables(_ d:URL,_ trace:URL,_ xcrun:URL,_ stage:inout String,_ wanted:Set<String>,verbose:Bool=false) throws {
+    var rows=[Obj](),columnEvidence=[Int:Obj](),reconciled=false
+    var returned=Set<Int>()
+    defer {
+        if verbose {
+            try? save(d.appendingPathComponent("private-verbose-trace.json"),verboseTrace(rows,columnEvidence,returned,reconciled))
+        }
+    }
     let toc=d.appendingPathComponent("toc.xml")
     let base=["xctrace","export","--input",trace.path]
     let start=ProcessInfo.processInfo.systemUptime
@@ -434,7 +702,7 @@ func exportTables(_ d:URL,_ trace:URL,_ xcrun:URL,_ stage:inout String,_ wanted:
     let primary=["os-signpost","ossignpostintervals","os-signpost-intervals","os-signpost-arg",
                  "coreml-os-signpost","core-ml-os-signpost"]
     let lens=Dictionary(grouping:tables.list,by:{$0.0+"/"+$0.1})
-    var counts=[String:Int](),rows=[Obj]()
+    var counts=[String:Int]()
     func persist() throws {
         let index:Obj=["toc_sha256":stamp,"tables":rows,"binding":"NOT_DECODED",
             "global_s":140,"optional_s":30,"per_table_s":40,
@@ -467,6 +735,8 @@ func exportTables(_ d:URL,_ trace:URL,_ xcrun:URL,_ stage:inout String,_ wanted:
     var echoes=Set<String>(),markerInstances=0
     var found=[String](),ambiguity=0
     var selectorGap=false,coreContent=false
+    // First establish the original mandatory and optional set. Additional verbose candidates
+    // are diagnostics only and use the exact same saved trace and existing export budget.
     let selected=tables.list.indices.filter { rows[$0]["xpath"] != nil }
     let urgent=selected.sorted { a,b in
         func rank(_ n:Int)->Int {
@@ -481,8 +751,26 @@ func exportTables(_ d:URL,_ trace:URL,_ xcrun:URL,_ stage:inout String,_ wanted:
         let name=tables.list[i].1.lowercased()
         return primary.contains(name) || ["process-info","time-info","lost","loss","dropped","ane-","neural","request","segment","partition","operation","metal-gpu-interval","completed"].contains(where:{name.contains($0)})
     }
+    var candidates=[Int]()
+    let optional=selected.filter{!urgent.contains($0)}
+    if verbose {
+        for i in tables.list.indices where !urgent.contains(i) {
+            let (rid,name)=tables.list[i]
+            guard !verboseKinds(name).isEmpty else {continue}
+            if optional.contains(i) {candidates.append(i)}
+            else if rows[i]["status"] as? String=="outside_filter",
+                    let pos=rows[i]["instance"] as? Int {
+                let key=rid+"/"+name
+                let suffix=(lens[key]?.count ?? 0)>1 ? "[\(pos)]":""
+                rows[i]["xpath"]="/trace-toc/run[@number=\"\(rid)\"]/data/table[@schema=\"\(name)\"]"+suffix
+                rows[i]["status"]="planned";rows[i]["diagnostic_only"]=true
+                candidates.append(i)
+            }
+        }
+        try persist()
+    }
     var optionalUntil:Double?
-    for i in urgent+selected.filter({!urgent.contains($0)}) {
+    for i in urgent+candidates+optional.filter({!candidates.contains($0)}) {
         try checkpoint(d,"TABLE_ADMISSION",&stage,["ordinal":i+1])
         let begin=ProcessInfo.processInfo.systemUptime
         let aux = !urgent.contains(i)
@@ -503,6 +791,7 @@ func exportTables(_ d:URL,_ trace:URL,_ xcrun:URL,_ stage:inout String,_ wanted:
         do {
             try tool(xcrun,base+["--xpath",xpath,"--output",path.path],d.appendingPathComponent("table-\(i).log"),issue.limit)
             rows[i]["status"]="exported"
+            if verbose {returned.insert(i)}
         } catch Stop.timeout {rows[i]["status"]="export_timeout"}
           catch Stop.operation {rows[i]["status"]="export_failed"}
         let completed=ProcessInfo.processInfo.systemUptime
@@ -511,6 +800,9 @@ func exportTables(_ d:URL,_ trace:URL,_ xcrun:URL,_ stage:inout String,_ wanted:
         rows[i]["over_global_at_return"]=completed>start+140
         rows[i]["before_hash_ms"]=Int((completed-start)*1000)
         if rows[i]["status"] as? String=="exported" {
+            if rows[i]["diagnostic_only"] as? Bool==true && !fm.fileExists(atPath:path.path) {
+                rows[i]["status"]="xml_open_failed";try persist();continue
+            }
             try checkpoint(d,"TABLE_HASH",&stage,["ordinal":i+1])
             rows[i]["bytes"]=try fm.attributesOfItem(atPath:path.path)[.size] as? NSNumber
             if ((rows[i]["bytes"] as? NSNumber)?.int64Value ?? Int64.max)>268435456 {
@@ -522,6 +814,7 @@ func exportTables(_ d:URL,_ trace:URL,_ xcrun:URL,_ stage:inout String,_ wanted:
                 guard let screen=XMLScreen(xpath,markers ? wanted:Set<String>(),toc:tables,index:i)
                     else {throw Stop.invalid}
                 screen.labels=tags
+                if verbose {screen.verboseColumns=VerboseColumns()}
                 if let p=XMLParser(contentsOf:path) {
                     p.delegate=screen;p.shouldResolveExternalEntities=false
                     if p.parse() && p.parserError==nil && screen.complete {
@@ -530,9 +823,10 @@ func exportTables(_ d:URL,_ trace:URL,_ xcrun:URL,_ stage:inout String,_ wanted:
                             coreContent=true
                         }
                         rows[i]["selector_echo"]=screen.echo
-                        if !screen.echo {selectorGap=true}
+                        if let detail=screen.verboseColumns {columnEvidence[i]=detail.evidence}
+                        if !screen.echo && rows[i]["diagnostic_only"] as? Bool != true {selectorGap=true}
                         let hits=screen.echoes.compactMap{$0["tag"] as? String}
-                        echoes.formUnion(hits)
+                        if rows[i]["diagnostic_only"] as? Bool != true {echoes.formUnion(hits)}
                         rows[i]["label_hits"]=screen.echoes
                         rows[i]["label_limit_reached"]=screen.echoes.count>=256
                         if markers {
@@ -552,6 +846,7 @@ func exportTables(_ d:URL,_ trace:URL,_ xcrun:URL,_ stage:inout String,_ wanted:
     try checkpoint(d,"TOC_DIGEST",&stage)
     let finalTOC=try hex(toc)
     try require(finalTOC==stamp)
+    reconciled=true
     let missing=wanted.subtracting(Set(found)).count
     let extra=found.count-Set(found).count
     let coreRows=urgent.filter{primary.suffix(2).contains(tables.list[$0].1.lowercased())}
@@ -565,7 +860,8 @@ func exportTables(_ d:URL,_ trace:URL,_ xcrun:URL,_ stage:inout String,_ wanted:
         "event_loss":"UNKNOWN","request_device_join":"UNVERIFIED","placement":"UNRESOLVED"]
     try save(d.appendingPathComponent("private-xml-screen.json"),verdict)
     try checkpoint(d,"TABLE_COVERAGE",&stage)
-    try require(rows.allSatisfy{["outside_filter","exported"].contains($0["status"] as? String ?? "")})
+    try require(rows.allSatisfy{$0["diagnostic_only"] as? Bool==true ||
+        ["outside_filter","exported"].contains($0["status"] as? String ?? "")})
     let names=urgent.map{tables.list[$0].1.lowercased()}
     try require(names.contains{primary.prefix(4).contains($0)} && names.contains{primary.suffix(2).contains($0)})
     try checkpoint(d,"XML_SELECTOR",&stage)
@@ -633,7 +929,7 @@ func staticPlan(_ model:URL,_ allowNE:Bool) throws ->Obj {
 func newPass()->[String:String] {
     ["id":token(),"cpu":token(),"ne":token(),"gpu":token()]
 }
-func checkTiming(_ b:Obj,_ dir:URL,_ d:URL,_ traced:Bool) throws {
+func checkTiming(_ b:Obj,_ dir:URL,_ d:URL,_ traced:Bool,verbose:VerboseTiming?=nil) throws {
     let order=try object(dir.appendingPathComponent("order.json"))
     let step=traced ? "record":"plain"
     let hash=try hex(dir.appendingPathComponent("order.json"))
@@ -719,6 +1015,7 @@ func checkTiming(_ b:Obj,_ dir:URL,_ d:URL,_ traced:Bool) throws {
         "non_nominal_samples":thermalFlags,"prediction_cpu_samples":cpuSamples,"gap_cpu_samples":gapSamples,
         "policy_source":"LOADED_CONFIGURATION_ONLY","device_attribution":"UNRESOLVED"]
     try save(d.appendingPathComponent("private-timing-"+step+".json"),summary)
+    verbose?.accept(step,rows,s,e,largestAfter,largest,requestedTotal,largestParts)
 }
 
 func verifyBaseline(_ file:URL,_ dir:URL,_ order:[Int],_ key:String) throws {
@@ -766,7 +1063,7 @@ func deviceInventory()->Obj {
     return out
 }
 
-func measurement(_ d:URL, _ test:Bool, _ stage:inout String) throws {
+func measurement(_ d:URL, _ test:Bool, _ stage:inout String,verbose:Bool=false,timing:VerboseTiming?=nil) throws {
     let traceRequested = recordingBuild && !test
     guard let res=Bundle.main.resourceURL,let helpers=Bundle.main.executableURL?.deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Helpers") else {throw Stop.input}
     let src=res.appendingPathComponent("inputs"),probe=helpers.appendingPathComponent("probe")
@@ -858,7 +1155,7 @@ func measurement(_ d:URL, _ test:Bool, _ stage:inout String) throws {
         try tool(probe,["paired",dir.path,baseline.path,"plain","32"],d.appendingPathComponent("plain.log"),120)
         try checkpoint(d,"BASELINE_VERIFY",&stage)
         try verifyBaseline(baseline,dir,order,orderHash)
-        try checkTiming(try object(baseline),dir,d,false)
+        try checkTiming(try object(baseline),dir,d,false,verbose:timing)
         try save(d.appendingPathComponent("pre-settle.json"),profile())
         try checkpoint(d,"SETTLE",&stage)
         for _ in 0..<240 {try cancellation.check();Thread.sleep(forTimeInterval:0.25)}
@@ -927,7 +1224,7 @@ func measurement(_ d:URL, _ test:Bool, _ stage:inout String) throws {
     try save(d.appendingPathComponent("private-output-check.json"),["exact_calls":rows.count])
     if !test {
         try checkpoint(d,"TIMING_RECONCILE",&stage)
-        try checkTiming(doc,dir,d,traceRequested)
+        try checkTiming(doc,dir,d,traceRequested,verbose:timing)
     }
     var planTimeout=false
     if !test {
@@ -979,7 +1276,7 @@ func measurement(_ d:URL, _ test:Bool, _ stage:inout String) throws {
             replayError=Stop.observer
             try save(d.appendingPathComponent("observer-failure.json"),["status":"OBSERVER_REPLAY_FAILED"])
         }
-        try exportTables(d,d.appendingPathComponent("session.trace"),xcrun,&stage,wanted)
+        try exportTables(d,d.appendingPathComponent("session.trace"),xcrun,&stage,wanted,verbose:verbose)
         if let prior=replayError {stage=missedTail ? "TAIL":"OBSERVER_REPLAY";throw prior}
     }
     if planTimeout {stage="PLAN_TIMEOUT";throw Stop.timeout}
@@ -996,19 +1293,31 @@ func measurement(_ d:URL, _ test:Bool, _ stage:inout String) throws {
         let endText=try small(powerEnd)
         try require(endText.contains("AC Power"),.hardware)
     }
+    if verbose {try saveVerbose(d,test,stage,timing)}
     try save(d.appendingPathComponent("private-sizes.json"),storageSummary(d))
     try save(d.appendingPathComponent("private-inventory.json"),inventory(d))
 }
-func perform(_ dir:URL,_ test:Bool) -> String {
+func saveVerbose(_ dir:URL,_ test:Bool,_ stage:String,_ timing:VerboseTiming?) throws {
+    var flag:Int32=0
+    var size=MemoryLayout<Int32>.size
+    let result=sysctlbyname("kern.hv_vmm_present",&flag,&size,nil,0)
+    let host=verboseHost(result==0 && size==MemoryLayout<Int32>.size ? flag:nil)
+    let trace=try? object(dir.appendingPathComponent("private-verbose-trace.json"))
+    try save(dir.appendingPathComponent("verbose.json"),
+             verboseReport(test ? "PACKAGE":(recordingBuild ? "RECORD":"CHECK"),host,stage,trace,timing))
+    if test {print("Verbose host: "+host+". Package test records no trace; physical telemetry unmeasured.")}
+}
+func perform(_ dir:URL,_ test:Bool,verbose:Bool=false) -> String {
     var stage="PREFLIGHT"
     var status="STOPPED"
     var reason="NONE"
     let identity=Bundle.main.url(forResource:"manifest",withExtension:"json")
     let commitment=identity.flatMap { try? hex($0) } ?? "UNAVAILABLE"
+    let timing=verbose ? VerboseTiming():nil
     do {
         try checkpoint(dir,"PREFLIGHT",&stage)
         try freeSpace(dir)
-        try measurement(dir,test,&stage)
+        try measurement(dir,test,&stage,verbose:verbose,timing:timing)
         status=test ? "PACKAGE_CPU_EXACT" : (recordingBuild ? "CAPTURE_REQUIRES_REVIEW" : "UNTRACED_CONTROL_OUTPUTS_EXACT")
     } catch {
         if let stop=error as? Stop {reason=String(describing:stop)} else {reason="IO_OR_FORMAT"}
@@ -1016,6 +1325,9 @@ func perform(_ dir:URL,_ test:Bool) -> String {
             try? save(dir.appendingPathComponent("private-sizes.json"),storageSummary(dir))
         }
         try? save(dir.appendingPathComponent("private-error.json"),["stage":stage,"error":String(describing:error)])
+    }
+    if verbose && !fm.fileExists(atPath:dir.appendingPathComponent("verbose.json").path) {
+        try? saveVerbose(dir,test,stage,timing)
     }
     do {
         let finished=(try? object(dir.appendingPathComponent("private-output-check.json"))) ?? [:]
@@ -1052,10 +1364,17 @@ func fresh() throws -> URL {
     return path
 }
 umask(0o077)
-if CommandLine.arguments.count==2 && CommandLine.arguments[1]=="--package-test" {
+guard let options=ControlOptions.parse(Array(CommandLine.arguments.dropFirst())) else {
+    print("Use no arguments, --vvv, --package-test, or --package-test --vvv.");exit(2)
+}
+if options.package {
     let destination=try fresh()
-    let status=perform(destination,true)
+    let status=perform(destination,true,verbose:options.verbose)
     print(status)
+    if options.verbose {
+        print(fm.fileExists(atPath:destination.appendingPathComponent("verbose.json").path) ?
+            "Verbose structural report saved locally; package test records no trace.":"Verbose report unavailable.")
+    }
     exit(status=="PACKAGE_CPU_EXACT" ? 0:2)
 }
 let app=NSApplication.shared
@@ -1064,9 +1383,14 @@ app.activate(ignoringOtherApps:true)
 let ask=NSAlert()
 ask.messageText=recordingBuild ? "Record one private control session?" : "Check control outputs without recording?"
 ask.informativeText="Research preview. Proceed only with approval. No target models or uploads. Save work and use AC power. " + (recordingBuild ? "The trace may include unrelated activity. About 1 min settling, up to 60 s recording, then automatic export and two static plans. A separate plain control pass precedes the trace." : "One plain pass with CPU, GPU and paired model controls, host samples and static plans. No trace or execution attribution.")
+let verboseBox=NSButton(checkboxWithTitle:"Very verbose (private coverage report; no extra recording)",target:nil,action:nil)
+verboseBox.state=options.verbose ? .on:.off
+verboseBox.sizeToFit()
+ask.accessoryView=verboseBox
 ask.addButton(withTitle:"Cancel")
 ask.addButton(withTitle:recordingBuild ? "Record controls" : "Check only")
 if ask.runModal() != .alertSecondButtonReturn {exit(0)}
+let verbose=verboseBox.state == .on
 let output=try fresh()
 let window=NSWindow(contentRect:NSRect(x:0,y:0,width:500,height:110),styleMask:[.titled],backing:.buffered,defer:false)
 window.title="Mac Control • private diagnostic"
@@ -1077,14 +1401,19 @@ cancelButton.frame=NSRect(x:405,y:5,width:85,height:30)
 window.contentView?.addSubview(cancelButton)
 window.contentView?.addSubview(label);window.center();window.makeKeyAndOrderFront(nil)
 DispatchQueue.global(qos:.userInitiated).async {
-    let status=perform(output,false)
+    let status=perform(output,false,verbose:verbose)
     DispatchQueue.main.async {
         window.orderOut(nil)
         let info=NSAlert()
         info.messageText=status=="STOPPED" ? "Stopped. No automatic retry." : (recordingBuild ? "Control capture ready for independent review." : "Control outputs matched. No trace recorded.")
-        info.informativeText="No placement is certified. Keep this folder private. No retry or upload."
+        let detail=output.appendingPathComponent("verbose.json")
+        let detailPresent=verbose && fm.fileExists(atPath:detail.path)
+        info.informativeText="No placement is certified. Keep this folder private. No retry or upload." +
+            (verbose ? (detailPresent ? " Verbose report separates exported XML counts, missing evidence and name hints.":" Verbose report unavailable."):"")
         info.runModal()
-        NSWorkspace.shared.activateFileViewerSelecting([output.appendingPathComponent("return.json")])
+        var receipts=[output.appendingPathComponent("return.json")]
+        if detailPresent {receipts.append(detail)}
+        NSWorkspace.shared.activateFileViewerSelecting(receipts)
         app.terminate(nil)
     }
 }

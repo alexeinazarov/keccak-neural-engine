@@ -93,6 +93,224 @@ def verify_timing_cell(data,key):
         need(type(b.get('gap_before_ns')) is int and b['gap_before_ns']==gap==sum(parts),'unreconciled gap')
 
 
+# Optional prose generated solely from already-retained, validated workload
+# receipts. This is not a new verification or placement gate.
+def _say(message):
+    print('[vvv] '+message, file=sys.stderr)
+
+
+def _verbose(enabled, reporter, *args):
+    if enabled:
+        try:
+            reporter(*args)
+        except Exception:
+            # Reporting must never change successful verification, expose a
+            # private exception or stop the existing capture/export route.
+            try:
+                _say('Additional explanation unavailable; original checks and evidence unchanged.')
+            except Exception:
+                pass
+
+
+def _uint(v):
+    return type(v) is int and 0<=v<1<<64
+
+
+def _cpu_sample(row, key, elapsed):
+    data=row.get(key)
+    if data is None or data=={'status':'UNKNOWN'}:
+        return 'unavailable',None
+    if type(data) is not dict or data.get('status')!='SAMPLED':
+        return 'invalid',None
+    fields=('process_ns','thread_ns','elapsed_lower_ns','elapsed_upper_ns')
+    if not all(_uint(data.get(k)) for k in fields):
+        return 'invalid',None
+    process,thread,lower,upper=(data[k] for k in fields)
+    # Caller clocks are sequential; cumulative process time may overlap
+    # across workers and exceed elapsed time. No arbitrary clock tolerance.
+    interior=key=='gap_cpu'
+    if lower>upper or thread>upper or (
+            interior and upper>elapsed or not interior and lower<elapsed):
+        return 'invalid',None
+    # For an interior sample, the measured gap includes both tails; an enclosing
+    # sample may include caller work outside the prediction.
+    off_lower=max(0,lower-thread) if interior else max(0,elapsed-thread)
+    off_upper=elapsed-thread if interior else elapsed-max(0,thread-(upper-elapsed))
+    return 'sampled',(process,thread,lower,upper,off_lower,off_upper)
+
+
+def _timing_explanation(cells):
+    """The ordinal is derived from enumeration, not receipt metadata."""
+    pred=[]
+    gaps=[]
+    for m,rows in enumerate(cells):
+        if type(rows) is not list:
+            raise ValueError('bad receipt series')
+        prev=None
+        for i,row in enumerate(rows):
+            elapsed=row.get('predict_ns')
+            if not (_uint(elapsed) and elapsed>0 and _uint(row.get('start_ns'))
+                    and _uint(row.get('end_ns')) and row['end_ns']-row['start_ns']==elapsed):
+                raise ValueError('bad receipt duration')
+            state,sample=_cpu_sample(row,'prediction_cpu',elapsed)
+            pred.append((m,i,elapsed,state,sample))
+            if prev is not None:
+                gap=row['start_ns']-prev['end_ns']
+                if not _uint(gap) or ('gap_before_ns' in row and (
+                        not _uint(row['gap_before_ns']) or row['gap_before_ns']!=gap)):
+                    raise ValueError('bad receipt gap')
+                state,sample=_cpu_sample(row,'gap_cpu',gap)
+                gaps.append((m,i,gap,state,sample))
+            prev=row
+    _say('Elapsed is monotonic wall time; process CPU sums execution charged to all process threads; caller CPU is only the prediction-calling thread.')
+    _say('Process CPU may exceed wall time. CPU clocks are read sequentially; prediction samples enclose the call, gap samples are interior. Their tails and clock-read uncertainty matter.')
+    _say('A wall-minus-process difference is arithmetic, not a measured wait or idle interval. Caller residual bounds are conditional on coherent sampled clocks, not an attribution to scheduling, blocking or any accelerator.')
+    for name,items in (('Prediction',pred),('Inter-prediction gap',gaps)):
+        sampled=sum(x[3]=='sampled' for x in items)
+        invalid=sum(x[3]=='invalid' for x in items)
+        _say(f'{name} samples: {sampled}/{len(items)} coherent, {len(items)-sampled-invalid} unavailable, {invalid} invalid; invalid/unavailable clocks excluded from CPU comparisons.')
+    def show(title,x):
+        m,i,w,state,sample=x
+        _say(f'{title} (zero-based model {m}, call {i}): elapsed {w} ns; CPU sample status: {state}.')
+        if 'gap' in title and i>0:
+            previous,current=cells[m][i-1:i+1]
+            parts=tuple((previous,k) for k in ('after_call_ns','read_ns','compare_ns','digest_ns'))+tuple(
+                (current,k) for k in ('between_ns','pack_ns','provider_ns','pacing_window_ns','before_call_ns'))
+            if all(_uint(row.get(k)) for row,k in parts) and sum(row[k] for row,k in parts)==w:
+                _say('  Gap phases (ns; previous post-call + current pre-call): '+', '.join(
+                    f'{k.removesuffix("_ns")}={row[k]}' for row,k in parts)+'.')
+            else:
+                _say('  Complete numeric phase reconciliation unavailable.')
+        if sample is not None:
+            p,t,l,h,lo,hi=sample
+            _say(f'  Process CPU {p} ns; caller CPU {t} ns; sample elapsed bounds [{l}, {h}] ns; wall-minus-process {w-p} ns; elapsed not on caller bounds [{lo}, {hi}] ns.')
+    if pred:
+        show('Largest prediction by elapsed',max(pred,key=lambda x:x[2]))
+    if gaps:
+        show('Largest gap by elapsed (before call)',max(gaps,key=lambda x:x[2]))
+        good=[x for x in gaps if x[4] is not None]
+        if good:
+            show('Largest wall-minus-process gap among coherent samples (before call)',
+                 max(good,key=lambda x:x[2]-x[4][0]))
+        else:
+            _say('Largest wall-minus-process gap unavailable: no coherent gap CPU sample.')
+
+
+def _hosted_explanation(result):
+    _say('Hosted panel completed compiled-model identity and exact output checks under the reported VM gate; prediction configuration was CPU_ONLY.')
+    _say('This route measures predictions and host-side gaps; it does not record Instruments, thread states, run-queue events, context switches, page faults or physical ANE activity. Those data are not exposed by this receipt, not proven impossible on the VM.')
+    _say('Compiled-model and executable hashes establish checked file identity, not operation placement. Pack/read durations include index validation and copy; these costs are not separated by this receipt.')
+    _timing_explanation([m['calls'] for m in result['models']])
+
+
+def _host_samples(rows):
+    # Check sample wall brackets independently; do not identify a thread
+    # switch or fault from a process-wide cumulative counter.
+    snapshots=[]
+    last=0
+    for row in rows:
+        a,b=row.get('host_before'),row.get('host_after')
+        if (type(a) is dict and type(b) is dict and
+                all(_uint(x.get(k)) for x in (a,b) for k in ('lo_ns','hi_ns')) and
+                last<=a['lo_ns']<=a['hi_ns']<=row['start_ns']<row['end_ns']<=b['lo_ns']<=b['hi_ns']):
+            snapshots.extend((a,b))
+            last=b['hi_ns']
+        else:
+            snapshots.extend((None,None))
+    _say('Process-wide getrusage snapshots surround host processing and predictions, not just prediction internals. A successful API call does not establish that each field is implemented.')
+    counters=(('minor_faults_raw','Minor faults'),('major_faults_raw','Major faults'),
+              ('voluntary_switches_raw','Voluntary context switches'),
+              ('involuntary_switches_raw','Involuntary context switches'),
+              ('user_us','User CPU (microseconds)'),('system_us','System CPU (microseconds)'),
+              ('peak_rss_bytes','Peak resident bytes (high-water mark)'))
+    for key,label in counters:
+        vals=[x.get(key) if x is not None and x.get('rusage_ok') is True else None
+              for x in snapshots]
+        valid=[x for x in vals if _uint(x)]
+        if len(valid)!=len(vals) or not valid:
+            _say(f'{label}: unavailable/incomplete ({len(valid)}/{len(vals)} usable snapshots); negative or missing readings are not zero events.')
+        elif any(a>b for a,b in zip(valid,valid[1:])):
+            _say(f'{label}: regressing counter; no cumulative difference established.')
+        elif valid[-1]==valid[0]:
+            _say(f'{label}: constant reading; support and actual event count remain unverified.')
+        else:
+            _say(f'{label}: cumulative reported increase {valid[-1]-valid[0]} across {len(valid)} snapshots; not a per-call or per-thread attribution.')
+
+
+def _paired_explanation(receipt):
+    _say('Paired control outputs verified under the existing blinded order. CPU_AND_NE is a requested policy, not observed ANE placement.')
+    _timing_explanation([receipt['calls']])
+    _host_samples(receipt['calls'])
+    if receipt['traced'] is True:
+        enabled=sum(row.get('enabled') is True and row.get('enabled_end') is True for row in receipt['calls'])
+        _say(f'Signpost producer enabled at both endpoints: {enabled}/{len(receipt["calls"])} predictions; not proof of observer delivery.')
+    else:
+        _say('Plain check: no trace, captured thread states, or signpost-delivery test requested.')
+
+
+def _capture_explanation(idx):
+    _say('Capture result: '+('recording and workload receipt reported present' if idx.get('valid_record') is True else
+                            'recording or workload receipt not established')+'.')
+    obs=idx.get('observer')
+    if type(obs) is dict:
+        count=sum(obs.get(k) is True for k in ('ready','alive_after','tail_ping','matched'))
+        _say(f'Observer readiness, survival, tail ping and match flags: {count}/4 true. Independent identity/transport checks still required.')
+
+
+def _trace_explanation(idx):
+    if idx.get('status')!='enumerated':
+        _say('Trace table inventory unavailable; no conclusion that the device lacks any instrumentation.')
+        return
+    tables=idx.get('tables',[])
+    if type(tables) is not list:
+        raise ValueError('bad trace table inventory')
+    def describe(label,selected):
+        from collections import Counter
+        states=Counter()
+        rows=0
+        for t in selected:
+            st=t.get('status')
+            if st in ('rows','empty'):
+                n=t.get('rows')
+                if _uint(n) and ((st=='rows')==(n>0)):
+                    rows+=n
+                else:
+                    st='inconsistent'
+            elif st=='export_failed':
+                tool=t.get('tool_state')
+                if tool in ('os_denied','timeout','spawn_error','tool_exit','missing_output'):
+                    st=tool
+            elif st not in ('time_omitted','disk_omitted','oversize','outside_filter',
+                            'unrecognized_schema','parse_failed'):
+                st='unknown'
+            states[st]+=1
+        exported=states['rows']+states['empty']
+        _say(f'{label}: {len(selected)} matching table names advertised, {exported} exported with recorded row counts, {rows} rows. Empty/unexported tables do not establish zero events.')
+        if states:
+            _say('  Table outcomes: '+', '.join(f'{k}={v}' for k,v in sorted(states.items()))+'.')
+        if rows:
+            _say('  Rows present. This count does not link them to our process, thread or call.')
+        elif not selected:
+            _say('  No recognized name in this inventory. Hardware support remains unknown.')
+    # This is only a name census. No names copied to output; no unsupported
+    # Apple schema assumption or assertion of causality.
+    from witness_v2 import FAMILIES
+    def name(t):
+        return t['schema'].casefold() if type(t.get('schema')) is str else ''
+    describe('Signpost table census',[t for t in tables if name(t) in FAMILIES['os']|FAMILIES['os_args']])
+    describe('CPU profile table census',[t for t in tables if name(t) in FAMILIES['cpu']])
+    describe('Thread-state/scheduler name candidates',
+             [t for t in tables if re.search(r'thread[-_. ]+(state|sched)|context[-_. ]+switch|scheduler',name(t))])
+    _say('The scheduler-name census is heuristic; it cannot establish which process ran, why a thread waited, event loss, or whether the VM or physical host exposes other instruments.')
+
+
+def _marker_explanation(screen):
+    if all(_uint(screen.get(k)) for k in ('literal_locations','distinct_rows','marker_tables_with_literals')):
+        _say(f'Literal screen: {screen["literal_locations"]} locations, {screen["distinct_rows"]} distinct rows, {screen["marker_tables_with_literals"]} marker-bearing tables. Presence alone does not establish loss or placement.')
+    else:
+        _say('Literal screen unavailable or incomplete; marker transport not established.')
+
+
 def plan_panel(work):
     plan = panel.preflight(SUBSET)
     panel.check(plan, SUBSET)
@@ -245,7 +463,7 @@ def inspect_transport(d, idx, receipt, *, diagnostic=None):
     return 64
 
 
-def controls(work, build, *, traced, phase):
+def controls(work, build, *, traced, phase, verbose=False):
     """One diagnostic recording only, outside the formal commissioning journal."""
     import commission
     from device import tree
@@ -271,6 +489,7 @@ def controls(work, build, *, traced, phase):
     need(v['label']=='ANEControl' and v['policy']=='CPU_ONLY' and
          v['package_sha256']==build['packages']['ANEControl'] and
          sha(probe)==build['binary_sha256'],'control changed')
+    _verbose(verbose,_say,'Physical control build and compiled identity checks completed; this identifies files, not hardware execution.')
     order=challenge()
     write_once(cell/'order.json',{'cpu_first':order})
     order_hash=sha(cell/'order.json')
@@ -287,7 +506,9 @@ def controls(work, build, *, traced, phase):
         local=cell/'plain.json'
         commission.invoke([probe,'paired',cell,local,'plain',32],cell/'plain.log',180)
         need(binding(cell)[1]==key and sha(cell/'order.json')==order_hash,'changed during checks')
-        check_pair(read(local),key,order,order_hash,read(cell/'vectors/expected.json'),traced=False)
+        receipt=read(local)
+        check_pair(receipt,key,order,order_hash,read(cell/'vectors/expected.json'),traced=False)
+        _verbose(verbose,_paired_explanation,receipt)
         return dict(calls=32,matched_pairs=16,known_cpu=2,known_gpu=2,
                     status='UNTRACED_CONTROL_OUTPUTS_EXACT',recording='NONE')
     phase[0]='CAPTURE'
@@ -306,16 +527,19 @@ def controls(work, build, *, traced, phase):
              workload_receipt=sha(calls) if calls.is_file() else None,
              valid_record=rec['exit']==0 and trace.is_dir() and calls.is_file())
     write_once(d/'capture.json',idx)
+    _verbose(verbose,_capture_explanation,idx)
     need(idx['valid_record'],'control capture failed')
     phase[0]='CONTROL_OUTPUTS'
     receipt=read(calls)
     check_pair(receipt,key,order,order_hash,read(cell/'vectors/expected.json'))
+    _verbose(verbose,_paired_explanation,receipt)
     # Retain this private, bounded observation even when export is interrupted.
     from observer_census import observe
     write_once(d/'private-observer-screen.json',observe(d,idx,receipt,paired=True))
     phase[0]='EXPORT'
     idx.update(record.census(d,trace))
     write_once(d/'index.json',idx)
+    _verbose(verbose,_trace_explanation,idx)
     need(binding(cell)[1]==key and sha(cell/'order.json')==order_hash
          and sha(template)==idx['template_sha256'],'changed during capture')
     phase[0]='MARKER_CHECK'
@@ -324,6 +548,7 @@ def controls(work, build, *, traced, phase):
         n=inspect_transport(d,idx,receipt,diagnostic=screening)
     finally:
         if screening:write_once(d/'private-xml-screen.json',screening)
+        _verbose(verbose,_marker_explanation,screening)
     return dict(calls=32,matched_pairs=16,xml_prediction_tokens=n,
                 known_cpu=2,known_gpu=2,mixed_request='NOT ESTABLISHED',
                 exclusive_ane='NOT DEMONSTRATED',event_loss='UNKNOWN',
@@ -373,13 +598,17 @@ def main(argv=None):
     modes.add_argument('--rehearse',action='store_true')
     modes.add_argument('--hosted-cpu',action='store_true')
     modes.add_argument('--check',action='store_true',help='Approved untraced controls only, no Instruments')
+    modes.add_argument('--record',action='store_true',help='Approved physical control recording (the default)')
+    p.add_argument('--vvv',action='store_true',help='Explain collected telemetry and limits on stderr; no extra instrumentation')
     a=p.parse_args(argv)
+    _verbose(a.vvv,_say,'Verbose explanation only; all native, VM, build and consent gates remain in force. No extra collection, model execution or uploads are authorized.')
     os.umask(0o077)
     if a.rehearse:
         with tempfile.TemporaryDirectory() as tmp:
             plan,vectors,sigs=plan_panel(Path(tmp))
             print(json.dumps(dict(mode='offline',models=len(sigs),ordered_batches=len(vectors),
                      routes=len(sigs)*len(vectors),model_calls_executed=0,placement=UNKNOWN)))
+            _verbose(a.vvv,_say,f'Offline rehearsal checked {len(sigs)*len(vectors)} routes; no compilation, prediction, clock/counter sampling, signpost or thread-state capture executed.')
         return 0
     need(panel.RELOCATED and (ROOT/'BUILD.json').is_file(), 'sealed Mac kit required')
     need(sys.platform=='darwin' and platform.machine()=='arm64' and os.geteuid()!=0
@@ -392,10 +621,13 @@ def main(argv=None):
         with tempfile.TemporaryDirectory() as tmp:
             work=Path(tmp)
             plan,vectors,_=plan_panel(work)
-            print(json.dumps(hosted(work,plan,vectors,build),sort_keys=True))
+            result=hosted(work,plan,vectors,build)
+            print(json.dumps(result,sort_keys=True))
+            _verbose(a.vvv,_hosted_explanation,result)
         return 0
     need(not os.environ.get('CI') and not os.environ.get('GITHUB_ACTIONS'),'not a physical session')
     if not a.check:
+        _verbose(a.vvv,_say,'Physical recording requires the sealed combined template and interactive RECORD consent; a missing or mismatched seal blocks recording without silent fallback.')
         need(build.get('control_template_sha256') and sha(ROOT/'combined.tracetemplate')==
              build['control_template_sha256'],'no sealed combined template; no recording')
     need(sys.stdin.isatty(),'interactive consent required')
@@ -417,7 +649,7 @@ def main(argv=None):
     try:
         # Keep all path-bearing diagnostics private. This directory is never uploaded.
         plan_panel(work)
-        observed=controls(work,build,traced=traced,phase=phase)
+        observed=controls(work,build,traced=traced,phase=phase,verbose=a.vvv)
         phase[0]='FINAL_INTEGRITY'
         verify(ROOT)
         # This small data table reveals policy order. Keep it private until blind review ends.
@@ -437,6 +669,8 @@ def main(argv=None):
         write_once(work/'return.json',validate_return(result,source,traced))
         validate_return(read(work/'return.json'),source,traced)
         print(result['status'],'| Share only if approved:',work/'return.json')
+        if phase[0] in STAGES and rc!=0:
+            _verbose(a.vvv,_say,f'Diagnostic stopped at {phase[0]}; later checks are not established.')
     return rc
 
 

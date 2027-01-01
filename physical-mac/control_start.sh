@@ -6,6 +6,10 @@ ROOT="$(cd "$(dirname "$0")" && pwd -P)"
 export PYTHONDONTWRITEBYTECODE=1 PYTHONOPTIMIZE= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 unset PYTHONHOME PYTHONPATH
 stop() { printf 'Stopped: %s\n' "$1" >&2; exit 2; }
+[[ "$#" == 0 || ( "$#" == 1 && "$1" == --vvv ) ]] || stop 'Expected only the optional --vvv switch.'
+if [[ "$#" == 1 ]]; then
+  echo 'Verbose diagnostics requested. A recording requires a sealed template and local consent. Output stays private.' >&2
+fi
 [[ "$(uname -s)" == Darwin && "$(uname -m)" == arm64 && "$(id -u)" != 0 ]] || stop 'Native non-root Apple Silicon Mac required.'
 [[ -z "${CI:-}" && -z "${GITHUB_ACTIONS:-}" ]] || stop 'This entry is not for CI.'
 [[ "$(/usr/sbin/sysctl -n kern.hv_vmm_present)" == 0 ]] || stop 'Physical Mac required.'
@@ -34,7 +38,7 @@ if [[ ! -f "$ROOT/BUILD.json" ]]; then
   bash "$ROOT/build_local.sh" "$KIT" >"$B/build.log" 2>&1 || stop 'Build failed. Keep build.log private; do not retry automatically.'
   export KECCAK_PYTHON="$KIT.env/bin/python"
   bash "$ROOT/make_control_app.sh" "$KIT" "$B/built-app" >"$B/app.log" 2>&1 || stop 'App build or CPU verification failed. Keep app.log private.'
-  exec "$B/built-app/relocated test/Mac Control.app/Contents/MacOS/MacControl"
+  exec "$B/built-app/relocated test/Mac Control.app/Contents/MacOS/MacControl" "$@"
 else
   KIT="$ROOT"
   "$PYTHON" -IB "$KIT/verify_bundle.py" "$KIT" || stop 'Kit verification failed.'
@@ -53,6 +57,6 @@ else
   export KECCAK_PYTHON="$VENV/bin/python"
 fi
 if [[ -f "$KIT/combined.tracetemplate" ]]; then
-  exec bash "$KIT/run.sh" one
+  exec bash "$KIT/run.sh" one "$@"
 fi
-exec bash "$KIT/run.sh" one --check
+exec bash "$KIT/run.sh" one --check "$@"

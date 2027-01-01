@@ -114,6 +114,7 @@ def summarize(directory, records, system, arch, scope):
     # tool availability. For all, effective recording needs a positive control.
     chip_eligible = bool(generation and int(generation.group(1)) >= 4)
     templates = get('templates')
+    instruments = get('instruments')
     record_help = get('record-help') or ''
     export_help = get('export-help') or ''
     flags = all(re.search(r'(?<![\w-])' + re.escape(f) + r'(?![\w-])', record_help)
@@ -150,7 +151,15 @@ def summarize(directory, records, system, arch, scope):
             'qualified': False,
         },
         'templates_advertised': {name: exact_template(templates, name) if templates is not None else None
-                                 for name in ('Core ML','Metal System Trace','Time Profiler','Processor Trace','Points of Interest')},
+                                 for name in ('Core ML','Metal System Trace','Time Profiler','Processor Trace','Points of Interest','System Trace')},
+        # Use the same signed-off inventory calls; never record merely because a tool is listed.
+        'scheduler_discovery': {
+            'thread_state_trace_exact_name': (exact_template(instruments,'Thread State Trace')
+                                               if instruments else None),
+            'system_trace_exact_name': (exact_template(templates,'System Trace')
+                                         if templates else None),
+            'scope': 'exact name lookup only, not a capture',
+        },
         'probe_statuses': {key: rec['status'] for key, rec in records.items()},
         'counter_access': 'NOT TESTED; no private IOReport call',
         'placement': 'NOT DEMONSTRATED',

@@ -7,8 +7,9 @@ if [[ "${1:-}" == one ]]; then
   shift
   unset PYTHONPATH PYTHONHOME PYTHONOPTIMIZE
   export PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
-  if [[ "$#" == 1 && "$1" == --rehearse ]]; then
-    exec "${KECCAK_PYTHON:-python3}" -IB "$ROOT/one_run.py" --rehearse
+  if [[ "$#" == 1 && "$1" == --rehearse ]] ||
+     [[ "$#" == 2 && ( "$1" == --rehearse && "$2" == --vvv || "$1" == --vvv && "$2" == --rehearse ) ]]; then
+    exec "${KECCAK_PYTHON:-python3}" -IB "$ROOT/one_run.py" "$@"
   fi
   exec "${KECCAK_PYTHON:-python3.12}" -IB "$ROOT/one_run.py" "$@"
 fi

@@ -4,12 +4,17 @@ set -u
 umask 077
 export PATH="/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH"
 ROOT="$(cd "$(dirname "$0")" && pwd)" || exit 2
-if [[ "$#" == 1 && "$1" == --rehearse ]]; then
-  exec bash "$ROOT/run.sh" one --rehearse
+# Only the explicit rehearsal and local verbosity switches cross this boundary.
+if [[ "$#" == 1 && "$1" == --rehearse ]] ||
+   [[ "$#" == 2 && ( "$1" == --rehearse && "$2" == --vvv || "$1" == --vvv && "$2" == --rehearse ) ]]; then
+  exec bash "$ROOT/run.sh" one "$@"
 fi
-[[ "$#" == 0 ]] || { echo 'Use no arguments or --rehearse'; exit 2; }
+[[ "$#" == 0 || ( "$#" == 1 && "$1" == --vvv ) ]] || { echo 'Use --vvv and/or --rehearse' >&2; exit 2; }
 if [[ "${KECCAK_PREFLIGHT_ONLY:-0}" != 1 ]]; then
-  exec bash "$ROOT/control_start.sh"
+  exec bash "$ROOT/control_start.sh" "$@"
+fi
+if [[ "$#" == 1 ]]; then
+  echo 'Preflight only. No model, instrument or scheduler recording was requested.' >&2
 fi
 BASE="${KECCAK_OUTPUT_ROOT:-$HOME/Downloads}"
 if [[ ! -d "$BASE" ]]; then BASE="$HOME"; fi

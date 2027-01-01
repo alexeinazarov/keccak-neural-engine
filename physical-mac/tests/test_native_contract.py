@@ -23,6 +23,13 @@ class NativeContract(unittest.TestCase):
             self.assertIn(contract.fragment(app,a,b),fixture)
         self.assertIn(contract.fragment(helper,"struct RunTicket {","// In the paired diagnostic only."),fixture)
         self.assertIn(contract.fragment(app,"final class Tables:","final class Cancellation:"),fixture)
+        self.assertIn(contract.fragment(app,"let verboseHints:","final class XMLScreen:"),fixture)
+        self.assertIn(contract.fragment(app,"func checkTiming(","func verifyBaseline("),fixture)
+        self.assertIn("try timingFixture(root)",fixture)
+        for option in ("verboseOff","verboseOn","verboseTimeout","verboseStrictTimeout","verboseForeign","verboseLayout","verboseNoOutput","verboseMissingEcho"):
+            self.assertIn('"'+option+'"',fixture)
+        self.assertIn("ControlOptions.parse(Array(CommandLine.arguments.dropFirst()))",app)
+        self.assertIn("ask.accessoryView=verboseBox",app)
         for name in ("clean","extra","split","missingEcho","staleLabel","emptyCore","interrupted",
                      "positionOK","positionShift","positionForeign","positionMissing",
                      "positionDuplicate","positionBlank","positionOpaque"):

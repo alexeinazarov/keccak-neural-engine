@@ -32,12 +32,13 @@ def harness(app, helper):
     # Use the actual implementation of the parser, selector, admission budget,
     # receipt checks and filesystem checkpoint. Only tool invocation, disk
     # admission and cancellation are local stand-ins in the export fixture.
-    return ("import Foundation\nimport CryptoKit\nimport Darwin\n"
+    return ("import Foundation\nimport CoreFoundation\nimport CryptoKit\nimport Darwin\n"
             "typealias Obj = [String:Any]\nlet fm=FileManager.default\n"
             + f("enum Stop: Error", "func uniqueOutput(")
             + f("final class Tables:", "final class Cancellation:")
             + f("func profileKey(", "func devices(")
-            + f("final class XMLScreen:", "// Supplementary measurements run after the workload.")
+            + f("let verboseHints:", "// Supplementary measurements run after the workload.")
+            + f("func checkTiming(", "func verifyBaseline(")
             + g("enum Issue: Error", "let args = CommandLine.arguments")
             + g("struct RunTicket {", "// In the paired diagnostic only.")
             + g("func deltaCPU(", "func knownControl(")
@@ -52,6 +53,7 @@ func freeSpace(_ d:URL) throws {}
 var sampleMessages=Set<String>()
 var fixtureMode="clean"
 var exported=0
+var verboseOrder=[String]()
 let plainTags=["id":"11111111111111111111111111111111",
     "cpu":"22222222222222222222222222222222","ne":"33333333333333333333333333333333",
     "gpu":"44444444444444444444444444444444"]
@@ -67,7 +69,8 @@ func tool(_ exe:URL,_ args:[String],_ log:URL,_ seconds:Int) throws {
     if args.contains("--toc") {
         let extra=fixtureMode=="extra" || fixtureMode=="split" ? "<table schema=\"os-signpost-arg\"/>" : ""
         let skipped=fixtureMode.hasPrefix("position") ? "<table schema=\"omitted\"/>" : ""
-        xml="<trace-toc><run number=\"1\"><data>"+skipped+"<table schema=\"os-signpost\"/><table schema=\"coreml-os-signpost\"/>"+extra+"</data></run></trace-toc>"
+        let telemetry=fixtureMode.hasPrefix("verbose") ? ["memory","scheduler-wait","thread-state","process-info","backtrace-HIDDEN_VALUE","other"].map{"<table schema=\""+$0+"\"/>"}.joined():""
+        xml="<trace-toc><run number=\"1\"><data>"+skipped+"<table schema=\"os-signpost\"/><table schema=\"coreml-os-signpost\"/>"+extra+telemetry+"</data></run></trace-toc>"
     } else {
         guard let i=args.firstIndex(of:"--xpath") else {throw Stop.invalid}
         exported+=1
@@ -85,6 +88,24 @@ func tool(_ exe:URL,_ args:[String],_ log:URL,_ seconds:Int) throws {
         }
         let rows=values.map{"<row><message>"+$0+"</message></row>"}.joined()
         let echo=fixtureMode=="missingEcho" && core ? "" : " xpath=\""+selector+"\""
+        if fixtureMode.hasPrefix("verbose") {
+            let order=["os-signpost","coreml-os-signpost","memory","scheduler-wait","thread-state","process-info","backtrace-HIDDEN_VALUE"]
+            guard let name=order.first(where:{selector.contains("&quot;"+$0+"&quot;")}) else {throw Stop.invalid}
+            verboseOrder.append(name)
+            if fixtureMode=="verboseTimeout" && name=="scheduler-wait" {throw Stop.timeout}
+            if fixtureMode=="verboseNoOutput" && name=="scheduler-wait" {return}
+            if fixtureMode=="verboseStrictTimeout" && name=="thread-state" {throw Stop.timeout}
+            if name != "os-signpost" && name != "coreml-os-signpost" {
+                let schemaName=fixtureMode=="verboseForeign" && name=="scheduler-wait" ? "wrong":name
+                let schema="<schema name=\""+schemaName+"\"><col><mnemonic>process</mnemonic></col><col><mnemonic>wait-reason</mnemonic></col></schema>"
+                let detail=fixtureMode=="verboseLayout" && name=="scheduler-wait" ? "<row><string>HIDDEN_VALUE</string></row>":
+                    "<row><string fmt=\"HIDDEN_VALUE\"/><string ref=\"123\"/></row><row><string>HIDDEN_VALUE</string><string>HIDDEN_VALUE</string></row>"
+                let body=name=="backtrace-HIDDEN_VALUE" ? "":detail
+                let localEcho=fixtureMode=="verboseMissingEcho" && name=="scheduler-wait" ? "":echo
+                try Data(("<node"+localEcho+">"+schema+body+"</node>").utf8).write(to:path,options:.withoutOverwriting)
+                return
+            }
+        }
         if fixtureMode.hasPrefix("position") {
             let n=core ? 3 : (fixtureMode=="positionShift" ? 1:2)
             let path="//trace-toc[1]/run[1]/data[1]/table[\(n)]"
@@ -187,6 +208,172 @@ func fixtureExport(_ root:URL,_ mode:String,_ expectedStage:String) throws {
         }
     }
 }
+func fixtureVerbose(_ root:URL,_ mode:String,_ flag:Bool) throws {
+    fixtureMode=mode;exported=0;verboseOrder=[]
+    let d=root.appendingPathComponent(mode)
+    try folder(d)
+    let w=d.appendingPathComponent("work")
+    try folder(w)
+    try save(w.appendingPathComponent("order.json"),["passes":["plain":plainTags,"record":recordTags]])
+    var stage="FIRST",failed=false
+    do {try exportTables(d,d,d,&stage,sampleMessages,verbose:flag)} catch {failed=true}
+    try require(failed==(mode=="verboseStrictTimeout"))
+    try require(stage==(failed ? "TABLE_COVERAGE":"COREML_ROWS"))
+    if !flag {
+        try require(verboseOrder==["os-signpost","coreml-os-signpost","process-info","memory","thread-state"])
+        try require(!fm.fileExists(atPath:d.appendingPathComponent("private-verbose-trace.json").path))
+        return
+    }
+    try require(verboseOrder==["os-signpost","coreml-os-signpost","process-info","scheduler-wait","thread-state","backtrace-HIDDEN_VALUE","memory"])
+    let path=d.appendingPathComponent("private-verbose-trace.json")
+    let report=try object(path)
+    try require(!(try String(contentsOf:path,encoding:.utf8)).contains("HIDDEN_VALUE"))
+    try require(report["toc_reconciled"] as? Bool==true && report["toc_table_instances"] as? Int==8)
+    try require(report["placement"] as? String=="UNRESOLVED" && report["event_loss"] as? String=="UNKNOWN")
+    guard let h=report["hints"] as? [String:Obj],let scheduler=h["scheduler"],
+          let process=h["process"],let stack=h["backtrace"] else {throw Stop.invalid}
+    try require(scheduler["toc_name_hint_tables"] as? Int==1 && scheduler["diagnostic_only_name_hint_tables"] as? Int==1)
+    let timeout=mode=="verboseTimeout",foreign=mode=="verboseForeign"
+    let noXML=["verboseNoOutput","verboseMissingEcho"].contains(mode)
+    try require(scheduler["tool_success_name_hint_tables"] as? Int==(timeout ? 0:1))
+    try require(scheduler["selector_echo_name_hint_tables"] as? Int==(timeout || foreign || noXML ? 0:1))
+    if mode=="verboseLayout" {
+        let counts=report["column_scan_status_counts"] as? [String:Int]
+        try require(counts?["LAYOUT_UNRESOLVED"]==1)
+        try require(process["tables_with_mnemonic_hint"] as? Int==4)
+    }
+    if mode=="verboseNoOutput" {try require((scheduler["name_hint_status_counts"] as? [String:Int])?["xml_open_failed"]==1)}
+    try require(stack["empty_name_hint_tables"] as? Int==1 && stack["nonempty_name_hint_tables"] as? Int==0)
+    if mode=="verboseOn" {
+        try require(process["tables_with_mnemonic_hint"] as? Int==5)
+        try require(process["rows_with_direct_fmt_in_hint_fields"] as? Int==4)
+        try require(process["rows_with_direct_text_in_hint_fields"] as? Int==4)
+        try require(h["wait"]?["rows_with_direct_ref_in_hint_fields"] as? Int==4)
+    }
+}
+func timingFixture(_ root:URL) throws {
+    let dir=root.appendingPathComponent("timing-verbose")
+    try folder(dir)
+    let cell=dir.appendingPathComponent("cell")
+    try folder(cell)
+    let order:Obj=["session":"SECRET_SESSION","telemetry":"private-control/3","cpu_first":Array(repeating:1,count:16),
+                   "passes":["plain":plainTags,"record":recordTags]]
+    try save(cell.appendingPathComponent("order.json"),order)
+    let digest=try hex(cell.appendingPathComponent("order.json"))
+    func pass(_ traced:Bool,_ start:UInt64)->Obj {
+        let tags=traced ? recordTags:plainTags
+        var rows=[Obj](),previous=start,largest=UInt64(0)
+        for i in 0..<32 {
+            let pair=i/2
+            let requested:UInt64=traced && [2,5,11,12].contains(pair) ? UInt64(1+pair%4)*700_000:0
+            let paced=requested==0 ? 0:requested+100
+            let extra:UInt64=i==(traced ? 23:8) ? 100_000:100
+            let gap=paced+extra
+            let a=previous+gap,z=a+1_000
+            let chosen=i%2==1 ? tags["ne"]!:tags["cpu"]!
+            let policy=i%2==1 ? "CPU_AND_NE":"CPU_ONLY"
+            func sample(_ before:Bool)->Obj {
+                let t=UInt64(i*2+(before ? 0:1))
+                let lo=before ? a-10:z+10
+                return ["lo_ns":lo,"hi_ns":lo+1,"rusage_ok":true,"voluntary_switches_raw":7+t,
+                        "involuntary_switches_raw":4,"minor_faults_raw":100+2*t,"major_faults_raw":100,
+                        "PRIVATE_FIELD":"SECRET_SAMPLE"]
+            }
+            var row:Obj=["start_ns":a,"end_ns":z,"predict_ns":UInt64(1_000),"cell_binding":"SECRET_CELL","model_tag":chosen,
+                         "loaded_policy":policy,"policy":policy,"model_tag_readback":chosen,"pacing_request_ns":requested,
+                         "pacing_window_ns":paced,"after_call_ns":UInt64(1),"read_ns":UInt64(1),"compare_ns":UInt64(1),
+                         "digest_ns":UInt64(1),"pack_ns":UInt64(0),"provider_ns":UInt64(0),"before_call_ns":UInt64(0),
+                         "host_before":sample(true),"host_after":sample(false)]
+            if i>0 {
+                row["gap_before_ns"]=gap;row["between_ns"]=gap-paced-4
+                row["gap_cpu"]=["status":"SAMPLED","elapsed_lower_ns":gap-20,"elapsed_upper_ns":gap-10,
+                                "process_ns":gap*2,"thread_ns":gap/4]
+                largest=max(largest,gap)
+            }
+            rows.append(row);previous=z
+        }
+        let gpu:[Obj]=(0..<2).map{ i in
+            ["command_label":tags["gpu"]!+"-"+String(i),"completed":true,
+             "start_ns":start,"end_ns":start+30,"commit_before_ns":start+10,"wait_return_ns":start+20]
+        }
+        return ["session":"SECRET_SESSION","pass_id":tags["id"]!,"binding":"SECRET_CELL","traced":traced,
+                "order_sha256":digest,"producer_first_uptime_ns":start,"producer_last_uptime_ns":previous+100,
+                "calls":rows,"controls":["gpu":gpu]]
+    }
+    try save(dir.appendingPathComponent("plain.json"),pass(false,1_000))
+    let plain=try object(dir.appendingPathComponent("plain.json"))
+    try save(dir.appendingPathComponent("record.json"),pass(true,(plain["producer_last_uptime_ns"] as! UInt64)+100))
+    let traced=try object(dir.appendingPathComponent("record.json"))
+    let timing=VerboseTiming()
+    try checkTiming(plain,cell,dir,false,verbose:timing)
+    let unchanged=dir.appendingPathComponent("unflagged");try folder(unchanged)
+    try checkTiming(plain,cell,unchanged,false)
+    let withoutVerbose=try Data(contentsOf:unchanged.appendingPathComponent("private-timing-plain.json"))
+    let withVerbose=try Data(contentsOf:dir.appendingPathComponent("private-timing-plain.json"))
+    try require(withoutVerbose==withVerbose)
+    try require((timing.evidence["record"] as? Obj)?["status"] as? String=="NOT_RECONCILED")
+    try checkTiming(traced,cell,dir,true,verbose:timing)
+    guard let p=timing.evidence["plain"] as? Obj,let r=timing.evidence["record"] as? Obj,
+          let lg=p["largest_gap"] as? Obj,let rg=r["largest_gap"] as? Obj,
+          let cpu=rg["cpu"] as? Obj,let stats=p["process_counter_variation"] as? Obj,
+          let counts=stats["counters"] as? [String:Obj] else {throw Stop.invalid}
+    try require(lg["after_call_zero_based"] as? Int==7 && lg["pacing_requested_ns"] as? UInt64==0)
+    try require(rg["after_call_zero_based"] as? Int==22 && rg["before_call_zero_based"] as? Int==23)
+    try require(rg["pacing_requested_ns"] as? UInt64==2_800_000 && rg["pacing_window_ns"] as? UInt64==2_800_100)
+    try require(cpu["status"] as? String=="SAMPLED" && cpu["process_exceeds_wall"] as? Bool==true)
+    try require(stats["sample_state"] as? String=="COMPLETE" && stats["valid_prefix_samples"] as? Int==64)
+    try require(counts["voluntary_switches"]?["max_variation_from_first"] as? UInt64==63)
+    try require(counts["minor_faults"]?["max_adjacent_delta"] as? UInt64==2)
+    try require(counts["involuntary_switches"]?["status"] as? String=="FLAT_UNINFORMATIVE")
+    let report=verboseReport("RECORD",verboseHost(0),"SEAL",nil,timing)
+    let raw=try JSONSerialization.data(withJSONObject:report)
+    try require(!String(decoding:raw,as:UTF8.self).contains("SECRET"))
+    // Bad telemetry is advisory/unresolved, never a strict gate override.
+    let rows=plain["calls"] as! [Obj],s=plain["producer_first_uptime_ns"] as! UInt64,e=plain["producer_last_uptime_ns"] as! UInt64
+    for fault in ["missing","boolean","negative","nonmonotone","clock","rusage"] {
+        var changed=rows
+        var sample=changed[3]["host_after"] as! Obj
+        if fault=="missing" {sample.removeValue(forKey:"voluntary_switches_raw")}
+        if fault=="boolean" {sample["voluntary_switches_raw"]=true}
+        if fault=="negative" {sample["voluntary_switches_raw"] = -1}
+        if fault=="nonmonotone" {sample["voluntary_switches_raw"]=0}
+        if fault=="clock" {sample["lo_ns"]=0}
+        if fault=="rusage" {sample["rusage_ok"]=1}
+        changed[3]["host_after"]=sample
+        let stats=verboseCounters(changed,s,e)
+        guard let counts=stats["counters"] as? [String:Obj] else {throw Stop.invalid}
+        let state=fault=="nonmonotone" ? "UNKNOWN_NONMONOTONE":"INCOMPLETE"
+        try require(counts["voluntary_switches"]?["status"] as? String==state)
+        if ["missing","boolean","negative","nonmonotone"].contains(fault) {
+            try require(counts["minor_faults"]?["status"] as? String=="CHANGED")
+        } else {try require(stats["sample_state"] as? String != "COMPLETE")}
+    }
+    for fault in ["boolean","negative","reversed","outside","caller","missing","float"] {
+        var sample:Obj=["status":"SAMPLED","process_ns":UInt64(100),"thread_ns":UInt64(2),
+                        "elapsed_lower_ns":UInt64(3),"elapsed_upper_ns":UInt64(4)]
+        if fault=="boolean" {sample["process_ns"]=true}
+        if fault=="negative" {sample["thread_ns"] = -1}
+        if fault=="reversed" {sample["elapsed_lower_ns"]=5}
+        if fault=="outside" {sample["elapsed_upper_ns"]=11}
+        if fault=="caller" {sample["thread_ns"]=5}
+        if fault=="missing" {sample.removeValue(forKey:"process_ns")}
+        if fault=="float" {sample["process_ns"]=1.5}
+        try require(verboseGapCPU(sample,10)["status"] as? String=="UNKNOWN")
+    }
+    try require(verboseUInt(NSNumber(value:UInt64.max))==UInt64.max && verboseUInt(true)==nil &&
+                verboseUInt(NSNumber(value:Int64.min))==nil)
+    let dup=VerboseTiming()
+    dup.accept("plain",rows,s,e,7,100_000,0,["pacing_window_ns":0])
+    dup.accept("plain",rows,s,e,7,100_000,0,["pacing_window_ns":0])
+    try require((dup.evidence["plain"] as? Obj)?["status"] as? String=="DUPLICATE_RECONCILIATION")
+    // A strict timing failure may never publish a reconciled pass.
+    let invalid=dir.appendingPathComponent("invalid");try folder(invalid)
+    var broken=plain;var bad=rows;bad[3]["gap_before_ns"]=0;broken["calls"]=bad
+    let blocked=VerboseTiming()
+    var rejected=false
+    do {try checkTiming(broken,cell,invalid,false,verbose:blocked)} catch {rejected=true}
+    try require(rejected && (blocked.evidence["plain"] as? Obj)?["status"] as? String=="NOT_RECONCILED")
+}
 func runFixture(_ root:URL) throws {
     try checkpointTest(root)
     let cases:[(Double?,Double,Int,String)]=[
@@ -232,6 +419,25 @@ func runFixture(_ root:URL) throws {
         ("positionOpaque","COREML_ROWS"),
         ("interrupted","TABLE_EXPORT")] {
         try fixtureExport(root,m,s)
+    }
+    for args in [[],["--package-test"],["--vvv"],["--vvv","--package-test"],["--package-test","--vvv"]] {
+        guard let options=ControlOptions.parse(args) else {throw Stop.invalid}
+        try require(options.verbose==args.contains("--vvv") && options.package==args.contains("--package-test"))
+    }
+    try require(ControlOptions.parse(["--vvv","--vvv"])==nil)
+    try require(ControlOptions.parse(["--vvv","--unknown"])==nil)
+    try require(ControlOptions.parse(["--package-test","--unknown"])==nil)
+    try require(ControlOptions.parse(["--package-test","--package-test"])==nil)
+    try require(ControlOptions.parse(["--unknown"])==nil)
+    try require(verboseHost(1)=="HYPERVISOR_FLAG_SET" && verboseHost(nil)=="HYPERVISOR_STATUS_UNAVAILABLE")
+    let package=verboseReport("PACKAGE",verboseHost(1),"CPU_PACKAGE_CHECK",nil)
+    try require(package["recording_scope"] as? String=="PACKAGE_TEST_NO_TRACE")
+    try require(verboseReport("CHECK",verboseHost(0),"HOST",nil)["recording_scope"] as? String=="NO_RECORDING_TEMPLATE")
+    try timingFixture(root)
+    try fixtureVerbose(root,"verboseOff",false)
+    for mode in ["verboseOn","verboseTimeout","verboseStrictTimeout","verboseForeign","verboseLayout",
+                 "verboseNoOutput","verboseMissingEcho"] {
+        try fixtureVerbose(root,mode,true)
     }
     let ticket:Obj=["telemetry":"private-control/3","session":session,
         "passes":["plain":plainTags,"record":recordTags]]

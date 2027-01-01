@@ -2,6 +2,36 @@
 
 **Research status:** exact permutation implementation, the pilot investigator reported evidence consistent with ANE involvement, exclusive execution of all 24 rounds not demonstrated. This version is a candidate for independent review and Mac commissioning, not a released or physically validated product. The frozen [original kit and instructions](https://github.com/alexeinazarov/keccak-neural-engine/tree/b72f882dfd875270ce420f200226b3d70ffa4e7d/physical-mac) remain citable; their eager strict cohort is retired in this candidate.
 
+## Optional detailed evidence (`--vvv`)
+
+For a supervised control check, use the same launcher:
+`bash "physical-mac/Start Research.command" --vvv`. In the standalone app, tick
+**Very verbose** in the existing confirmation dialog. There is no separate trace operation.
+To rehearse without contacting a device, run
+`bash "physical-mac/Start Research.command" --rehearse --vvv`.
+A sealed Python kit also accepts `bash run.sh one --check --vvv`. That command does not record.
+The flag is optional. It never grants permission to bypass a missing recording template.
+
+* **Package check or rehearsal:** no scheduler recording was requested. A VM flag says
+  nothing about whether a particular counter works. The inventory looks for the exact
+  System Trace template and Thread State Trace instrument names, not a substring like
+  Metal System Trace. A listing is not a successful capture.
+* **Untraced physical controls:** review clock coverage, counter samples and pacing before
+  interpreting delays. Process CPU includes the caller; never add them. A constant
+  switch count may mean a counter is not implemented. Subtracting CPU time from elapsed
+  time does not identify a blocker.
+* **Recording build only:** a reviewed combined template must be present and sealed at build
+  time, and the operator must approve the recording. The native app inspects the same
+  control trace for thread state, wait, backtrace and process fields. Optional exports
+  share the existing deadline. A name match, exported file, verified table identity,
+  nonempty rows and attribution to a specific call are five different observations.
+  Look at the actual coverage, not just at the template name. Missing rows do not imply
+  an idle device. An actual scheduler diagnosis still needs a validated event-to-thread
+  join, an aligned clock and loss checks.
+* **Output:** the native diagnostic is local `verbose.json`. The shell's extra explanations
+  go to stderr, not the machine-readable receipt. Never send or commit the raw folder.
+  This remains a controls-only preview; no target or exclusive placement claim follows.
+
 ## Single entry point (local review build)
 
 **Development preview, not a distribution release.** From Git, the launcher builds a native

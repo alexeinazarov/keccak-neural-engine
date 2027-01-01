@@ -109,7 +109,7 @@ def run(t,j):
     # Import the verified build's dependencies, not those from a downloaded trace.
     sys.path[:0]=[str(kit),str(kit/'study'),str(kit/'ci'),str(kit/'mac')]
     from report import binding,check_calls
-    from record import census,invoke
+    from record import census,invoke,summarize
     from telemetry_diag import tool_state
     from stream_v2 import run as observe
     meta,key=binding(src)
@@ -126,80 +126,112 @@ def run(t,j):
         j.mark({('list','templates'):'LIST_TEMPLATES',('list','instruments'):'LIST_INSTRUMENTS',('help','record'):'HELP_RECORD'}[argv])
         return sp.check_output(['/usr/bin/xcrun','xctrace',*argv],text=True,
                                stderr=sp.STDOUT,timeout=20)
-    options=choose(listing('list','templates'),listing('list','instruments'),listing('help','record'))
+    templates,tools,usage=listing('list','templates'),listing('list','instruments'),listing('help','record')
+    options=choose(templates,tools,usage)
     report['added_marker_instrument']='--instrument' in options
     d=t/'trace-calibration-private'
     d.mkdir(mode=0o700)
+    dual=None
+    try:
+        from dual_paths import DualPaths
+        dual=DualPaths(d,t/'compatibility-receipt/dual-path-diagnostics.json',j,sha,invoke,summarize,
+                       source=ROOT/'runtime/mac',kit=kit/'mac')
+        options+=dual.prepare(usage)
+    except Exception:
+        # The base recorder is not contingent on optional preflight.
+        try:j._safe(j._emit,'Optional dual-path preflight unavailable; retaining base recording request.')
+        except Exception:pass
     obsdir=d/'observer-private';obsdir.mkdir(mode=0o700)
     calls=d/'traced.json';trace=d/'activity.trace';probe=src/'probe'
-    j.mark('OBSERVER_START')
-    def once():
-        report['record_attempts']=1
-        j.mark('RECORD')
-        result=invoke(['/usr/bin/xcrun','xctrace','record',*options,'--output',str(trace),
-                       '--time-limit','45s','--launch','--',str(probe),'predict',str(src),
-                       str(calls),'trace','32'],d/'record.log',80)
-        report.update(record_ms=int(1000*result['elapsed']),record_result=tool_state(result,trace.is_dir()))
-        j.mark('OBSERVER_TAIL')
-        return result
-    # One readiness attempt. Allow the consumer a short, fixed startup interval.
-    record,observer=observe(probe,'predict',once,obsdir,calls,ping_attempts=1)
-    report.update(pre_ping=observer.get('ready') is True,post_ping=observer.get('tail_ping') is True,
-                  trace_present=trace.is_dir(),receipt_present=calls.is_file())
-    for ping_key in ('pre_token','post_token'):
-        attempts=observer.get('sentinel_attempts',{}).get(ping_key,[])
-        report[ping_key.split('_')[0]+'_ping_result']=next((q for q in
-           ('observed','disabled','producer_error','no_matching_pair') if q in attempts),'unknown')
-    # A failed recorder or invalid receipt cannot become a pass. Still inspect
-    # safely retained files from this attempt. Never retry or export a timed-out child.
-    receipt={}
+    record=None
+    verified_receipt=retained_index=None
     try:
-        if not report['record_attempts']:raise Stop('PRE_PING')
-        j.mark('RECORD_CHECK')
-        if record.get('reason')=='timeout':raise Stop('TIMEOUT')
-        if record['exit']!=0:raise Stop('RECORD_FAILED')
-        if not calls.is_file():raise Stop('NO_RECEIPT')
-        j.mark('VERIFY_OUTPUTS')
-        need(binding(src)[1]==key and sha(probe)==env['binary_sha256'],'binding changed')
-        stamp=sha(calls)
-        receipt=read(calls)
-        rows=check_calls(src,calls,key,32,True,'predict')
-        need(sha(calls)==stamp and receipt['calls']==rows,'receipt changed')
-        check_types(rows)
-        report['exact_cpu_calls']=32
-        j.mark('CLOCK_ANCHORS')
-        anchors(rows)
-        j.mark('RECEIPT')
-        tok=receipt.get('capture')
-        first,last=(receipt.get(k) for k in ('producer_first_uptime_ns','producer_last_uptime_ns'))
-        need(receipt.get('protocol')=='strict-witness/2.1' and type(tok) is str and
-             re.fullmatch('[a-f0-9]{32}',tok) and type(first) is type(last) is int and
-             0<first<last<2**64,'producer')
-        seen=set()
-        for c in rows:
-            if 'producer_pid' in c:
-                need(type(c['producer_pid']) is int and c['producer_pid']==receipt.get('producer_pid'),'conflicting producer')
-            sid=c.get('signpost_id')
-            need(c.get('token')==tok and type(sid) is str and re.fullmatch('[1-9][0-9]{0,19}',sid)
-                 and int(sid)<2**64 and sid not in seen,'endpoint identity')
-            seen.add(sid)
-            a,b=c['outer_begin'],c['outer_end']
-            need(type(a) is type(b) is int and first<=c['before']['lo']<=a<=c['start_ns']
-                 <c['end_ns']<=b<=c['after']['hi']<=last,'producer interval')
-        if not trace.is_dir():
-            j.mark('RECORD_CHECK');raise Stop('NO_TRACE')
-    except Exception as e:
-        report['producer_error']=dict(stage=report['phase'],reason=category(e))
-        j.flush()
-        if not report['record_attempts'] or record.get('exit')!=0 or record.get('reason')=='timeout':
-            from observer_census import observe
-            try:report['observer_screen']=observe(d,dict(observer=observer,observer_files=files(obsdir,obsdir)),{},paired=False)
-            except Exception:report['observer_screen']=dict(state='UNAVAILABLE')
-            raise
-        if not isinstance(receipt,dict):receipt={}
-    def measured_stream(folder,index,data):
-        return check_stream(folder,index,data,progress=report)
-    diagnose(d,trace,receipt,observer,j,census,files,write_once,measured_stream,sha)
+        j.mark('OBSERVER_START')
+        def once():
+            need(report['record_attempts']==0,'single recording only')
+            report['record_attempts']=1
+            j.mark('RECORD')
+            result=invoke(['/usr/bin/xcrun','xctrace','record',*options,'--output',str(trace),
+                           '--time-limit','45s','--launch','--',str(probe),'predict',str(src),
+                           str(calls),'trace','32'],d/'record.log',80)
+            report.update(record_ms=int(1000*result['elapsed']),record_result=tool_state(result,trace.is_dir()))
+            j.mark('OBSERVER_TAIL')
+            return result
+        # One readiness attempt. Allow the consumer a short, fixed startup interval.
+        record,observer=observe(probe,'predict',once,obsdir,calls,ping_attempts=1)
+        report.update(pre_ping=observer.get('ready') is True,post_ping=observer.get('tail_ping') is True,
+                      trace_present=trace.is_dir(),receipt_present=calls.is_file())
+        for ping_key in ('pre_token','post_token'):
+            attempts=observer.get('sentinel_attempts',{}).get(ping_key,[])
+            report[ping_key.split('_')[0]+'_ping_result']=next((q for q in
+               ('observed','disabled','producer_error','no_matching_pair') if q in attempts),'unknown')
+        # A failed recorder or invalid receipt cannot become a pass. Still inspect
+        # safely retained files from this attempt. Never retry or export a timed-out child.
+        receipt={}
+        try:
+            if not report['record_attempts']:raise Stop('PRE_PING')
+            j.mark('RECORD_CHECK')
+            if record.get('reason')=='timeout':raise Stop('TIMEOUT')
+            if record['exit']!=0:raise Stop('RECORD_FAILED')
+            if not calls.is_file():raise Stop('NO_RECEIPT')
+            j.mark('VERIFY_OUTPUTS')
+            need(binding(src)[1]==key and sha(probe)==env['binary_sha256'],'binding changed')
+            stamp=sha(calls)
+            receipt=read(calls)
+            rows=check_calls(src,calls,key,32,True,'predict')
+            need(sha(calls)==stamp and receipt['calls']==rows,'receipt changed')
+            check_types(rows)
+            report['exact_cpu_calls']=32
+            j.mark('CLOCK_ANCHORS')
+            anchors(rows)
+            j.mark('RECEIPT')
+            tok=receipt.get('capture')
+            first,last=(receipt.get(k) for k in ('producer_first_uptime_ns','producer_last_uptime_ns'))
+            need(receipt.get('protocol')=='strict-witness/2.1' and type(tok) is str and
+                 re.fullmatch('[a-f0-9]{32}',tok) and type(first) is type(last) is int and
+                 0<first<last<2**64,'producer')
+            seen=set()
+            for c in rows:
+                if 'producer_pid' in c:
+                    need(type(c['producer_pid']) is int and c['producer_pid']==receipt.get('producer_pid'),'conflicting producer')
+                sid=c.get('signpost_id')
+                need(c.get('token')==tok and type(sid) is str and re.fullmatch('[1-9][0-9]{0,19}',sid)
+                     and int(sid)<2**64 and sid not in seen,'endpoint identity')
+                seen.add(sid)
+                a,b=c['outer_begin'],c['outer_end']
+                need(type(a) is type(b) is int and first<=c['before']['lo']<=a<=c['start_ns']
+                     <c['end_ns']<=b<=c['after']['hi']<=last,'producer interval')
+            if not trace.is_dir():
+                j.mark('RECORD_CHECK');raise Stop('NO_TRACE')
+            verified_receipt=receipt
+        except Exception as e:
+            report['producer_error']=dict(stage=report['phase'],reason=category(e))
+            j.flush()
+            if not report['record_attempts'] or record.get('exit')!=0 or record.get('reason')=='timeout':
+                from observer_census import observe
+                try:report['observer_screen']=observe(d,dict(observer=observer,observer_files=files(obsdir,obsdir)),{},paired=False)
+                except Exception:report['observer_screen']=dict(state='UNAVAILABLE')
+                raise
+            if not isinstance(receipt,dict):receipt={}
+        def measured_stream(folder,index,data):
+            return check_stream(folder,index,data,progress=report)
+        def tracked_census(*args,**kwargs):
+            nonlocal retained_index
+            retained_index=census(*args,**kwargs)
+            return retained_index
+        diagnose(d,trace,receipt,observer,j,tracked_census,files,write_once,measured_stream,sha)
+
+    finally:
+        # Keep the optional paths independently guarded. Their result is a
+        # sibling aggregate only; the strict recorder error or success survives.
+        exc=sys.exc_info()[0]
+        try:
+            if dual is not None:
+                dual.finish(trace,record,report.get('record_attempts',0),verified_receipt,retained_index,
+                            interrupted=exc is not None and not issubclass(exc,Exception))
+        except Exception:
+            # A diagnostic failure cannot replace the original recorder outcome.
+            pass
 
 
 def main():

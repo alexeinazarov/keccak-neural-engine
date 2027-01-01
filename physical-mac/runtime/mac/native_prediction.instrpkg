@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Independent automatic modeler, Apple WWDC18 session 410.
+     Only our custom-subsystem Prediction signposts are selected.
+     This is a diagnostic route, not proof of device placement. -->
+<package>
+  <id>org.keccak.study.nativeinterval</id>
+  <title>Native Prediction Intervals</title>
+  <owner><name>Research</name></owner>
+  <os-signpost-interval-schema>
+    <id>keccak-study-native-prediction-interval</id>
+    <title>Prediction Intervals</title>
+    <subsystem>"org.keccak.study"</subsystem>
+    <category>"Permutation"</category>
+    <name>"Prediction"</name>
+    <start-pattern>
+      <message>"v2 cap=" ?capture-b " call=" ?call-b " mode=predict phase=B"</message>
+    </start-pattern>
+    <end-pattern>
+      <message>"v2 cap=" ?capture-e " call=" ?call-e " mode=predict phase=E"</message>
+    </end-pattern>
+    <column><mnemonic>capture-b</mnemonic><title>Begin Capture</title><type>string</type><expression>?capture-b</expression></column>
+    <column><mnemonic>capture-e</mnemonic><title>End Capture</title><type>string</type><expression>?capture-e</expression></column>
+    <column><mnemonic>call-b</mnemonic><title>Begin Call</title><type>string</type><expression>(str-cat ?call-b)</expression></column>
+    <column><mnemonic>call-e</mnemonic><title>End Call</title><type>string</type><expression>(str-cat ?call-e)</expression></column>
+  </os-signpost-interval-schema>
+  <instrument>
+    <id>org.keccak.study.nativeinterval.check</id>
+    <title>Keccak Native Interval Check</title>
+    <category>CPU</category>
+    <purpose>Independent prediction signpost pairing</purpose>
+    <icon>na</icon>
+    <create-table>
+      <id>native-prediction-intervals</id>
+      <schema-ref>keccak-study-native-prediction-interval</schema-ref>
+    </create-table>
+    <list>
+      <title>Native Prediction Intervals</title>
+      <table-ref>native-prediction-intervals</table-ref>
+      <column>start</column>
+      <column>duration</column>
+      <column>call-b</column>
+      <column>call-e</column>
+    </list>
+  </instrument>
+</package>

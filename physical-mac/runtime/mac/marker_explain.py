@@ -8,6 +8,7 @@ import re
 import xml.etree.ElementTree as ET
 from hosted_fields import PROFILES, CARRIERS
 from hosted_echo import classify, ACCEPT
+from message_refs import OptionalReferences
 
 CAP=64*1024**2
 ROWS=32768
@@ -437,6 +438,7 @@ def inspect(path,item,token,toc,sha):
     stack=[];layout=None;column_diagnostic=None;nodes=declarations=rows=0;echo=None
     flags=Counter();candidates=[];elements=0
     display_flags=Counter();display_slot=[];display_isolated=[]
+    ref_scope=OptionalReferences(token)
     for ev,e in ET.iterparse(path,events=('start','end')):
         if ev=='start':
             if len(stack)>=256 or '}' in e.tag or any('}' in k for k in e.attrib):
@@ -455,13 +457,16 @@ def inspect(path,item,token,toc,sha):
                 if rows>ROWS:raise ValueError('row limit')
             elements+=1
             if elements>ELEMENTS:raise ValueError('element limit')
+            ref_scope.observe('start',e)
             stack.append(e);continue
+        ref_scope.observe('end',e)
         if e.tag=='schema':
             declarations+=1
             if len(stack)<2 or stack[-2].tag!='node' or declarations>1 or rows:
                 raise ValueError('schema scope')
             if e.get('name')!=item['schema']:raise ValueError('schema identity')
             layout=declaration(e,item['schema'])
+            if layout and layout[0] in MESSAGE_PROFILES:ref_scope.observe('schema',e,layout)
             column_diagnostic=column_shape(e,item['schema'])
         if e.tag=='row':
             r,q=row_shape(e,layout,token);flags.update(r)
@@ -471,6 +476,9 @@ def inspect(path,item,token,toc,sha):
                 display_flags.update(detail)
                 if slot is not None:display_slot.append((rows,slot))
                 if isolated is not None:display_isolated.append((rows,isolated))
+                ref_scope.observe('row',e,rows,layout,slot,isolated)
+            else:
+                ref_scope.observe('row',e,rows,layout,None,None)
         # Keep whole schema/row until its own end for exact direct-child inspection.
         if not any(x.tag in ('schema','row') for x in stack[:-1]):
             if len(stack)>1:stack[-2].remove(e)
@@ -493,6 +501,7 @@ def inspect(path,item,token,toc,sha):
                                   slot=slot,isolated=isolated,own_token_rows=own,
                                   token_rows_without_canonical_slot=own-slot['rows'],
                                   state='EXACT_64_DISPLAY_TEXT_ONLY' if exact else 'INCOMPLETE_OR_CONFLICT')
+        result['reference_decode']=ref_scope.finish(result['display_fmt']['state'],display_summary)
     return result
 
 

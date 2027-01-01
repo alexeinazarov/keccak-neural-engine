@@ -349,7 +349,13 @@ def diagnose(d,trace,receipt,observer,j,census,inventory,save,stream,sha,profile
     j.mark('XML_BIND')
     bind(idx,True)
     if not complete(r):
-        j.mark('ROW_SCREEN');raise Stop('ROW_LITERAL_GAP')
+        # Explanation is independent of strict qualification and only emitted on failure.
+        j.mark('ROW_SCREEN')
+        try:
+            from marker_explain import explain
+            r['marker_explanation']=explain(d,primary,receipt['capture'],root,sha)
+        except Exception as e:r['marker_explanation']=dict(state='UNAVAILABLE',reason=category(e))
+        raise Stop('ROW_LITERAL_GAP')
     j.mark('COREML_ROWS')
     if not has_core:raise Stop('NO_COREML_TABLE')
     if not r['row_counts']['coreml']:raise Stop('NO_COREML_ROWS')

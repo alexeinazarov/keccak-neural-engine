@@ -23,47 +23,82 @@ def unique(items):
     return result
 
 
-def frame_shape(header, separator, footer):
-    """Proposed narrow NDJSON envelope. Never infer an Apple schema from line positions."""
+VOLUME_KEYS=('count','total','events','signposts')
+LOSS_KEYS=('dropped','lost','loss','droppedEvents','lossCount')
+EVENT_KEYS=('eventType','eventMessage','processID','subsystem')
+FOOTER_KEYS=('finished',)+VOLUME_KEYS+LOSS_KEYS+EVENT_KEYS
+
+
+def banner_ok(header):
     from stream_v2 import PRED
-    banner = any(header == ('Filtering the log data using '+predicate+'\n').encode()
-                 for predicate in (PRED, '"'+PRED+'"'))
-    result = dict(banner=banner, blank=separator==b'\n', terminated=footer.endswith(b'\n'),
+    return any(header == ('Filtering the log data using '+predicate+'\n').encode()
+               for predicate in (PRED, '"'+PRED+'"'))
+
+
+def frame_shape(header, separator, footer):
+    """Fixed typed projection; unknown object keys and values never leave local storage."""
+    result = dict(banner=banner_ok(header), blank=separator==b'\n', terminated=footer.endswith(b'\n'),
                   summary='UNKNOWN')
     try:
         obj=json.loads(footer.decode('utf-8'),object_pairs_hook=unique,
                        parse_constant=finite,parse_float=finite)
-    except (ValueError,RecursionError):
+    except (ValueError,RecursionError) as e:
+        result['footer_parse']=('UTF8' if isinstance(e,UnicodeError) else
+            'DUPLICATE_KEY' if isinstance(e,Duplicate) else 'NONFINITE' if isinstance(e,Nonfinite) else 'INVALID')
         return result
-    if not isinstance(obj,dict):return result
-    # Fixed typed allowlist. No unsolicited keys, values, messages or paths.
+    if not isinstance(obj,dict):
+        result['footer_parse']='NON_OBJECT'
+        return result
+    # Retain exactly the old strict success schema and conditions.
     if all(type(v) is int for v in obj.values()) and obj==dict(count=68,dropped=0):
         result['summary']='COUNT_68_DROPPED_0'
     else:
         def kind(value):
             if type(value) is not int:return 'NON_INTEGER'
             return {0:'ZERO',1:'ONE',68:'ROSTER_SIZE'}.get(value,'OTHER_INTEGER')
+        def typed(value):
+            if type(value) is int:return kind(value)
+            if value is True:return 'TRUE'
+            if value is False:return 'FALSE'
+            if value is None:return 'NULL'
+            return {str:'STRING',float:'FLOAT',list:'ARRAY',dict:'OBJECT'}.get(type(value),'NON_INTEGER')
         def classify(names):
             found=[kind(obj[k]) for k in names if k in obj]
             return 'ABSENT' if not found else found[0] if len(found)==1 else 'MULTIPLE'
-        # No raw key names, counts, values or arbitrary string fragments.
+        # This is a fixed projection even for malicious keys. No raw fields, key
+        # names outside the finite allowlist, values, fragments or digests.
         result.update(size=min(32,len(obj)), completion=classify(('finished',)),
-                      volume=classify(('count','total','events','signposts')),
-                      loss_hint=classify(('dropped','lost','loss','droppedEvents','lossCount')),
-                      event_like=any(k in obj for k in ('eventType','eventMessage','processID','subsystem')))
+                      volume=classify(VOLUME_KEYS),loss_hint=classify(LOSS_KEYS),
+                      event_like=any(k in obj for k in EVENT_KEYS),
+                      footer_parse='OBJECT',known_fields={k:typed(obj[k]) for k in FOOTER_KEYS if k in obj},
+                      other_keys=min(32,sum(k not in FOOTER_KEYS for k in obj)),
+                      loss_scope='NOT_REPORTED' if not any(k in obj for k in LOSS_KEYS) else 'UNQUALIFIED')
     return result
 
 
 VALID_FRAME=dict(banner=True,blank=True,terminated=True,summary='COUNT_68_DROPPED_0')
 
 
-def hosted_records(source):
-    """Revalidate every byte of one narrow frame. No skipping to a detected event."""
+def completion_candidate(shape):
+    """Only the finite two-field family suggested by #39; not a valid strict trailer."""
+    return (shape.get('banner') is True and shape.get('blank') is True and shape.get('terminated') is True
+            and shape.get('footer_parse')=='OBJECT' and shape.get('summary')=='UNKNOWN'
+            and shape.get('size')==2 and shape.get('other_keys')==0
+            and shape.get('loss_scope')=='NOT_REPORTED' and shape.get('event_like') is False
+            and any(shape.get('known_fields')=={'finished':'ONE',key:'ROSTER_SIZE'}
+                    for key in VOLUME_KEYS))
+
+
+def _fixed_records(source,progress,completion):
+    """Parse only the fixed frame, never search/skip arbitrary lines."""
     def take():
         line=source.readline(LINE+1)
         if len(line)>LINE or not line.endswith(b'\n'):raise ValueError('frame size')
         return line
+    progress['raw_gate']='ENVELOPE_HEADER'
     header=take()
+    if not banner_ok(header):raise ValueError('unrecognized stream banner')
+    progress['raw_gate']='RECORDS'
     for _ in range(68):
         line=take()
         obj=json.loads(line.decode('utf-8'),object_pairs_hook=unique,
@@ -71,8 +106,24 @@ def hosted_records(source):
         if not isinstance(obj,dict) or not isinstance(obj.get('eventMessage'),str):
             raise ValueError('framed record')
         yield line
-    if frame_shape(header,take(),take())!=VALID_FRAME or source.read(1):
+    progress['raw_gate']='ENVELOPE'
+    shape=frame_shape(header,take(),take())
+    if not (completion_candidate(shape) if completion else shape==VALID_FRAME):
         raise ValueError('unrecognized stream envelope')
+    progress['raw_gate']='ENVELOPE_TAIL'
+    if source.read(1):raise ValueError('unrecognized stream tail')
+
+
+def hosted_records(source,*,progress=None):
+    """Strict existing frame. The unknown completion shape remains rejected."""
+    yield from _fixed_records(source,{} if progress is None else progress,False)
+
+
+def completion_records(source,*,progress):
+    """Local hosted-only diagnostic for one bounded unknown-footer family.
+    Never use this iterator to authorize strict replay or transport.
+    """
+    yield from _fixed_records(source,progress,True)
 
 
 def census(folder, index, receipt, *, paired):

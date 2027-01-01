@@ -142,6 +142,50 @@ def nominal(d):
 
 
 
+def failure_details(doc):
+    """Only print fixed diagnostic labels, never XML, paths, or raw observer values."""
+    out={}
+    if doc.get('state')!='STOPPED' or doc.get('schema')!='hosted-recorder/4':return out
+    if doc.get('stream')=='REPLAY_ERROR':
+        out['endpoint_count']='UNVERIFIED'
+        gate=doc.get('raw_gate')
+        if gate in ('FILTER','STDERR','ENVELOPE_HEADER','RECORDS','ENVELOPE','ENVELOPE_TAIL',
+                    'INVENTORY','EXIT','PID_SET','DERIVATION','PHASES','SENTINELS','WORKLOAD_PID','LIVE_FLAGS'):
+            out['stream_stop']=gate
+        trial=doc.get('frame_replay')
+        if type(trial) is dict:
+            if trial==dict(state='EXACT_68_CHECKS_PASSED',gate='CHECKED',event_loss='UNKNOWN'):
+                out['diagnostic_body']='68_RECHECKED'
+            elif trial.get('state')=='REJECTED':out['diagnostic_body']='NOT_VERIFIED'
+            out['event_loss']='UNKNOWN'
+    if doc.get('reason')!='ROW_LITERAL_GAP':return out
+    extra=doc.get('marker_explanation')
+    if type(extra) is not dict or extra.get('state')!='STRUCTURAL_ONLY' or extra.get('scope')!='PER_TABLE_NOT_EVENT_OR_DEVICE':return out
+    tables=extra.get('tables')
+    if type(tables) is not list or len(tables)>512:return out
+    # Report one projection, not a sum across overlapping views of the same events.
+    best=None
+    for table in tables:
+        if type(table) is not dict or table.get('profile')!='MESSAGE':continue
+        ordinal=table.get('ordinal');rows=table.get('rows');flags=table.get('row_flags')
+        if type(ordinal) is not int or not 1<=ordinal<=512 or type(rows) is not int or not 1<=rows<=32768 or type(flags) is not dict:continue
+        n=flags.get('TOKEN')
+        if type(n) is not int or not 1<=n<=rows:continue
+        if best is None or n>best[0]:best=n,ordinal,flags,table.get('candidates')
+    if best:
+        n,ordinal,flags,candidates=best
+        out.update(message_table=ordinal,token_rows=n)
+        for label,key in [('adjacent','ADJACENT_PREFIX_TOKEN'),('separated','PREFIX_TOKEN_NOT_CONTIGUOUS_IN_ROW'),
+                          ('typed','TYPED_TEMPLATE_EXACT'),('token_only_rows','TOKEN_WITHOUT_PREFIX_IN_ROW')]:
+            v=flags.get(key,0)
+            if type(v) is int and 0<=v<=n:out[label]=v
+        if type(candidates) is dict:
+            m=candidates.get('unique')
+            if type(m) is int and 0<=m<=min(n,64):out['candidate_endpoints']=m
+        out['attribution']='UNVERIFIED'
+    return out
+
+
 def notice(path):
     doc={}
     try:
@@ -178,6 +222,7 @@ def notice(path):
             fields['interior']=frame['interior']
     if doc.get('coverage') in ('PARTIAL','SELECTED_ONLY'):fields['coverage']=doc['coverage']
     if doc.get('stream') in ('REPLAY_ERROR','COHORT_CONFLICT','MATCHED','INVENTORY_ERROR'):fields['stream']=doc['stream']
+    fields.update(failure_details(doc))
     return "::notice title=Hosted CPU recorder::"+' '.join(f'{k}={v}' for k,v in fields.items())
 
 

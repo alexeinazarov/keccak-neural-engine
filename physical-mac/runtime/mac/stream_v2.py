@@ -21,6 +21,15 @@ def pairs(rows,tok,mode,n):
     return len(r)
 def verify_raw(folder,index,capture,mode,*,progress=None,hosted=False):
     """Re-read original private observer bytes, not just self-reported phase counts."""
+    return _replay_raw(folder,index,capture,mode,progress=progress,hosted=hosted)
+
+
+def diagnose_completion_raw(folder,index,capture,mode,*,progress):
+    """Recheck a separate hosted completion-frame hypothesis, never strict success."""
+    _replay_raw(folder,index,capture,mode,progress=progress,hosted=True,completion=True)
+
+
+def _replay_raw(folder,index,capture,mode,*,progress=None,hosted=False,completion=False):
     from witness_v2 import need,fingerprint
     if progress is None:progress={}
     progress['raw_gate']='INVENTORY'
@@ -34,17 +43,22 @@ def verify_raw(folder,index,capture,mode,*,progress=None,hosted=False):
     obs=index['observer'];rows=[];pids=set()
     progress['raw_gate']='EXIT'
     need(obs.get('observer_exit') in (0,-signal.SIGINT,130),'observer exit')
+    if completion:need(type(obs.get('observer_exit')) is int,'diagnostic observer exit type')
     progress['raw_gate']='RECORDS'
     with raw.open('rb') as f:
         framed=hosted and f.peek(1).startswith(b'Filtering the log data using ')
+        if completion:need(framed,'diagnostic requires fixed hosted frame')
         if framed:
-            from observer_census import hosted_records
-            progress['raw_gate']='ENVELOPE'
+            from observer_census import hosted_records,completion_records
+            progress['raw_gate']='FILTER'
             need(mode=='predict' and obs.get('argv')==[
                 '/usr/bin/log','stream','--signpost','--style','ndjson','--predicate',PRED],
                 'observer filter')
+            progress['raw_gate']='STDERR'
             need((d/'observer-private.err').stat().st_size==0,'unresolved observer diagnostics')
-        for line in (hosted_records(f) if framed else f):
+        source=(completion_records(f,progress=progress) if completion else
+                hosted_records(f,progress=progress) if framed else f)
+        for line in source:
             obj=json.loads(line)
             need(isinstance(obj,dict),'observer record type')
             row=normalized(line)

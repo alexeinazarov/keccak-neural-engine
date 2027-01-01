@@ -30,15 +30,14 @@ def choose(templates, tools, usage):
     return args
 
 
-def check_stream(d,idx,receipt,*,progress=None):
-    if progress is None:progress={}
+def _check_bound_stream(d,idx,receipt,progress,replay):
     progress['raw_gate']='IDENTITY'
     tok=receipt['capture']
     need(re.fullmatch('[a-f0-9]{32}',tok) and type(receipt.get('producer_pid')) is int
          and receipt['producer_pid']>0,'unbound process')
     obs=idx['observer']
     progress['raw_gate']='RAW_REPLAY'
-    verify_raw(d,idx,tok,'predict',progress=progress,hosted=True)
+    replay(d,idx,tok,'predict',progress)
     progress['raw_gate']='WORKLOAD_PID'
     with (d/'observer-private/observer-private.ndjson').open('rb') as f:
         for line in f:
@@ -48,8 +47,44 @@ def check_stream(d,idx,receipt,*,progress=None):
     progress['raw_gate']='LIVE_FLAGS'
     need(not obs.get('failure') and all(obs.get(k) is True for k in
          ('ready','matched','alive_after','tail_ping')),'observer transport')
-    progress['raw_gate']='VERIFIED'
     return 64
+
+
+def check_stream(d,idx,receipt,*,progress=None):
+    if progress is None:progress={}
+    try:
+        n=_check_bound_stream(d,idx,receipt,progress,
+            lambda p,i,t,m,q:verify_raw(p,i,t,m,progress=q,hosted=True))
+    except Exception:
+        # Only examine the 68 records after a strict footer rejection, never
+        # after a filter/stderr/body/tail failure. The original error ALWAYS
+        # propagates. The strict gate and its verdict remain unchanged.
+        if progress.get('raw_gate')=='ENVELOPE':
+            q={}
+            report=dict(state='REJECTED',gate='ENVELOPE',event_loss='UNKNOWN')
+            try:
+                from stream_v2 import diagnose_completion_raw
+                from observer_census import observe,completion_candidate
+                _check_bound_stream(d,idx,receipt,q,
+                    lambda p,i,t,m,r:diagnose_completion_raw(p,i,t,m,progress=r))
+                q['raw_gate']='COHORT'
+                screen=observe(d,idx,receipt,paired=False)
+                frame=screen.get('frame',{})
+                need(frame.get('interior')=='EXACT_68' and completion_candidate(frame.get('shape',{}))
+                     and screen.get('sequence')=='AS_EXPECTED'
+                     and screen.get('lines',{}).get('counts')==dict(FILTER_LIKE=1,BLANK=1,NO_MESSAGE=1),
+                     'completion frame cohort conflict')
+                q['raw_gate']='INVENTORY_RECHECK'
+                obs=d/'observer-private'
+                need(files(obs,obs)==idx['observer_files'],'diagnostic inventory changed')
+                report.update(state='EXACT_68_CHECKS_PASSED',gate='CHECKED')
+            except Exception:
+                # The only stage strings written by the replay are fixed internal enums.
+                report['gate']=q.get('raw_gate','IDENTITY')
+            progress['frame_replay']=report
+        raise
+    progress['raw_gate']='VERIFIED'
+    return n
 
 
 from telemetry_diag import Journal,Stop,diagnose,screen,category

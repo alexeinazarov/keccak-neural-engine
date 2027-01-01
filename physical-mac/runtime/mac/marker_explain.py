@@ -162,15 +162,158 @@ def typed(carrier,token,flags):
     return result
 
 
+# #42 exposes the first twelve of the historically observed thirteen columns.
+# This is a separate exact *diagnostic* layout, never an inferred Apple decoder.
+MESSAGE_12='MESSAGE_12'
+MESSAGE_PROFILES={'MESSAGE',MESSAGE_12}
+
+
 def declaration(e,schema):
-    profile, positions, names=PROFILES.get(schema,('OTHER',(),''))
-    # Exactly one direct mnemonic per column in the correct order.
+    profile, positions, names=PROFILES.get(schema, ('OTHER',(),''))
     cols=e.findall('col')
-    if (e.get('name')!=schema or len(cols)!=len(names.split()) or not positions or
+    expected=names.split()
+    if schema=='os-signpost' and len(cols)==12 and len(expected)==13:
+        profile,expected=MESSAGE_12,expected[:12]
+    # Exactly one direct mnemonic per column in the correct order.
+    if (e.get('name')!=schema or len(cols)!=len(expected) or not positions or
         any(len(c.findall('mnemonic'))!=1 or len(c.find('mnemonic')) or
-            c.find('mnemonic').text!=n for c,n in zip(cols,names.split()))):
+            c.find('mnemonic').text!=n for c,n in zip(cols,expected))):
         return None
     return profile,positions,len(cols)
+
+
+def carrier_tags(profile):
+    return CARRIERS.get('MESSAGE' if profile==MESSAGE_12 else profile,())
+
+
+def canonical_display(s,token):
+    m=MARK.fullmatch(s) if s and len(s)<=VALUE else None
+    if m and m[1]==token and m[3]=='predict' and int(m[2])<32:return int(m[2]),m[4]
+    return None
+
+
+def display_shape(row,layout,token):
+    """Observe direct, canonical fmt in an exactly declared MESSAGE field.
+
+    Slot text is not necessarily isolated. A second subset excludes contradictory
+    or repeated spines, foreign/unknown carriers and mixed direct references.
+    Opaque nested references are explicitly NOT decoded and do not erase the
+    observed direct fmt. Neither subset establishes an event or its producer.
+    """
+    flags=set()
+    fields=list(row)
+    index=layout[1][0]-1
+    if len(fields)!=layout[2]:
+        flags.add('MESSAGE_SLOT_MISSING' if index>=len(fields) else 'MESSAGE_ROW_WIDTH_MISMATCH')
+        return flags,None,None
+    carrier=fields[index]
+    known=carrier.tag in carrier_tags(layout[0])
+    flags.add('MESSAGE_CARRIER_KNOWN' if known else 'MESSAGE_CARRIER_OTHER_TAG')
+    if len(carrier):flags.add('MESSAGE_HAS_CHILDREN')
+    if 'ref' in carrier.attrib:
+        flags.add('MESSAGE_DIRECT_REFERENCE')
+    val=carrier.get('fmt')
+    if not val:
+        flags.add('MESSAGE_FMT_MISSING')
+        return flags,None,None
+    if len(val)>VALUE:
+        flags.add('MESSAGE_FMT_LIMIT')
+        return flags,None,None
+    m=MARK.fullmatch(val)
+    q=canonical_display(val,token)
+    if q is None:
+        if m:
+            if m[1]!=token:flags.add('MESSAGE_FMT_WRONG_TOKEN')
+            if m[3]!='predict':flags.add('MESSAGE_FMT_WRONG_MODE')
+            if int(m[2])>=32:flags.add('MESSAGE_FMT_WRONG_CALL')
+        else:
+            flags.add('MESSAGE_FMT_NONCANONICAL')
+            issues=set()
+            shape(val,token,issues)
+            if 'PHASE_INVALID' in issues:flags.add('MESSAGE_FMT_WRONG_PHASE')
+            if 'MODE_OTHER' in issues:flags.add('MESSAGE_FMT_WRONG_MODE')
+            if issues&{'CALL_OUT_OF_RANGE','CALL_MALFORMED'}:flags.add('MESSAGE_FMT_WRONG_CALL')
+            if val.count(PREFIX)>1 or val.count(token)>1:flags.add('MESSAGE_FMT_REPEATED_SPINE')
+            if any(x[1]!=token for x in CAPTURE.finditer(val)):flags.add('MESSAGE_FMT_WRONG_TOKEN')
+        return flags,None,None
+    flags.add('MESSAGE_FMT_CANONICAL')
+    if not known:flags.add('CANONICAL_FMT_OTHER_TAG')
+    isolated=known
+    if 'ref' in carrier.attrib or set(carrier.attrib)-{'id','fmt'}:
+        flags.add('MESSAGE_MIXED_OR_UNKNOWN_ATTRIBUTES');isolated=False
+
+    def nested_spine(v):
+        nonlocal isolated
+        if not v or not v.strip():return
+        if len(v)>VALUE:
+            if PREFIX in v or token in v:
+                flags.add('NESTED_VALUE_LIMIT');isolated=False
+            return
+        if any(x[1]!=token for x in CAPTURE.finditer(v)):
+            flags.add('NESTED_WRONG_TOKEN');isolated=False
+        if v.count(PREFIX)>1 or v.count(token)>1:
+            flags.add('NESTED_REPEATED_SPINE');isolated=False
+        # A separate complete marker spine (including wrong mode/call) is not
+        # one of the known literal narrative fragments.
+        m=MARK.fullmatch(v)
+        if m:
+            if canonical_display(v,token)==q:flags.add('NESTED_REPEATED_SPINE')
+            else:flags.add('NESTED_CONTRADICTORY_SPINE')
+            isolated=False
+        elif v!=PREFIX and PREFIX in v:
+            issues=set()
+            shape(v,token,issues)
+            explicit=issues&{'CALL_MALFORMED','CALL_OUT_OF_RANGE','MODE_OTHER','PHASE_INVALID',
+                             'CALL_MULTIPLE','MODE_MULTIPLE','PHASE_MULTIPLE'}
+            if explicit:
+                flags.add('NESTED_WRONG_SPINE');isolated=False
+            elif hinted_endpoint(v,token) is not None:
+                flags.add('NESTED_OTHER_SPINE');isolated=False
+            else:flags.add('NESTED_PARTIAL_PREFIX')
+
+    own=carrier.text
+    if own and own.strip():
+        if canonical_display(own,token)==q:flags.add('DIRECT_TEXT_AGREES')
+        else:
+            flags.add('DIRECT_TEXT_OTHER')
+            if PREFIX in own or token in own:isolated=False
+
+    for c in carrier.iter():
+        if c is carrier:continue
+        if c.tag not in ('narrative-text','string','uint64'):
+            flags.add('NESTED_OTHER_TAG')
+        if len(c):flags.add('NESTED_WRAPPER')
+        if 'ref' in c.attrib:
+            flags.add('NESTED_REFERENCE_OPAQUE')
+            if set(c.attrib)!={'ref'} or len(c) or (c.text or '').strip():
+                flags.add('NESTED_MIXED_REFERENCE');isolated=False
+        for v in (c.text,c.get('fmt'),c.tail):nested_spine(v)
+
+    children=list(carrier)
+    if children:
+        if [c.tag for c in children]==['narrative-text','string','narrative-text','uint64','narrative-text']:
+            a,t,b,n,z=[scalar(c) for c in children]
+            # Known, explicit fragments may contradict the direct display.
+            # Unavailable fragments do not need to be reconstructed.
+            conflict=((a==PREFIX and t is not None and t!=token) or
+                      (b==' call=' and n is not None and n!=str(q[0])) or
+                      (z is not None and z.startswith(' mode=') and z!=' mode=predict phase='+q[1]))
+            if conflict:flags.add('TYPED_FRAGMENT_CONTRADICTION');isolated=False
+            if (a,t,b,n,z)==(PREFIX,token,' call=',str(q[0]),' mode=predict phase='+q[1]):
+                flags.add('TYPED_FRAGMENTS_AGREE')
+            else:flags.add('TYPED_FRAGMENTS_UNRESOLVED')
+        else:flags.add('NESTED_LAYOUT_UNRECOGNIZED')
+
+    # Do not silently join, ignore or count a same-capture spine located in a
+    # different column, row text or tail. This still leaves the slot census.
+    for e in [row]+[x for f in fields if f is not carrier for x in f.iter()]:
+        if any(v and (token in v or CAPTURE.search(v)) for v in (e.text,e.get('fmt'),e.tail)):
+            flags.add('OTHER_COLUMN_CAPTURE_TEXT');isolated=False
+    if carrier.tail and (token in carrier.tail or CAPTURE.search(carrier.tail)):
+        flags.add('OTHER_COLUMN_CAPTURE_TEXT');isolated=False
+    if isolated:flags.add('ISOLATED_CANONICAL_FMT')
+    else:flags.add('CANONICAL_FMT_NOT_ISOLATED')
+    return flags,q,q if isolated else None
 
 
 def row_shape(row,layout,token):
@@ -179,9 +322,9 @@ def row_shape(row,layout,token):
     if not layout:flags.add('COLUMN_LAYOUT_UNRECOGNIZED')
     elif len(fields)!=layout[2]:flags.add('ROW_WIDTH_MISMATCH')
     carrier=None
-    if layout and len(fields)==layout[2] and layout[0] in CARRIERS:
+    if layout and len(fields)==layout[2] and carrier_tags(layout[0]):
         selected=fields[layout[1][0]-1]
-        if selected.tag in CARRIERS[layout[0]]:carrier=selected
+        if selected.tag in carrier_tags(layout[0]):carrier=selected
         else:flags.add('DECLARED_CARRIER_WRONG_TAG')
     outside=False;candidate_values=set();display_endpoints=set();typed_value=None;source=set()
     for field in [row]+fields:
@@ -241,6 +384,10 @@ def row_shape(row,layout,token):
         flags.add('AMBIGUOUS_SOURCES')
         candidate_values.clear()
     if len(candidate_values)!=1:return flags,None
+    if layout and layout[0]==MESSAGE_12:
+        # Keep legacy candidate semantics/version unchanged. New layout has a
+        # separate direct-fmt-only diagnostic, not legacy typed/string candidates.
+        return flags,None
     for s in source:flags.add('CANDIDATE_'+s)
     return flags,next(iter(candidate_values))
 
@@ -260,6 +407,18 @@ def candidate_summary(seq):
         sequence=order,per_call=[[counts[i,'B'],counts[i,'E']] for i in range(32)])
 
 
+def display_summary(locations):
+    counts=candidate_summary([q for _,q in locations])
+    loc=[ [[],[]] for _ in range(32)]
+    omitted=0
+    for row,(i,k) in locations:
+        a=loc[i][0 if k=='B' else 1]
+        if len(a)<4:a.append(row)
+        else:omitted+=1
+    counts.update(row_indices_per_call=loc,row_indices_omitted=omitted)
+    return counts
+
+
 def column_shape(e,schema):
     profile,positions,names=PROFILES.get(schema,('OTHER',(),''))
     cols=e.findall('col')
@@ -277,6 +436,7 @@ def inspect(path,item,token,toc,sha):
         raise ValueError('unbound bytes')
     stack=[];layout=None;column_diagnostic=None;nodes=declarations=rows=0;echo=None
     flags=Counter();candidates=[];elements=0
+    display_flags=Counter();display_slot=[];display_isolated=[]
     for ev,e in ET.iterparse(path,events=('start','end')):
         if ev=='start':
             if len(stack)>=256 or '}' in e.tag or any('}' in k for k in e.attrib):
@@ -306,6 +466,11 @@ def inspect(path,item,token,toc,sha):
         if e.tag=='row':
             r,q=row_shape(e,layout,token);flags.update(r)
             if q is not None:candidates.append(q)
+            if layout and layout[0] in MESSAGE_PROFILES:
+                detail,slot,isolated=display_shape(e,layout,token)
+                display_flags.update(detail)
+                if slot is not None:display_slot.append((rows,slot))
+                if isolated is not None:display_isolated.append((rows,isolated))
         # Keep whole schema/row until its own end for exact direct-child inspection.
         if not any(x.tag in ('schema','row') for x in stack[:-1]):
             if len(stack)>1:stack[-2].remove(e)
@@ -313,10 +478,22 @@ def inspect(path,item,token,toc,sha):
         stack.pop()
     if (nodes!=1 or (echo=='POSITIONAL' and declarations!=1) or
         rows!=item['rows'] or sha(path)!=item['sha256']):raise ValueError('changed XML')
-    return dict(ordinal=item['toc_ordinal'],rows=rows,
+    result=dict(ordinal=item['toc_ordinal'],rows=rows,
                 profile=layout[0] if layout else 'UNRECOGNIZED',
                 declaration=column_diagnostic,
                 row_flags=dict(flags),candidates=candidate_summary(candidates))
+    if layout and layout[0] in MESSAGE_PROFILES:
+        isolated=display_summary(display_isolated)
+        slot=display_summary(display_slot)
+        # Exactness is not a salvaged sub-cohort: all token-bearing rows must be
+        # accounted for in the direct slot, with no rejected extra slot candidates.
+        own=flags['TOKEN']
+        exact=isolated['sequence']==slot['sequence']=='EXPECTED' and own==slot['rows']
+        result['display_fmt']=dict(scope='DIRECT_DECLARED_MESSAGE_FMT_TEXT_ONLY',row_flags=dict(display_flags),
+                                  slot=slot,isolated=isolated,own_token_rows=own,
+                                  token_rows_without_canonical_slot=own-slot['rows'],
+                                  state='EXACT_64_DISPLAY_TEXT_ONLY' if exact else 'INCOMPLETE_OR_CONFLICT')
+    return result
 
 
 def explain(folder,items,token,toc,sha):

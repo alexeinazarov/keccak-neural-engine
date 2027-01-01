@@ -166,16 +166,37 @@ def failure_details(doc):
     # Report one projection, not a sum across overlapping views of the same events.
     best=None
     for table in tables:
-        if type(table) is not dict or table.get('profile')!='MESSAGE':continue
+        if type(table) is not dict or table.get('profile') not in ('MESSAGE','MESSAGE_12','UNRECOGNIZED'):continue
         ordinal=table.get('ordinal');rows=table.get('rows');flags=table.get('row_flags')
         if type(ordinal) is not int or not 1<=ordinal<=512 or type(rows) is not int or not 1<=rows<=32768 or type(flags) is not dict:continue
         n=flags.get('TOKEN')
         if type(n) is not int or not 1<=n<=rows:continue
-        if best is None or n>best[0]:best=n,ordinal,flags,table.get('candidates')
+        if best is None or n>best[0]:best=n,ordinal,flags,table
     if best:
-        n,ordinal,flags,candidates=best
-        out.update(message_table=ordinal,token_rows=n)
-        for label,key in [('adjacent','ADJACENT_PREFIX_TOKEN'),('separated','PREFIX_TOKEN_NOT_CONTIGUOUS_IN_ROW'),
+        n,ordinal,flags,table=best
+        profile=table['profile']
+        candidates=table.get('candidates') if profile=='MESSAGE' else None
+        out['message_table' if profile!='UNRECOGNIZED' else 'unclassified_table']=ordinal
+        out.update(token_rows=n,layout=profile)
+        decl=table.get('declaration')
+        if type(decl) is dict:
+            width=decl.get('columns')
+            if type(width) is int and 0<=width<=4096:out['columns']=width
+        display=table.get('display_fmt')
+        if (profile!='UNRECOGNIZED' and type(display) is dict and
+                display.get('scope')=='DIRECT_DECLARED_MESSAGE_FMT_TEXT_ONLY'):
+            for lane in ('slot','isolated'):
+                report=display.get(lane)
+                if type(report) is not dict:continue
+                total=report.get('rows');distinct=report.get('unique');pairs=report.get('complete_call_pairs')
+                if (all(type(v) is int for v in (total,distinct,pairs)) and
+                        0<=distinct<=min(total,n,64) and 0<=total<=n and 0<=2*pairs<=distinct):
+                    out['fmt_'+lane+'_distinct']=distinct
+                    if lane=='isolated':
+                        out['fmt_isolated_pairs']=pairs
+                        if total>distinct:out['fmt_isolated_duplicates']=total-distinct
+            out['fmt_scope']='DISPLAY_ONLY'
+        for label,key in [('canonical_rows','CANONICAL_TEXT'),('adjacent','ADJACENT_PREFIX_TOKEN'),('separated','PREFIX_TOKEN_NOT_CONTIGUOUS_IN_ROW'),
                           ('typed','TYPED_TEMPLATE_EXACT'),('token_only_rows','TOKEN_WITHOUT_PREFIX_IN_ROW')]:
             v=flags.get(key,0)
             if type(v) is int and 0<=v<=n:out[label]=v

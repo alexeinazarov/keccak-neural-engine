@@ -210,7 +210,8 @@ def main():
     need(d.is_dir() and not d.is_symlink(),'private output')
     path=d/'recorder-summary.json'
     if path.exists() or path.is_symlink():return 2
-    j=Journal(path)
+    from hosted_progress import HostedJournal
+    j=HostedJournal(path,sink=sys.stderr)
     try:
         run(t,j)
         from recorder_notice import nominal
@@ -219,6 +220,7 @@ def main():
     except BaseException as e:
         j.stop(e)
         rc=2
+    j.finish_console(rc==0)
     print(json.dumps({k:j.data[k] for k in ('phase','state','transport')},sort_keys=True))
     return rc
 

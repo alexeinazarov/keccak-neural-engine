@@ -60,6 +60,7 @@ def census(d,trace,seconds=180,*,journal=None,profile='full',secondary=30):
     if journal:
         journal.data.update(instances=len(files))
         if len(files)>512:raise Stop('SCOPE_LIMIT')
+        journal.selection(len(files),sum(prio!=100 for prio,_,_ in files))
     stage('TOC_HASH')
     out.update(protocol=VERSION,toc_sha256=filedigest(toc),toc_instances=len(files))
     stage('TOC_IDENTITIES')

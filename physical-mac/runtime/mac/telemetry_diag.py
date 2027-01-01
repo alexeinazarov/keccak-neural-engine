@@ -67,6 +67,9 @@ class Journal:
         if not nominal(dict(self.data,state='DIAGNOSTIC_ONLY')):raise Stop('CONFLICT')
         self.data.update(state='DIAGNOSTIC_ONLY')
         self.flush()
+    def selection(self,total,selected):
+        # Optional console hook. The ordinary detailed journal stays unchanged.
+        pass
     def item(self,item):
         row=dict(family=family(item['schema']),ordinal=item['toc_ordinal'],instance=item['instance'],
                  run=int(item['run']),status=item['status'])

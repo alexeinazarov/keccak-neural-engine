@@ -225,6 +225,19 @@ func runFixture(_ root:URL) throws {
     var rejected=false
     do {_=try RunTicket(broken,true)} catch {rejected=true}
     try require(rejected)
+    let ordinaryKeys=Set(["iteration","start_ns","end_ns","exact","route"])
+    let ordinary=controlRow("gpu",2,100,200,false,110,190,"test",(1.0,2.0),(1.2,1.8))
+    try require(Set(ordinary.keys)==ordinaryKeys)
+    try require(ordinary["route"] as? String=="gpu" && ordinary["exact"] as? Bool==true)
+    let extended=controlRow("gpu",2,100,200,true,110,190,"test",(1.0,2.0),(1.2,1.8))
+    try require(Set(extended.keys)==ordinaryKeys.union(["completed","commit_before_ns","wait_return_ns",
+        "command_label","schedule_cpu_start_host_s","schedule_cpu_end_host_s","gpu_start_host_s","gpu_end_host_s"]))
+    try require(extended["command_label"] as? String=="test-2" && extended["completed"] as? Bool==true
+        && extended["commit_before_ns"] as? UInt64==110 && extended["wait_return_ns"] as? UInt64==190)
+    let noCounters=controlRow("gpu",2,100,200,true,110,190,nil,nil,nil)
+    try require(Set(noCounters.keys)==ordinaryKeys.union(["completed","commit_before_ns","wait_return_ns"]))
+    let cpuControl=controlRow("cpu",2,100,200,true,110,190,"test",(1.0,2.0),(1.2,1.8))
+    try require(Set(cpuControl.keys)==ordinaryKeys)
     let cpu=deltaCPU(["lo":1,"hi":3,"process":5,"thread":2],["lo":7,"hi":9,"process":8,"thread":4])
     try require(cpu["status"] as? String=="SAMPLED" && cpu["process_ns"] as? UInt64==3 &&
         cpu["thread_ns"] as? UInt64==2 && cpu["elapsed_lower_ns"] as? UInt64==4 &&

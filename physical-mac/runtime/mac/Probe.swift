@@ -150,7 +150,30 @@ func deltaCPU(_ a:[String:UInt64],_ b:[String:UInt64])->[String:Any] {
             "elapsed_lower_ns":l-hi,"elapsed_upper_ns":h-lo]
 }
 
-func knownControl(_ mode: String, _ traced: Bool, _ reps: Int, token: String = captureV2, library: URL? = nil, gpuTag:String? = nil) throws -> [[String:Any]] {
+// Preserve the closed standalone-control schema. The paired diagnostic is the
+// private, extended telemetry cohort; do not extend ordinary result archives.
+func controlRow(_ mode:String,_ i:Int,_ t:UInt64,_ end:UInt64,_ pairedTelemetry:Bool,
+                _ submitAt:UInt64,_ returnedAt:UInt64,_ gpuTag:String?,
+                _ cpuSchedule:(Double,Double)?,_ gpuTimes:(Double,Double)?)->[String:Any] {
+    var row:[String:Any]=["iteration":i,"start_ns":t,"end_ns":end,"exact":true,"route":mode]
+    if pairedTelemetry && mode=="gpu" {
+        row["completed"]=true
+        row["commit_before_ns"]=submitAt
+        row["wait_return_ns"]=returnedAt
+        if let tag=gpuTag {row["command_label"]=tag+"-"+String(i)}
+        if let times=cpuSchedule {
+            row["schedule_cpu_start_host_s"]=times.0
+            row["schedule_cpu_end_host_s"]=times.1
+        }
+        if let times=gpuTimes {
+            row["gpu_start_host_s"]=times.0
+            row["gpu_end_host_s"]=times.1
+        }
+    }
+    return row
+}
+
+func knownControl(_ mode: String, _ traced: Bool, _ reps: Int, token: String = captureV2, library: URL? = nil, gpuTag:String? = nil, pairedTelemetry:Bool = false) throws -> [[String:Any]] {
     let n = 1 << 20
     var use: MTLComputePipelineState?
     var queue: MTLCommandQueue?
@@ -199,15 +222,17 @@ func knownControl(_ mode: String, _ traced: Bool, _ reps: Int, token: String = c
             enc.dispatchThreads(MTLSize(width:n,height:1,depth:1),
                                 threadsPerThreadgroup:MTLSize(width:min(256,p.maxTotalThreadsPerThreadgroup),height:1,depth:1))
             enc.endEncoding()
-            submitAt=now()
+            if pairedTelemetry {submitAt=now()}
             c.commit()
             c.waitUntilCompleted()
-            returnedAt=now()
+            if pairedTelemetry {returnedAt=now()}
             guard c.status == .completed else { throw Issue.gpu }
-            let gs=c.gpuStartTime,ge=c.gpuEndTime
-            let ks=c.kernelStartTime,ke=c.kernelEndTime
-            if gs.isFinite && ge.isFinite && gs>0 && ge>gs {gpuTimes=(gs,ge)}
-            if ks.isFinite && ke.isFinite && ks>0 && ke>=ks {cpuSchedule=(ks,ke)}
+            if pairedTelemetry {
+                let gs=c.gpuStartTime,ge=c.gpuEndTime
+                let ks=c.kernelStartTime,ke=c.kernelEndTime
+                if gs.isFinite && ge.isFinite && gs>0 && ge>gs {gpuTimes=(gs,ge)}
+                if ks.isFinite && ke.isFinite && ks>0 && ke>=ks {cpuSchedule=(ks,ke)}
+            }
         } else {
             for j in 0..<n { output[j] = UInt32(j) &* 13 &+ r }
         }
@@ -223,21 +248,7 @@ func knownControl(_ mode: String, _ traced: Bool, _ reps: Int, token: String = c
         for j in 0..<n {
             if output[j] != UInt32(13*j+i+1) { throw Issue.value }
         }
-        rows.append(["iteration":i,"start_ns":t,"end_ns":end,"exact":true,"route":mode])
-        if mode=="gpu" {
-            rows[i]["completed"]=true
-            rows[i]["commit_before_ns"]=submitAt
-            rows[i]["wait_return_ns"]=returnedAt
-            if let tag=gpuTag {rows[i]["command_label"]=tag+"-"+String(i)}
-            if let times=cpuSchedule {
-                rows[i]["schedule_cpu_start_host_s"]=times.0
-                rows[i]["schedule_cpu_end_host_s"]=times.1
-            }
-        }
-        if let times=gpuTimes {
-            rows[i]["gpu_start_host_s"]=times.0
-            rows[i]["gpu_end_host_s"]=times.1
-        }
+        rows.append(controlRow(mode,i,t,end,pairedTelemetry,submitAt,returnedAt,gpuTag,cpuSchedule,gpuTimes))
         if traced {
             rows[i]["signpost_id"]=String(id.rawValue)
             rows[i]["outer_begin"] = outerBegin
@@ -451,7 +462,7 @@ func run() throws {
         if trace { Thread.sleep(forTimeInterval: 2) }
         for kind in ["cpu","gpu"] {
             let unique = UUID().uuidString.replacingOccurrences(of:"-",with:"").lowercased()
-            extras[kind] = try knownControl(kind,trace,2,token:unique,library:library,gpuTag:ticket?.gpuTag)
+            extras[kind] = try knownControl(kind,trace,2,token:unique,library:library,gpuTag:ticket?.gpuTag,pairedTelemetry:true)
         }
     }
     if ["predict","panel-cpu","paired"].contains(args[1]) {

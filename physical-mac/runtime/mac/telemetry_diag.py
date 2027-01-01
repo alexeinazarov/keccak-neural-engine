@@ -41,7 +41,7 @@ class Journal:
     # Only controlled scalars go into this object. Never merge an index, receipt or tool result.
     def __init__(self,path=None,clock=time.monotonic):
         self.path=path;self.clock=clock;self.t0=clock()
-        self.data=dict(schema='hosted-recorder/2',state='INCOMPLETE',phase='PRECHECK',
+        self.data=dict(schema='hosted-recorder/3',state='INCOMPLETE',phase='PRECHECK',
             transport='UNRESOLVED',event_loss='UNKNOWN',request_device_link='UNVERIFIED',
             placement='UNRESOLVED',record_attempts=0,stages=[],tables=[],scope='HOSTED_W8_CPU')
         self.flush()
@@ -60,8 +60,11 @@ class Journal:
         self.data.update(state='STOPPED',reason=category(e),elapsed_ms=int(1000*(self.clock()-self.t0)))
         self.flush()
     def done(self):
-        self.data.update(state='DIAGNOSTIC_ONLY')
+        from recorder_notice import nominal
         self.mark('ROW_SCREEN_ONLY')
+        if not nominal(dict(self.data,state='DIAGNOSTIC_ONLY')):raise Stop('CONFLICT')
+        self.data.update(state='DIAGNOSTIC_ONLY')
+        self.flush()
     def item(self,item):
         row=dict(family=family(item['schema']),ordinal=item['toc_ordinal'],instance=item['instance'],
                  run=int(item['run']),status=item['status'])
@@ -126,10 +129,113 @@ def complete(result,n=32):
     return (result['marker_distinct']==2*n and not result['marker_duplicates'] and
             not result['unexpected_markers'])
 
+def inspect_primary(d,t,token,pid,sha):
+    """Independent diagnostics only. xml_bind still checks the full cohort."""
+    if not re.fullmatch(r'table-[0-9]+[.]xml',t['file']):return dict(code='FILE')
+    path=d/t['file']
+    if path.is_symlink() or not path.is_file():return dict(code='FILE')
+    if sha(path)!=t['sha256']:return dict(code='HASH')
+    nodes=count=outside=nested=wrapped=tail=conflicts=flat=0
+    expected=dict(subsystem='org.keccak.study',category='Permutation',signpostName='Prediction',
+                  eventType='signpostEvent',processID=str(pid))
+    literal=False;fields={}
+    core=family(t['schema'])=='coreml'
+    hollow=0;declarations=set();fields_pid=set()
+    # These are literal field counts, never request, device or process attribution.
+    pid_counts=dict(same=0,different=0,unreadable=0,absent=0)
+    stack=[];echo='NO_NODE'
+    for ev,e in ET.iterparse(path,events=('start','end')):
+        tag=e.tag.split('}')[-1]
+        if ev=='start':
+            if tag=='node':
+                nodes+=1
+                x=e.get('xpath');planned=t['xpath']
+                base=re.sub(r'\[[0-9]+\]$','',planned)
+                if x is None:echo='MISSING'
+                elif x==planned:echo='EXACT'
+                elif x.replace("'",'"')==planned:echo='QUOTE_ONLY'
+                elif x==base:echo='NO_RANK'
+                elif re.fullmatch(re.escape(base)+r'\[[0-9]+\]',x):echo='OTHER_RANK'
+                else:echo='OTHER'
+            if core and tag=='schema' and stack and stack[-1]=='node' and e.get('name'):
+                declarations.add('MATCH' if e.get('name')==t['schema'] else 'DIFFERENT')
+            if tag=='row':
+                fields_pid=set()
+                count+=1;literal=False;fields={}
+                if 'node' not in stack:outside+=1
+                elif 'row' in stack:nested+=1
+                elif stack[-1]!='node':wrapped+=1
+            if len(stack)>=256:raise Stop('SCOPE_LIMIT')
+            stack.append(tag)
+        else:
+            # Only compare explicit same-row scalar values. Never follow unqualified references.
+            if len(stack)>1 and stack[-2]=='row' and not len(e):
+                for v in (e.text,e.get('fmt')):
+                    if not v:continue
+                    if tag in expected:fields.setdefault(tag,set()).add(v)
+                    if token and v.startswith('v2 cap='+token+' ') and MARK.fullmatch(v):literal=True
+            if core and tag=='processID' and len(stack)>1 and stack[-2]=='row':
+                # Limit to direct decimal scalar fields, with no lookup through references.
+                values={v.strip() for v in (e.text,e.get('fmt')) if v and v.strip()}
+                if len(e) or 'ref' in e.attrib or not values:
+                    fields_pid.add('opaque')
+                for v in values:
+                    fields_pid.add(v if re.fullmatch('[1-9][0-9]{0,9}',v) else 'opaque')
+            if core and tag=='row':
+                key=('absent' if not fields_pid else
+                     'unreadable' if len(fields_pid)!=1 or 'opaque' in fields_pid or type(pid) is not int or pid<=0 else
+                     'same' if fields_pid=={str(pid)} else 'different')
+                pid_counts[key]+=1
+            if core and tag=='row' and not len(e) and not e.attrib and not (e.text or '').strip():
+                hollow+=1
+            if tag=='row' and literal:
+                if any(v!={expected[k]} for k,v in fields.items()):conflicts+=1
+                elif len(fields)==len(expected):flat+=1
+            if token and 'v2 cap='+token in (e.tail or ''):tail+=1
+            stack.pop();e.clear()
+    code=('NODE_COUNT' if nodes!=1 else 'ECHO' if echo!='EXACT' else
+          'OUTSIDE' if outside else 'NESTED' if nested else 'WRAPPED' if wrapped else
+          'ROW_COUNT' if count!=t['rows'] or bool(count)!=(t['status']=='rows') else
+          'TAIL' if tail else 'SIBLING_CONFLICT' if conflicts else 'OK')
+    out=dict(code=code,nodes=nodes,echo=echo,rows=count,outside=outside,nested=nested,wrapped=wrapped,tail=tail,conflicts=conflicts,flat=flat)
+    # A content-free row alone cannot qualify the export. An opaque row still proves no device attribution.
+    if core:
+        out['direct_pid_literals']=pid_counts
+        out['declaration']='DIFFERENT' if 'DIFFERENT' in declarations else 'MATCH' if declarations else 'ABSENT'
+        if code=='OK' and out['declaration']=='DIFFERENT':out['code']='SCHEMA_DIFFERENCE'
+    if hollow:
+        out['empty_elements']=hollow
+        if code=='OK' and hollow==count:out['code']='EMPTY_ELEMENTS_ONLY'
+    if token and family(t['schema']) in ('os','os_args') and not nested:
+        # Even with a bad echo keep a separate UNBOUND occurrence count.
+        try:
+            a=screen(d,{t['file']:(t['schema'],count)},token)
+            out['field_hits']=a['marker_distinct']
+        except Exception:out['field_scan_failed']=True
+    return out
+
+
+def xml_snapshot(d,tables,r,receipt,sha):
+    tok=receipt.get('capture')
+    if type(tok)!=str or not re.fullmatch('[0-9a-f]{32}',tok):tok=None
+    for t,row in zip(tables,r['tables'],strict=True):
+        if row['ordinal']!=t['toc_ordinal']:raise Stop('CONFLICT')
+        if row['family'] not in PRIMARY or t['status'] not in ('rows','empty'):continue
+        try:a=inspect_primary(d,t,tok,receipt.get('producer_pid'),sha)
+        except Exception as e:a=dict(code=category(e))
+        row['audit']=a
+        if a['code']!='OK':
+            r.setdefault('first_xml_fault',dict(ordinal=row['ordinal'],code=a['code']))
+    r['core_export_rows']=sum(t.get('rows',0) for t in tables if
+        family(t['schema'])=='coreml' and t['status'] in ('rows','empty'))
+
+
+
 def diagnose(d,trace,receipt,observer,j,census,inventory,save,stream,sha,profile='primary'):
     """Independent lanes on one saved capture. All omissions keep strict eligibility closed."""
     if profile not in ('primary','full'):raise ValueError('bad profile')
-    r=j.data;r.update(profile=profile,budget_ms=140000,coverage='UNKNOWN',stream='UNKNOWN')
+    r=j.data;r.update(profile=profile,budget_ms=180000,secondary_ms=150000,coverage='UNKNOWN',stream='UNKNOWN',
+             live_match=observer.get('matched') is True,live_alive=observer.get('alive_after') is True)
     obs=d/'observer-private'
     j.mark('OBSERVER_INVENTORY')
     try:
@@ -141,13 +247,22 @@ def diagnose(d,trace,receipt,observer,j,census,inventory,save,stream,sha,profile
         j.mark('OBSERVER_REPLAY')
         if index['observer_files']:
             from observer_census import observe
-            r['observer_screen']=observe(d,index,receipt,paired=False)
+            try:r['observer_screen']=observe(d,index,receipt,paired=False)
+            except Exception as e:r['observer_screen']=dict(state='UNAVAILABLE',reason=category(e))
             j.flush()
-        try:r.update(stream_endpoints=stream(d,index,receipt),process_matches_observer=True,stream='MATCHED')
+        try:
+            r.update(stream_endpoints=stream(d,index,receipt),process_matches_observer=True,stream='MATCHED')
+            if r.get('observer_screen',{}).get('state')!='STRUCTURE_ONLY':r['stream']='COHORT_CONFLICT'
         except Exception as e:r.update(stream='REPLAY_ERROR',stream_reason=category(e))
+    j.flush()
+    if not trace.is_dir() or trace.is_symlink():
+        j.mark('RECORD_CHECK');raise Stop('NO_TRACE')
     j.mark('CENSUS')
-    idx=census(d,trace,seconds=140,journal=j,profile=profile)
+    idx=census(d,trace,seconds=180,journal=j,profile=profile,secondary=150)
     idx.update(index)
+    # Preserve the exported counts before any fatal bind, including on partial coverage.
+    j.mark('EXPORT_AUDIT')
+    xml_snapshot(d,idx['tables'],r,receipt,sha)
     j.mark('INDEX_WRITE')
     save(d/'index.json',idx)
     j.mark('INDEX_READ')
@@ -180,16 +295,20 @@ def diagnose(d,trace,receipt,observer,j,census,inventory,save,stream,sha,profile
     if not has_os:raise Stop('NO_MARKER_TABLE')
     # Preserve a primary screen even if ancillary work failed. Never alter the original index.
     j.mark('PRIMARY_BIND')
-    view=xml_bind(d,{'tables':primary})
+    def bind(data,strict):
+        progress={}
+        try:return xml_bind(d,data,require_selector_echo=strict,progress=progress)
+        except Exception:
+            r['bind_failure']=progress
+            raise
+    view=bind({'tables':primary},False)
+    if any(t.get('audit',{}).get('code') not in (None,'OK','ECHO') for t in r['tables']):
+        raise Stop('UNBOUND_ROW')
     j.mark('SELECTOR_ECHO')
-    # Missing selector echo is unqualified even when a selector was planned correctly.
-    echoes=True
-    for t in primary:
-        for _,e in ET.iterparse(d/t['file'],events=('start',)):
-            if e.tag.split('}')[-1]=='node':
-                if e.get('xpath')!=t['xpath']:echoes=False
-                break
-    r.update(primary_selector_echo=echoes)
+    r['primary_selector_echo']=echoes=not any('audit' in t and t['audit'].get('echo')!='EXACT' for t in r['tables'])
+    if not echoes:raise Stop('MISSING_SELECTOR')
+    if r.get('producer_error') and not receipt.get('capture'):
+        j.mark('RECEIPT');raise Stop('CONFLICT')
     j.mark('ROW_SCREEN')
     loc=[]
     r.update(screen(d,view,receipt['capture'],locators=loc))
@@ -199,9 +318,7 @@ def diagnose(d,trace,receipt,observer,j,census,inventory,save,stream,sha,profile
     if incomplete:
         j.mark('TABLE_COVERAGE');raise Stop('COVERAGE')
     j.mark('XML_BIND')
-    xml_bind(d,idx)
-    if not echoes:
-        j.mark('SELECTOR_ECHO');raise Stop('MISSING_SELECTOR')
+    bind(idx,True)
     if not complete(r):
         j.mark('ROW_SCREEN');raise Stop('ROW_LITERAL_GAP')
     j.mark('COREML_ROWS')
@@ -216,4 +333,6 @@ def diagnose(d,trace,receipt,observer,j,census,inventory,save,stream,sha,profile
     if r['stream']!='MATCHED':
         j.mark('OBSERVER_INVENTORY' if r['stream']=='INVENTORY_ERROR' else 'OBSERVER_REPLAY')
         raise Stop('OBSERVER_FAILURE')
+    if r.get('producer_error'):
+        j.mark(r['producer_error']['stage']);raise Stop('CONFLICT')
     j.done()

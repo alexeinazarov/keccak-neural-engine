@@ -6,20 +6,24 @@ RX=re.compile(r'v2 cap=([a-f0-9]{32}) call=([0-9]+) mode=(predict|gpu|cpu|ping) 
 PRED='subsystem == "org.keccak.study" AND category == "Permutation"'
 def normalized(line):
     try:v=json.loads(line)
-    except ValueError:return None
+    except (ValueError,RecursionError):return None
     if not isinstance(v,dict) or v.get('subsystem')!='org.keccak.study' or v.get('category')!='Permutation':return None
-    m=RX.fullmatch(v.get('eventMessage') or '')
+    if not isinstance(v.get('eventMessage'),str):return None
+    m=RX.fullmatch(v['eventMessage'])
     if not m:return None
     tok,n,mode,phase=m.groups()
+    if len(n)>10:return None
     return dict(token=tok,i=int(n),mode=mode,phase=phase)
 def pairs(rows,tok,mode,n):
     r=[(v['i'],v['mode'],v['phase']) for v in rows if v['token']==tok]
     want=[(i,mode,ph) for i in range(n) for ph in 'BE']
     if r!=want:raise ValueError('missing, duplicate, reordered or mismatched observer endpoints')
     return len(r)
-def verify_raw(folder,index,capture,mode):
+def verify_raw(folder,index,capture,mode,*,progress=None):
     """Re-read original private observer bytes, not just self-reported phase counts."""
     from witness_v2 import need,fingerprint
+    if progress is None:progress={}
+    progress['raw_gate']='INVENTORY'
     d=Path(folder)/'observer-private';need(d.is_dir() and not d.is_symlink(),'observer directory unavailable')
     expected=index.get('observer_files',{})
     need(set(expected)=={'observer-private.ndjson','observer-private.err','observer-tokens.json'} and {p.name for p in d.iterdir()}==set(expected),'observer inventory')
@@ -28,7 +32,9 @@ def verify_raw(folder,index,capture,mode):
     raw=d/'observer-private.ndjson';need(raw.stat().st_size<=128*1024**2,'observer XML/NDJSON too large for bounded replay')
     # Explicit, uncommissioned transport profile. Unknown variants require local review.
     obs=index['observer'];rows=[];pids=set()
+    progress['raw_gate']='EXIT'
     need(obs.get('observer_exit') in (0,-signal.SIGINT,130),'observer exit')
+    progress['raw_gate']='RECORDS'
     with raw.open('rb') as f:
         for line in f:
             obj=json.loads(line)
@@ -42,8 +48,11 @@ def verify_raw(folder,index,capture,mode):
                 need(type(pid) is int and pid>0,'missing workload process')
                 pids.add(pid)
             rows.append(row)
+    progress['raw_gate']='PID_SET'
     need(len(pids)==1,'conflicting workload processes')
+    progress['raw_gate']='DERIVATION'
     need(rows==json.loads((d/'observer-tokens.json').read_text()),'observer token derivation differs')
+    progress['raw_gate']='PHASES'
     need(pairs(rows,capture,mode,32)==64 and [r for r in rows if r['token']==capture]==index['observer']['phases'],'observer phases differ')
     loc=[i for i,r in enumerate(rows) if r['token']==capture]
     def ping_in(chunk,tok):
@@ -52,6 +61,7 @@ def verify_raw(folder,index,capture,mode):
             local=[(r['i'],r['mode'],r['phase']) for r in chunk if r['token']==tok]
             if actual==local==[(0,'ping','B'),(0,'ping','E')]:return True
         return False
+    progress['raw_gate']='SENTINELS'
     need(ping_in(rows[:loc[0]],obs.get('pre_token')) and ping_in(rows[loc[-1]+1:],obs.get('post_token')),'observer sentinel not observed before and after workload')
     return True
 def run(target,mode,command,d,calls,*,ping_attempts=7):
@@ -126,6 +136,6 @@ def run(target,mode,command,d,calls,*,ping_attempts=7):
             state['phases']=[x for x in snap() if x['token']==c['capture']]
             if state['observer_exit'] not in (0,-signal.SIGINT,130):raise ValueError('observer exit')
             state['matched']=True
-        except (KeyError,ValueError):state['failure']='workload_endpoints'
+        except (OSError,KeyError,TypeError,ValueError,RecursionError):state['failure']='workload_endpoints'
     (d/'observer-tokens.json').write_text(json.dumps(snap(),sort_keys=True))
     return rec,state

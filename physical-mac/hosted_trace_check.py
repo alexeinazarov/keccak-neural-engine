@@ -30,23 +30,29 @@ def choose(templates, tools, usage):
     return args
 
 
-def check_stream(d,idx,receipt):
+def check_stream(d,idx,receipt,*,progress=None):
+    if progress is None:progress={}
+    progress['raw_gate']='IDENTITY'
     tok=receipt['capture']
     need(re.fullmatch('[a-f0-9]{32}',tok) and type(receipt.get('producer_pid')) is int
          and receipt['producer_pid']>0,'unbound process')
     obs=idx['observer']
-    need(not obs.get('failure') and all(obs.get(k) is True for k in
-         ('ready','matched','alive_after','tail_ping')),'observer transport')
-    verify_raw(d,idx,tok,'predict')
+    progress['raw_gate']='RAW_REPLAY'
+    verify_raw(d,idx,tok,'predict',progress=progress)
+    progress['raw_gate']='WORKLOAD_PID'
     with (d/'observer-private/observer-private.ndjson').open('rb') as f:
         for line in f:
             rec=normalized(line)
             if rec is not None and rec['token']==tok:
                 need(json.loads(line).get('processID')==receipt['producer_pid'],'observer producer')
+    progress['raw_gate']='LIVE_FLAGS'
+    need(not obs.get('failure') and all(obs.get(k) is True for k in
+         ('ready','matched','alive_after','tail_ping')),'observer transport')
+    progress['raw_gate']='VERIFIED'
     return 64
 
 
-from telemetry_diag import Journal,Stop,diagnose,screen
+from telemetry_diag import Journal,Stop,diagnose,screen,category
 
 def count_tokens(d,xml,token):
     return screen(d,xml,token)
@@ -74,7 +80,12 @@ def run(t,j):
     meta,key=binding(src)
     need(meta['label']=='W8' and meta['policy']=='CPU_ONLY' and
          meta['package_sha256']==env['packages']['W8'],'control policy')
-    check_calls(src,src/'untraced.json',key,72,False,'predict')
+    def check_types(rows):
+        for c in rows:
+            need(all(type(c[k]) is int for k in ('iteration','vector','predict_ns','start_ns','end_ns')),'integer')
+            # Ordinary W8 receipts omit this field. Do not infer a readback from its absence.
+            need('policy' not in c or c['policy']=='CPU_ONLY','conflicting control policy')
+    check_types(check_calls(src,src/'untraced.json',key,72,False,'predict'))
     j.mark('TEMPLATE')
     def listing(*argv):
         j.mark({('list','templates'):'LIST_TEMPLATES',('list','instruments'):'LIST_INSTRUMENTS',('help','record'):'HELP_RECORD'}[argv])
@@ -104,23 +115,57 @@ def run(t,j):
         attempts=observer.get('sentinel_attempts',{}).get(ping_key,[])
         report[ping_key.split('_')[0]+'_ping_result']=next((q for q in
            ('observed','disabled','producer_error','no_matching_pair') if q in attempts),'unknown')
-    if not report['record_attempts']:
-        j.mark('OBSERVER_START')
-        raise Stop('PRE_PING')
-    j.mark('RECORD_CHECK')
-    if record.get('reason')=='timeout':raise Stop('TIMEOUT')
-    if record['exit']!=0:raise Stop('RECORD_FAILED')
-    if not trace.is_dir():raise Stop('NO_TRACE')
-    if not calls.is_file():raise Stop('NO_RECEIPT')
-    j.mark('VERIFY_OUTPUTS')
-    need(binding(src)[1]==key and sha(probe)==env['binary_sha256'],'binding changed')
-    rows=check_calls(src,calls,key,32,True,'predict')
-    j.mark('CLOCK_ANCHORS')
-    anchors(rows)
-    report['exact_cpu_calls']=32
-    j.mark('RECEIPT')
-    receipt=read(calls)
-    diagnose(d,trace,receipt,observer,j,census,files,write_once,check_stream,sha)
+    # A failed recorder or invalid receipt cannot become a pass. Still inspect
+    # safely retained files from this attempt. Never retry or export a timed-out child.
+    receipt={}
+    try:
+        if not report['record_attempts']:raise Stop('PRE_PING')
+        j.mark('RECORD_CHECK')
+        if record.get('reason')=='timeout':raise Stop('TIMEOUT')
+        if record['exit']!=0:raise Stop('RECORD_FAILED')
+        if not calls.is_file():raise Stop('NO_RECEIPT')
+        j.mark('VERIFY_OUTPUTS')
+        need(binding(src)[1]==key and sha(probe)==env['binary_sha256'],'binding changed')
+        stamp=sha(calls)
+        receipt=read(calls)
+        rows=check_calls(src,calls,key,32,True,'predict')
+        need(sha(calls)==stamp and receipt['calls']==rows,'receipt changed')
+        check_types(rows)
+        report['exact_cpu_calls']=32
+        j.mark('CLOCK_ANCHORS')
+        anchors(rows)
+        j.mark('RECEIPT')
+        tok=receipt.get('capture')
+        first,last=(receipt.get(k) for k in ('producer_first_uptime_ns','producer_last_uptime_ns'))
+        need(receipt.get('protocol')=='strict-witness/2.1' and type(tok) is str and
+             re.fullmatch('[a-f0-9]{32}',tok) and type(first) is type(last) is int and
+             0<first<last<2**64,'producer')
+        seen=set()
+        for c in rows:
+            if 'producer_pid' in c:
+                need(type(c['producer_pid']) is int and c['producer_pid']==receipt.get('producer_pid'),'conflicting producer')
+            sid=c.get('signpost_id')
+            need(c.get('token')==tok and type(sid) is str and re.fullmatch('[1-9][0-9]{0,19}',sid)
+                 and int(sid)<2**64 and sid not in seen,'endpoint identity')
+            seen.add(sid)
+            a,b=c['outer_begin'],c['outer_end']
+            need(type(a) is type(b) is int and first<=c['before']['lo']<=a<=c['start_ns']
+                 <c['end_ns']<=b<=c['after']['hi']<=last,'producer interval')
+        if not trace.is_dir():
+            j.mark('RECORD_CHECK');raise Stop('NO_TRACE')
+    except Exception as e:
+        report['producer_error']=dict(stage=report['phase'],reason=category(e))
+        j.flush()
+        if not report['record_attempts'] or record.get('exit')!=0 or record.get('reason')=='timeout':
+            from observer_census import observe
+            try:report['observer_screen']=observe(d,dict(observer=observer,observer_files=files(obsdir,obsdir)),{},paired=False)
+            except Exception:report['observer_screen']=dict(state='UNAVAILABLE')
+            raise
+        if not isinstance(receipt,dict):receipt={}
+    def measured_stream(folder,index,data):
+        return check_stream(folder,index,data,progress=report)
+    diagnose(d,trace,receipt,observer,j,census,files,write_once,measured_stream,sha)
+
 
 def main():
     os.umask(0o077)
@@ -133,6 +178,8 @@ def main():
     j=Journal(path)
     try:
         run(t,j)
+        from recorder_notice import nominal
+        if not nominal(read(path)):raise Stop('CONFLICT')
         rc=0
     except BaseException as e:
         j.stop(e)

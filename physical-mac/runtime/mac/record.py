@@ -29,7 +29,7 @@ def invoke(args,log,seconds):
             return dict(exit=rc,elapsed=time.monotonic()-start)
         except sp.TimeoutExpired:return dict(exit=None,reason='timeout',elapsed=time.monotonic()-start)
         except OSError as e:return dict(exit=None,reason=type(e).__name__,elapsed=time.monotonic()-start)
-def census(d,trace,seconds=180,*,journal=None,profile='full'):
+def census(d,trace,seconds=180,*,journal=None,profile='full',secondary=30):
     from telemetry_diag import order,tool_state,Stop
     if profile not in ('full','primary'):raise ValueError('bad profile')
     def stage(code):
@@ -87,7 +87,7 @@ def census(d,trace,seconds=180,*,journal=None,profile='full'):
         if journal:journal.item(item)
         # One monotonic budget including TOC. Optional work has a separate ceiling.
         if profile=='primary' and order(s)==3 and optional_end is None:
-            optional_end=min(start+seconds,time.monotonic()+30)
+            optional_end=min(start+seconds,time.monotonic()+secondary)
         deadline=optional_end if profile=='primary' and order(s)==3 else start+seconds
         stage('TABLE_ADMISSION')
         remaining=deadline-time.monotonic()

@@ -90,7 +90,7 @@ class RecorderNotice(unittest.TestCase):
                       phase='ROW_SCREEN_ONLY',state='DIAGNOSTIC_ONLY',
                       transport='UNRESOLVED',exact_cpu_calls=32,stream_endpoints=64,
                       marker_distinct=64)
-            for doc,contains in [(base,'phase=ROW_SCREEN_ONLY state=DIAGNOSTIC_ONLY'),
+            for doc,contains in [(base,'phase=UNKNOWN state=UNKNOWN'),
                     (dict(base,phase='TABLE_COVERAGE',state='STOPPED',reason='COVERAGE'),
                      'state=STOPPED transport=UNRESOLVED reason=COVERAGE'),
                     (dict(base,state='UNKNOWN\n::error::PRIVATE_MESSAGE',phase=['PRIVATE_MESSAGE'],

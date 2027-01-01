@@ -58,36 +58,50 @@ def verify_instances(toc,items):
         if i['matching_tables']>1:xpath+=f'[{n}]'
         need(i.get('xpath')==xpath,'ambiguous XPath')
     need(len(seen)==len(ids)>0,'incomplete TOC')
-def xml_bind(folder,index,*,require_selector_echo=False):
+def xml_bind(folder,index,*,require_selector_echo=False,progress=None):
     # Limit to files in the recorder folder. Recheck even the empty tables.
     files={};seen=set();groups=defaultdict(list)
+    if progress is None:progress={}
     for i in index['tables']:
+        n=i.get('toc_ordinal')
+        progress.update(code='INSTANCE',ordinal=n if type(n) is int and 1<=n<=512 else 0)
         k=(i['run'],i['schema']);n=i.get('instance',1)
         need((k,n) not in seen,'duplicate TOC instance');seen.add((k,n))
         groups[k].append((n,i['matching_tables']))
         if i['status']=='outside_filter':continue
+        progress['code']='RESULT'
         need(i['status'] in ('rows','empty') and i['export']['exit']==0,'partial export')
+        progress['code']='FILE'
         name=i['file'];need(re.fullmatch(r'table-[0-9]+\.xml',name) and name not in files,'file alias')
         path=folder/name
+        progress['code']='HASH'
         need(not path.is_symlink() and path.is_file() and fingerprint(path)==i['sha256'],'xml hash')
-        count=0;nodes=0;inside=False
+        progress['code']='XML_PARSE'
+        count=0;nodes=0;inside=False;inrow=False
         for ev,el in ET.iterparse(path,events=('start','end')):
             tag=el.tag.split('}')[-1]
             if ev=='start':
                 if tag=='node':
-                    nodes+=1;inside=True
+                    nodes+=1;inside=True;progress['code']='ECHO'
                     if require_selector_echo:
                         need('xpath' in el.attrib,'missing XML selector echo')
                     if 'xpath' in el.attrib:
                         need(el.get('xpath')==i.get('xpath'),'foreign or noncanonical XML selector')
+                    progress['code']='XML_PARSE'
                 if tag=='row':
-                    need(inside,'unscoped XML row');count+=1
+                    progress['code']='ROW_SCOPE'
+                    need(inside and not inrow,'unscoped or nested XML row');count+=1;inrow=True
+                    progress['code']='XML_PARSE'
             else:
+                if tag=='row':inrow=False
                 if tag=='node':inside=False
                 el.clear()
+        progress['code']='ROW_COUNT'
         need(count==i['rows'] and (count>0)==(i['status']=='rows'),'row count')
+        progress['code']='NODE_COUNT'
         need(nodes==1,'unknown instance selection')
         files[name]=(i['schema'],count)
+    progress.update(code='MULTIPLICITY',ordinal=0)
     for a in groups.values():
         need(sorted(a)==[(j+1,len(a)) for j in range(len(a))],'incomplete instances')
     return files

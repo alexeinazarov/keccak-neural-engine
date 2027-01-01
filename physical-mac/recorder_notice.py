@@ -7,7 +7,7 @@ PHASES=frozenset("""PRECHECK TEMPLATE LIST_TEMPLATES LIST_INSTRUMENTS HELP_RECOR
 OBSERVER_START RECORD OBSERVER_TAIL RECORD_CHECK VERIFY_OUTPUTS CLOCK_ANCHORS
 RECEIPT OBSERVER_INVENTORY OBSERVER_REPLAY CENSUS TOC_EXPORT TOC_PARSE TOC_ENUM
 TOC_HASH TOC_IDENTITIES TABLE_ADMISSION TABLE_EXPORT TABLE_BYTES TABLE_HASH
-TABLE_PARSE CENSUS_SUMMARY INDEX_WRITE INDEX_READ TOC_DIGEST TOC_PARSE_RECHECK
+TABLE_PARSE CENSUS_SUMMARY EXPORT_AUDIT INDEX_WRITE INDEX_READ TOC_DIGEST TOC_PARSE_RECHECK
 TOC_INSTANCES TABLE_COVERAGE PRIMARY_BIND SELECTOR_ECHO ROW_SCREEN LOCATOR_WRITE
 XML_BIND COREML_ROWS OBSERVER_RECHECK ROW_SCREEN_ONLY""".split())
 REASONS=frozenset("""NO_MARKER_TABLE NO_TOC NO_TABLES TOC_CHANGED MISSING_SELECTOR
@@ -28,6 +28,87 @@ def unique(items):
     return result
 
 
+def nominal(d):
+    """Single v3 success contract for the producer and its isolated notice reader."""
+    def need(b):
+        if not b:raise ValueError()
+    def same(a,b):
+        need(json.dumps(a,allow_nan=False,sort_keys=True)==json.dumps(b,allow_nan=False,sort_keys=True))
+    def number(x,minimum=0):need(type(x) is int and minimum<=x<2**63)
+    try:
+        fixed=dict(schema='hosted-recorder/3',scope='HOSTED_W8_CPU',phase='ROW_SCREEN_ONLY',
+            state='DIAGNOSTIC_ONLY',raw_gate='VERIFIED',transport='UNRESOLVED',placement='UNRESOLVED',event_loss='UNKNOWN',
+            request_device_link='UNVERIFIED',record_attempts=1,record_result='ok',toc_result='ok',
+            pre_ping_result='observed',post_ping_result='observed',stream='MATCHED',profile='primary',
+            budget_ms=180000,secondary_ms=150000,toc_limit_ms=30000,coverage='SELECTED_ONLY',omissions={},
+            exact_cpu_calls=32,stream_endpoints=64,marker_distinct=64,marker_duplicates=0,
+            unexpected_markers=0,ambiguous_fields=0,marker_tables_with_literals=1)
+        for k in ('pre_ping post_ping trace_present receipt_present live_alive live_match process_matches_observer '
+                  'marker_table_present coreml_table_present primary_complete primary_selector_echo observer_unchanged').split():
+            fixed[k]=True
+        same({k:d[k] for k in fixed},fixed)
+        numeric='record_ms toc_elapsed_ms census_ms elapsed_ms instances excluded core_export_rows'.split()
+        for k in numeric:number(d[k])
+        need(set(d)==set(fixed)|set(numeric)|{'tables','row_counts','observer_screen','stages','added_marker_instrument'})
+        need(type(d['added_marker_instrument']) is bool)
+        # Durations cannot be longer than the whole diagnostic. Do not equate timeouts and runtime.
+        need(all(d[k]<=d['elapsed_ms'] for k in ('record_ms','toc_elapsed_ms','census_ms')))
+        t=d['tables'];n=len(t)
+        need(n==d['instances'] and 1<=n<=512 and len({x['run'] for x in t})==1)
+        need(sorted(x['ordinal'] for x in t)==list(range(1,n+1)))
+        primary=dict(os=0,coreml=0,os_args=0);excluded=0;hits=0
+        for x in t:
+            for k in ('ordinal','instance','run'):number(x[k],1)
+            # A schema cannot occur more times than its entire family.
+            need(x['instance']<=sum(y['family']==x['family'] for y in t) and x['run']<10**9)
+            f=x['family']
+            need(f in 'os os_args coreml process cpu loss ane gpu gpu_submit other'.split())
+            keys={'ordinal','instance','run','status','family'}
+            if x['status']=='outside_filter':
+                need(f not in primary and set(x)==keys);excluded+=1;continue
+            for k in ('elapsed_ms','bytes','budget_left_ms','limit_ms','rows'):number(x[k]);keys.add(k)
+            need(x['tool_state']=='ok' and x['low_space'] is False and x['bytes']>0 and
+                 x['timeout_cap'] in ('per_table','global','optional') and
+                 1000<=x['limit_ms']==min(40000,x['budget_left_ms']) and x['bytes']<=256*1024**2)
+            need(x['elapsed_ms']<=d['elapsed_ms'] and x['budget_left_ms']<=d['budget_ms'])
+            need(x['timeout_cap']!='optional' or (f not in primary and x['budget_left_ms']<=d['secondary_ms']))
+            need(x['status']==('rows' if x['rows'] else 'empty'))
+            if f in primary:
+                primary[f]+=x['rows'];keys.add('audit')
+                flat=x['audit']['flat'];number(flat);need(flat<=x['rows'])
+                a=dict(code='OK',nodes=1,echo='EXACT',rows=x['rows'],outside=0,nested=0,wrapped=0,tail=0,conflicts=0,flat=flat)
+                if f!='coreml':
+                    v=x['audit']['field_hits'];number(v);need(v in (0,64) and flat<=v<=x['rows']);hits+=v;a['field_hits']=v
+                if f=='coreml':
+                    p=x['audit']['direct_pid_literals']
+                    need(type(p) is dict and set(p)=={'same','different','unreadable','absent'})
+                    for v in p.values():number(v)
+                    need(sum(p.values())==x['rows'] and x['audit']['declaration'] in ('ABSENT','MATCH'))
+                    a.update(direct_pid_literals=p,declaration=x['audit']['declaration'])
+                if f=='coreml' and 'empty_elements' in x['audit']:
+                    blank=x['audit']['empty_elements'];number(blank,1);need(blank<x['rows']);a['empty_elements']=blank
+                same(x['audit'],a)
+            need(set(x)==keys|{'timeout_cap','tool_state','low_space'})
+        same(d['row_counts'],primary)
+        need(hits==64 and excluded==d['excluded'] and primary['coreml']==d['core_export_rows']>0)
+        groups={k:dict(expected=n,matched=n,absent=0,duplicates=0,metadata_mismatch=0,pid_mismatch=0)
+                for k,n in [('pre',2),('predict',64),('post',2)]}
+        same(d['observer_screen'],dict(groups=groups,state='STRUCTURE_ONLY',sequence='AS_EXPECTED',
+            malformed_lines=0,unexpected_own_text=0,lines=dict(total=68,bad=0,counts={},first=1,last=68,locations=[])))
+        seq='''TEMPLATE LIST_TEMPLATES LIST_INSTRUMENTS HELP_RECORD OBSERVER_START RECORD OBSERVER_TAIL
+        RECORD_CHECK VERIFY_OUTPUTS CLOCK_ANCHORS RECEIPT OBSERVER_INVENTORY OBSERVER_REPLAY CENSUS
+        TOC_EXPORT TOC_PARSE TOC_ENUM TOC_HASH TOC_IDENTITIES'''.split()
+        seq+='TABLE_ADMISSION TABLE_EXPORT TABLE_BYTES TABLE_HASH TABLE_PARSE'.split()*(n-excluded)
+        seq+='''CENSUS_SUMMARY EXPORT_AUDIT INDEX_WRITE INDEX_READ TOC_DIGEST TOC_PARSE_RECHECK TOC_INSTANCES
+        TABLE_COVERAGE PRIMARY_BIND SELECTOR_ECHO ROW_SCREEN LOCATOR_WRITE XML_BIND COREML_ROWS OBSERVER_RECHECK ROW_SCREEN_ONLY'''.split()
+        need([k for k,_ in d['stages']]==seq)
+        last=0
+        for _,ms in d['stages']:number(ms,last);last=ms
+        return last==d['elapsed_ms']
+    except (ValueError,TypeError,KeyError,IndexError,RecursionError):return False
+
+
+
 def notice(path):
     doc={}
     try:
@@ -35,9 +116,10 @@ def notice(path):
             with path.open('rb') as f:raw=f.read(1024**2+1)
             if len(raw)<=1024**2:
                 candidate=json.loads(raw,object_pairs_hook=unique)
-                if (isinstance(candidate,dict) and candidate.get('schema')=='hosted-recorder/2'
+                if (isinstance(candidate,dict) and candidate.get('schema') in ('hosted-recorder/2','hosted-recorder/3')
                         and candidate.get('scope')=='HOSTED_W8_CPU'):
                     doc=candidate
+                    if doc.get('state')=='DIAGNOSTIC_ONLY' and not nominal(doc):doc={}
     except (OSError,ValueError,RecursionError):
         pass
     fields={}
@@ -47,6 +129,15 @@ def notice(path):
     for key,limit in COUNTS.items():
         value=doc.get(key)
         fields[key]=value if type(value) is int and 0<=value<=limit else -1
+    # Extra terse triage. No strings from an unvalidated field are echoed.
+    issue=doc.get('first_xml_fault')
+    if type(issue) is dict:
+        code,n=issue.get('code'),issue.get('ordinal')
+        if type(code) is str and code in ('NODE_COUNT','ECHO','OUTSIDE','NESTED','WRAPPED','ROW_COUNT','TAIL','FILE','HASH','SIBLING_CONFLICT','EMPTY_ELEMENTS_ONLY','SCHEMA_DIFFERENCE'):
+            fields['xml']=code
+            if type(n) is int and 1<=n<=512:fields['ordinal']=n
+    if doc.get('coverage') in ('PARTIAL','SELECTED_ONLY'):fields['coverage']=doc['coverage']
+    if doc.get('stream') in ('REPLAY_ERROR','COHORT_CONFLICT','MATCHED','INVENTORY_ERROR'):fields['stream']=doc['stream']
     return "::notice title=Hosted CPU recorder::"+' '.join(f'{k}={v}' for k,v in fields.items())
 
 

@@ -70,6 +70,11 @@ class Read(TestCase):
                 if c=='process':
                     p=ET.SubElement(row,'process')
                     ET.SubElement(p,'pid').text='42'
+                elif c=='thread':
+                    t=ET.SubElement(row,'thread')
+                    ET.SubElement(ET.SubElement(t,'process'),'pid').text='42'
+                elif c=='auxiliary':
+                    ET.SubElement(row,'sentinel')
                 else:
                     typ,text={'start':('start-time',str(i*100)),
                               'duration':('duration','10'),
@@ -135,6 +140,79 @@ class Read(TestCase):
                 x[0][2][-1][0].set('id','1')
             t=self.fixture(root,cols=list(n.COLUMNS)+['process'],transform=forward)
             self.assertEqual(n.read_intervals(root,[t],self.token,42,count=2)[0]['state'],'PROVENANCE_OR_DECODE_ERROR')
+
+    def test_thread_pid_crosscheck_not_binding(self):
+        def thread_variant(x,case):
+            col=x[0][0][-1]
+            ET.SubElement(col,'engineering-type').text='thread'
+            a,b=(r[-1] for r in x[0][1:])
+            if case=='mismatch':b[0][0].text='7'
+            if case=='thread-ref':
+                a.set('id','54')
+                b.clear();b.set('ref','54')
+            if case=='process-ref':
+                a[0].set('id','52')
+                b[0].clear();b[0].set('ref','52')
+            if case=='pid-ref':
+                a[0][0].set('id','53')
+                b[0][0].clear();b[0][0].set('ref','53')
+            if case=='thread-forward':
+                a.clear();a.set('ref','54');b.set('id','54')
+            if case=='missing-process':b.remove(b[0])
+            if case=='duplicate-process':
+                ET.SubElement(ET.SubElement(b,'process'),'pid').text='42'
+            if case=='missing-pid':b[0].remove(b[0][0])
+            if case=='fmt-only':b[0][0].text=None;b[0][0].set('fmt','42')
+            if case=='conflicting-fmt':b[0][0].set('fmt','7')
+            if case=='unknown-layout':b[0].tag='unknown-process'
+            if case=='wrong-type':col.find('engineering-type').text='string'
+            if case=='wrong-row-tag':b.tag='string'
+        with TemporaryDirectory() as d:
+            root=Path(d)
+            for direct in (True,False):
+                cols=list(n.COLUMNS)+(['process'] if direct else [])+['thread']
+                wanted='DIAGNOSTIC_MATCHED' if direct else 'UNBOUND_PROCESS'
+                for case in ('match','thread-ref','process-ref','pid-ref','mismatch','thread-forward',
+                             'missing-process','duplicate-process','missing-pid','fmt-only','conflicting-fmt',
+                             'unknown-layout','wrong-type','wrong-row-tag'):
+                    with self.subTest(direct=direct,case=case):
+                        t=self.fixture(root,cols=cols,transform=lambda x:thread_variant(x,case))
+                        report,roster=n.read_intervals(root,[t],self.token,42,count=2)
+                        if case in ('match','thread-ref','process-ref','pid-ref'):
+                            self.assertEqual(report,dict(state=wanted,rows=2,matched=2,pid_bound=2 if direct else 0))
+                            self.assertEqual(roster,{0:(0,10),1:(100,110)})
+                        else:
+                            self.assertNotIn(report['state'],('DIAGNOSTIC_MATCHED','UNBOUND_PROCESS'))
+                            self.assertEqual(roster,{})
+                            if case=='mismatch':self.assertEqual(report['state'],'FOREIGN_OR_CONFLICT')
+
+    def test_thread_pid_conflict_via_prior_intern(self):
+        # A previous typed process definition in an auxiliary column is
+        # only relevant when the declared thread actually references it.
+        def variant(x,kind):
+            ET.SubElement(x[0][0][-1],'engineering-type').text='thread'
+            a,b=x[0][1:]
+            old=a[-2];old.tag='thread';old.set('id','54')
+            proc=ET.SubElement(old,'process',id='52')
+            ET.SubElement(proc,'pid',id='53').text='7'
+            if kind=='thread':
+                b[-1].clear();b[-1].set('ref','54')
+            elif kind=='process':
+                b[-1][0].clear();b[-1][0].set('ref','52')
+            elif kind=='pid':
+                b[-1][0][0].clear();b[-1][0][0].set('ref','53')
+        with TemporaryDirectory() as d:
+            root=Path(d)
+            for kind in ('unreferenced','thread','process','pid'):
+                t=self.fixture(root,cols=list(n.COLUMNS)+['process','auxiliary','thread'],
+                               transform=lambda x:variant(x,kind))
+                report,roster=n.read_intervals(root,[t],self.token,42,count=2)
+                if kind=='unreferenced':
+                    self.assertEqual(report['state'],'DIAGNOSTIC_MATCHED')
+                    self.assertEqual(len(roster),2)
+                else:
+                    self.assertEqual(report['state'],'FOREIGN_OR_CONFLICT')
+                    self.assertEqual(roster,{})
 
     def test_ambiguous_schema_mixed_contents_and_display_conflicts(self):
         def variant(name,x):

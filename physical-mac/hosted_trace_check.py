@@ -162,6 +162,12 @@ def run(t,j):
     need(env['source_commit']==os.environ['GITHUB_SHA'] and
          sha(src/'probe')==sha(kit/'bin/probe')==env['binary_sha256'],'probe')
     need(sha(kit/'mac/Probe.swift')==sha(ROOT/'runtime/mac/Probe.swift'),'Swift source')
+    # Optional earlier same-workspace panel receipt. Snapshot before record;
+    # changed/missing bytes cannot become current panel evidence.
+    try:
+        from hosted_assessment import remember_panel
+        j.assessment_panel=remember_panel(t/'compatibility-receipt',env['source_commit'])
+    except Exception:pass
     # Import the verified build's dependencies, not those from a downloaded trace.
     sys.path[:0]=[str(kit),str(kit/'study'),str(kit/'ci'),str(kit/'mac')]
     from report import binding,check_calls
@@ -360,6 +366,27 @@ def inner_point_diagnostics(context):
     return out
 
 
+def builtin_interval_diagnostics(context):
+    """One optional same-saved-trace inspection; no new native-tool call."""
+    from copy import deepcopy
+    out=dict(state='UNAVAILABLE',scope='SAME_SAVED_HOSTED_INTERVALS_ONLY',
+             point_state='UNRESOLVED',point_projections=0,builtin=[],native=None)
+    try:
+        dual,d,index,receipt=context
+        dual._bound_source('builtin_interval_check.py')
+        from builtin_interval_check import inspect_builtin_intervals,SCHEMA,CUSTOM
+        from hosted_assessment import project_builtin
+        # A bound but semantically rejected export may still explain its
+        # own layout. Never pass this auxiliary handle to marker recheck.
+        audit_input=dual.native_audit_proof or dual.native_proof
+        value=inspect_builtin_intervals(d,deepcopy(index),deepcopy(receipt),sha,deepcopy(audit_input))
+        allowed={t['toc_ordinal'] for t in index['tables'] if t['schema']==SCHEMA}
+        native={t['toc_ordinal'] for t in index['tables'] if t['schema']==CUSTOM}
+        out=project_builtin(value,allowed,native)
+    except Exception:pass
+    return out
+
+
 def main():
     os.umask(0o077)
     t=Path(os.environ['RUNNER_TEMP']).resolve()
@@ -378,12 +405,23 @@ def main():
     except BaseException as e:
         j.stop(e)
         rc=2
+    marker=inner=builtin=None
+    # Bind output bytes when they are retained, independently of optional
+    # subsequent analysis. Never echo these local receipt digests to console.
+    stamps={}
+    def assessment_stamp(key,path):
+        try:
+            if path.is_file() and not path.is_symlink():stamps[key]=sha(path)
+        except Exception:pass
+    assessment_stamp('recorder',path)
+    if getattr(j,'marker_dual',None) is not None:assessment_stamp('dual',d/'dual-path-diagnostics.json')
     # Separate marker-only receipt and status. Errors here must not change
     # the legacy outcome, its JSON, or its exit code.
     try:
         from marker_calibration import make_receipt,fields
         marker=make_receipt(d,j.data,getattr(j,'marker_dual',{}),getattr(j,'marker_binding','NOT_RECHECKED'))
         write_once(d/'marker-calibration.json',marker)
+        assessment_stamp('marker',d/'marker-calibration.json')
         j._safe(j._emit,'Marker-only calibration: '+' '.join(f'{k}={v}' for k,v in fields(marker).items()))
     except Exception:
         try:j._safe(j._emit,'Marker-only calibration unavailable; legacy recorder status retained.')
@@ -394,8 +432,31 @@ def main():
         try:
             inner=inner_point_diagnostics(j.inner_context)
             write_once(d/'inner-point-diagnostics.json',inner)
+            assessment_stamp('inner',d/'inner-point-diagnostics.json')
             try:j._safe(j._emit,f'Inner point audit: {inner["state"]}; projections={inner["projection_count"]}; no attribution.')
             except Exception:pass
+        except Exception:pass
+    # Independently inspect already exported singular and custom interval views.
+    if hasattr(j,'inner_context'):
+        try:
+            builtin=builtin_interval_diagnostics(j.inner_context)
+            write_once(d/'builtin-interval-diagnostics.json',builtin)
+            assessment_stamp('builtin',d/'builtin-interval-diagnostics.json')
+            try:j._safe(j._emit,f'Interval layout audit: {builtin["state"]}; built-in views={len(builtin["builtin"])}; no attribution.')
+            except Exception:pass
+        except Exception:pass
+    # One final independent assessment of the existing same-session outputs.
+    # This never changes the legacy result, even if a diagnostic cannot read.
+    try:
+        from hosted_assessment import capture,console
+        assessment=capture(d,dict(recorder=j.data,dual=getattr(j,'marker_dual',None),
+                           marker=marker,inner=inner,builtin=builtin,panel=getattr(j,'assessment_panel',None)),
+                           getattr(j,'marker_binding','NOT_RECHECKED'),stamps=stamps)
+        write_once(d/'hosted-assessment.json',assessment)
+        try:j._safe(j._emit,'Hosted assessment: '+console(assessment))
+        except Exception:pass
+    except Exception:
+        try:j._safe(j._emit,'Hosted assessment unavailable; original recorder status retained.')
         except Exception:pass
     j.finish_console(rc==0)
     print(json.dumps({k:j.data[k] for k in ('phase','state','transport')},sort_keys=True))

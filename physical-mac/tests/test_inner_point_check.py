@@ -1,7 +1,7 @@
 """Read-only synthetic exact point projections with independent inner-row values."""
 from pathlib import Path
 from xml.etree import ElementTree as ET
-from unittest.mock import patch
+from unittest.mock import Mock,patch
 import tempfile,json,unittest
 from test_message_refs import rows64
 from test_message12 import construct,row12
@@ -51,11 +51,39 @@ def make_rows(fault=None,mixed=False,empty=False):
         if fault=='mixed-joint':
             inner[0][1].find('process/pid').text='12'
             inner[2][5].text='999'
+    if fault in ('signature','ratio','signature-ref','signature-role','signature-missing','ratio-time','ratio-id'):
+        for i,v in enumerate(inner):
+            v[5].text=str(900+i//2)
+            # Four disjoint raw ratio bins, with exact boundary tests.
+            v[0].text=str(START+100*(i//2)+(2 if i%2==0 else (22,25,47,70)[(i//2)%4]))
+            for col in (6,9,10):v[col].text=PRIVATE+str(col)
+        if fault=='signature':
+            inner[1][6].text='different arbitrary name'
+            inner[2][6].text=inner[3][6].text='different arbitrary name'
+            inner[4][10].text=inner[5][10].text='CoreML'
+            inner[6][9].text=inner[7][9].text='com.apple.metal'
+            inner[8][9].text=inner[9][9].text='com.apple.metal.suffix'
+            inner[10][9].text=inner[11][9].text='prefix.com.apple.ane'
+        if fault=='signature-ref':
+            inner[0][6].set('id','8001');inner[1][6]=ET.Element('signpost-name',ref='8001',fmt=PRIVATE+'fmt')
+            inner[2][6]=ET.Element('signpost-name',ref='8001');inner[3][6]=ET.Element('signpost-name',ref='8001')
+        if fault=='signature-role':
+            inner[0][10].set('id','8001');inner[1][6]=ET.Element('signpost-name',ref='8001')
+        if fault=='signature-missing':
+            inner[0][6].text=inner[1][6].text='<private>'
+            inner[2][6].text=None;inner[2][6].set('fmt',PRIVATE+'6')
+            inner[4][6]=ET.Element('signpost-name',ref='8001')
+            inner[5][6].set('id','8001')
+        if fault=='ratio-time':inner[0][0]=ET.Element('event-time',ref=rows[10][0].get('id'))
+        if fault=='ratio-id':
+            inner[0][5].text=inner[1][5].text='500' # not distinct from outer
+            rows[14][5].text='800' # outer marker call 1 ID disagrees with receipt
+            inner[4][1].find('process/pid').text='12' # substituted producer
     return rows
 
 
 class InnerPoints(unittest.TestCase):
-    def run_check(self,*,fault=None,mixed=False,empty=False):
+    def run_check(self,*,fault=None,mixed=False,empty=False,sanitized=False):
         with tempfile.TemporaryDirectory() as td:
             d=Path(td);rows=make_rows(fault,mixed,empty)
             toc,items=construct(d,rows);p=d/items[1]['file'];tree=ET.parse(p)
@@ -72,10 +100,18 @@ class InnerPoints(unittest.TestCase):
             if fault=='optional':
                 with patch.object(check,'parse_points',side_effect=RuntimeError(PRIVATE)):
                     r=check.inspect_inner_points(d,idx,receipt,host.sha)
+            elif sanitized:
+                bound=Mock();r=host.inner_point_diagnostics((bound,d,idx,receipt))
+                bound._bound_source.assert_called_once_with('inner_point_check.py')
             else:r=check.inspect_inner_points(d,idx,receipt,host.sha)
             raw=json.dumps(r)
             for x in (TOKEN,PRIVATE,str(START),'/tmp/'):self.assertNotIn(x,raw)
             self.assertEqual(r['placement'],'UNRESOLVED')
+            self.assertNotIn('different arbitrary name',raw)
+            for p in r['projections']:
+                if 'pair_counts' in p:
+                    self.assertEqual(set(p['pair_counts']),set(check.PAIR_KEYS))
+                    self.assertTrue(all(type(v) is int and 0<=v<=p['gaps_two'] for v in p['pair_counts'].values()))
             return r
 
     def test_exact_positions_and_all_raw_matches(self):
@@ -123,3 +159,40 @@ class InnerPoints(unittest.TestCase):
         self.assertNotIn('pair_counts',r['projections'][0])
         r=self.run_check(fault='stale');self.assertEqual(r['state'],'UNAVAILABLE')
         self.assertEqual(r['projections'],[])
+
+    def test_exact_raw_labels_and_no_public_values_through_sanitizer(self):
+        c=self.run_check(fault='signature',sanitized=True)['projections'][0]['pair_counts']
+        self.assertEqual(c['name_raw_different_pairs'],1)
+        self.assertEqual(c['name_raw_equal_pairs'],31)
+        self.assertEqual(c['name_raw_unresolved_pairs'],0)
+        self.assertEqual(c['coherent_label_signature_pairs'],31)
+        self.assertEqual(c['joint_coherent_label_signature_pairs'],31)
+        self.assertEqual(c['distinct_coherent_label_signatures'],6)
+        self.assertEqual(c['largest_coherent_label_signature_pairs'],26)
+        self.assertEqual(c['both_coreml_lexical_hint_pairs'],1)
+        self.assertEqual(c['both_coreml_subsystem_hint_pairs'],0)
+        self.assertEqual(c['both_metal_lexical_hint_pairs'],1)
+        self.assertEqual(c['both_ane_lexical_hint_pairs'],0)
+        self.assertEqual(c['raw_duration_ratio_pairs'],31)
+
+    def test_reference_roles_and_missing_redacted_labels(self):
+        for fault,known,missing in [('signature-ref',32,0),('signature-role',31,1),('signature-missing',29,3)]:
+            with self.subTest(fault=fault):
+                c=self.run_check(fault=fault)['projections'][0]['pair_counts']
+                self.assertEqual(c['name_raw_equal_pairs'],known)
+                self.assertEqual(c['name_raw_unresolved_pairs'],missing)
+                self.assertEqual(c['name_raw_different_pairs'],0)
+                self.assertEqual(c['coherent_label_signature_pairs'],known)
+                self.assertEqual(c['raw_duration_ratio_pairs'],known)
+
+    def test_conditional_ratio_bins_and_substituted_identity(self):
+        for fault,expected in [('ratio',32),('ratio-time',31),('ratio-id',29)]:
+            with self.subTest(fault=fault):
+                c=self.run_check(fault=fault,sanitized=True)['projections'][0]['pair_counts']
+                self.assertEqual(c['coherent_label_signature_pairs'],32)
+                self.assertEqual(c['raw_duration_ratio_pairs'],expected)
+                self.assertEqual(c['raw_duration_ratio_unresolved_pairs'],32-expected)
+                bins=[c['raw_duration_ratio_'+k+'_pairs'] for k in
+                      ('lt_quarter','quarter_to_half','half_to_three_quarters','ge_three_quarters')]
+                self.assertEqual(sum(bins),expected)
+                if fault=='ratio':self.assertEqual(bins,[8,8,8,8])

@@ -16,6 +16,25 @@ BASIS='BOUND_POINT_ROW_CONTAINMENT_AND_RAW_IDENTITY_ONLY'
 ROLES={'thread':'thread','process':'process','identifier':'os-signpost-identifier',
        'subsystem':'subsystem','category':'category','name':'signpost-name','event-type':'event-type'}
 LABELS={'subsystem':'org.keccak.study','category':'Permutation','signpost-name':'Prediction'}
+# Case-sensitive equality against a short, explicit vocabulary. These are
+# candidate spellings only, NOT a catalogue of actual Instruments emitters.
+HINTS={
+    'coreml':frozenset(('CoreML','Core ML','com.apple.CoreML','com.apple.coreml')),
+    'mlcompute':frozenset(('MLCompute','ML Compute','com.apple.MLCompute','com.apple.mlcompute')),
+    'ane':frozenset(('ANE','Apple Neural Engine','NeuralEngine','com.apple.ANE','com.apple.ane',
+                     'com.apple.NeuralEngine','com.apple.neuralengine')),
+    'metal':frozenset(('Metal','com.apple.Metal','com.apple.metal')),
+    'espresso':frozenset(('Espresso','com.apple.Espresso','com.apple.espresso')),
+}
+LABEL_KEYS={'subsystem':'subsystem','category':'category','signpost-name':'name'}
+LABEL_COUNTS=tuple(f'{key}_raw_{state}_pairs' for key in LABEL_KEYS.values()
+                   for state in ('equal','different','unresolved'))
+NEW_COUNTS=LABEL_COUNTS+tuple(f'both_{key}_lexical_hint_pairs' for key in HINTS)+(
+    'coherent_label_signature_pairs','distinct_coherent_label_signatures',
+    'largest_coherent_label_signature_pairs','joint_coherent_label_signature_pairs',
+    'raw_duration_ratio_pairs','raw_duration_ratio_lt_quarter_pairs',
+    'raw_duration_ratio_quarter_to_half_pairs','raw_duration_ratio_half_to_three_quarters_pairs',
+    'raw_duration_ratio_ge_three_quarters_pairs','raw_duration_ratio_unresolved_pairs')
 PAIR_KEYS=('pairs_checked','both_direct_pid_pairs','both_thread_pid_pairs','both_pid_pairs',
            'pid_mismatch_pairs','pid_unresolved_pairs','both_strict_inside_raw_pairs',
            'both_within_closed_raw_pairs','time_outside_pairs','time_order_conflict_pairs','time_unresolved_pairs',
@@ -26,7 +45,7 @@ PAIR_KEYS=('pairs_checked','both_direct_pid_pairs','both_thread_pid_pairs','both
            'both_study_category_pairs','other_category_pairs','category_unresolved_pairs',
            'both_prediction_name_pairs','other_name_pairs','name_unresolved_pairs',
            'begin_end_raw_spelling_pairs','other_event_role_spelling_pairs','event_role_unresolved_pairs',
-           'joint_pid_time_id_begin_end_pairs','both_coreml_subsystem_hint_pairs','joint_coreml_subsystem_hint_pairs')
+           'joint_pid_time_id_begin_end_pairs','both_coreml_subsystem_hint_pairs','joint_coreml_subsystem_hint_pairs')+NEW_COUNTS
 
 
 def need(ok):
@@ -34,8 +53,8 @@ def need(ok):
 
 
 def label_value(field,role,known):
-    # Use the same typed, prior-closed identity registry. Store ONLY fixed
-    # lexical classes for recognized direct fields; never a source string.
+    # Keep bounded raw label scalars in the same-role, earlier-closed registry
+    # long enough to compare the inner two rows. No strings or hashes escape.
     value=visit(field,role,known)
     if role not in (*LABELS,'event-type') or 'ref' in field.attrib:return value
     if (field.tag!=role or len(field) or (field.tail or '').strip() or
@@ -44,12 +63,23 @@ def label_value(field,role,known):
     if role=='event-type':
         value=('B_SPELLING' if field.text in ('B','begin','Begin') else
                'E_SPELLING' if field.text in ('E','end','End') else 'OTHER')
-    elif role=='subsystem' and field.text in ('com.apple.CoreML','com.apple.coreml'):value='COREML_HINT'
-    else:value='MATCH' if field.text==LABELS[role] else 'OTHER'
+    else:
+        raw=field.text
+        # Redacted labels aren't evidence of equality (incl. two identical
+        # redaction placeholders). No reading fmt to recover missing labels.
+        if '<private>' in raw.casefold() or raw.casefold() in ('<redacted>','<unknown>'):return None
+        kind=('COREML_HINT' if role=='subsystem' and raw in ('com.apple.CoreML','com.apple.coreml')
+              else 'MATCH' if raw==LABELS[role] else 'OTHER')
+        value=(kind,raw)
     if 'id' in field.attrib:
         k=number(field.get('id'))
         if known.get(k)==(role,None):known[k]=(role,value)
     return value
+
+
+def label_kind(v):return v[0] if v is not None else None
+
+def label_raw(v):return v[1] if v is not None else None
 
 
 def gaps(locations):
@@ -61,7 +91,7 @@ def gaps(locations):
 
 
 def classify_pairs(pairs,values,pid,sids):
-    result=Counter({k:0 for k in PAIR_KEYS})
+    result=Counter({k:0 for k in PAIR_KEYS});signatures=Counter()
     for i,(b,e) in enumerate(pairs):
         if e-b!=3:continue
         a,x,y,z=(values.get(n,{}) for n in (b,b+1,b+2,e))
@@ -96,7 +126,7 @@ def classify_pairs(pairs,values,pid,sids):
                 ('subsystem','both_study_subsystem_pairs','other_subsystem_pairs','subsystem_unresolved_pairs'),
                 ('category','both_study_category_pairs','other_category_pairs','category_unresolved_pairs'),
                 ('signpost-name','both_prediction_name_pairs','other_name_pairs','name_unresolved_pairs')):
-            vals=[x.get(key),y.get(key)]
+            vals=[label_kind(x.get(key)),label_kind(y.get(key))]
             if vals==['MATCH','MATCH']:result[matched]+=1
             elif any(v in ('OTHER','COREML_HINT') for v in vals):result[other]+=1
             else:result[missing]+=1
@@ -109,10 +139,41 @@ def classify_pairs(pairs,values,pid,sids):
         # at a common timestamp or a union of independent marginal counts.
         joint=(ids==[pid]*4 and None not in t and t[0]<t[1]<t[2]<t[3]
                and None not in inner and inner[0]==inner[1] and roles==['B_SPELLING','E_SPELLING'])
-        hint=x.get('subsystem')==y.get('subsystem')=='COREML_HINT'
+        hint=label_kind(x.get('subsystem'))==label_kind(y.get('subsystem'))=='COREML_HINT'
         result['joint_pid_time_id_begin_end_pairs']+=int(joint)
         result['both_coreml_subsystem_hint_pairs']+=int(hint)
         result['joint_coreml_subsystem_hint_pairs']+=int(joint and hint)
+        # True equality of all three raw labels, not equality of lexical bins.
+        left=tuple(label_raw(x.get(k)) for k in LABEL_KEYS)
+        right=tuple(label_raw(y.get(k)) for k in LABEL_KEYS)
+        for k,l,r in zip(LABEL_KEYS.values(),left,right):
+            state='unresolved' if l is None or r is None else 'equal' if l==r else 'different'
+            result[f'{k}_raw_{state}_pairs']+=1
+        coherent=None not in left and left==right
+        if coherent:
+            signatures[left]+=1
+            result['coherent_label_signature_pairs']+=1
+            result['joint_coherent_label_signature_pairs']+=int(joint)
+        for key,vocabulary in HINTS.items():
+            # Both rows must independently carry an exact allowlisted token.
+            result[f'both_{key}_lexical_hint_pairs']+=int(
+                any(v in vocabulary for v in left) and any(v in vocabulary for v in right))
+        # Ratios of *raw* typed numbers from this one table, in fixed bins.
+        # Strict containment and positive separation require no unit conversion.
+        # Demand equal inner labels, distinct inner/outer IDs, outer receipt ID and PID;
+        # a substituted identity cannot contribute to this conditional ratio.
+        ratio_ok=(joint and coherent and expected is not None and s[0]==s[3]==expected
+                  and inner[0]!=expected
+                  and all(w.get(k)==pid for w in (a,z) for k in ('process','thread')))
+        if ratio_ok:
+            n=4*(t[2]-t[1]);d=t[3]-t[0]
+            key=('lt_quarter' if n<d else 'quarter_to_half' if n<2*d else
+                 'half_to_three_quarters' if n<3*d else 'ge_three_quarters')
+            result['raw_duration_ratio_pairs']+=1
+            result[f'raw_duration_ratio_{key}_pairs']+=1
+        else:result['raw_duration_ratio_unresolved_pairs']+=1
+    result['distinct_coherent_label_signatures']=len(signatures)
+    result['largest_coherent_label_signature_pairs']=max(signatures.values(),default=0)
     return dict(result)
 
 

@@ -548,8 +548,9 @@ def invoke_export(invoke,trace,path,log,limit,selector=None):
     return res
 
 
-def native_lane(d,trace,idx,receipt,sha,invoke,summarize,reader,*,proof=None):
+def native_lane(d,trace,idx,receipt,sha,invoke,summarize,reader,*,proof=None,audit_proof=None):
     """Independent exact schema export; never alter original census or record again."""
+    if audit_proof is not None and audit_proof is not proof:audit_proof.clear()
     limit=time.monotonic()+NATIVE_SECONDS
     work=d/'native-interval-export';work.mkdir(mode=0o700)
     # Reuse the retained verified table directory when available; otherwise
@@ -592,6 +593,13 @@ def native_lane(d,trace,idx,receipt,sha,invoke,summarize,reader,*,proof=None):
         result[key]=public[key]
     if state not in ('DIAGNOSTIC_MATCHED','UNBOUND_PROCESS'):
         need(not private)
+        # An optional independent diagnostic can inspect the already-bound
+        # rejected export, but only for known semantic/layout failures and
+        # only with verified, unchanged input digests. This is not a roster
+        # proof and must never be supplied to the marker qualification path.
+        if (state in ('FOREIGN_OR_CONFLICT','LAYOUT_UNRECOGNIZED')
+                and type(private) is dict and audit_proof is not None and audit_proof is not proof):
+            audit_proof.update(toc_sha256=stamp,xml_sha256=table['sha256'])
         return result,(),{}
     need(type(private) is dict and len(private)==32 and all(type(i) is int and 0<=i<32 for i in private)
          and result['rows']==result['matched']==32
@@ -739,6 +747,7 @@ class DualPaths:
         self._audit_export_lines=0
         self.native_module=None
         self.native_proof={}
+        self.native_audit_proof={}
         self.enabled=False
         self._own_file=False
         self._flush()
@@ -897,6 +906,7 @@ class DualPaths:
         return args
 
     def finish(self,trace,record,attempts,receipt,idx,*,interrupted=False):
+        self.native_audit_proof={}
         self.data['record_attempts']=attempts if uint(attempts,1) else 0
         # No diagnostic export from a failed, timed-out, interrupted, or
         # unverified recording. Never retry recording with another template.
@@ -941,7 +951,8 @@ class DualPaths:
             self._log(f'Native interval reader: independent export from the same trace, bounded to {NATIVE_SECONDS}s.')
             try:
                 native,native_tokens,private_roster=native_lane(self.d,trace,idx,receipt,self.sha,self.invoke,self.summarize,
-                                                  self.native_module.read_intervals,proof=self.native_proof)
+                                                  self.native_module.read_intervals,proof=self.native_proof,
+                                                  audit_proof=self.native_audit_proof)
             except Exception as e:
                 native={'state':failure(e)}
         else:

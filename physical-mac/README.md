@@ -53,6 +53,26 @@ the structured messages passed their own test, and `marker_next` to see what was
 If that test passes but `marker_coreml=EMPTY`, the trace has verified application markers
 but no exported Core ML rows. Do not retry the same job just to obtain a green check.
 
+The hosted runner also emits a single `Hosted assessment:` console summary and
+`hosted-assessment.json` after the legacy, marker and independent diagnostics.
+It compares the current invocation's in-memory results to the exact local aggregate
+files, evaluates all decision dimensions without stopping at the first unmet one,
+and separates legacy representation/footer incompatibility from measured missing
+Core ML rows or native PID binding, unavailable measurements, and inconsistent claims.
+An earlier CPU-only panel receipt is optional; its counts are source-matched reports,
+not fresh vector recomputation or session-nonce proof. No ZIP, new recording, export,
+model run or retry is needed for this assessment. The legacy JSON and exit status
+remain unchanged, and no global event-loss or device-placement claim is made.
+
+Read `builtin-interval-diagnostics.json` for the column layout of each available
+interval view. The built-in `os-signpost-interval` table is separate from the
+custom native table and the point events. A matching row count alone cannot
+link them. Unknown layouts stay unresolved. The diagnostic compares raw
+start/end values, distinguishing absent, unique and ambiguous matches, then
+checks the available identifiers. The native reader rejects a conflicting
+typed thread-to-process PID even if the direct process matches. A matching
+thread never fills in a missing direct PID.
+
 The separate versioned
 `marker-calibration.json` is only a hosted CPU marker check: it requires the complete filtered
 68-record observer body (including the two sentinel pairs), the exact `finished=1,count=68` footer
@@ -79,6 +99,11 @@ inside the outer pair and ordered, and the event types read as begin and end. Us
 `joint_coreml_subsystem_hint_pairs` also requires a known Core ML subsystem spelling on
 both rows. That is a label, not evidence that a specific device executed the prediction.
 This optional check uses the same exports and cannot affect either decision.
+The extended counts also compare the inner labels without publishing their
+text. For eligible pairs, four bins report the inner duration as a fraction
+of the outer duration: below 25%, 25% to below 50%, 50% to below 75%, and
+75% to below 100%. These are ratios within one XML table, not a measure of
+how much work ran on any given device.
 
 The workflow retains a synthetic review app for seven days, not a public release.
 

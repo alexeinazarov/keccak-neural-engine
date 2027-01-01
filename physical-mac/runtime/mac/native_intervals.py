@@ -25,7 +25,7 @@ COLUMNS = ('start','duration','capture-b','capture-e','call-b','call-e')
 FIELD_TYPES = {'start':{'start-time','event-time'}, 'duration':{'duration'},
                'capture-b':{'string'}, 'capture-e':{'string'},
                'call-b':{'string','uint64'}, 'call-e':{'string','uint64'},
-               'process':{'process'}}
+               'process':{'process'}, 'thread':{'thread'}}
 
 
 def prepare(work_dir, record_help):
@@ -161,6 +161,17 @@ def _field(element,ids,tags,*,check_fmt=None):
     return value.text
 
 
+def _process_pid(element,ids):
+    """Only a typed process object's direct raw PID, never its display or intern ID."""
+    proc=_resolve(element,ids)
+    if proc.tag!='process':
+        raise ValueError('unsupported process object')
+    pids=proc.findall('pid')
+    if len(pids)!=1:
+        raise ValueError('unresolved process PID')
+    return _number(_field(pids[0],ids,{'pid'},check_fmt='number'))
+
+
 def _columns(schema):
     # Every name has exactly one nonempty mnemonic; do not silently prefer
     # a first declaration in a duplicate or mixed-content column.
@@ -275,8 +286,23 @@ def read_intervals(folder, tables, capture, pid, *, count=32):
                 if proc.tag!='process':
                     return finish('FOREIGN_OR_CONFLICT')
                 ids_pid=proc.findall('pid')
-                if len(ids_pid)!=1 or _number(_field(ids_pid[0],ids,{'pid'},check_fmt='number'))!=pid:
+                if len(ids_pid)!=1 or _process_pid(proc,ids)!=pid:
                     return finish('FOREIGN_OR_CONFLICT')
+            # The direct process field remains the sole positive binding basis.
+            # When a declared thread column exposes a typed nested process,
+            # independently check its PID too; an inconsistency invalidates
+            # this roster. Unsupported thread layouts cannot explain away
+            # a conflicting PID, and thread-only agreement never promotes it.
+            if 'thread' in bycol:
+                thread=bycol['thread']
+                if thread.tag!='thread':
+                    return finish('LAYOUT_UNRECOGNIZED')
+                procs=thread.findall('process')
+                if len(procs)!=1:
+                    return finish('LAYOUT_UNRECOGNIZED')
+                if _process_pid(procs[0],ids)!=pid:
+                    return finish('FOREIGN_OR_CONFLICT')
+            if 'process' in bycol:
                 report['pid_bound']+=1
             roster[b]=(a,a+dur)
         report['matched']=len(roster)

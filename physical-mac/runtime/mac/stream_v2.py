@@ -19,7 +19,7 @@ def pairs(rows,tok,mode,n):
     want=[(i,mode,ph) for i in range(n) for ph in 'BE']
     if r!=want:raise ValueError('missing, duplicate, reordered or mismatched observer endpoints')
     return len(r)
-def verify_raw(folder,index,capture,mode,*,progress=None):
+def verify_raw(folder,index,capture,mode,*,progress=None,hosted=False):
     """Re-read original private observer bytes, not just self-reported phase counts."""
     from witness_v2 import need,fingerprint
     if progress is None:progress={}
@@ -36,10 +36,19 @@ def verify_raw(folder,index,capture,mode,*,progress=None):
     need(obs.get('observer_exit') in (0,-signal.SIGINT,130),'observer exit')
     progress['raw_gate']='RECORDS'
     with raw.open('rb') as f:
-        for line in f:
+        framed=hosted and f.peek(1).startswith(b'Filtering the log data using ')
+        if framed:
+            from observer_census import hosted_records
+            progress['raw_gate']='ENVELOPE'
+            need(mode=='predict' and obs.get('argv')==[
+                '/usr/bin/log','stream','--signpost','--style','ndjson','--predicate',PRED],
+                'observer filter')
+            need((d/'observer-private.err').stat().st_size==0,'unresolved observer diagnostics')
+        for line in (hosted_records(f) if framed else f):
             obj=json.loads(line)
             need(isinstance(obj,dict),'observer record type')
             row=normalized(line)
+            if framed:need(row is not None,'foreign record in frame')
             if row is None:continue
             expected={'predict':'Prediction','cpu':'KnownControl','gpu':'KnownControl','ping':'Ready'}[row['mode']]
             need(obj.get('eventType')=='signpostEvent' and obj.get('signpostName')==expected,'unexpected observer event')

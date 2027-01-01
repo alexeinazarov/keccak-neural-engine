@@ -38,7 +38,7 @@ def check_stream(d,idx,receipt,*,progress=None):
          and receipt['producer_pid']>0,'unbound process')
     obs=idx['observer']
     progress['raw_gate']='RAW_REPLAY'
-    verify_raw(d,idx,tok,'predict',progress=progress)
+    verify_raw(d,idx,tok,'predict',progress=progress,hosted=True)
     progress['raw_gate']='WORKLOAD_PID'
     with (d/'observer-private/observer-private.ndjson').open('rb') as f:
         for line in f:

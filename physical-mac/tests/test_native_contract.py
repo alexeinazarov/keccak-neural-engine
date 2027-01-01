@@ -22,7 +22,10 @@ class NativeContract(unittest.TestCase):
                     ("final class XMLScreen:","// Supplementary measurements run after the workload.")):
             self.assertIn(contract.fragment(app,a,b),fixture)
         self.assertIn(contract.fragment(helper,"struct RunTicket {","// In the paired diagnostic only."),fixture)
-        for name in ("clean","extra","split","missingEcho","staleLabel","emptyCore","interrupted"):
+        self.assertIn(contract.fragment(app,"final class Tables:","final class Cancellation:"),fixture)
+        for name in ("clean","extra","split","missingEcho","staleLabel","emptyCore","interrupted",
+                     "positionOK","positionShift","positionForeign","positionMissing",
+                     "positionDuplicate","positionBlank","positionOpaque"):
             self.assertIn('"'+name+'"',fixture)
         self.assertFalse(any(x in fixture for x in ("import CoreML","import AppKit","Process()","/usr/bin/")))
         with self.assertRaises(ValueError):

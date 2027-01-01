@@ -58,7 +58,7 @@ def verify_instances(toc,items):
         if i['matching_tables']>1:xpath+=f'[{n}]'
         need(i.get('xpath')==xpath,'ambiguous XPath')
     need(len(seen)==len(ids)>0,'incomplete TOC')
-def xml_bind(folder,index,*,require_selector_echo=False,progress=None):
+def xml_bind(folder,index,*,require_selector_echo=False,progress=None,hosted_toc=None):
     # Limit to files in the recorder folder. Recheck even the empty tables.
     files={};seen=set();groups=defaultdict(list)
     if progress is None:progress={}
@@ -77,22 +77,45 @@ def xml_bind(folder,index,*,require_selector_echo=False,progress=None):
         progress['code']='HASH'
         need(not path.is_symlink() and path.is_file() and fingerprint(path)==i['sha256'],'xml hash')
         progress['code']='XML_PARSE'
-        count=0;nodes=0;inside=False;inrow=False
+        count=0;nodes=0;inside=False;inrow=False;stack=[];declaration=None;echo=None
         for ev,el in ET.iterparse(path,events=('start','end')):
             tag=el.tag.split('}')[-1]
             if ev=='start':
+                if hosted_toc is not None:
+                    need(len(stack)<256 and tag==el.tag and not any('}' in a for a in el.attrib),
+                         'XML depth or namespace')
+                    if tag=='node':
+                        need(stack in ([],['trace-query-result']),'noncanonical node')
+                    if tag=='schema':
+                        progress['code']='SCHEMA_DIFFERENCE'
+                        need(stack and stack[-1]=='node' and declaration is None and
+                             el.get('name')==i['schema'],'unbound schema declaration')
+                        declaration=el.get('name')
+                    stack.append(tag)
                 if tag=='node':
                     nodes+=1;inside=True;progress['code']='ECHO'
                     if require_selector_echo:
                         need('xpath' in el.attrib,'missing XML selector echo')
                     if 'xpath' in el.attrib:
-                        need(el.get('xpath')==i.get('xpath'),'foreign or noncanonical XML selector')
+                        if hosted_toc is None:
+                            need(el.get('xpath')==i.get('xpath'),'foreign or noncanonical XML selector')
+                        else:
+                            # Only the hosted diagnostic caller opts in. Physical checks stay exact.
+                            from hosted_echo import classify, ACCEPT
+                            echo=classify(el.get('xpath'),i,hosted_toc)
+                            need(echo in ACCEPT,'unbound XML selector')
+                            if echo=='POSITIONAL':
+                                need(stack==['trace-query-result','node'],'noncanonical positional node')
                     progress['code']='XML_PARSE'
                 if tag=='row':
                     progress['code']='ROW_SCOPE'
+                    if hosted_toc is not None and echo=='POSITIONAL':
+                        need(stack==['trace-query-result','node','row'] and declaration==i['schema'],
+                             'positional row before declaration or not direct')
                     need(inside and not inrow,'unscoped or nested XML row');count+=1;inrow=True
                     progress['code']='XML_PARSE'
             else:
+                if hosted_toc is not None:stack.pop()
                 if tag=='row':inrow=False
                 if tag=='node':inside=False
                 el.clear()
@@ -100,6 +123,9 @@ def xml_bind(folder,index,*,require_selector_echo=False,progress=None):
         need(count==i['rows'] and (count>0)==(i['status']=='rows'),'row count')
         progress['code']='NODE_COUNT'
         need(nodes==1,'unknown instance selection')
+        if hosted_toc is not None and echo=='POSITIONAL':
+            progress['code']='SCHEMA_DIFFERENCE'
+            need(declaration==i['schema'],'unbound schema declaration')
         files[name]=(i['schema'],count)
     progress.update(code='MULTIPLICITY',ordinal=0)
     for a in groups.values():

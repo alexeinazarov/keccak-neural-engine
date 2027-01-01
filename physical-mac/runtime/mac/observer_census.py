@@ -23,6 +23,58 @@ def unique(items):
     return result
 
 
+def frame_shape(header, separator, footer):
+    """Proposed narrow NDJSON envelope. Never infer an Apple schema from line positions."""
+    from stream_v2 import PRED
+    banner = any(header == ('Filtering the log data using '+predicate+'\n').encode()
+                 for predicate in (PRED, '"'+PRED+'"'))
+    result = dict(banner=banner, blank=separator==b'\n', terminated=footer.endswith(b'\n'),
+                  summary='UNKNOWN')
+    try:
+        obj=json.loads(footer.decode('utf-8'),object_pairs_hook=unique,
+                       parse_constant=finite,parse_float=finite)
+    except (ValueError,RecursionError):
+        return result
+    if not isinstance(obj,dict):return result
+    # Fixed typed allowlist. No unsolicited keys, values, messages or paths.
+    if all(type(v) is int for v in obj.values()) and obj==dict(count=68,dropped=0):
+        result['summary']='COUNT_68_DROPPED_0'
+    else:
+        def kind(value):
+            if type(value) is not int:return 'NON_INTEGER'
+            return {0:'ZERO',1:'ONE',68:'ROSTER_SIZE'}.get(value,'OTHER_INTEGER')
+        def classify(names):
+            found=[kind(obj[k]) for k in names if k in obj]
+            return 'ABSENT' if not found else found[0] if len(found)==1 else 'MULTIPLE'
+        # No raw key names, counts, values or arbitrary string fragments.
+        result.update(size=min(32,len(obj)), completion=classify(('finished',)),
+                      volume=classify(('count','total','events','signposts')),
+                      loss_hint=classify(('dropped','lost','loss','droppedEvents','lossCount')),
+                      event_like=any(k in obj for k in ('eventType','eventMessage','processID','subsystem')))
+    return result
+
+
+VALID_FRAME=dict(banner=True,blank=True,terminated=True,summary='COUNT_68_DROPPED_0')
+
+
+def hosted_records(source):
+    """Revalidate every byte of one narrow frame. No skipping to a detected event."""
+    def take():
+        line=source.readline(LINE+1)
+        if len(line)>LINE or not line.endswith(b'\n'):raise ValueError('frame size')
+        return line
+    header=take()
+    for _ in range(68):
+        line=take()
+        obj=json.loads(line.decode('utf-8'),object_pairs_hook=unique,
+                       parse_constant=finite,parse_float=finite)
+        if not isinstance(obj,dict) or not isinstance(obj.get('eventMessage'),str):
+            raise ValueError('framed record')
+        yield line
+    if frame_shape(header,take(),take())!=VALID_FRAME or source.read(1):
+        raise ValueError('unrecognized stream envelope')
+
+
 def census(folder, index, receipt, *, paired):
     """Audit the one NDJSON file even if the live matcher failed.
 
@@ -71,7 +123,7 @@ def census(folder, index, receipt, *, paired):
     malformed = unexpected = total = 0
     # Compare physical line positions to the first and last roster hits.
     line_no=first=last=0
-    reasons=Counter();examples=[]
+    reasons=Counter();examples=[];boundary=[]
     def issue(code):
         reasons[code]+=1
         if len(examples)<16:examples.append((line_no,code))
@@ -82,6 +134,7 @@ def census(folder, index, receipt, *, paired):
                 return dict(state='SCOPE_LIMIT')
             digest.update(line)
             line_no+=1
+            if not paired and line_no in (1,70,71):boundary.append(line)
             if line_no>32768:return dict(state='SCOPE_LIMIT')
             try:
                 obj=json.loads(line.decode('utf-8'),object_pairs_hook=unique,
@@ -146,6 +199,17 @@ def census(folder, index, receipt, *, paired):
         extra['lines']=dict(total=line_no,bad=sum(reasons.values()),counts=dict(reasons),
             first=first,last=last,locations=[[n,where(n),k] for n,k in examples])
         clean=clean and not reasons
+        if line_no==71 and examples[:1]==[(1,'FILTER_LIKE')]:
+            shape=frame_shape(*boundary)
+            # Even an unknown trailer gets a separate interior diagnostic. The
+            # fixed positions, exact cohort and byte inventory are all mandatory.
+            interior=(first==2 and last==69 and order=='AS_EXPECTED'
+                      and len(valid)==len(roster)==68 and not unexpected and
+                      not any(2<=n<=69 for n,_ in examples))
+            extra['frame']=dict(shape=shape,interior='EXACT_68' if interior else 'INVALID')
+            if interior and shape==VALID_FRAME and reasons==Counter(FILTER_LIKE=1,BLANK=1,NO_MESSAGE=1):
+                clean=True;malformed=0
+                extra['lines'].update(bad=0,counts={},locations=[])
     return dict(state='STRUCTURE_ONLY' if clean else 'UNRESOLVED',**extra,
                 sequence=order, malformed_lines=malformed, unexpected_own_text=unexpected,
                 groups=groups)

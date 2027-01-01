@@ -66,7 +66,8 @@ func tool(_ exe:URL,_ args:[String],_ log:URL,_ seconds:Int) throws {
     let xml:String
     if args.contains("--toc") {
         let extra=fixtureMode=="extra" || fixtureMode=="split" ? "<table schema=\"os-signpost-arg\"/>" : ""
-        xml="<trace-toc><run number=\"1\"><data><table schema=\"os-signpost\"/><table schema=\"coreml-os-signpost\"/>"+extra+"</data></run></trace-toc>"
+        let skipped=fixtureMode.hasPrefix("position") ? "<table schema=\"omitted\"/>" : ""
+        xml="<trace-toc><run number=\"1\"><data>"+skipped+"<table schema=\"os-signpost\"/><table schema=\"coreml-os-signpost\"/>"+extra+"</data></run></trace-toc>"
     } else {
         guard let i=args.firstIndex(of:"--xpath") else {throw Stop.invalid}
         exported+=1
@@ -84,7 +85,18 @@ func tool(_ exe:URL,_ args:[String],_ log:URL,_ seconds:Int) throws {
         }
         let rows=values.map{"<row><message>"+$0+"</message></row>"}.joined()
         let echo=fixtureMode=="missingEcho" && core ? "" : " xpath=\""+selector+"\""
-        xml="<node"+echo+">"+rows+"</node>"
+        if fixtureMode.hasPrefix("position") {
+            let n=core ? 3 : (fixtureMode=="positionShift" ? 1:2)
+            let path="//trace-toc[1]/run[1]/data[1]/table[\(n)]"
+            let name=core && fixtureMode != "positionForeign" ? "coreml-os-signpost":"os-signpost"
+            var declaration="<schema name=\""+name+"\"/>"
+            if core && fixtureMode=="positionMissing" {declaration=""}
+            if core && fixtureMode=="positionDuplicate" {declaration+=declaration}
+            var body=(core && fixtureMode=="positionBlank") ? "<row/>":rows
+            if core && fixtureMode=="positionOpaque" {body="<row><string ref=\"1\"/></row>"}
+            if !core && fixtureMode=="positionOK" {body+="<row><string ref=\"1\"/></row>"}
+            xml="<trace-query-result><node xpath=\""+path+"\">"+declaration+body+"</node></trace-query-result>"
+        } else {xml="<node"+echo+">"+rows+"</node>"}
     }
     try Data(xml.utf8).write(to:path,options:.withoutOverwriting)
 }
@@ -132,7 +144,7 @@ func screen(_ body:String,_ wanted:Set<String>,_ x:String="ok")->Bool {
     let v=XMLScreen("ok",wanted)
     let p=XMLParser(data:Data(("<node xpath=\""+x+"\">"+body+"</node>").utf8))
     p.delegate=v;p.shouldResolveExternalEntities=false
-    guard p.parse(),v.nodes==1,v.echo,v.ambiguous==0 else {return false}
+    guard p.parse(),p.parserError==nil,v.complete,v.echo,v.ambiguous==0 else {return false}
     let texts=v.loc.compactMap{$0["literal"] as? String}
     return texts.count==wanted.count && Set(texts)==wanted
 }
@@ -147,7 +159,7 @@ func fixtureExport(_ root:URL,_ mode:String,_ expectedStage:String) throws {
     var failed=false
     do {try exportTables(d,d,d,&stage,sampleMessages)}
     catch {failed=true}
-    let good = mode=="clean" || mode=="extra"
+    let good = mode=="clean" || mode=="extra" || mode=="positionOK"
     try require(good != failed && stage==expectedStage)
     if mode=="interrupted" {
         let index=try object(d.appendingPathComponent("tables.json"))
@@ -169,7 +181,8 @@ func fixtureExport(_ root:URL,_ mode:String,_ expectedStage:String) throws {
         let count=mode=="extra" ? 3:2
         try require(exported==count)
         for i in 1...count {
-            let item=d.appendingPathComponent("profile-XML_BIND-t"+String(i)+".json")
+            let ordinal=mode=="positionOK" ? i+1:i
+            let item=d.appendingPathComponent("profile-XML_BIND-t"+String(ordinal)+".json")
             try require(fm.fileExists(atPath:item.path))
         }
     }
@@ -213,6 +226,10 @@ func runFixture(_ root:URL) throws {
     for (m,s) in [("clean","COREML_ROWS"),("extra","COREML_ROWS"),
         ("split","MARKER_PROVENANCE"),("missingEcho","XML_SELECTOR"),
         ("staleLabel","MARKER_PROVENANCE"),("emptyCore","COREML_ROWS"),
+        ("positionOK","COREML_ROWS"),("positionShift","TABLE_COVERAGE"),
+        ("positionForeign","TABLE_COVERAGE"),("positionMissing","TABLE_COVERAGE"),
+        ("positionDuplicate","TABLE_COVERAGE"),("positionBlank","TABLE_COVERAGE"),
+        ("positionOpaque","COREML_ROWS"),
         ("interrupted","TABLE_EXPORT")] {
         try fixtureExport(root,m,s)
     }

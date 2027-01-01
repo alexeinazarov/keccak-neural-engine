@@ -135,20 +135,48 @@ func ping(_ dir:URL,_ probe:URL,_ stage:String,_ observer:Process) throws -> Str
     throw Stop.observer
 }
 final class Tables: NSObject, XMLParserDelegate {
-    var current:String?
-    var runs=Set<String>()
-    var list=[(String,String)]()
+    private var current:String?
+    private var path=[String](),dataSeen=false,failed=false
+    private(set) var runs=Set<String>()
+    private(set) var list=[(String,String)]()
+    var complete:Bool {!failed && path.isEmpty && runs.count==1 && dataSeen && !list.isEmpty}
+    private func reject(_ parser:XMLParser) {failed=true;parser.abortParsing()}
     func parser(_ parser:XMLParser,didStartElement tag:String,namespaceURI:String?,
                 qualifiedName:String?,attributes attrs:[String:String]) {
+        guard path.count<256,!tag.contains(":"),namespaceURI==nil,
+              !attrs.keys.contains(where:{$0=="xmlns" || $0.contains(":")}),
+              (path.isEmpty == (tag=="trace-toc")) else {reject(parser);return}
         if tag=="run" {
-            guard current==nil,let id=attrs["number"],runs.insert(id).inserted else {parser.abortParsing();return}
-            current=id
+            guard path==["trace-toc"],runs.isEmpty,let id=attrs["number"],
+                  id.range(of:"^[0-9]{1,9}\\z",options:.regularExpression) != nil else {reject(parser);return}
+            current=id;runs.insert(id)
         }
-        if tag=="table" && (current==nil || attrs["schema"]==nil) {parser.abortParsing();return}
-        if tag=="table", let run=current, let type=attrs["schema"] {list.append((run,type))}
+        if tag=="data" {
+            guard path==["trace-toc","run"],!dataSeen else {reject(parser);return}
+            dataSeen=true
+        }
+        if tag=="table" {
+            guard path==["trace-toc","run","data"],let run=current,let name=attrs["schema"],
+                  !name.isEmpty,list.count<512 else {reject(parser);return}
+            list.append((run,name))
+        }
+        path.append(tag)
     }
     func parser(_ parser:XMLParser,didEndElement tag:String,namespaceURI:String?,qualifiedName:String?) {
+        guard path.popLast()==tag else {reject(parser);return}
         if tag=="run" {current=nil}
+    }
+    // Position is among ALL direct table siblings, including those outside the filter.
+    func binding(_ i:Int, _ request:String)->(position:String,name:String)? {
+        guard complete,list.indices.contains(i) else {return nil}
+        let (run,name)=list[i]
+        guard name.range(of:"^[a-zA-Z0-9._-]+\\z",options:.regularExpression) != nil else {return nil}
+        let siblings=list.indices.filter{list[$0].1==name}
+        guard let rank=siblings.firstIndex(of:i) else {return nil}
+        let suffix=siblings.count>1 ? "[\(rank+1)]" : ""
+        let planned="/trace-toc/run[@number=\"\(run)\"]/data/table[@schema=\"\(name)\"]"+suffix
+        guard request.utf8.elementsEqual(planned.utf8) else {return nil}
+        return ("//trace-toc[1]/run[1]/data[1]/table[\(i+1)]",name)
     }
 }
 final class Cancellation:NSObject {
@@ -221,6 +249,17 @@ func small(_ file:URL) throws ->String {
 final class XMLScreen:NSObject, XMLParserDelegate {
     let selector:String
     let wanted:Set<String>
+    private var binding:(position:String,name:String)?
+    private var root="",positional=false,declared=false,failed=false,content=false
+    private var reference=false,referenceDepth=0
+    private(set) var hasContent=false
+    var complete:Bool {!failed && depth==0 && nodes==1 && (!positional || declared)}
+    private func reject(_ p:XMLParser) {failed=true;p.abortParsing()}
+    convenience init?(_ x:String,_ messages:Set<String>,toc:Tables,index:Int) {
+        guard let expected=toc.binding(index,x) else {return nil}
+        self.init(x,messages)
+        binding=expected
+    }
     var nodes=0,depth=0,node=0,row=0,rows=0,column=0,ambiguous=0
     var value="",format="",eligible=false,echo=false
     var loc=[Obj]()
@@ -236,25 +275,53 @@ final class XMLScreen:NSObject, XMLParserDelegate {
         }
     }
     func parser(_ p:XMLParser,didStartElement tag:String,namespaceURI:String?,qualifiedName:String?,attributes attrs:[String:String]) {
+        guard depth<256,!tag.contains(":"),namespaceURI==nil,
+              !attrs.keys.contains(where:{$0=="xmlns" || $0.contains(":")}) else {reject(p);return}
         depth+=1
+        if referenceDepth>0 {reject(p);return}
+        if depth==1 {root=tag}
+        if root=="trace-query-result" && depth==2 && tag != "node" {reject(p);return}
         leafDepth=depth;leafText="";leafTooLong=false;leafFormat=attrs["fmt"] ?? ""
         if tag=="node" {
             nodes+=1;node=depth
-            if nodes != 1 {p.abortParsing();return}
+            guard nodes==1 && (depth==1 || (depth==2 && root=="trace-query-result"))
+                else {reject(p);return}
             if let x=attrs["xpath"] {
-                if x != selector {p.abortParsing();return}
-                echo=true
+                if x.utf8.elementsEqual(selector.utf8) {echo=true}
+                else if let expected=binding,depth==2,x.utf8.elementsEqual(expected.position.utf8) {
+                    positional=true // not confirmed until the direct declaration is checked
+                } else {reject(p);return}
             }
         }
+        if tag=="schema" {
+            guard node>0,depth==node+1,!declared,rows==0,let expected=binding,
+                  let name=attrs["name"],name.utf8.elementsEqual(expected.name.utf8)
+                  else {reject(p);return}
+            declared=true
+            if positional {echo=true}
+        }
         if tag=="row" {
-            if node==0 || row != 0 {p.abortParsing();return}
+            guard node>0,depth==node+1,row==0,!positional || declared else {reject(p);return}
+            content=false;reference=false
             row=depth;rows+=1;column=0
         } else if row>0 && depth==row+1 {
             column+=1;value="";format=attrs["fmt"] ?? ""
             eligible=["message","eventMessage","argument","data","payload"].contains(tag)
         } else if row>0 && depth>row+1 {eligible=false}
+        if row>0 && depth>row {
+            if let ref=attrs["ref"] {
+                guard attrs.count==1,!ref.isEmpty else {reject(p);return}
+                reference=true;referenceDepth=depth;eligible=false
+            } else if let f=attrs["fmt"],!f.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty {
+                content=true
+            }
+        }
     }
     func parser(_ p:XMLParser,foundCharacters s:String) {
+        if row>0 && depth>row && !s.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty {
+            guard referenceDepth==0 else {reject(p);return}
+            content=true
+        }
         if row>0 && leafDepth==depth && !leafTooLong {
             if leafText.utf8.count+s.utf8.count<=256 {leafText+=s} else {leafTooLong=true}
         }
@@ -271,6 +338,7 @@ final class XMLScreen:NSObject, XMLParserDelegate {
             }
         }
         leafDepth=0
+        if referenceDepth==depth {referenceDepth=0}
         if row>0 && depth==row+1 && eligible {
             let variants=Set([value,format])
             let hits=variants.intersection(wanted)
@@ -279,11 +347,16 @@ final class XMLScreen:NSObject, XMLParserDelegate {
                 {ambiguous+=1}
             if hits.count==1,let text=hits.first {
                 if loc.last?["row"] as? Int==rows {ambiguous+=1}
-                if loc.count>=1024 {p.abortParsing();return}
+                if loc.count>=1024 {reject(p);return}
                 loc.append(["row":rows,"column":column,"literal":text])
             }
         }
-        if tag=="row"{row=0;eligible=false}
+        if tag=="row" {
+            // Reference-only rows are opaque. Do not invent literal or Core ML evidence.
+            guard content || reference else {reject(p);return}
+            if content {hasContent=true}
+            row=0;eligible=false
+        }
         if tag=="node"{node=0}
         depth-=1
     }
@@ -355,7 +428,7 @@ func exportTables(_ d:URL,_ trace:URL,_ xcrun:URL,_ stage:inout String,_ wanted:
     let tables=Tables()
     guard let xml=XMLParser(contentsOf:toc) else { throw Stop.invalid }
     xml.shouldResolveExternalEntities=false;xml.delegate=tables
-    try require(xml.parse() && !tables.list.isEmpty && tables.list.count<=512)
+    try require(xml.parse() && xml.parserError==nil && tables.complete)
     try checkpoint(d,"TOC_ENUM",&stage)
     try require(tables.runs.count==1 && Set(tables.list.map{$0.0}).count==1)
     let primary=["os-signpost","ossignpostintervals","os-signpost-intervals","os-signpost-arg",
@@ -393,7 +466,7 @@ func exportTables(_ d:URL,_ trace:URL,_ xcrun:URL,_ stage:inout String,_ wanted:
     let tags:Set<String>=[cpu,ne,gpu+"-0",gpu+"-1",oldCPU,oldNE]
     var echoes=Set<String>(),markerInstances=0
     var found=[String](),ambiguity=0
-    var selectorGap=false
+    var selectorGap=false,coreContent=false
     let selected=tables.list.indices.filter { rows[$0]["xpath"] != nil }
     let urgent=selected.sorted { a,b in
         func rank(_ n:Int)->Int {
@@ -446,12 +519,16 @@ func exportTables(_ d:URL,_ trace:URL,_ xcrun:URL,_ stage:inout String,_ wanted:
                 rows[i]["sha256"]=try hex(path)
                 try checkpoint(d,"XML_BIND",&stage,["ordinal":i+1])
                 let markers=primary.prefix(4).contains(tables.list[i].1.lowercased())
-                let screen=XMLScreen(xpath,markers ? wanted:Set<String>())
+                guard let screen=XMLScreen(xpath,markers ? wanted:Set<String>(),toc:tables,index:i)
+                    else {throw Stop.invalid}
                 screen.labels=tags
                 if let p=XMLParser(contentsOf:path) {
                     p.delegate=screen;p.shouldResolveExternalEntities=false
-                    if p.parse() && screen.nodes==1 {
+                    if p.parse() && p.parserError==nil && screen.complete {
                         rows[i]["rows"]=screen.rows
+                        if primary.suffix(2).contains(tables.list[i].1.lowercased()) && screen.hasContent {
+                            coreContent=true
+                        }
                         rows[i]["selector_echo"]=screen.echo
                         if !screen.echo {selectorGap=true}
                         let hits=screen.echoes.compactMap{$0["tag"] as? String}
@@ -499,7 +576,7 @@ func exportTables(_ d:URL,_ trace:URL,_ xcrun:URL,_ stage:inout String,_ wanted:
     // A union across multiple projections needs a qualified decoder.
     try require(markerInstances==1 && echoes.isDisjoint(with:[oldCPU,oldNE]))
     try checkpoint(d,"COREML_ROWS",&stage)
-    try require(coreRows>0)
+    try require(coreRows>0 && coreContent)
     // The local reviewer must rebind the actual XML. No event assertion here.
 }
 // Supplementary measurements run after the workload. No performance report is synthesized.

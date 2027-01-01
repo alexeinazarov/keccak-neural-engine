@@ -29,7 +29,7 @@ def unique(items):
 
 
 def nominal(d):
-    """Single v3 success contract for the producer and its isolated notice reader."""
+    """Single v3/v4 success contract for the producer and its isolated notice reader."""
     def need(b):
         if not b:raise ValueError()
     def same(a,b):
@@ -46,6 +46,8 @@ def nominal(d):
         for k in ('pre_ping post_ping trace_present receipt_present live_alive live_match process_matches_observer '
                   'marker_table_present coreml_table_present primary_complete primary_selector_echo observer_unchanged').split():
             fixed[k]=True
+        v4=d.get('schema')=='hosted-recorder/4'
+        if v4:fixed['schema']=d['schema']
         same({k:d[k] for k in fixed},fixed)
         numeric='record_ms toc_elapsed_ms census_ms elapsed_ms instances excluded core_export_rows'.split()
         for k in numeric:number(d[k])
@@ -77,8 +79,34 @@ def nominal(d):
                 primary[f]+=x['rows'];keys.add('audit')
                 flat=x['audit']['flat'];number(flat);need(flat<=x['rows'])
                 a=dict(code='OK',nodes=1,echo='EXACT',rows=x['rows'],outside=0,nested=0,wrapped=0,tail=0,conflicts=0,flat=flat)
+                if v4:
+                    echo=x['audit']['echo'];visible=x['audit']['visible_rows']
+                    need(echo in ('EXACT','QUOTE_ONLY','LEXICAL','POSITIONAL'))
+                    need(type(visible) is dict and set(visible)<=set(
+                        'ref carrier subsystem category prediction coreml private prefix token pid'.split()))
+                    for v in visible.values():number(v,1);need(v<=x['rows'])
+                    need(x['audit']['declaration'] in ('ABSENT','MATCH'))
+                    if echo=='POSITIONAL':need(x['audit']['declaration']=='MATCH')
+                    columns=x['audit']['columns'];profile=columns['profile'];counts=columns['counts']
+                    need(profile in ('ABSENT',
+                                     {'os':'MESSAGE','os_args':'VALUE','coreml':'COREML'}[f]))
+                    if profile=='COREML':allowed='event_label model_name event_type'
+                    elif profile in ('MESSAGE','VALUE'):
+                        allowed=('carrier other_tag children typed_payload fmt text token literal conflict mixed_ref '
+                                 'unknown_ref other_column_ref prior_ref prior_literal')
+                        need(counts.get('carrier',0)+counts.get('other_tag',0)==x['rows'])
+                        need(counts.get('typed_payload',0)<=counts.get('children',0)<=counts.get('carrier',0))
+                        need(counts.get('prior_literal',0)<=counts.get('prior_ref',0))
+                        need(not any(k in counts for k in ('conflict','mixed_ref','prior_literal')))
+                        need(counts.get('literal',0)<=counts.get('token',0))
+                    else:allowed=''
+                    need(type(counts) is dict and set(counts)<=set(allowed.split()))
+                    for v in counts.values():number(v,1);need(v<=x['rows'])
+                    a['columns']=dict(profile=profile,counts=counts)
+                    a.update(echo=echo,visible_rows=visible,declaration=x['audit']['declaration'])
                 if f!='coreml':
                     v=x['audit']['field_hits'];number(v);need(v in (0,64) and flat<=v<=x['rows']);hits+=v;a['field_hits']=v
+                    if v4 and v:need(all(visible.get(k,0)>=v for k in ('token','prefix','carrier')))
                 if f=='coreml':
                     p=x['audit']['direct_pid_literals']
                     need(type(p) is dict and set(p)=={'same','different','unreadable','absent'})
@@ -93,8 +121,13 @@ def nominal(d):
         need(hits==64 and excluded==d['excluded'] and primary['coreml']==d['core_export_rows']>0)
         groups={k:dict(expected=n,matched=n,absent=0,duplicates=0,metadata_mismatch=0,pid_mismatch=0)
                 for k,n in [('pre',2),('predict',64),('post',2)]}
-        same(d['observer_screen'],dict(groups=groups,state='STRUCTURE_ONLY',sequence='AS_EXPECTED',
-            malformed_lines=0,unexpected_own_text=0,lines=dict(total=68,bad=0,counts={},first=1,last=68,locations=[])))
+        screen=dict(groups=groups,state='STRUCTURE_ONLY',sequence='AS_EXPECTED',
+            malformed_lines=0,unexpected_own_text=0,lines=dict(total=68,bad=0,counts={},first=1,last=68,locations=[]))
+        if v4 and 'frame' in d['observer_screen']:
+            screen['lines'].update(total=71,first=2,last=69)
+            screen['frame']=dict(interior='EXACT_68',shape=dict(
+                banner=True,blank=True,terminated=True,summary='COUNT_68_DROPPED_0'))
+        same(d['observer_screen'],screen)
         seq='''TEMPLATE LIST_TEMPLATES LIST_INSTRUMENTS HELP_RECORD OBSERVER_START RECORD OBSERVER_TAIL
         RECORD_CHECK VERIFY_OUTPUTS CLOCK_ANCHORS RECEIPT OBSERVER_INVENTORY OBSERVER_REPLAY CENSUS
         TOC_EXPORT TOC_PARSE TOC_ENUM TOC_HASH TOC_IDENTITIES'''.split()
@@ -105,7 +138,7 @@ def nominal(d):
         last=0
         for _,ms in d['stages']:number(ms,last);last=ms
         return last==d['elapsed_ms']
-    except (ValueError,TypeError,KeyError,IndexError,RecursionError):return False
+    except (ValueError,TypeError,KeyError,IndexError,AttributeError,RecursionError):return False
 
 
 
@@ -116,7 +149,7 @@ def notice(path):
             with path.open('rb') as f:raw=f.read(1024**2+1)
             if len(raw)<=1024**2:
                 candidate=json.loads(raw,object_pairs_hook=unique)
-                if (isinstance(candidate,dict) and candidate.get('schema') in ('hosted-recorder/2','hosted-recorder/3')
+                if (isinstance(candidate,dict) and candidate.get('schema') in ('hosted-recorder/2','hosted-recorder/3','hosted-recorder/4')
                         and candidate.get('scope')=='HOSTED_W8_CPU'):
                     doc=candidate
                     if doc.get('state')=='DIAGNOSTIC_ONLY' and not nominal(doc):doc={}
@@ -136,6 +169,13 @@ def notice(path):
         if type(code) is str and code in ('NODE_COUNT','ECHO','OUTSIDE','NESTED','WRAPPED','ROW_COUNT','TAIL','FILE','HASH','SIBLING_CONFLICT','EMPTY_ELEMENTS_ONLY','SCHEMA_DIFFERENCE'):
             fields['xml']=code
             if type(n) is int and 1<=n<=512:fields['ordinal']=n
+    if doc.get('schema')=='hosted-recorder/4':
+        n=doc.get('core_export_rows')
+        if type(n) is int and 0<=n<2**31:fields['core_export_rows']=n
+        obs=doc.get('observer_screen')
+        frame=obs.get('frame') if type(obs) is dict else None
+        if type(frame) is dict and frame.get('interior') in ('EXACT_68','INVALID'):
+            fields['interior']=frame['interior']
     if doc.get('coverage') in ('PARTIAL','SELECTED_ONLY'):fields['coverage']=doc['coverage']
     if doc.get('stream') in ('REPLAY_ERROR','COHORT_CONFLICT','MATCHED','INVENTORY_ERROR'):fields['stream']=doc['stream']
     return "::notice title=Hosted CPU recorder::"+' '.join(f'{k}={v}' for k,v in fields.items())

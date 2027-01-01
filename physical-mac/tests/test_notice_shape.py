@@ -51,3 +51,22 @@ class Notice(unittest.TestCase):
         self.assertNotIn('secret',str(out))
         table['profile']='secret'
         self.assertFalse(n.failure_details(obj))
+
+    def test_stack_counts_preserve_unknowns(self):
+        v=dict(state='SAMPLE_COUNTS_ONLY',rows=284,rows_checked=284,pid_both_match=284,
+               pid_unresolved=0,pid_other=0,pid_conflict=0,same_pid_stack_unresolved=284,
+               same_pid_coreml_image=0,same_pid_raw_inside=81)
+        s=dict(state='OBSERVED_DIAGNOSTIC_ONLY',projections=[v],
+               raw_time_relation='NUMERIC_WITHIN_BOUND_MARKER_INTERVALS_ONLY')
+        fields=n.cpu_sample_notice(s)
+        self.assertEqual(fields['cpu_samples_with_coreml_image'],'UNMEASURED')
+        self.assertEqual(fields['cpu_raw_window_samples'],81)
+        v['same_pid_stack_unresolved']=283
+        self.assertEqual(n.cpu_sample_notice(s)['cpu_samples_with_coreml_image'],0)
+        v['same_pid_coreml_image']=1
+        self.assertEqual(n.cpu_sample_notice(s)['cpu_samples_with_coreml_image'],1)
+        for key,bad in [('rows_checked',True),('pid_other',1),('same_pid_coreml_image',2),
+                        ('same_pid_raw_inside',285),('same_pid_stack_unresolved','PRIVATE')]:
+            with self.subTest(key=key),self.assertRaises(ValueError):
+                n.cpu_sample_notice(dict(s,projections=[dict(v,**{key:bad})]))
+        self.assertEqual(n.cpu_sample_notice(dict(s,projections=[v,v])),{})

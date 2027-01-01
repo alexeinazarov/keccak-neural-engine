@@ -167,6 +167,13 @@ a marker window are different counts. Do not sum overlapping views. When
 `raw_time_relation` is NOT_COMPARABLE, all window counts are unavailable, not
 evidence of zero. Samples cannot establish the fraction of time spent computing,
 which device executed a model, or that a missing Activity event never occurred.
+If all matching stacks have unresolved image paths, the notice says
+`cpu_samples_with_coreml_image=UNMEASURED`, not zero. To tell absent image
+paths from unsupported nesting, see `raw_stack_shape` and
+`decoded_stack_shape.unresolved`. The latter partitions the unresolved
+same-process rows. A single tagged wrapper can enclose a backtrace; an
+empty marker never inherits a preceding stack. An image path is not a
+proof of complete symbolization or exclusive execution.
 This uses existing XML; no new tracing permission or raw upload is requested.
 See Apple's [Core ML instrument overview](https://developer.apple.com/videos/play/wwdc2022/10027/)
 and [sample-based CPU profiling](https://developer.apple.com/videos/play/wwdc2025/308/).

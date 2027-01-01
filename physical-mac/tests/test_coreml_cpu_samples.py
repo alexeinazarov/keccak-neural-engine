@@ -64,6 +64,32 @@ def fixture(folder,*,fault=None,schema='time-profile',thread_only=False):
         cell=node[1][-4];cell.clear();cell.tag='process';cell.set('id','901')
         ET.SubElement(cell,'pid').text=str(PID)
         node[2][2].set('ref','901')
+    if fault in ('wrapped','wrapped-ref','mixed-wrapper','unknown-wrapper','hidden-wrapper-ref'):
+        for i in (0,2,3,4):
+            stack=node[i+1][-1]
+            frames=list(stack)
+            for f in frames:stack.remove(f)
+            wrapper=ET.SubElement(stack,'backtrace',id=str(700+i))
+            wrapper.extend(frames)
+        if fault=='wrapped-ref':
+            stack=node[2][-1]
+            stack.clear()
+            ET.SubElement(stack,'backtrace',ref='700')
+        if fault=='mixed-wrapper':
+            ET.SubElement(node[1][-1],'frame',name='PRIVATE_FRAME')
+        if fault in ('unknown-wrapper','hidden-wrapper-ref'):
+            node[1][-1][0].tag='PRIVATE_WRAPPER'
+            if fault=='hidden-wrapper-ref':
+                frame=node[4][-1][0][0];frame.clear();frame.set('ref','500')
+    if fault=='sentinel':
+        node[2][-1].clear();node[2][-1].tag='sentinel'
+    if fault in ('empty-stack','missing-binary','empty-image-path'):
+        stack=node[1][-1]
+        if fault=='empty-stack':
+            for e in list(stack):stack.remove(e)
+        if fault=='missing-binary':stack[0].remove(stack[0][0])
+        if fault=='empty-image-path':stack[0][0].set('path','')
+    if fault=='truncated':node[1][-1].set('truncated','YES')
     if fault=='unknown-type':node[0][0].find('engineering-type').text='other'
     if fault=='bad-symbol':node[1][-1][0].set('name','-[MLModel notPrediction:]')
     if fault=='missing-time':node[2][0].text=None
@@ -139,6 +165,54 @@ class SampleReader(unittest.TestCase):
             self.assertEqual(q['stage'],'FIELDS_AND_REFERENCES')
             self.assertNotIn('rows_checked',q)
             self.assertNotIn(PATH,str(q))
+
+    def test_exact_backtrace_wrapper_and_refs(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            for fault,raw_refs in [('wrapped',{'REFERENCE':1,'WRAPPED_FRAMES':4}),
+                                   ('wrapped-ref',{'WRAPPED_REFERENCE':1,'WRAPPED_FRAMES':4})]:
+                p=self.run_case(root,fixture(root,fault=fault))['projections'][0]
+                self.assertEqual(p['state'],'SAMPLE_COUNTS_ONLY')
+                self.assertEqual(p['same_pid_coreml_image'],2)
+                self.assertEqual(p['raw_stack_shape']['forms'],raw_refs)
+                self.assertEqual(p['decoded_stack_shape']['forms'],{'WRAPPED_FRAMES':4})
+                self.assertEqual(p['decoded_stack_shape']['unresolved'],{'NO_NONEMPTY_IMAGE_PATH':1})
+                self.assertEqual(p['raw_stack_shape']['rows_with_ref']['BACKTRACE' if fault=='wrapped-ref' else 'TAGGED_BACKTRACE'],1)
+                self.assertNotIn(PATH,str(p))
+            for fault in ('mixed-wrapper','unknown-wrapper'):
+                p=self.run_case(root,fixture(root,fault=fault))['projections'][0]
+                self.assertEqual(p['same_pid_coreml_image'],0)
+                self.assertEqual(p['same_pid_stack_unresolved'],3)
+                want='DIRECT_MIXED_OR_OTHER_CHILDREN'
+                self.assertEqual(p['decoded_stack_shape']['unresolved'],{want:2,'NO_NONEMPTY_IMAGE_PATH':1})
+                self.assertNotIn('PRIVATE_WRAPPER',str(p))
+                self.assertNotIn('PRIVATE_FRAME',str(p))
+            p=self.run_case(root,fixture(root,fault='hidden-wrapper-ref'))['projections'][0]
+            self.assertEqual(p['state'],'UNSUPPORTED_OR_INVALID')
+            self.assertEqual(p['stage'],'FIELDS_AND_REFERENCES')
+            self.assertEqual(p['raw_stack_shape']['rows'],5)
+
+    def test_unresolved_reasons_and_literal_shapes(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            for fault,reason,number in (
+                    ('sentinel','SENTINEL',1),('empty-stack','EMPTY',2),
+                    ('missing-binary','NO_SINGLE_DIRECT_BINARY',2),('empty-image-path','NO_NONEMPTY_IMAGE_PATH',3),
+                    ('unknown-stack','DIRECT_RAW_ADDRESS_LAYOUT',2)):
+                with self.subTest(fault=fault):
+                    p=self.run_case(root,fixture(root,fault=fault))['projections'][0]
+                    self.assertEqual(p['decoded_stack_shape']['unresolved'][reason],number)
+                    self.assertEqual(sum(p['decoded_stack_shape']['unresolved'].values()),p['same_pid_stack_unresolved'])
+                    self.assertEqual(sum(p['decoded_stack_shape']['forms'].values()),p['pid_both_match'])
+                    self.assertEqual(sum(p['raw_stack_shape']['forms'].values()),p['rows'])
+            p=self.run_case(root,fixture(root,fault='truncated'))['projections'][0]
+            self.assertEqual(p['raw_stack_shape']['rows_with_truncated_yes'],1)
+            self.assertEqual(p['decoded_stack_shape']['detail_rows']['TRUNCATED_YES'],2)
+            self.assertEqual(p['same_pid_coreml_image'],2)
+            p=self.run_case(root,fixture(root,fault='forward-ref'))['projections'][0]
+            self.assertEqual(p['state'],'UNSUPPORTED_OR_INVALID')
+            self.assertEqual(p['raw_stack_shape']['forms']['REFERENCE'],2)
+            self.assertEqual(p['raw_stack_shape']['rows'],5)
 
     def test_narrow_symbol_and_path_and_missing_time(self):
         with tempfile.TemporaryDirectory() as d:

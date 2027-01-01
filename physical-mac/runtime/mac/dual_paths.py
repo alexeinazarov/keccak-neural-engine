@@ -1000,16 +1000,32 @@ class DualPaths:
         # or capture, never changes strict or marker eligibility.
         try:
             self._bound_source('coreml_cpu_samples.py','native_intervals.py')
-            from coreml_cpu_samples import inspect_cpu_samples
+            from coreml_cpu_samples import inspect_cpu_samples,STACK_UNRESOLVED_REASONS,STACK_FORMS
             samples=inspect_cpu_samples(self.d,idx,receipt,self.sha,private_roster,self.data['interval_clock'])
             self.data['coreml_cpu_samples']=samples
-            self._log(f'Core ML CPU stack samples: {samples["state"]}; '
+            self._log(f'Core ML CPU stack samples: {enum(samples.get("state"),("OBSERVED_DIAGNOSTIC_ONLY","UNAVAILABLE","NOT_LISTED","SCOPE_LIMIT"))}; '
                       f'views={len(samples["projections"])}; no Activity-event or device claim.')
             for v in samples['projections']:
-                self._log(f'CPU sample view ordinal={v["ordinal"]}: state={v["state"]}; '
-                          f'rows={v.get("rows")}; same-PID framework={v.get("same_pid_coreml_image")}; '
-                          f'public-selector spelling={v.get("same_pid_prediction_selector")}; '
-                          f'raw-window framework={v.get("same_pid_coreml_image_raw_inside")}.')
+                def count(k):return bounded(v.get(k),32768)
+                same_pid=count('pid_both_match');unresolved=count('same_pid_stack_unresolved')
+                all_unresolved=(same_pid is None or not same_pid or unresolved is None or unresolved>=same_pid)
+                observed=lambda k:'UNDETERMINED' if all_unresolved else count(k)
+                state=enum(v.get('state'),('SAMPLE_COUNTS_ONLY','EMPTY','SCOPE_LIMIT','NOT_EXPORTED',
+                    'COHORT_NOT_EXPORTED','UNSUPPORTED_OR_INVALID','UNBOUND_COHORT','UNAVAILABLE'))
+                self._log(f'CPU sample view ordinal={bounded(v.get("ordinal"),512)}: state={state}; '
+                          f'rows={count("rows")}; same-PID={same_pid}; same-PID stacks unresolved={unresolved}; '
+                          f'same-PID framework observations={observed("same_pid_coreml_image")}; '
+                          f'public-selector spelling observations={observed("same_pid_prediction_selector")}; '
+                          f'raw-window framework observations={observed("same_pid_coreml_image_raw_inside")}.')
+                # Only fixed labels and bounded integer values enter the
+                # console, never XML tags, attributes, names or exception text.
+                for field,field2,labels,prefix in (
+                    ('decoded_stack_shape','unresolved',STACK_UNRESOLVED_REASONS,'Same-PID unresolved reasons'),
+                    ('raw_stack_shape','forms',STACK_FORMS,'Raw stack column forms')):
+                    values=v.get(field,{}).get(field2,{})
+                    if not isinstance(values,dict):continue
+                    compact=', '.join(f'{k}={values[k]}' for k in labels if uint(values.get(k),32768) and values[k]>0)
+                    if compact:self._log(prefix+': '+compact+'.')
         except Exception:
             self.data['coreml_cpu_samples']={'state':'UNAVAILABLE'}
         self._flush()

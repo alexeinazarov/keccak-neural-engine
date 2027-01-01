@@ -207,6 +207,34 @@ def failure_details(doc):
     return out
 
 
+def cpu_sample_notice(samples):
+    """Report one sampled view only. Unresolved stack rows never imply absence."""
+    if type(samples) is not dict or samples.get('state')!='OBSERVED_DIAGNOSTIC_ONLY':
+        return {}
+    views=samples.get('projections')
+    if type(views) is not list or len(views)!=1 or type(views[0]) is not dict:return {}
+    t=views[0]
+    if t.get('state')!='SAMPLE_COUNTS_ONLY':return {'cpu_stacks':'NOT_MEASURED'}
+    def number(k):
+        x=t[k]
+        if type(x) is not int or not 0<=x<=32768:raise ValueError()
+        return x
+    total=number('rows_checked');matched=number('pid_both_match')
+    if total!=number('rows') or total!=sum(number(k) for k in ('pid_both_match','pid_unresolved','pid_other','pid_conflict')):
+        raise ValueError()
+    bad=number('same_pid_stack_unresolved')
+    known=matched-bad
+    hits=number('same_pid_coreml_image')
+    if hits>known:raise ValueError()
+    result=dict(cpu_samples_same_pid=matched,cpu_stack_images_unresolved=bad,
+                cpu_samples_with_coreml_image=hits if known else 'UNMEASURED')
+    if samples.get('raw_time_relation')=='NUMERIC_WITHIN_BOUND_MARKER_INTERVALS_ONLY':
+        inside=number('same_pid_raw_inside')
+        if inside>matched:raise ValueError()
+        result['cpu_raw_window_samples']=inside
+    return result
+
+
 def interval_notice(folder,doc,marker):
     """Report one unambiguous view, only after reproducing the bounded receipts.
 
@@ -249,6 +277,8 @@ def interval_notice(folder,doc,marker):
         v=view[k]
         mc.need(v is None or mc.integer(v,0,32))
         fields[out]='UNMEASURED' if v is None else v
+    try:fields.update(cpu_sample_notice(expected['dual'].get('coreml_cpu_samples')))
+    except (ValueError,TypeError,KeyError):fields['cpu_stacks']='UNVERIFIED'
     return fields
 
 

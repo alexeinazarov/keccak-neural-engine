@@ -246,6 +246,18 @@ def record(run,mode,template,key):
             r['export_status']='SELECTED_COMPLETE' if complete else 'FAILED'
             r['valid_record']=r['capture_valid'] and complete
         dump(d/'index.json',r)
+    # Read only retained files AFTER the strict transport decision. A
+    # diagnostic cannot repair, replace or invalidate a saved index.
+    if r.get('families',{}).get('ane',{}).get('candidate_items'):
+        try:
+            from commission_state import write_once
+            from ane_candidate import classify
+            candidate=classify(d,r)
+            write_once(d/'private-ane-candidate.json',candidate)
+            print('ANE candidate:',candidate['state'],'ownership unknown; no placement claim.',file=sys.stderr)
+        except Exception:
+            try:print('ANE candidate unavailable; index unchanged.',file=sys.stderr)
+            except Exception:pass
     print(key,'exit',r['record']['exit'],'receipt',bool(r['workload_receipt']),'schemas',collections.Counter(z['status'] for z in r.get('tables',[])))
     return r
 if __name__=='__main__':

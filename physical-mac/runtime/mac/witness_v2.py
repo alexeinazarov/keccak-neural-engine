@@ -23,6 +23,10 @@ def intval(i):
     need(type(i) is int,'integer expected');return i
 def fingerprint(f):
     with f.open('rb') as h:return hashlib.file_digest(h,'sha256').hexdigest()
+# Observed in independent Instruments exports, not a strict source alias.
+# Preserve a separate nonqualifying inventory even for an empty or unfamiliar layout.
+INTERNAL_ANE = 'ane-hw-intervals-internal'
+
 def family_table(tables):
     out={}
     for f,known in FAMILIES.items():
@@ -31,6 +35,18 @@ def family_table(tables):
         state=('absent' if not a else 'partial_or_ambiguous' if bad else
                'present_rows' if any(i['rows']>0 for i in a) else 'present_empty')
         out[f]=dict(state=state,items=len(a),observed_rows=sum(i.get('rows',0) for i in a),attribution='unknown')
+    candidates=[i for i in tables if i['schema'].casefold()==INTERNAL_ANE]
+    if candidates:
+        ane=out['ane']
+        # Never inflate canonical counts or infer nonempty hardware evidence
+        # from a schema spelling. This state cannot satisfy present_rows.
+        if ane['state']=='absent':ane['state']='candidate_only'
+        ane['candidate_items']=len(candidates)
+        ane['candidate_export_rows']=(sum(i['rows'] for i in candidates)
+            if all(i.get('status') in ('rows','empty') and type(i.get('rows')) is int
+                   and 0<=i['rows'] and bool(i['rows'])==(i['status']=='rows')
+                   for i in candidates) else None)
+        ane['candidate_attribution']='unknown'
     return out
 def identities(root):
     # One-based physical position inside each run. Key is run, schema, same-schema rank.
@@ -223,6 +239,7 @@ def row_family(files,x,role):
     f,sep,t=x.partition('#')
     need(f in files and sep and re.fullmatch('[1-9][0-9]*',t) and int(t)<=intval(files[f][1]),'bad row')
     schema=files[f][0].casefold()
+    need(schema!=INTERNAL_ANE,'unqualified ANE candidate is not an evidence source')
     if role=='sign':need(schema in FAMILIES['os'],'wrong app schema')
     if role=='loss':need(schema in FAMILIES['loss'],'wrong loss schema')
     if role in ('map','exec','join'):

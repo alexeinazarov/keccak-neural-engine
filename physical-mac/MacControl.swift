@@ -639,7 +639,52 @@ final class VerboseColumns {
         return ["state":"STRUCTURE_ONLY","hints":counts]
     }
 }
-func verboseTrace(_ rows:[Obj],_ columns:[Int:Obj],_ returned:Set<Int>,_ reconciled:Bool)->Obj {
+// Exact candidate declaration and direct row slots, not a semantic decoder.
+// Only attached to an already selected ordinary export. No payload is reported.
+final class ANECandidateShape {
+    static let name="ane-hw-intervals-internal"
+    private static let mnemonics=["start","duration","channel-name","event-depth","event-label","state","color"]
+    private static let types=["start-time","duration","ane-event-name","metal-nesting-level","formatted-label","gpu-state","render-buffer-depth"]
+    private var declaration=false,invalid=false
+    private var col=0,child=0,textDepth=0,text=""
+    func start(_ tag:String,_ d:Int,_ node:Int,_ row:Int,_ field:Int,_ attrs:[String:String]) {
+        if node==0 {return}
+        if d==node+1 {
+            if tag=="schema" && attrs["name"]==Self.name && !declaration {declaration=true}
+            else if tag != "row" {invalid=true}
+            else if col != 7 {invalid=true}
+        } else if row==0 {
+            if d==node+2 {
+                if tag != "col" || col>=7 {invalid=true}
+                col+=1;child=0
+            } else if d==node+3 {
+                let fields=["mnemonic","name","engineering-type"]
+                if child>=fields.count || tag != fields[child] {invalid=true}
+                child+=1
+                if tag=="mnemonic" || tag=="engineering-type" {textDepth=d;text=""}
+            } else if d>node+3 {invalid=true}
+        } else if d==row+1 {
+            if field<1 || field>7 || tag != Self.types[field-1] {invalid=true}
+        }
+    }
+    func characters(_ value:String,_ depth:Int) {
+        if textDepth>0 && textDepth==depth {
+            if text.utf8.count+value.utf8.count<=128 {text+=value}
+            else {invalid=true;textDepth=0;text=""}
+        }
+    }
+    func end(_ tag:String,_ d:Int,_ node:Int,_ row:Int,_ field:Int) {
+        if textDepth==d {
+            if col<1 || col>7 {invalid=true}
+            else if text != (tag=="mnemonic" ? Self.mnemonics[col-1]:Self.types[col-1]) {invalid=true}
+            textDepth=0;text=""
+        }
+        if node>0 && row==0 && d==node+2 && tag=="col" && child != 3 {invalid=true}
+        if row>0 && d==row && field != 7 {invalid=true}
+    }
+    var recognized:Bool {declaration && col==7 && !invalid}
+}
+func verboseTrace(_ rows:[Obj],_ columns:[Int:Obj],_ returned:Set<Int>,_ reconciled:Bool,_ aneShapes:[Int:Bool]=[:])->Obj {
     let exported=rows.filter{$0["status"] as? String=="exported"}
     let bound=exported.filter{$0["selector_echo"] as? Bool==true && $0["rows"] is Int}
     var families=[String:Obj]()
@@ -683,11 +728,26 @@ func verboseTrace(_ rows:[Obj],_ columns:[Int:Obj],_ returned:Set<Int>,_ reconci
         let state=v["state"] as? String ?? ""
         columnStates[["STRUCTURE_ONLY","COLUMN_LIMIT","NO_DECLARED_MNEMONICS","LAYOUT_UNRESOLVED"].contains(state) ? state:"UNKNOWN",default:0]+=1
     }
+    var aneCounts=["RECOGNIZED_ROWS_OWNERSHIP_UNKNOWN":0,"RECOGNIZED_EMPTY":0,"UNRECOGNIZED_STRUCTURE":0,"UNAVAILABLE":0]
+    var candidateRows=0,advertisedANE=0
+    for i in rows.indices where rows[i]["schema"] as? String==ANECandidateShape.name {
+        advertisedANE+=1
+        if rows[i]["status"] as? String=="exported",rows[i]["selector_echo"] as? Bool==true,
+           let n=rows[i]["rows"] as? Int,let shape=aneShapes[i] {
+            if shape {
+                aneCounts[n>0 ? "RECOGNIZED_ROWS_OWNERSHIP_UNKNOWN":"RECOGNIZED_EMPTY",default:0]+=1
+                candidateRows+=n
+            } else {aneCounts["UNRECOGNIZED_STRUCTURE",default:0]+=1}
+        } else {aneCounts["UNAVAILABLE",default:0]+=1}
+    }
+    let aneCandidate:Obj=["advertised_tables":advertisedANE,"table_states":aneCounts,
+                          "recognized_row_elements":candidateRows,"scope":"SHAPE_ONLY",
+                          "ownership":"UNKNOWN","operation_mapping":"UNESTABLISHED","placement":"UNRESOLVED"]
     return ["toc_reconciled":reconciled,"toc_table_instances":rows.count,
             "tool_success_instances":returned.count,"parsed_export_instances":exported.filter{$0["rows"] is Int}.count,
             "selector_echo_instances":bound.count,"column_scan_status_counts":columnStates,
             "hints_overlap":true,"counts_mean":"XML_STRUCTURE_AND_NAME_HINTS_ONLY",
-            "hints":families,"request_device_join":"UNVERIFIED","placement":"UNRESOLVED","event_loss":"UNKNOWN",
+            "hints":families,"ane_interval_candidate":aneCandidate,"request_device_join":"UNVERIFIED","placement":"UNRESOLVED","event_loss":"UNKNOWN",
             "limitation":"Counts are provisional until toc_reconciled is true. Not a semantic decoder. Empty, absent, unselected, timed-out or rejected tables do not prove missing activity. References are opaque. Rows may describe unrelated processes or repeated projections."]
 }
 struct ControlOptions {
@@ -825,6 +885,7 @@ final class XMLScreen:NSObject, XMLParserDelegate {
     }
     var surveyDeadline:Double?
     var verboseColumns:VerboseColumns?
+    var aneShape:ANECandidateShape?
     var nodes=0,depth=0,node=0,row=0,rows=0,column=0,ambiguous=0
     var value="",format="",eligible=false,echo=false
     var loc=[Obj]()
@@ -877,6 +938,7 @@ final class XMLScreen:NSObject, XMLParserDelegate {
             eligible=["message","eventMessage","argument","data","payload"].contains(tag)
         } else if row>0 && depth>row+1 {eligible=false}
         verboseColumns?.start(tag,depth,node,row,column,attrs)
+        aneShape?.start(tag,depth,node,row,column,attrs)
         if row>0 && depth>row {
             if let ref=attrs["ref"] {
                 guard attrs.count==1,!ref.isEmpty else {reject(p);return}
@@ -888,6 +950,7 @@ final class XMLScreen:NSObject, XMLParserDelegate {
     }
     func parser(_ p:XMLParser,foundCharacters s:String) {
         verboseColumns?.characters(s,depth)
+        aneShape?.characters(s,depth)
         if row>0 && depth>row && !s.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty {
             guard referenceDepth==0 else {reject(p);return}
             content=true
@@ -902,6 +965,7 @@ final class XMLScreen:NSObject, XMLParserDelegate {
     }
     func parser(_ p:XMLParser,didEndElement tag:String,namespaceURI:String?,qualifiedName:String?) {
         verboseColumns?.end(tag,depth,row,column)
+        aneShape?.end(tag,depth,node,row,column)
         if row>0 && depth>row && depth==leafDepth && !leafTooLong {
             let ids=Set([leafText,leafFormat]).intersection(labels)
             for x in ids.sorted() where echoes.count<256 {
@@ -989,10 +1053,11 @@ struct ExportAllowance {
 func exportTables(_ d:URL,_ trace:URL,_ xcrun:URL,_ stage:inout String,_ wanted:Set<String>,verbose:Bool=false,diagnostics:DiagnosticWrites=DiagnosticWrites()) throws {
     var rows=[Obj](),columnEvidence=[Int:Obj](),reconciled=false
     var returned=Set<Int>()
+    var aneShapes=[Int:Bool]()
     defer {
         if verbose {
             diagnostics.attempt(.trace) {
-                try save(d.appendingPathComponent("private-verbose-trace.json"),verboseTrace(rows,columnEvidence,returned,reconciled))
+                try save(d.appendingPathComponent("private-verbose-trace.json"),verboseTrace(rows,columnEvidence,returned,reconciled,aneShapes))
             }
         }
     }
@@ -1126,7 +1191,10 @@ func exportTables(_ d:URL,_ trace:URL,_ xcrun:URL,_ stage:inout String,_ wanted:
                 guard let screen=XMLScreen(xpath,markers ? wanted:Set<String>(),toc:tables,index:i)
                     else {throw Stop.invalid}
                 screen.labels=tags
-                if verbose {screen.verboseColumns=VerboseColumns()}
+                if verbose {
+                    screen.verboseColumns=VerboseColumns()
+                    if tables.list[i].1==ANECandidateShape.name {screen.aneShape=ANECandidateShape()}
+                }
                 if let p=XMLParser(contentsOf:path) {
                     p.delegate=screen;p.shouldResolveExternalEntities=false
                     if p.parse() && p.parserError==nil && screen.complete {
@@ -1136,6 +1204,7 @@ func exportTables(_ d:URL,_ trace:URL,_ xcrun:URL,_ stage:inout String,_ wanted:
                         }
                         rows[i]["selector_echo"]=screen.echo
                         if let detail=screen.verboseColumns {columnEvidence[i]=detail.evidence}
+                        if let shape=screen.aneShape {aneShapes[i]=shape.recognized}
                         if !screen.echo && rows[i]["diagnostic_only"] as? Bool != true {selectorGap=true}
                         let hits=screen.echoes.compactMap{$0["tag"] as? String}
                         if rows[i]["diagnostic_only"] as? Bool != true {echoes.formUnion(hits)}

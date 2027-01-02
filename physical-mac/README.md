@@ -784,3 +784,6 @@ schema declaration. The optional report is `selector-pair-details.json`.
 
 Neither result can change a recording failure, establish device placement or
 authorize a physical run. The two exports are not independent samples.
+
+See [ANE interval candidates](../docs/ane-interval-detection.md) for the distinction
+between a retained hardware table, recognized records and attribution to a model.

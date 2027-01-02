@@ -84,7 +84,8 @@ func tool(_ exe:URL,_ args:[String],_ log:URL,_ seconds:Int,watch:URL?=nil,limit
         let extra=fixtureMode=="extra" || fixtureMode=="split" ? "<table schema=\"os-signpost-arg\"/>" : ""
         let skipped=fixtureMode.hasPrefix("position") ? "<table schema=\"omitted\"/>" : ""
         let telemetry=fixtureMode.hasPrefix("verbose") ? ["memory","scheduler-wait","thread-state","process-info","backtrace-HIDDEN_VALUE","other"].map{"<table schema=\""+$0+"\"/>"}.joined():""
-        xml="<trace-toc><run number=\"1\"><data>"+skipped+"<table schema=\"os-signpost\"/><table schema=\"coreml-os-signpost\"/>"+extra+telemetry+"</data></run></trace-toc>"
+        let ane=fixtureMode.hasPrefix("aneCandidate") ? "<table schema=\"ane-hw-intervals-internal\"/>" : ""
+        xml="<trace-toc><run number=\"1\"><data>"+skipped+ane+"<table schema=\"os-signpost\"/><table schema=\"coreml-os-signpost\"/>"+extra+telemetry+"</data></run></trace-toc>"
     } else {
         guard let i=args.firstIndex(of:"--xpath") else {throw Stop.invalid}
         exported+=1
@@ -102,6 +103,21 @@ func tool(_ exe:URL,_ args:[String],_ log:URL,_ seconds:Int,watch:URL?=nil,limit
         }
         let rows=values.map{"<row><message>"+$0+"</message></row>"}.joined()
         let echo=fixtureMode=="missingEcho" && core ? "" : " xpath=\""+selector+"\""
+        if fixtureMode.hasPrefix("aneCandidate") && selector.contains("ane-hw-intervals-internal") {
+            if fixtureMode=="aneCandidateUnavailable" {throw Stop.timeout}
+            let mnemonics=["start","duration","channel-name","event-depth","event-label","state","color"]
+            var types=["start-time","duration","ane-event-name","metal-nesting-level","formatted-label","gpu-state","render-buffer-depth"]
+            if fixtureMode=="aneCandidateWrong" {types[0]="wrong-type"}
+            var cols=""
+            for j in mnemonics.indices {
+                cols+="<col><mnemonic>"+mnemonics[j]+"</mnemonic><name>PRIVATE</name><engineering-type>"+types[j]+"</engineering-type></col>"
+            }
+            let declaration="<schema name=\"ane-hw-intervals-internal\">"+cols+"</schema>"
+            let fields=types.map{"<"+$0+">PRIVATE</"+$0+">"}.joined()
+            let detail=fixtureMode=="aneCandidateEmpty" ? "" : "<row>"+fields+"</row>"
+            try Data(("<node"+echo+">"+declaration+detail+"</node>").utf8).write(to:path,options:.withoutOverwriting)
+            return
+        }
         if fixtureMode.hasPrefix("verbose") {
             let order=["os-signpost","coreml-os-signpost","memory","scheduler-wait","thread-state","process-info","backtrace-HIDDEN_VALUE"]
             guard let name=order.first(where:{selector.contains("&quot;"+$0+"&quot;")}) else {throw Stop.invalid}
@@ -453,6 +469,26 @@ func fixtureVerbose(_ root:URL,_ mode:String,_ flag:Bool) throws {
         try require(h["wait"]?["rows_with_direct_ref_in_hint_fields"] as? Int==4)
     }
 }
+func fixtureANE(_ root:URL,_ mode:String,_ state:String) throws {
+    fixtureMode=mode;exported=0
+    let d=root.appendingPathComponent(mode)
+    try folder(d)
+    try folder(d.appendingPathComponent("work"))
+    try save(d.appendingPathComponent("work/order.json"),["passes":["plain":plainTags,"record":recordTags]])
+    var stage="FIRST",failed=false
+    do {try exportTables(d,d,d,&stage,sampleMessages,verbose:true)} catch {failed=true}
+    try require(failed==(mode=="aneCandidateUnavailable"))
+    try require(stage==(failed ? "TABLE_COVERAGE":"COREML_ROWS"))
+    let path=d.appendingPathComponent("private-verbose-trace.json")
+    let report=try object(path)
+    try require(!(try String(contentsOf:path,encoding:.utf8)).contains("PRIVATE"))
+    guard let candidate=report["ane_interval_candidate"] as? Obj,
+          let states=candidate["table_states"] as? [String:Int] else {throw Stop.invalid}
+    try require(candidate["advertised_tables"] as? Int==1 && states[state]==1 &&
+                states.values.reduce(0,+)==1 && candidate["ownership"] as? String=="UNKNOWN" &&
+                candidate["recognized_row_elements"] as? Int==(mode=="aneCandidateRows" ? 1:0) &&
+                candidate["placement"] as? String=="UNRESOLVED")
+}
 func timingFixture(_ root:URL) throws {
     let dir=root.appendingPathComponent("timing-verbose")
     try folder(dir)
@@ -722,6 +758,12 @@ func runFixture(_ root:URL) throws {
     for mode in ["verboseOn","verboseTimeout","verboseStrictTimeout","verboseForeign","verboseLayout",
                  "verboseNoOutput","verboseMissingEcho"] {
         try fixtureVerbose(root,mode,true)
+    }
+    for (mode,state) in [("aneCandidateRows","RECOGNIZED_ROWS_OWNERSHIP_UNKNOWN"),
+                         ("aneCandidateEmpty","RECOGNIZED_EMPTY"),
+                         ("aneCandidateWrong","UNRECOGNIZED_STRUCTURE"),
+                         ("aneCandidateUnavailable","UNAVAILABLE")] {
+        try fixtureANE(root,mode,state)
     }
     let ticket:Obj=["telemetry":"private-control/3","session":session,
         "passes":["plain":plainTags,"record":recordTags]]

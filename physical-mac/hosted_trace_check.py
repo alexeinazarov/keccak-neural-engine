@@ -737,6 +737,27 @@ def main():
             run_once(ROOT,j,d,write_once,lambda text:_fixed_log(j,text))
         except Exception:
             _fixed_log(j,'Inventory unavailable; both original decisions retained.')
+    # Distinguish an unqualified internal ANE schema from an absent table.
+    # Bounded counts only, and only after the two unchanged handoffs.
+    if (not optional_interrupted and receipt_saved and hasattr(j,'inner_context')
+            and getattr(j,'marker_binding',None)=='RECHECKED'):
+        try:
+            dual,od,idx,_=j.inner_context
+            dual._bound_source('ane_candidate.py','witness_v2.py')
+            from ane_candidate import classify
+            from witness_v2 import INTERNAL_ANE
+            if (any(t['schema'].casefold()==INTERNAL_ANE for t in idx['tables'])
+                    and j.bracket_recheck()=='RECHECKED'):
+                result=classify(od,idx)
+                if j.bracket_recheck()=='RECHECKED':
+                    write_once(d/'ane-candidate-details.json',result)
+                    _fixed_log(j,'Internal ANE candidate: '+result['state']+
+                               '; rows='+str(result.get('rows','unknown'))+
+                               '; generic predictions='+str(result.get('generic_prediction_rows','unknown'))+
+                               '; ownership unknown. No placement claim.')
+                else:_fixed_log(j,'Internal ANE candidate: input changed; no report.')
+        except Exception:
+            _fixed_log(j,'Internal ANE candidate unavailable; both decisions unchanged.')
     # Last, purely geometric sidecar: no result enters either verdict.
     if not optional_interrupted and receipt_saved and getattr(j,'marker_binding',None)=='RECHECKED':
         try:

@@ -25,7 +25,7 @@ WORDS = frozenset(('time start start-time end end-time sample-time timestamp dur
     'wait wait-reason blocked running state scheduler context-switch wakeup backtrace stack frame '
     'signpost-name os-signpost os-signpost-arg os-signpost-interval identifier os-signpost-identifier '
     'request-id correlation-id event-type event-label model-name graph-event-label subsystem category '
-    'coreml-os-signpost core-ml-os-signpost time-profile ane-hw-intervals neural-engine-hw-intervals '
+    'coreml-os-signpost core-ml-os-signpost time-profile ane-hw-intervals ane-hw-intervals-internal neural-engine-hw-intervals '
     'device device-id engine operation queue gpu command-buffer-id memory allocation power energy '
     'loss lost-events dropped-events trace-loss data-loss uint64 uint32 int32 int64 string boolean '
     'address text-address double count name size value bytes sample weight message os-log-metadata').split())

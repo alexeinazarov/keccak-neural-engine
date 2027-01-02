@@ -16,7 +16,8 @@ It does not fingerprint a device: a migrated home can carry the marker to anothe
 Mac. An interrupted or partial reservation is not repeated automatically.
 Keep the raw trace, ordinary XML and tables.json private and intact. Read
 private-survey.json by one-based TOC ordinal. RETAINED_* references ordinary
-exports without validating them anew. Other safe selectors (including duplicates)
+exports without validating them anew. PRIOR_NO_FILE_* preserves an earlier
+attempt with no regular output. Only unattempted safe selectors (including duplicates)
 are exported one at a time; only counts, fixed hints and outcomes survive normal
 cleanup. No evidence is promoted. EMPTY differs from skipped, failed or unbound.
 

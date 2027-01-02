@@ -58,6 +58,9 @@ class NativeContract(unittest.TestCase):
         self.assertLess(app.index('let status=perform(output,false'),app.index('if surveyRequested {'))
         self.assertLess(app.index('if surveyRequested {'),app.index('try surveyOnce('))
         self.assertIn('try surveyFixture(root)',harness)
+        self.assertIn('guard let inputs=diagnostics.surveySetup',app)
+        self.assertLess(app.index('try save(dir.appendingPathComponent("return.json")'),app.index('diagnostics.receiptSaved(reason)'))
+        self.assertNotIn('object(output.appendingPathComponent("return.json"))',app)
         scan=contract.fragment(app,'func surveyOnce(','// Supplementary measurements run after the workload.')
         self.assertIn(scan,harness)
         for forbidden in ('return.json','removeItem','"record"','diagnostics.','--launch'):

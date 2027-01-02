@@ -609,16 +609,25 @@ func timingFixture(_ root:URL) throws {
     try require(rejected && (blocked.evidence["plain"] as? Obj)?["status"] as? String=="NOT_RECONCILED")
 }
 func surveyFixture(_ root:URL) throws {
+    for reason in ["storage","cancelled","unreaped","observer","NONE","write_failure"] {
+        let diag=DiagnosticWrites()
+        diag.validatedSetup=["template","build","toolchain"]
+        try require(diag.surveySetup==nil)
+        if reason=="write_failure" {diag.failed(.receipt,Stop.invalid)}
+        diag.receiptSaved(reason)
+        try require((diag.surveySetup != nil)==["observer","NONE"].contains(reason))
+    }
     let d=root.appendingPathComponent("survey")
     try folder(d)
     try folder(d.appendingPathComponent("session.trace"))
-    let names=["os-signpost","HIDDEN_VALUE","HIDDEN_VALUE","bad/name","thread-state","wait","other","last"]
+    let names=["os-signpost","HIDDEN_VALUE","HIDDEN_VALUE","bad/name","thread-state","wait","other","last","prior-timeout","missing-file"]
     let toc=d.appendingPathComponent("toc.xml")
     let body=names.map{"<table schema=\""+$0+"\"/>"}.joined()
     let content="<trace-toc><run number=\"1\"><data>"+body+"</data></run></trace-toc>"
     try Data(content.utf8).write(to:toc)
     let rows:[Obj]=names.enumerated().map {i,name in
-        ["ordinal":i+1,"schema":name,"run":"1","status":i==0 ? "exported":"outside_filter"]
+        let states=[0:"exported",8:"export_timeout",9:"exported"]
+        return ["ordinal":i+1,"schema":name,"run":"1","status":states[i] ?? "outside_filter"]
     }
     let preserved=d.appendingPathComponent("table-0.xml")
     try Data("original".utf8).write(to:preserved)
@@ -641,7 +650,7 @@ func surveyFixture(_ root:URL) throws {
     let report=d.appendingPathComponent("private-survey.json")
     let info=try object(report)
     let states=(info["tables"] as? [Obj])?.compactMap{$0["status"] as? String}
-    try require(states==["RETAINED_EXPORTED","EMPTY","NONEMPTY","UNSAFE_SELECTOR","SIZE_LIMIT","EXPORT_TIMEOUT","XML_OR_BINDING_FAILED","EXPORT_FAILED"])
+    try require(states==["RETAINED_EXPORTED","EMPTY","NONEMPTY","UNSAFE_SELECTOR","SIZE_LIMIT","EXPORT_TIMEOUT","XML_OR_BINDING_FAILED","EXPORT_FAILED","PRIOR_NO_FILE_EXPORT_TIMEOUT","PRIOR_NO_FILE_EXPORTED"])
     let text=try String(contentsOf:report,encoding:.utf8)
     let original=try Data(contentsOf:preserved)
     let files=try fm.contentsOfDirectory(atPath:d.path)

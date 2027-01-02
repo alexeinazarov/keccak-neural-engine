@@ -347,6 +347,13 @@ final class DiagnosticWrites {
     private(set) var saved=Set<Kind>()
     private(set) var attempted=Set<Kind>()
     private(set) var issues=[String]()
+    var validatedSetup:[String]?
+    private(set) var surveySetup:[String]?
+    func receiptSaved(_ reason:String) {
+        guard !["cancelled","storage","unreaped"].contains(reason),
+              !issues.contains(where:{$0.hasPrefix("receipt:")}) else {return}
+        surveySetup=validatedSetup
+    }
     func failed(_ kind:Kind,_ error:Error) {
         let why:String
         switch (error as? CocoaError)?.code {
@@ -1184,8 +1191,13 @@ func exportTables(_ d:URL,_ trace:URL,_ xcrun:URL,_ stage:inout String,_ wanted:
 // The claim is local and exclusive: a partial attempt is not silently retried.
 func surveyOnce(_ d:URL,_ claim:URL,_ xcrun:URL,seconds:Double=360,limit:Int=64*1024*1024) throws ->String {
     let toc=d.appendingPathComponent("toc.xml")
-    let index=try object(d.appendingPathComponent("tables.json"))
+    let source=d.appendingPathComponent("tables.json")
     let trace=d.appendingPathComponent("session.trace")
+    let info=try fm.attributesOfItem(atPath:source.path)
+    let traceInfo=try fm.attributesOfItem(atPath:trace.path)
+    try require(info[.type] as? FileAttributeType == .typeRegular &&
+                traceInfo[.type] as? FileAttributeType == .typeDirectory)
+    let index=try object(source)
     let until=ProcessInfo.processInfo.systemUptime+seconds
     let tables=Tables()
     guard fm.fileExists(atPath:trace.path),
@@ -1248,11 +1260,15 @@ func surveyOnce(_ d:URL,_ claim:URL,_ xcrun:URL,seconds:Double=360,limit:Int=64*
         let instance=counts[name] ?? 0
         var item:Obj=["ordinal":i+1,"instance":instance,"hints":verboseKinds(name).sorted()]
         let previous=prior[i]["status"] as? String ?? ""
-        if ["exported","oversize","parse_or_selector_failure","xml_open_failed"].contains(previous) &&
-           fm.fileExists(atPath:d.appendingPathComponent("table-\(i).xml").path) {
-            item["status"]="RETAINED_"+previous.uppercased()
+        let ordinary=d.appendingPathComponent("table-\(i).xml")
+        let attrs=try? fm.attributesOfItem(atPath:ordinary.path)
+        if ["exported","oversize","parse_or_selector_failure","xml_open_failed","export_failed","export_timeout"].contains(previous) {
+            let prefix=attrs?[.type] as? FileAttributeType == .typeRegular ? "RETAINED_":"PRIOR_NO_FILE_"
+            item["status"]=prefix+previous.uppercased()
             if let n=prior[i]["rows"] as? Int {item["rows"]=n}
             if let echo=prior[i]["selector_echo"] as? Bool {item["echo"]=echo}
+        } else if attrs != nil || prior[i]["dispatch"] != nil && prior[i]["limit_s"] != nil {
+            item["status"]="PRIOR_OUTPUT_UNRESOLVED"
         } else if name.utf8.count>256 || name.range(of:"^[a-zA-Z0-9._-]+\\z",options:.regularExpression)==nil {
             item["status"]="UNSAFE_SELECTOR"
         } else if let reason=halt {item["status"]="SKIPPED_"+reason}
@@ -1563,6 +1579,7 @@ func measurement(_ d:URL, _ test:Bool, _ stage:inout String,_ diagnostics:Diagno
         let toolchain=try small(d.appendingPathComponent("tool-0.txt"))
         let build=try small(d.appendingPathComponent("build.txt"))
         try require(meta["toolchain"] as? String==toolchain && meta["os_build"] as? String==build,.noTools)
+        diagnostics.validatedSetup=[actual,build,toolchain]
         try checkpoint(d,"BASELINE",&stage)
         let baseline=d.appendingPathComponent("plain.json")
         try tool(probe,["paired",dir.path,baseline.path,"plain","32"],d.appendingPathComponent("plain.log"),120)
@@ -1740,6 +1757,7 @@ func perform(_ dir:URL,_ test:Bool,_ diagnostics:DiagnosticWrites,verbose:Bool=f
             "literal_missing":screening["missing_literals"] as? Int ?? -1,
             "literal_duplicates":screening["duplicate_literals"] as? Int ?? -1,
             "coreml_rows":screening["coreml_rows"] as? Int ?? -1,"table_status_counts":coverage,"placement":"UNRESOLVED"] as Obj)
+        diagnostics.receiptSaved(reason)
     } catch {diagnostics.failed(.receipt,error);return "STOPPED"}
     return status
 }
@@ -1837,14 +1855,11 @@ DispatchQueue.global(qos:.userInitiated).async {
     let surveyNote:String
     if surveyRequested {
         do {
-            let receipt=try object(output.appendingPathComponent("return.json"))
-            guard receipt["mode"] as? String=="RECORD",let reason=receipt["reason"] as? String,
-                  !["cancelled","storage","unreaped"].contains(reason),
-                  let template=Bundle.main.url(forResource:"combined",withExtension:"tracetemplate")
-                  else {throw Stop.invalid}
+            // No re-open of a path that may contain a stale or substituted receipt.
+            guard let inputs=diagnostics.surveySetup else {throw Stop.invalid}
             let support=try fm.url(for:.applicationSupportDirectory,in:.userDomainMask,appropriateFor:nil,create:true)
-            let inputs=[template,output.appendingPathComponent("build.txt"),output.appendingPathComponent("tool-0.txt")]
-            let setup=try inputs.map{try hex($0)}.joined(separator:"-")
+            let identity=try JSONSerialization.data(withJSONObject:inputs)
+            let setup=SHA256.hash(data:identity).map{String(format:"%02x",$0)}.joined()
             let claim=support.appendingPathComponent("ControlSurvey-v1-"+setup+".json")
             let outcome=try surveyOnce(output,claim,URL(fileURLWithPath:"/usr/bin/xcrun"))
             surveyNote=outcome=="INDEX_SAVED" ? " See private-survey.json for coverage and omissions.":" Inventory already claimed for this setup."

@@ -17,11 +17,23 @@ HOST = r"""
 import json,os,sys
 def send(x): print(json.dumps(x),flush=True)
 resolution=int(sys.argv[2])
-send(dict(type='ready',pid=os.getpid(),timebase_numer=1,timebase_denom=1,wall_resolution_ns=resolution))
+series=json.loads(sys.argv[3]) if len(sys.argv)>3 else None
+ready=dict(type='ready',pid=os.getpid(),timebase_numer=1,timebase_denom=1,wall_resolution_ns=resolution)
+if series is not None:ready['clock_series_version']=1
+send(ready)
 for line in sys.stdin:
     if line.startswith('probe '):
         with open(sys.argv[1],'w') as f:f.write(line[6:].strip())
     elif line.strip()=='go':
+        if series is not None:
+            for a in series['anchors'][:4]:send(dict(a,type='anchor'))
+            for cluster in series['clock_clusters'][:2]:send(dict(cluster,type='clock_cluster'))
+            for i,c in enumerate(series['calls']):
+                send(dict(c,type='call'))
+                send(dict(series['clock_clusters'][i+2],type='clock_cluster'))
+            for a in series['anchors'][4:]:send(dict(a,type='anchor'))
+            send(dict(type='done'))
+            continue
         for phase in ('before','after'):
             if phase=='after':
                 for i in range(6):
@@ -79,10 +91,12 @@ class PIDCaptureTests(unittest.TestCase):
         self.assertEqual(len(set(xs)),6)
         self.assertIn('index*3',(TOOLS/'PIDControl.swift').read_text())
 
-    def run_mock(self, mode, policy, resolution=1):
+    def run_mock(self, mode, policy, resolution=1,series=None):
         with tempfile.TemporaryDirectory() as d:
             token=str(Path(d)/'token')
-            child=sp.Popen([sys.executable,'-u','-c',HOST,token,str(resolution)],stdin=sp.PIPE,stdout=sp.PIPE,stderr=sp.DEVNULL)
+            args=[sys.executable,'-u','-c',HOST,token,str(resolution)]
+            if series is not None:args.append(json.dumps(series))
+            child=sp.Popen(args,stdin=sp.PIPE,stdout=sp.PIPE,stderr=sp.DEVNULL)
             try:
                 def cmd(pid): return [sys.executable,'-u','-c',LOGGER,token,mode,str(pid)]
                 with patch.object(p,'logger_command',cmd),patch.object(p,'HANDSHAKE',.5):
@@ -134,6 +148,26 @@ class PIDCaptureTests(unittest.TestCase):
         hosted=project(p.public_summary(capture,"MEMORY_ONLY",result),0)
         self.assertEqual(hosted["state"],"PASSED_DIAGNOSTIC_ONLY")
         self.assertEqual(hosted["analysis"]["mappings"]["wall"]["policies"]["MEASURED"]["state"],"ORIGINAL_GUARD_UNAVAILABLE")
+
+    def test_series_diagnostic_does_not_change_fixed_gate(self):
+        from test_pid_clock_geometry import fixture
+        from pid_log_analysis import analyze
+        from hosted_pid_control import project
+        for mode,state,verdict in (("up","FAILED_OR_INCOMPLETE","STEP_COMPATIBLE_ONLY_AMONG_TESTED"),
+                                   ("excursion","PASSED_DIAGNOSTIC_ONLY","NEITHER_TESTED_MODEL_FEASIBLE")):
+            capture=self.run_mock("ok","CPU_ONLY",series=fixture(mode))
+            self.assertTrue(capture["capture_complete"])
+            self.assertEqual(len(capture["anchors"]),8)
+            self.assertEqual(len(capture["clock_clusters"]),8)
+            diagnostic=analyze(capture)
+            self.assertEqual(diagnostic["clock_series"]["sample_scope"],"INTERMEDIATE_COMPLETE")
+            self.assertEqual(diagnostic["clock_series"]["verdict"],verdict)
+            hosted=project(p.public_summary(capture,"MEMORY_ONLY",diagnostic),0)
+            self.assertEqual(hosted["state"],state)
+            self.assertEqual(hosted["analysis"]["clock_series"]["strict_gate_effect"],"NONE")
+            self.assertEqual(hosted["analysis"]["clock_series"]["verdict"],verdict)
+            self.assertEqual(hosted["analysis"]["clock_series"]["endpoint_vs_series"],
+                             "BOTH_CONSTANT_UNQUALIFIED" if mode=="up" else "ENDPOINT_COMPATIBLE_SERIES_DISJOINT")
 
     def test_forced_logger_kill(self):
         result=self.run_mock('force','CPU_ONLY')

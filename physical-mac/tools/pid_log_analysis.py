@@ -15,6 +15,8 @@ from pathlib import Path
 import re
 import sys
 
+from pid_clock_geometry import inspect as inspect_clock_series
+
 MAX_RAW=16*1024*1024
 MAX_ROWS=32768
 MAX_CAPTURE=32*1024*1024
@@ -322,6 +324,7 @@ def analyze(capture):
         base['observed_coverage']=bool(observed) and not counts['blank_lines'] and not counts['malformed_lines']
         if not rows or counts['blank_lines'] or status_counts['MALFORMED_SENTINEL']:base['capture_complete']=False
         stage='CLOCKS'
+        base['clock_series']=inspect_clock_series(capture)
         wins,mappings,wall_meta,original_wall=clocks(capture)
         base['wall_calibration']=wall_meta
         wall_meta['original_policies']={p:map_rows(target,wins,*original_wall,p)[0] for p in ('ZERO','XU_FIXED','MEASURED')}

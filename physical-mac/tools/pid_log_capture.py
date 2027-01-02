@@ -135,6 +135,7 @@ class Capture:
         self.err_seen = 0
         self.ready = None
         self.anchors = []
+        self.clock_clusters = []
         self.calls = []
         self.done = False
         self.logger_stopped_live = False
@@ -168,6 +169,10 @@ class Capture:
                 self.ready = obj
             elif typ == "anchor" and self.ready and len(self.anchors) < 8:
                 self.anchors.append(obj)
+            elif typ == "clock_cluster" and self.ready and len(self.clock_clusters) < 8:
+                # Sideband is bounded and analyzed independently. A missing
+                # or invalid cluster never repairs the original clock decision.
+                self.clock_clusters.append(obj)
             elif typ == "call" and self.ready and obj.get("index") == len(self.calls) < 6:
                 self.calls.append(obj)
             elif typ == "done" and len(self.calls) == 6 and len(self.anchors) == 8:
@@ -316,6 +321,8 @@ class Capture:
             "timebase_denom":(self.ready or {}).get("timebase_denom"),
             "wall_resolution_ns":(self.ready or {}).get("wall_resolution_ns"),
             "anchors":self.anchors,"calls":self.calls,
+            "clock_series_version":(self.ready or {}).get("clock_series_version"),
+            "clock_clusters":getattr(self,"clock_clusters",[]),
             "logger_started":self.logger is not None, "sentinel_seen":self.lines.sentinel,
             "logger_stopped_before_child_exit":self.logger_stopped_live,
             "capture_complete":complete,"capture_state":"COMPLETE" if complete else (

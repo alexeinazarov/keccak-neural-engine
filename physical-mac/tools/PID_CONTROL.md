@@ -44,6 +44,50 @@ clock values nor fitted offsets are uploaded. Both clock hypotheses may
 be feasible without establishing the timestamp semantics of unified-log
 records, event loss, request completion or device assignment.
 
+## Supplemental clock series (diagnostic only)
+
+The original four before and four after anchors, resolution qualification,
+ZERO comparison, hosted gate and classification are unchanged. The child
+also emits eight bounded private sideband clusters, four samples each:
+after compile, after load, and midway through each of the six intended
+60 ms idle periods. No sideband sample is taken inside a measured
+prediction. Blocking compile/load spans are bracketed only, not sampled
+concurrently (avoid additional polling thread interference); abrupt shifts
+inside them remain unsampled. The old 60 ms sleep is now split with a
+monotonic remaining-budget calculation, so scheduling may differ and
+these runs should not be used as identical timing benchmarks. The
+child records the sideband version and fixed phase labels. Missing or
+unqualified sideband observations do not change the original endpoint
+decision. Older private captures can be analyzed as ENDPOINT_ONLY.
+
+Geometry uses the existing outward absolute-time conversion and declared
+wall quantization model, without increasing its margin. Each observed
+absolute bracket and wall reading defines a rectangle [l,h] × [w,v] in
+nanoseconds. For constant offset, intersect [w−h,v−l]. For a positive
+affine rate k, the allowable intercept for each rectangle is
+[w−kh,v−kl]. Pairwise comparisons of every lower and upper intercept bound
+give exact rational inequalities in k; the analyzer eliminates the
+intercept. Only outward-rounded candidate relative rate bounds (ppb) are
+reported, never a point estimate, fitted timestamp, or intercept. A
+one-step alternative checks each resolved unsampled gap: the prefix and
+suffix must each admit a constant offset. The sign of a possible jump
+can be positive or negative; zero-only fits are reported separately.
+Overlapping bracket boundaries cannot localize a step. No claim is made
+about changes inside a sample rectangle or arbitrary clock dynamics.
+The discrete gap counts are candidate intervals, not observed jumps.
+An infeasible hypothesis is refuted only within this model and input
+precision; a compatible hypothesis is not evidence that the actual OS
+uses that model. A compatible affine line and step yield an explicitly
+ambiguous result. An endpoint-compatible constant with a contradictory
+intermediate series remains an important warning, not a gate change.
+
+Only bounded aggregate geometry leaves the process: resolution, elapsed
+duration, counts, per-cluster widths/separations, affine rate bounds and
+candidate step magnitudes/counts. Raw clock samples follow exactly the
+existing in-memory/optional encrypted evidence workflow. No new
+timestamp conversion of a unified-log row, no tolerance widening, and
+no device or cause claim.
+
 The default raw envelope stays in memory; no raw output is printed or stored
 by this script. If retaining raw logs, use an existing trusted local Age install
 at /opt/homebrew/bin/age or /usr/local/bin/age, an approved public recipient,

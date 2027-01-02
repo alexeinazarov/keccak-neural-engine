@@ -20,6 +20,42 @@ func anchor(_ phase:String) throws {
     try emit(["type":"anchor","phase":phase,"absolute_before":before,"continuous":continuous,
               "absolute_after":after,"wall_ns":ns])
 }
+// Independent sideband only: four consecutive clock brackets per cluster.
+// No sample or logging within model.prediction. Preserve the original eight
+// endpoints and their acceptance path.
+func clockCluster(_ phase:String) throws {
+    var rows=[[String:Any]]()
+    for _ in 0..<4 {
+        let before=mach_absolute_time(),continuous=mach_continuous_time()
+        var wall=timespec()
+        guard clock_gettime(CLOCK_REALTIME,&wall)==0,wall.tv_sec>=0,
+              wall.tv_nsec>=0,wall.tv_nsec<1_000_000_000 else {
+            try emit(["type":"clock_cluster","phase":phase,"status":"UNAVAILABLE","samples":[]])
+            return
+        }
+        let after=mach_absolute_time()
+        let (seconds,over)=UInt64(wall.tv_sec).multipliedReportingOverflow(by:1_000_000_000)
+        let (ns,over2)=seconds.addingReportingOverflow(UInt64(wall.tv_nsec))
+        guard !over && !over2 else {
+            try emit(["type":"clock_cluster","phase":phase,"status":"UNAVAILABLE","samples":[]])
+            return
+        }
+        rows.append(["absolute_before":before,"continuous":continuous,
+                     "absolute_after":after,"wall_ns":ns])
+    }
+    try emit(["type":"clock_cluster","phase":phase,"status":"COLLECTED","samples":rows])
+}
+func clockIdle(_ index:Int) throws {
+    // Preserve the intended 60ms wall-clock idle budget. Sampling mid-idle
+    // can still affect scheduling; don't use this as a throughput benchmark.
+    let begin=DispatchTime.now().uptimeNanoseconds
+    Thread.sleep(forTimeInterval:0.03)
+    try clockCluster("idle_\(index)")
+    let end=DispatchTime.now().uptimeNanoseconds
+    guard end>=begin else {throw Failure.clock}
+    let spent=end-begin
+    if spent<60_000_000 {Thread.sleep(forTimeInterval:Double(60_000_000-spent)/1e9)}
+}
 func tickNS(_ tick:UInt64,_ tb:mach_timebase_info_data_t) throws ->UInt64 {
     // Overflow-safe floor conversion.
     let denom=UInt64(tb.denom),numer=UInt64(tb.numer)
@@ -70,7 +106,7 @@ func run() throws {
     let (resolutionNS,overflow2)=secondsNS.addingReportingOverflow(UInt64(resolution.tv_nsec))
     guard !overflow && !overflow2 && resolutionNS>0 else {throw Failure.clock}
     let log=Logger(subsystem:"org.keccak.study.pid-control",category:"Readiness")
-    try emit(["type":"ready","pid":Int(getpid()),"timebase_numer":tb.numer,"timebase_denom":tb.denom,"wall_resolution_ns":resolutionNS])
+    try emit(["type":"ready","pid":Int(getpid()),"timebase_numer":tb.numer,"timebase_denom":tb.denom,"wall_resolution_ns":resolutionNS,"clock_series_version":1])
     var authorized=false
     while let command=readLine() {
         if command=="go" {authorized=true;break}
@@ -87,8 +123,10 @@ func run() throws {
     let config=MLModelConfiguration()
     config.computeUnits = args[2]=="CPU_AND_NE" ? .cpuAndNeuralEngine:.cpuOnly
     let compiled=try MLModel.compileModel(at:URL(fileURLWithPath:args[1]))
+    try clockCluster("after_compile")
     let model=try MLModel(contentsOf:compiled,configuration:config)
-    for i in 0..<6 {try autoreleasepool {try predict(model,i,tb)};Thread.sleep(forTimeInterval:0.06)}
+    try clockCluster("after_load")
+    for i in 0..<6 {try autoreleasepool {try predict(model,i,tb)};try clockIdle(i)}
     for _ in 0..<4 {try anchor("after")}
     try emit(["type":"done"])
     guard readLine()=="exit" else {throw Failure.input}

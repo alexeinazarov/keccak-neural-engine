@@ -1,0 +1,173 @@
+"""Sideband clock geometry only. Never used to classify log rows or gate placement.
+
+Use the same outward integer time and wall quantization bounds as the fixed
+endpoint diagnostic. Affine feasibility eliminates the intercept using exact
+rational pair inequalities; no fitted event time, tolerance or interpolation.
+"""
+from fractions import Fraction
+
+PHASES=("after_compile","after_load",*(f"idle_{i}" for i in range(6)))
+ALL_PHASES=("before",*PHASES,"after")
+
+
+def need(ok):
+    if not ok:raise ValueError("invalid series")
+
+
+def uint(x):
+    return type(x) is int and 0<=x<2**64
+
+
+def floor(t,n,d):
+    return t*n//d
+
+
+def ceil(t,n,d):
+    return -((-t*n)//d)
+
+
+def intersection(bands):
+    return max(a for a,b in bands),min(b for a,b in bands)
+
+
+def band_result(bands):
+    a,b=intersection(bands)
+    return dict(state="FEASIBLE" if a<=b else "DISJOINT",
+                width_ns=max(0,b-a),separation_ns=max(0,a-b))
+
+
+def affine(rectangles):
+    """For each x∈[l,h], y∈[w,v], require existence of a positive-rate
+    affine line y=a+k*x intersecting every rectangle. For fixed k>0,
+    allowable a lies in [w-k*h,v-k*l]. Eliminate a by requiring every
+    lower endpoint <= every upper endpoint. No numerical fitting.
+    """
+    lower=Fraction(0)
+    upper=None
+    for l,h,w,v in rectangles:
+        for ll,hh,ww,vv in rectangles:
+            coefficient=ll-h
+            rhs=vv-w
+            if coefficient==0:
+                if rhs<0:return dict(state="INFEASIBLE")
+            elif coefficient>0:
+                bound=Fraction(rhs,coefficient)
+                upper=bound if upper is None else min(upper,bound)
+            else:
+                lower=max(lower,Fraction(rhs,coefficient))
+    if upper is not None and (upper<=0 or lower>upper):
+        return dict(state="INFEASIBLE")
+    # Outward rounding of relative rate (parts per billion, not absolute
+    # times/intercept). 1e9*(k-1) is diagnostic only.
+    lo=(lower-1)*10**9
+    hi=(upper-1)*10**9 if upper is not None else None
+    return dict(state="FEASIBLE",rate_delta_ppb_lower=lo.numerator//lo.denominator,
+                rate_delta_ppb_upper=-((-hi.numerator)//hi.denominator) if hi is not None else None,
+                rate_lower_open=lower==0)
+
+
+def step(rectangles,labels):
+    """One instantaneous offset change at an unsampled gap. Both sides
+    must independently admit a constant offset. All ordered sample gaps
+    (including within a cluster) are evaluated; no point estimate.
+    """
+    bands=[(w-h,v-l) for l,h,w,v in rectangles]
+    possible=between=within=gaps=positive=negative=zero=zero_only=nonzero=0
+    min_jump=None
+    max_jump=None
+    for i in range(1,len(bands)):
+        # Equal closed x bounds leave no independently resolved gap.
+        if rectangles[i-1][1]>=rectangles[i][0]:continue
+        gaps+=1
+        a,b=intersection(bands[:i]);c,d=intersection(bands[i:])
+        if a>b or c>d:continue
+        possible+=1
+        between+=int(labels[i-1]!=labels[i]);within+=int(labels[i-1]==labels[i])
+        low=c-b;high=d-a
+        positive+=int(high>0);negative+=int(low<0);zero+=int(low<=0<=high)
+        zero_only+=int(low==high==0);nonzero+=int(low<0 or high>0)
+        distance=max(0,low,-high)
+        maximum=max(abs(low),abs(high))
+        min_jump=distance if min_jump is None else min(min_jump,distance)
+        max_jump=maximum if max_jump is None else max(max_jump,maximum)
+    return dict(state="FEASIBLE" if nonzero else "ZERO_ONLY" if possible else "INFEASIBLE" if gaps else "NO_RESOLVED_GAP",
+                resolved_gaps=gaps,skipped_unresolved_gaps=len(bands)-1-gaps,feasible_gaps=possible,
+                nonzero_compatible_gaps=nonzero,zero_only_gaps=zero_only,
+                between_cluster_gaps=between,within_cluster_gaps=within,
+                minimum_abs_jump_ns=min_jump,maximum_abs_jump_ns=max_jump,
+                positive_compatible_gaps=positive,negative_compatible_gaps=negative,zero_compatible_gaps=zero)
+
+
+def inspect(capture):
+    """Accept bounded sideband only; older records remain endpoint-only.
+    A schedule/version mismatch or samples outside intended host idle windows
+    returns an explicit diagnostic refusal, not an altered strict decision.
+    """
+    base=dict(scope="CLOCK_SERIES_HYPOTHESES_ONLY",placement="UNRESOLVED",
+              strict_gate_effect="NONE",cause="UNRESOLVED")
+    try:
+        n,d,q=(capture.get(k) for k in ("timebase_numer","timebase_denom","wall_resolution_ns"))
+        need(uint(n) and uint(d) and 0<n<2**32 and 0<d<2**32 and type(q) is int and q in (1,1000))
+        anchors=capture.get("anchors");need(type(anchors) is list and len(anchors)==8)
+        need([a.get("phase") for a in anchors]==["before"]*4+["after"]*4)
+        mid=capture.get("clock_clusters",[])
+        version=capture.get("clock_series_version")
+        need(type(mid) is list and len(mid)<=8)
+        if version is None and not mid:
+            groups=[("before",anchors[:4]),("after",anchors[4:])]
+            base["sample_scope"]="ENDPOINT_ONLY"
+        elif type(version) is int and version==1:
+            if len(mid)!=8 or any(type(c) is not dict or c.get("phase")!=p or c.get("status")!="COLLECTED" for c,p in zip(mid,PHASES)):
+                return dict(base,state="SERIES_INCOMPLETE",sample_scope="INTERMEDIATE_INCOMPLETE",clusters_received=len(mid))
+            groups=[("before",anchors[:4])]+[(c["phase"],c.get("samples")) for c in mid]+[("after",anchors[4:])]
+            base["sample_scope"]="INTERMEDIATE_COMPLETE"
+        else:return dict(base,state="SERIES_UNSUPPORTED")
+        calls=capture.get("calls")
+        need(type(calls) is list and len(calls)==6 and all(type(c) is dict and type(c.get("index")) is int and c["index"]==i and c.get("exact") is True
+             and uint(c.get("start_absolute")) and uint(c.get("end_absolute")) and c["start_absolute"]<c["end_absolute"] for i,c in enumerate(calls)))
+        need(all(c["end_absolute"]<=e["start_absolute"] for c,e in zip(calls,calls[1:])))
+        rectangles=[];labels=[];cluster_results={}
+        continuous_bands=[];previous=-1;prev_c=-1
+        for phase,rows in groups:
+            need(type(rows) is list and len(rows)==4)
+            current=[]
+            for row in rows:
+                need(type(row) is dict and ("phase" not in row or row.get("phase")==phase))
+                a,h,c,w=(row[k] for k in ("absolute_before","absolute_after","continuous","wall_ns"))
+                need(all(uint(x) for x in (a,h,c,w)) and previous<=a<=h and prev_c<c)
+                # The actual sample bracket must be outside every measured
+                # prediction, including the sideband at idle phases.
+                need(all(h<=call["start_absolute"] or a>=call["end_absolute"] for call in calls))
+                if phase in ("before","after_compile","after_load"):need(h<=calls[0]["start_absolute"])
+                elif phase=="after":need(a>=calls[-1]["end_absolute"])
+                else:
+                    i=int(phase.split("_")[1]);need(a>=calls[i]["end_absolute"])
+                    if i<5:need(h<=calls[i+1]["start_absolute"])
+                need(q!=1000 or w%1000==0)
+                previous=h;prev_c=c
+                l=floor(a,n,d);r=ceil(h+(q==1000),n,d)
+                rectangle=(l,r,w,w+q-1)
+                rectangles.append(rectangle);current.append((w-r,w+q-1-l));labels.append(phase)
+                continuous_bands.append((c-h,c-a))
+            cluster_results[phase]=band_result(current)
+        # A downward wall jump may be physically possible; order is tested
+        # through model feasibility rather than assumed. Existing fixed gate
+        # independently retains its original wall-order checks.
+        constant=band_result([(w-h,v-l) for l,h,w,v in rectangles])
+        af=affine(rectangles);st=step(rectangles,labels)
+        if constant["state"]=="FEASIBLE":verdict="CONSTANT_COMPATIBLE"
+        elif af["state"]=="FEASIBLE" and st["state"]=="FEASIBLE":verdict="AFFINE_AND_STEP_AMBIGUOUS"
+        elif st["state"]=="NO_RESOLVED_GAP" or (st["state"]!="FEASIBLE" and st["skipped_unresolved_gaps"]):
+            verdict="STEP_UNRESOLVED_AMONG_TESTED"
+        elif af["state"]=="FEASIBLE":verdict="AFFINE_COMPATIBLE_ONLY_AMONG_TESTED"
+        elif st["state"]=="FEASIBLE":verdict="STEP_COMPATIBLE_ONLY_AMONG_TESTED"
+        else:verdict="NEITHER_TESTED_MODEL_FEASIBLE"
+        cont=band_result(continuous_bands)
+        # Continuous offsets above are native ticks; never expose absolute
+        # offsets. Report just whether the fixed continuous bridge fits.
+        return dict(base,state="DESCRIPTIVE_ONLY",wall_resolution_ns=q,clusters=len(groups),
+                    samples=len(rectangles),elapsed_ns=rectangles[-1][1]-rectangles[0][0],
+                    continuous_state=cont["state"],clusters_by_phase=cluster_results,
+                    constant=constant,affine=af,step=st,verdict=verdict)
+    except (ValueError,TypeError,KeyError,AttributeError,IndexError,OverflowError):
+        return dict(base,state="SERIES_INVALID")

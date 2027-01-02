@@ -87,6 +87,36 @@ def wall_calibration_summary(value):
                                    for policy in POLICIES})
 
 
+def clock_series_summary(value):
+    d=obj(value)
+    phases=("before","after_compile","after_load",*(f"idle_{i}" for i in range(6)),"after")
+    def geometry(v):
+        return dict(state=enum(obj(v).get("state"),("FEASIBLE","DISJOINT")),
+                    **select_counts(v,("width_ns","separation_ns")))
+    def rate(v):
+        # Signed, bounded, scale-only values; never absolute clock readings.
+        return v if type(v) is int and -(2**63)<=v<2**63 else None
+    aff=obj(d.get("affine"));step=obj(d.get("step"))
+    return dict(state=enum(d.get("state"),("DESCRIPTIVE_ONLY","SERIES_INCOMPLETE","SERIES_UNSUPPORTED","SERIES_INVALID")),
+                sample_scope=enum(d.get("sample_scope"),("ENDPOINT_ONLY","INTERMEDIATE_INCOMPLETE","INTERMEDIATE_COMPLETE")),
+                strict_gate_effect="NONE",cause="UNRESOLVED",
+                **select_counts(d,("wall_resolution_ns","clusters","samples","elapsed_ns","clusters_received")),
+                continuous_state=enum(d.get("continuous_state"),("FEASIBLE","DISJOINT")),
+                clusters_by_phase={p:geometry(obj(d.get("clusters_by_phase")).get(p)) for p in phases},
+                constant=geometry(d.get("constant")),
+                affine=dict(state=enum(aff.get("state"),("FEASIBLE","INFEASIBLE")),
+                            rate_delta_ppb_lower=rate(aff.get("rate_delta_ppb_lower")),
+                            rate_delta_ppb_upper=rate(aff.get("rate_delta_ppb_upper")),
+                            rate_lower_open=boolean(aff.get("rate_lower_open"))),
+                step=dict(state=enum(step.get("state"),("FEASIBLE","INFEASIBLE","ZERO_ONLY","NO_RESOLVED_GAP")),
+                          **select_counts(step,("resolved_gaps","skipped_unresolved_gaps","feasible_gaps","nonzero_compatible_gaps","zero_only_gaps","between_cluster_gaps","within_cluster_gaps",
+                                               "minimum_abs_jump_ns","maximum_abs_jump_ns","positive_compatible_gaps",
+                                               "negative_compatible_gaps","zero_compatible_gaps"))),
+                verdict=enum(d.get("verdict"),("CONSTANT_COMPATIBLE","AFFINE_AND_STEP_AMBIGUOUS",
+                    "AFFINE_COMPATIBLE_ONLY_AMONG_TESTED","STEP_COMPATIBLE_ONLY_AMONG_TESTED",
+                    "NEITHER_TESTED_MODEL_FEASIBLE","STEP_UNRESOLVED_AMONG_TESTED")))
+
+
 def analysis_summary(value):
     d=obj(value)
     inventory=obj(d.get("inventory"))
@@ -109,6 +139,7 @@ def analysis_summary(value):
                           distinct_identity_values=select_counts(inventory.get("distinct_identity_values"),
                               ("processID","subsystem","category","processImagePath","senderImagePath","threadID","activityIdentifier"))),
            wall_calibration=wall_calibration_summary(d.get("wall_calibration")),
+           clock_series=clock_series_summary(d.get("clock_series")),
            mappings={},cross_clock={})
     for clock in ("mach","wall"):
         c=obj(obj(d.get("mappings")).get(clock))
@@ -152,6 +183,17 @@ def project(value,rc):
         obj(selected.get(phase)).get("state")=="FEASIBLE" and
         count(obj(selected.get(phase)).get("width_ns")) is not None
         for phase in ("before","after","combined"))
+    # Explicitly expose the diagnostic conflict without changing acceptance.
+    series=a["clock_series"]
+    if series["state"] is None:relation="SERIES_NOT_REPORTED"
+    elif series["sample_scope"]=="ENDPOINT_ONLY":relation="ENDPOINT_ONLY"
+    elif series["state"]!="DESCRIPTIVE_ONLY" or series["sample_scope"]!="INTERMEDIATE_COMPLETE":
+        relation="SERIES_INCOMPLETE_OR_UNQUALIFIED"
+    elif phases_ok and series["constant"]["state"]=="DISJOINT":relation="ENDPOINT_COMPATIBLE_SERIES_DISJOINT"
+    elif not phases_ok and series["constant"]["state"]=="FEASIBLE":relation="ENDPOINT_UNQUALIFIED_SERIES_COMPATIBLE"
+    elif phases_ok:relation="BOTH_CONSTANT_COMPATIBLE"
+    else:relation="BOTH_CONSTANT_UNQUALIFIED"
+    series["endpoint_vs_series"]=relation
     # ZERO is the unchanged no-extra-guard comparator. MEASURED is a
     # separate sensitivity exercise and may be unavailable when the
     # original wall bracket was disjoint.
@@ -213,6 +255,7 @@ def run(out):
     with out.open("x",encoding="utf-8") as f:json.dump(receipt,f,sort_keys=True,indent=2);f.write("\n")
     failures=",".join(k for k,v in receipt["checks"].items() if not v) or "none"
     wall=receipt["analysis"]["wall_calibration"]
+    series=receipt["analysis"]["clock_series"]
     original=obj(obj(wall["original"]).get("combined"))
     corrected=obj(obj(wall["corrected"]).get("combined"))
     def split_phase(model):
@@ -228,6 +271,11 @@ def run(out):
           f'wall_original_width_ns={original.get("width_ns")} wall_original_separation_ns={original.get("separation_ns")} '
           f'wall_corrected_width_ns={corrected.get("width_ns")} wall_corrected_separation_ns={corrected.get("separation_ns")} '
           f'wall_original_phases={split_phase("original")} wall_corrected_phases={split_phase("corrected")} '
+          f'clock_series={series["state"]}/{series["sample_scope"]}/{series["verdict"]} '
+          f'endpoint_vs_series={series["endpoint_vs_series"]} '
+          f'affine_rate_delta_ppb={series["affine"]["rate_delta_ppb_lower"]}:{series["affine"]["rate_delta_ppb_upper"]} '
+          f'step_feasible_gaps={series["step"]["feasible_gaps"]}/{series["step"]["resolved_gaps"]} '
+          f'step_nonzero_gaps={series["step"]["nonzero_compatible_gaps"]} '
           f'failing_checks={failures}')
     return 0 if receipt["state"]=="PASSED_DIAGNOSTIC_ONLY" else 2
 

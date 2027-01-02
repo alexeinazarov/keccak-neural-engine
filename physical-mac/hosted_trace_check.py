@@ -256,8 +256,15 @@ def run(t,j):
     dual=None
     try:
         from dual_paths import DualPaths
-        dual=DualPaths(d,t/'compatibility-receipt/dual-path-diagnostics.json',j,sha,invoke,summarize,
-                       source=ROOT/'runtime/mac',kit=kit/'mac')
+        class HostedPaths(DualPaths):
+            def typed_boundary(self,event,value):
+                super().typed_boundary(event,value)
+                # The nominal recorder schema has no marker_explanation.
+                # Preserve the already decoded aggregate in memory only.
+                if event=='typed_roster' and os.environ.get('HOSTED_SPLIT')=='1':
+                    j.hosted_messages=value
+        dual=HostedPaths(d,t/'compatibility-receipt/dual-path-diagnostics.json',j,sha,invoke,summarize,
+                         source=ROOT/'runtime/mac',kit=kit/'mac')
         options+=dual.prepare(usage)
     except Exception:
         # The base recorder is not contingent on optional preflight.
@@ -655,6 +662,17 @@ def main():
                 secondary_failures=j.secondary_failures))
         except BaseException:pass
     final_check()
+    # Optional CI handoff only. Never change the strict recorder's exit or
+    # stdout. No signal (including a failed output write) means no pass.
+    if os.environ.get('HOSTED_SPLIT')=='1' and receipt_saved and not optional_interrupted:
+        try:
+            with open(os.environ['GITHUB_OUTPUT'],'a',encoding='utf-8') as out:
+                if rc==0:print('strict_nominal=true',file=out,flush=True)
+                from hosted_compatibility import vote
+                signal=vote(d,os.environ['GITHUB_SHA'],rc,j,assessment,decision,marker,inner,builtin,stamps)
+                print(signal,file=out)
+        except BaseException:
+            _fixed_log(j,'No verified split verdict; strict recorder exit retained.')
     return rc
 
 

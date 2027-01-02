@@ -178,23 +178,48 @@ class Exits(unittest.TestCase):
                          {'RECORD_CALLBACK','OBSERVER_LIFECYCLE','DUAL_FINALIZATION','FINAL_RECORDER_WRITE'})
 
     def test_exact_workflow_shell_status_propagation(self):
-        # Extract the real shell fragment rather than simulating shell rules.
+        # Execute all three actual shell bodies. No PyYAML dependency in
+        # the Mac kit. Fake only the recorder and diagnostic-notice commands.
+        import os
         workflow=(ROOT.parent/'.github/workflows/physical-mac-kit.yml').read_text()
-        section=workflow.split('      - name: Calibrate Instruments on a single known CPU-only control',1)[1]
-        section=section.split('      - name:',1)[0]
-        body=section.split('        run: |\n',1)[1]
-        fragment='\n'.join(line.strip() for line in body.splitlines() if
-            line.strip().startswith(('rc=0','"$P" -IB physical-mac/hosted_trace_check.py',
-                                     '"$P" -IB physical-mac/recorder_notice.py','exit "$rc"')))
-        self.assertIn('|| rc=$?',fragment);self.assertIn('|| true',fragment)
+        self.assertEqual(workflow.count('physical-mac/hosted_trace_check.py'),1)
+        self.assertNotIn('continue-on-error',workflow)
+        self.assertIn('if: ${{ always() && inputs.trace_calibration }}',workflow.split('  strict-recording:',1)[1].split('  static-audit:',1)[0])
+        def body(name):
+            raw=workflow.split('      - name: '+name,1)[1].split('        run: |\n',1)[1]
+            return '\n'.join(
+                line[10:] for line in raw.split('\n      - ',1)[0].split('\n  static-audit:',1)[0].split('\n  strict-recording:',1)[0].splitlines())
+        capture=body('Calibrate Instruments on a single known CPU-only control')
+        hosted=body('Require hosted CPU outputs and process-linked markers')
+        strict=body('Enforce original recorder exit')
         with tempfile.TemporaryDirectory() as tmp:
-            p=Path(tmp)/'fake-python';p.write_text('#!/bin/bash\ncase "$2" in\n*hosted_trace_check.py) exit "$REC" ;;\n*recorder_notice.py) exit "$NOTICE" ;;\nesac\nexit 99\n')
-            for rc,notice in ((2,0),(2,7),(0,7),(130,0),(1,0)):
-                shell='set -euo pipefail\nP="$1"; T="$2"; export REC="$3" NOTICE="$4"\n'+fragment
-                # P is invoked as executable, only local synthetic script.
-                p.chmod(0o700)
-                result=subprocess.run(['/bin/bash','-c',shell,'fixture',str(p),tmp,str(rc),str(notice)])
-                self.assertEqual(result.returncode,rc)
+            p=Path(tmp)/'keccak-venv/bin/python';p.parent.mkdir(parents=True)
+            p.write_text('#!/bin/bash\ncase "$2" in\n*hosted_trace_check.py) exit "$REC" ;;\n*recorder_notice.py) exit "$NOTICE" ;;\nesac\nexit 99\n')
+            p.chmod(0o700)
+            output=Path(tmp)/'output';summary=Path(tmp)/'summary'
+            env=dict(os.environ,RUNNER_TEMP=tmp,GITHUB_OUTPUT=str(output),GITHUB_STEP_SUMMARY=str(summary))
+            def execute(script,**kwargs):
+                return subprocess.run(['/bin/bash','-e','-o','pipefail','-c',script],env=dict(env,**kwargs)).returncode
+            for rc,notice in ((2,0),(2,7),(0,7),(130,0),(1,0),(255,2)):
+                output.write_text('')
+                self.assertEqual(execute(capture,REC=str(rc),NOTICE=str(notice)),0)
+                self.assertEqual(output.read_text(),f'strict_rc={rc}\n')
+                env.update(PRIOR='success',CAPTURE='success',STRICT_RC=str(rc),NOMINAL='true' if rc==0 else '',
+                           VOTE='structured_at_2' if rc==2 else '')
+                self.assertEqual(execute(hosted),0 if rc==2 else 1)
+                self.assertEqual(execute(strict),rc)
+            env.update(CAPTURE='success',STRICT_RC='0',NOMINAL='true',VOTE='structured_at_0')
+            self.assertEqual((execute(hosted),execute(strict)),(0,0))
+            self.assertEqual((execute(hosted,PRIOR='cancelled'),execute(strict,PRIOR='cancelled')),(1,1))
+            self.assertEqual((execute(hosted,PRIOR='failure'),execute(strict,PRIOR='failure')),(1,0))
+            for rc,signal,nominal,state in (('2','','','success'),('2','structured_at_2','','skipped'),
+                 ('0','','','success'),('0','','true','failure'),('0','structured_at_2','true','success'),
+                 ('','','','skipped'),('256','','','success'),('00','','true','success'),('2;exit 0','','','success')):
+                env.update(CAPTURE=state,STRICT_RC=rc,NOMINAL=nominal,VOTE=signal)
+                self.assertNotEqual(execute(hosted),0)
+                self.assertNotEqual(execute(strict),0)
+            self.assertIn('Strict recording failed',summary.read_text())
+            self.assertIn('Hosted VM compatibility',summary.read_text())
 
     def test_optional_interruption_does_not_mask_primary_or_create_green(self):
         def stopped(root,j):j.mark('RECORD_CHECK');raise Stop('TIMEOUT')

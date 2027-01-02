@@ -46,6 +46,35 @@ with eight CPU-only control calls and attempts one short W8 CPU-only trace in a 
 The branch tests actual installed template names and CLI support, bracketing the workload
 with independent observer pings. The workflow retains fixed aggregate receipts, not the VM trace.
 
+**One capture, two GitHub checks.** Dispatch `physical-mac-kit.yml` with
+`trace_calibration=true`. The default smoke-only run does not produce either
+recording verdict.
+
+* **Hosted VM compatibility** requires the normal build and smoke checks, all
+  640 CPU panel outputs checked against the frozen source vectors, 32 verified
+  recorded outputs, 64 structured endpoints per complete projection and the
+  68-record observer body. Both the point and native comparisons must agree
+  with the same built-in intervals on all 32 IDs, raw times, process IDs and
+  both endpoint threads. The live recorder must have rechecked its private
+  inputs. Missing or changed receipts, secondary failures, timeouts and
+  conflicting or incomplete joins do not pass.
+* **Strict recording (hosted CPU)** enforces the recorder's own exit on Linux,
+  without a second capture. Exit 2 stays 2 and keeps the workflow red. Missing
+  or malformed handoff data cannot produce a pass. A green compatibility check
+  alone never clears the release hold. There is no publication step.
+
+Only a nominal recorder result or the specific `ROW_LITERAL_GAP` stop
+can qualify for hosted compatibility. Both require the typed roster, metadata
+and process checks. For a nominal result, the typed reader's input is checked
+in memory because the flat success receipt does not contain a marker
+explanation. Flat success alone cannot turn both checks green.
+
+An empty Core ML Activity export, a count-only completion footer and the
+absence of a native PID column remain visible limitations. They are not
+required for compatibility, nor are they repaired by built-in PID matches.
+Populated Activity rows, verified framing and complete native PID matches
+are accepted too. Neither job establishes physical device placement.
+
 **Read the two decisions separately.** The original recorder still exits nonzero when a
 strict recording requirement fails. On the structured XML path, `ROW_LITERAL_GAP` describes
 the old plain-text test. Read `marker_calibration` in the same CI notice to see whether
@@ -59,8 +88,10 @@ It compares the current invocation's in-memory results to the exact local aggreg
 files, evaluates all decision dimensions without stopping at the first unmet one,
 and separates legacy representation/footer incompatibility from measured missing
 Core ML rows or native PID binding, unavailable measurements, and inconsistent claims.
-An earlier CPU-only panel receipt is optional; its counts are source-matched reports,
-not fresh vector recomputation or session-nonce proof. No ZIP, new recording, export,
+In this assessment alone, the earlier panel receipt is optional and its counts are
+source-matched reports. The separate CI compatibility gate requires this receipt,
+recomputes the frozen input/expected digests and checks all ten model bindings.
+The panel and traced control are distinct runs, not linked by a session nonce. No ZIP, new recording, export,
 model run or retry is needed for this assessment. The legacy JSON and exit status
 remain unchanged, and no global event-loss or device-placement claim is made.
 

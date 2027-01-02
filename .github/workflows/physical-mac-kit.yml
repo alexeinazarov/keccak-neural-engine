@@ -53,10 +53,15 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
   build:
+    name: ${{ inputs.trace_calibration && 'Hosted VM compatibility' || 'build' }}
     needs: portable
     runs-on: ${{ inputs.macos_runner }}
     timeout-minutes: 45
     outputs:
+      strict_rc: ${{ steps.capture.outputs.strict_rc }}
+      strict_nominal: ${{ steps.capture.outputs.strict_nominal }}
+      capture_outcome: ${{ steps.capture.outcome }}
+      hosted_vote: ${{ steps.capture.outputs.hosted_vote }}
       probe_uploaded: ${{ steps.synthetic_probe_upload.outcome }}
       probe_artifact_id: ${{ steps.synthetic_probe_upload.outputs.artifact-id }}
     steps:
@@ -271,6 +276,9 @@ jobs:
           retention-days: 7
           if-no-files-found: error
       - name: Calibrate Instruments on a single known CPU-only control
+        id: capture
+        env:
+          HOSTED_SPLIT: '1'
         if: ${{ !cancelled() && inputs.trace_calibration && steps.smokecheck.outcome == 'success' }}
         shell: bash
         run: |
@@ -279,8 +287,10 @@ jobs:
           P="$T/keccak-venv/bin/python"
           rc=0
           "$P" -IB physical-mac/hosted_trace_check.py "$T" || rc=$?
+          # This step transports the result. The strict job exits with this
+          # same status even if another check or the hosted build fails.
+          printf 'strict_rc=%s\n' "$rc" >> "$GITHUB_OUTPUT"
           "$P" -IB physical-mac/recorder_notice.py "$T/compatibility-receipt/recorder-summary.json" || true
-          exit "$rc"
       - name: Preserve minimal compatibility receipt (no repository writes)
         if: always()
         shell: bash
@@ -297,6 +307,60 @@ jobs:
           path: ${{ runner.temp }}/compatibility-receipt/
           if-no-files-found: warn
           retention-days: 7
+      - name: Require hosted CPU outputs and process-linked markers
+        if: ${{ always() && inputs.trace_calibration }}
+        env:
+          PRIOR: ${{ job.status }}
+          CAPTURE: ${{ steps.capture.outcome }}
+          STRICT_RC: ${{ steps.capture.outputs.strict_rc }}
+          NOMINAL: ${{ steps.capture.outputs.strict_nominal }}
+          VOTE: ${{ steps.capture.outputs.hosted_vote }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '### Hosted VM compatibility (CPU only)' >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$PRIOR" == success && "$CAPTURE" == success ]] &&
+             [[ ( "$STRICT_RC" == 2 && -z "$NOMINAL" && "$VOTE" == structured_at_2 ) ||
+                ( "$STRICT_RC" == 0 && "$NOMINAL" == true && "$VOTE" == structured_at_0 ) ]]; then
+            echo "Passed: 640 plain and 32 recorded outputs, 64 structured endpoints, 68 observer records and 32 process matches including both endpoint threads. Separate recorder exit: $STRICT_RC. No device claim." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'Failed or incomplete: build, structured evidence or handoff not verified. See the hosted checks and assessment, if saved.' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+  strict-recording:
+    name: ${{ inputs.trace_calibration && 'Strict recording (hosted CPU)' || 'No recording requested' }}
+    needs: build
+    # No second capture, checkout or downloads. Missing evidence is a
+    # failure, including when a prerequisite failed or skipped the capture.
+    if: ${{ always() && inputs.trace_calibration }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Enforce original recorder exit
+        shell: bash
+        env:
+          PRIOR: ${{ needs.build.result }}
+          CAPTURE: ${{ needs.build.outputs.capture_outcome }}
+          STRICT_RC: ${{ needs.build.outputs.strict_rc }}
+          NOMINAL: ${{ needs.build.outputs.strict_nominal }}
+          VOTE: ${{ needs.build.outputs.hosted_vote }}
+        run: |
+          set -euo pipefail
+          echo '### Strict recording (same hosted CPU capture)' >> "$GITHUB_STEP_SUMMARY"
+          if [[ ( "$PRIOR" == success || "$PRIOR" == failure ) && "$CAPTURE" == success &&
+                "$STRICT_RC" == 0 && "$NOMINAL" == true && ( -z "$VOTE" || "$VOTE" == structured_at_0 ) ]]; then
+            echo 'Recorder passed its original checks. This is not a physical placement or release decision.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [[ "$STRICT_RC" =~ ^[1-9][0-9]{0,2}$ ]] && (( STRICT_RC <= 255 )); then
+            echo "Recorder exit $STRICT_RC. Strict recording failed; release blocked." >> "$GITHUB_STEP_SUMMARY"
+            if [[ "$CAPTURE" == success && "$STRICT_RC" == 2 && "$VOTE" == structured_at_2 ]]; then
+              echo 'Flat literal gap despite verified structured markers. See hosted-checks.json for this capture’s Activity, observer and native PID limits.' >> "$GITHUB_STEP_SUMMARY"
+            fi
+            exit "$STRICT_RC"
+          fi
+          echo 'Recorder result missing, invalid or unverified. Release blocked.' >> "$GITHUB_STEP_SUMMARY"
+          exit 1
   static-audit:
     needs: build
     # The binary audit is independent of later comparator commands.

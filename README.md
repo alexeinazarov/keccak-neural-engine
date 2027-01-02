@@ -1,5 +1,7 @@
 # Keccak Neural Engine
 
+**One repeatable procedure, not a universal recording file.** This is supervised research. Calibrate on the actual Mac and toolchain with known controls, then review the evidence before testing any target. A successful build, a recording template or a hosted pass cannot establish ANE-only execution. [Read the calibration procedure and stop conditions](docs/recorder-calibration.md).
+
 ### Helping with an M5 Pro?
 
 [Start here: one short guide for the volunteer and their AI](docs/m5-volunteer.md). **Preparation only** until the project owner supplies the reviewed commit on `main` and the Mac owner agrees. The intended single entry point after checkout is `bash "physical-mac/Start Research.command"`. The operator need not run individual stages or interpret traces. No results go to Git.

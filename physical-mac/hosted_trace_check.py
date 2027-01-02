@@ -746,6 +746,21 @@ def main():
             _fixed_log(j,'Host/trace bracket consistency: '+console(bracket)+'; diagnostic only.')
         except Exception:
             _fixed_log(j,'Host/trace bracket consistency unavailable; both decisions unchanged.')
+        # A separate question: does the selector itself change the returned rows?
+        # Only these two ordinary hosted diagnostic runs, never a physical kit.
+        env=os.environ
+        if (env.get('HOSTED_SPLIT')=='1' and env.get('GITHUB_ACTIONS')=='true'
+            and env.get('GITHUB_EVENT_NAME')=='workflow_dispatch'
+            and env.get('GITHUB_REPOSITORY')=='alexeinazarov/keccak-neural-engine'
+            and env.get('GITHUB_REF')=='refs/heads/research/strict-ane-v2'
+            and env.get('RUNNER_ENVIRONMENT')=='github-hosted' and env.get('RUNNER_OS')=='macOS'
+            and env.get('GITHUB_RUN_NUMBER') in ('66','67')
+            and not getattr(j,'secondary_failures',None)):
+            try:
+                from hosted_selector_pair import run as compare_queries
+                compare_queries(j,d,write_once,lambda text:_fixed_log(j,text))
+            except Exception:
+                _fixed_log(j,'Same-trace selector contrast unavailable; both decisions unchanged.')
     return rc
 
 

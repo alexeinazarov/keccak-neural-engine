@@ -758,3 +758,29 @@ ownership, Core ML activity, event completeness or device placement. `INFEASIBLE
 rejects the joint assumptions, not a specific component. `UNAVAILABLE` gives a stage
 only. A missing file means no usable result. No offsets, paths, identifiers or raw
 times are exported by this diagnostic.
+
+### Bounded diagnostic: export a populated control and the empty table by position
+
+Research-branch hosted captures #66 and #67 only, after both handoffs. The normal
+export selects a schema name and, where needed, an instance within that schema.
+The alternate export addresses the same table's absolute position in the one-run
+directory. This is a separate retrieval from the **same saved recording**, not
+a second prediction or a second recording. Total extra requests: at most two,
+each capped at 30 s. No raw material or selectors leave the disposable VM.
+
+First require a populated, typed application-marker control. Both exports must
+bind to its own directory entry and agree on the parsed node, apart from the
+independently checked XPath. Byte equality is a separate observation. Only then
+try the position of the sole originally empty Core ML table, with the same
+schema declaration. The optional report is `selector-pair-details.json`.
+
+* `BOTH_EMPTY`: neither retrieval yielded Core ML rows. This tests those two
+  selectors on this saved recording, not which observations Instruments made.
+* `POSITIONAL_HAS_ROWS`: a second retrieval returned rows, not necessarily
+  predictions. Order, timing and exporter repeatability remain confounders.
+* `UNAVAILABLE` or no report: no comparison. Look for failure of the control,
+  unsupported query form, disk or tool limits, changed files, or failed binding.
+  Never count an unavailable comparison as two zeros.
+
+Neither result can change a recording failure, establish device placement or
+authorize a physical run. The two exports are not independent samples.

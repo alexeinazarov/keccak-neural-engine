@@ -237,11 +237,7 @@ def run(t,j):
     meta,key=binding(src)
     need(meta['label']=='W8' and meta['policy']=='CPU_ONLY' and
          meta['package_sha256']==env['packages']['W8'],'control policy')
-    def check_types(rows):
-        for c in rows:
-            need(all(type(c[k]) is int for k in ('iteration','vector','predict_ns','start_ns','end_ns')),'integer')
-            # Ordinary W8 receipts omit this field. Do not infer a readback from its absence.
-            need('policy' not in c or c['policy']=='CPU_ONLY','conflicting control policy')
+    from hosted_timeout import check_types,check_endpoint_identity
     check_types(check_calls(src,src/'untraced.json',key,72,False,'predict'))
     j.mark('TEMPLATE')
     def listing(*argv):
@@ -273,6 +269,7 @@ def run(t,j):
     obsdir=d/'observer-private';obsdir.mkdir(mode=0o700)
     calls=d/'traced.json';trace=d/'activity.trace';probe=src/'probe'
     record=None
+    observer=None
     callback_error=None
     verified_receipt=retained_index=verified_receipt_stamp=None
     try:
@@ -352,22 +349,7 @@ def run(t,j):
             j.mark('CLOCK_ANCHORS')
             anchors(rows)
             j.mark('RECEIPT')
-            tok=receipt.get('capture')
-            first,last=(receipt.get(k) for k in ('producer_first_uptime_ns','producer_last_uptime_ns'))
-            need(receipt.get('protocol')=='strict-witness/2.1' and type(tok) is str and
-                 re.fullmatch('[a-f0-9]{32}',tok) and type(first) is type(last) is int and
-                 0<first<last<2**64,'producer')
-            seen=set()
-            for c in rows:
-                if 'producer_pid' in c:
-                    need(type(c['producer_pid']) is int and c['producer_pid']==receipt.get('producer_pid'),'conflicting producer')
-                sid=c.get('signpost_id')
-                need(c.get('token')==tok and type(sid) is str and re.fullmatch('[1-9][0-9]{0,19}',sid)
-                     and int(sid)<2**64 and sid not in seen,'endpoint identity')
-                seen.add(sid)
-                a,b=c['outer_begin'],c['outer_end']
-                need(type(a) is type(b) is int and first<=c['before']['lo']<=a<=c['start_ns']
-                     <c['end_ns']<=b<=c['after']['hi']<=last,'producer interval')
+            check_endpoint_identity(receipt,rows)
             if not trace.is_dir():
                 j.mark('RECORD_CHECK');raise Stop('NO_TRACE')
             verified_receipt=receipt
@@ -399,6 +381,16 @@ def run(t,j):
         diagnose(d,trace,receipt,observer,j,tracked_census,files,write_once,measured_stream,sha)
 
     finally:
+        # Retained-file diagnostic after a real parent timeout only. Never
+        # hand the recovered receipt to the authoritative recorder or dual lane.
+        if type(record) is dict and record.get('reason')=='timeout':
+            try:
+                from hosted_timeout import inspect,line
+                retained=inspect(calls,observer,src,key,env,binding,check_calls,sha)
+                write_once(t/'compatibility-receipt/hosted-timeout-diagnostics.json',retained)
+                _fixed_log(j,line(retained))
+            except BaseException as extra:
+                _secondary(j,'TIMEOUT_RETAINED_DIAGNOSTIC',extra)
         # Keep the optional paths independently guarded. Their result is a
         # sibling aggregate only; the strict recorder error or success survives.
         exc=sys.exc_info()[0]

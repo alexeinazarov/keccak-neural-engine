@@ -190,6 +190,15 @@ or written between polls. This observer never opens the file or the trace,
 does not change the 45-second recording or 150-second tool limit, and has
 no vote in either result.
 
+**If the recording command times out.** Both checks fail. A separate
+`hosted-timeout-diagnostics.json` reports whether a retained CPU receipt
+survived the output, binding, clock and identity checks. The timeout
+diagnostic reads a bounded snapshot, never the incomplete trace. Read its
+observer census in the context of that receipt. If the receipt is unbound,
+`OTHER_CAPTURE` is not proof of unrelated activity. The strict recorder
+does not borrow calls or endpoints from this file. No diagnostic here
+retries a recording or establishes device use.
+
 **Check the evidence behind the counts.** The final hosted recheck now verifies
 the full selected table inventory, selector echoes, row counts and file digests,
 including empty exports, rather than only the point views. It refuses a changed

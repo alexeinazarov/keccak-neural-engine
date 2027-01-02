@@ -125,6 +125,207 @@ func checkMarkers(_ lines:[Obj],_ t:String,_ kind:String,_ count:Int,_ pid:Int?=
     }
     return actual==expected
 }
+// Local, diagnostic-only scan. Never supplies input to the strict replay.
+// Foundation's JSON parser is not an independent duplicate-key audit.
+func observerNumber(_ value:Any?) -> Int? {
+    guard let n=value as? NSNumber, CFGetTypeID(n) != CFBooleanGetTypeID(),
+          !["d","f"].contains(String(cString:n.objCType)) else {return nil}
+    return Int(n.stringValue)
+}
+
+func observerValueKind(_ value:Any) -> String {
+    if let n=observerNumber(value) {
+        if n==0 {return "ZERO"}
+        if n==1 {return "ONE"}
+        if n==76 {return "ROSTER_SIZE"}
+        return n>0 ? "POSITIVE_INTEGER":"NEGATIVE_INTEGER"
+    }
+    if let n=value as? NSNumber {
+        return CFGetTypeID(n)==CFBooleanGetTypeID() ? "BOOLEAN":"OTHER_NUMBER"
+    }
+    if value is String {return "STRING"}
+    if value is NSNull {return "NULL"}
+    if value is [Any] {return "ARRAY"}
+    if value is Obj {return "OBJECT"}
+    return "UNKNOWN"
+}
+
+func observerFailure(_ dir:URL,_ doc:Obj,_ missedTail:Bool,_ replayKind:String) -> Obj {
+    var report:Obj=["status":"OBSERVER_REPLAY_FAILED","schema":"standalone-observer-failure/1",
+                    "scope":"RETAINED_STREAM_DIAGNOSTIC_ONLY","loss":"UNKNOWN","placement":"UNRESOLVED",
+                    "tail_observed":!missedTail,"state":"UNAVAILABLE","scan_reason":"STREAM_FILE_UNAVAILABLE","expected_endpoints":76,
+                    "json_basis":"FOUNDATION_OBJECTS_NOT_DUPLICATE_KEY_AUDIT",
+                    "replay_reason":replayKind=="STRICT_OBSERVER" ? "STRICT_OBSERVER":"OTHER_REPLAY_ERROR"]
+    let path=dir.appendingPathComponent("observer.ndjson")
+    do {
+        let v=try path.resourceValues(forKeys:[.isRegularFileKey,.isSymbolicLinkKey,.fileSizeKey])
+        guard v.isRegularFile==true,v.isSymbolicLink != true,let size=v.fileSize else {return report}
+        if size>2*1024*1024 {report["state"]="SCOPE_LIMIT";report["scan_reason"]="BYTE_CAP";return report}
+        let f=try FileHandle(forReadingFrom:path)
+        defer {try? f.close()}
+        let data=try f.read(upToCount:2*1024*1024+1) ?? Data()
+        guard data.count<=2*1024*1024 else {report["state"]="SCOPE_LIMIT";report["scan_reason"]="BYTE_CAP";return report}
+        guard data.count==size else {report["scan_reason"]="SIZE_CHANGED_OR_SHORT_READ";return report}
+        let pieces=data.split(separator:10,omittingEmptySubsequences:false)
+        guard pieces.count<=8193 else {report["state"]="SCOPE_LIMIT";report["scan_reason"]="LINE_CAP";return report}
+        let terminated=data.last==10
+        let lines=terminated ? Array(pieces.dropLast()):pieces
+        report["state"]="SCANNED"
+        report["scan_reason"]="NONE"
+        report["total_lines"]=lines.count
+        report["final_lf"]=terminated
+        let pingPath=dir.appendingPathComponent("pings.json")
+        var pings=Obj()
+        if let pv=try? pingPath.resourceValues(forKeys:[.isRegularFileKey,.isSymbolicLinkKey,.fileSizeKey]),
+           pv.isRegularFile==true,pv.isSymbolicLink != true,(pv.fileSize ?? Int.max)<=4096 {
+            pings=(try? object(pingPath)) ?? [:]
+        }
+        let controls=doc["controls"] as? [String:[Obj]]
+        let roles=["PRE","CPU","GPU","PREDICT","POST"]
+        let counts=[1,2,2,32,1]
+        let modes=["ping","cpu","gpu","predict","ping"]
+        let names=["Ready","KnownControl","KnownControl","Prediction","Ready"]
+        let tokens:[String?]=[pings["pre"] as? String,controls?["cpu"]?.first?["token"] as? String,
+                             controls?["gpu"]?.first?["token"] as? String,doc["capture"] as? String,pings["post"] as? String]
+        func tokenOK(_ t:String) -> Bool {
+            t.utf8.count==32 && t.utf8.allSatisfy{(48...57).contains($0) || (97...102).contains($0)}
+        }
+        let known=tokens.compactMap{$0}.filter{tokenOK($0)}
+        let distinct=Set(known).count==known.count
+        report["roster_basis"]=distinct && known.count==5 ? "COMPLETE_TOKEN_SET":"INCOMPLETE_OR_CONFLICTING_TOKENS"
+        var markers=[String:(Int,Int)]()
+        var nextOrdinal=0
+        var available=[Bool]()
+        var groups=[[String:Int]]()
+        for i in roles.indices {
+            let present=distinct && (tokens[i].map{tokenOK($0)} ?? false)
+            available.append(present)
+            groups.append(["expected":2*counts[i],"matched":0,"absent":0,"duplicates":0,
+                           "metadata_mismatch":0,"metadata_unresolved":0,"pid_mismatch":0,
+                           "pid_unresolved":0,"other_own_message":0])
+            if let t=tokens[i],present {
+                for call in 0..<counts[i] {
+                    for phase in ["B","E"] {
+                        let m="v2 cap=\(t) call=\(call) mode=\(modes[i]) phase=\(phase)"
+                        markers[m]=(i,nextOrdinal);nextOrdinal+=1
+                    }
+                }
+            }
+        }
+        var seen=[String:Int](),valid=Set<String>(),sequence=[Int](),issues=[String:Int]()
+        var examples=[Obj](),first:Int?,last:Int?,strictFault:Int?
+        var pingPids=[Int:Int]()
+        let pid=observerNumber(doc["producer_pid"])
+        let volume=["count","total","events","signposts"],loss=["dropped","lost","loss","droppedEvents","lossCount"]
+        let allowed=["finished"]+volume+loss
+        var footer:Obj=["state":"NOT_IDENTIFIED","loss_fields":"NOT_ESTABLISHED"]
+        var header="NOT_IDENTIFIED"
+        func issue(_ index:Int,_ kind:String) {
+            issues[kind,default:0]+=1
+            if examples.count<16 {examples.append(["line":index,"kind":kind])}
+        }
+        for (i,piece) in lines.enumerated() {
+            let number=i+1
+            guard let text=String(data:piece,encoding:.utf8) else {
+                if strictFault==nil {strictFault=number}
+                issue(number,"BAD_UTF8");continue
+            }
+            if text.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty {
+                if !text.isEmpty && strictFault==nil {strictFault=number}
+                issue(number,"BLANK");continue
+            }
+            if i==0 && text.hasPrefix("Filtering the log data using ") {header="FILTER_LIKE"}
+            if text.hasPrefix("Filtering the log data using ") {
+                if strictFault==nil {strictFault=number}
+                issue(number,"FILTER_LIKE");continue
+            }
+            guard let value=try? JSONSerialization.jsonObject(with:Data(piece),options:[.fragmentsAllowed]) else {
+                if strictFault==nil {strictFault=number}
+                issue(number,"NON_JSON");continue
+            }
+            guard let row=value as? Obj else {
+                if strictFault==nil {strictFault=number}
+                issue(number,"NON_OBJECT");continue
+            }
+            if i==lines.count-1 && !["eventMessage","eventType","subsystem","processID"].contains(where:{row[$0] != nil}) {
+                var fields=[String:String]()
+                for k in allowed {if let val=row[k] {fields[k]=observerValueKind(val)}}
+                if !fields.isEmpty {
+                    footer=["state":"OBJECT_TRAILER_CANDIDATE","known_fields":fields,"other_keys":row.count-fields.count,
+                            "loss_fields":loss.contains(where:{fields[$0] != nil}) ? "PRESENT_UNQUALIFIED":"NOT_REPORTED"]
+                    issue(number,"TRAILER_CANDIDATE");continue
+                }
+            }
+            guard let msg=row["eventMessage"] as? String else {
+                issue(number,row["eventMessage"]==nil ? "NO_MESSAGE":"MESSAGE_TYPE");continue
+            }
+            guard let (group,ordinal)=markers[msg] else {
+                if let role=roles.indices.first(where:{j in
+                    available[j] && msg.contains("v2 cap="+tokens[j]!)
+                }) {
+                    groups[role]["other_own_message",default:0]+=1;issue(number,"OWN_OTHER")
+                } else {issue(number,msg.contains("v2 cap=") ? "OTHER_CAPTURE":"OTHER_MESSAGE")}
+                continue
+            }
+            first=first ?? number;last=number
+            sequence.append(ordinal);seen[msg,default:0]+=1
+            if seen[msg,default:0]>1 {issue(number,"DUPLICATE_ENDPOINT")}
+            var metadataGood=true
+            let checks=[("subsystem","SUBSYSTEM","org.keccak.study"),("category","CATEGORY","Permutation"),
+                        ("signpostName","SIGNPOST_NAME",names[group]),("eventType","EVENT_TYPE","signpostEvent")]
+            for (key,code,wanted) in checks {
+                if let found=row[key] as? String {
+                    if found != wanted {metadataGood=false;groups[group]["metadata_mismatch",default:0]+=1;issue(number,code+"_MISMATCH")}
+                } else {
+                    metadataGood=false;groups[group]["metadata_unresolved",default:0]+=1
+                    issue(number,code+(row[key]==nil ? "_MISSING":"_NON_STRING"))
+                }
+            }
+            var pidGood=false
+            if let found=observerNumber(row["processID"]),found>0 {
+                if group==0 || group==4 {
+                    let prior=pingPids[group] ?? found;pingPids[group]=prior
+                    pidGood=found==prior
+                } else if let wanted=pid,wanted>0 {pidGood=found==wanted}
+                if !pidGood {
+                    let kind=(group != 0 && group != 4 && (pid ?? 0)<=0) ? "pid_unresolved":"pid_mismatch"
+                    groups[group][kind,default:0]+=1;issue(number,kind=="pid_mismatch" ? "PID_MISMATCH":"PID_UNRESOLVED")
+                }
+            } else {groups[group]["pid_unresolved",default:0]+=1;issue(number,"PID_UNRESOLVED")}
+            if pidGood && metadataGood {valid.insert(msg)}
+        }
+        for (msg,(group,_)) in markers {
+            let n=seen[msg,default:0]
+            groups[group]["duplicates",default:0]+=max(0,n-1)
+            groups[group]["absent",default:0]+=n==0 ? 1:0
+            groups[group]["matched",default:0]+=valid.contains(msg) ? 1:0
+        }
+        var summary=[String:Obj]()
+        for i in roles.indices {
+            var g=groups[i].mapValues{$0 as Any}
+            g["token_basis"]=available[i] ? "AVAILABLE":"UNAVAILABLE"
+            if !available[i] {g.removeValue(forKey:"absent");g.removeValue(forKey:"matched")}
+            summary[roles[i]]=g
+        }
+        report["metadata_count_scope"]="FIELD_OCCURRENCES_NOT_ROWS"
+        report["groups"]=summary
+        report["header"]=header
+        report["footer"]=footer
+        report["issues"]=issues
+        // Preserve first 16 problem locations only. Counts include all scanned lines.
+        report["locations"]=examples
+        report["location_cap"]=16
+        if let n=first {report["first_endpoint_line"]=n}
+        if let n=last {report["last_endpoint_line"]=n}
+        if let n=strictFault {report["first_non_object_or_unreadable_line"]=n}
+        report["observed_own_rows"]=sequence.count
+        report["distinct_valid_endpoints"]=valid.count
+        report["order"]=available.allSatisfy{$0} && sequence.count==76 && Set(sequence).count==76 ?
+            (sequence==Array(0..<76) ? "AS_EXPECTED":"REORDERED"):"INDETERMINATE"
+        return report
+    } catch {report["scan_reason"]="READ_IO_ERROR";return report}
+}
+
 func ping(_ dir:URL,_ probe:URL,_ stage:String,_ observer:Process) throws -> String {
     try require(observer.isRunning,.observer)
     let t=token()
@@ -1272,9 +1473,11 @@ func measurement(_ d:URL, _ test:Bool, _ stage:inout String,verbose:Bool=false,t
                   c.allSatisfy({$0["route"] as? String==kind && $0["exact"] as? Bool==true && $0["token"] as? String==unique}) else {throw Stop.observer}
             try require(checkMarkers(lines,unique,kind,2,pid),.observer)
         }
-        } catch Stop.observer {
-            replayError=Stop.observer
-            try? save(d.appendingPathComponent("observer-failure.json"),["status":"OBSERVER_REPLAY_FAILED"])
+        } catch {
+            if let stop=error as? Stop, stop == .cancelled || stop == .unreaped {throw error}
+            replayError=error
+            let reason=(error as? Stop)==Stop.observer ? "STRICT_OBSERVER":"OTHER_REPLAY_ERROR"
+            try? save(d.appendingPathComponent("observer-failure.json"),observerFailure(d,doc,missedTail,reason))
         }
         do {
             try exportTables(d,d.appendingPathComponent("session.trace"),xcrun,&stage,wanted,verbose:verbose)

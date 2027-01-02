@@ -311,6 +311,17 @@ def _trace_explanation(idx):
     _say('The scheduler-name census is heuristic; it cannot establish which process ran, why a thread waited, event loss, or whether the VM or physical host exposes other instruments.')
 
 
+def _observer_explanation(report):
+    frame=report.get('frame',{})
+    if frame.get('interior') in ('EXACT_68','EXACT_76','INVALID'):
+        shape=frame.get('shape',{})
+        _say(f'Observer framing census: interior {frame["interior"]}; framing shape does not qualify physical replay or loss.')
+        if shape.get('loss_scope')=='NOT_REPORTED':
+            _say('The footer does not report loss; event loss remains UNKNOWN.')
+    elif report.get('malformed_lines',0):
+        _say('Observer has malformed lines; no recognized fixed framing census.')
+
+
 def _marker_explanation(screen):
     if screen.get('interrupted') is True:_say('Marker checks interrupted; transport not established.')
     if screen.get('observer_failure') in ('READINESS','RAW_REPLAY','CONTROL_PAIRS','COHORT','FINAL_INVENTORY'):
@@ -635,8 +646,10 @@ def controls(work, build, *, traced, phase, verbose=False):
     check_pair(receipt,key,order,order_hash,read(cell/'vectors/expected.json'))
     _verbose(verbose,_paired_explanation,receipt)
     # Retain this private, bounded observation even when export is interrupted.
-    from observer_census import observe
-    write_once(d/'private-observer-screen.json',observe(d,idx,receipt,paired=True))
+    from observer_census import physical_screen
+    observer_screen=physical_screen(d,idx,receipt,paired=True)
+    write_once(d/'private-observer-screen.json',observer_screen)
+    _verbose(verbose,_observer_explanation,observer_screen)
     phase[0]='EXPORT'
     idx.update(record.census(d,trace))
     write_once(d/'index.json',idx)

@@ -41,6 +41,14 @@ cannot be rechecked. The original observer failure still stops the run, even
 when all 72 XML literals are present. This is separate from the hosted CPU
 calibration below and does not change the standalone Swift reader.
 
+For observer mismatches, the Python recorder saves a private
+`private-observer-screen.json`. Look at the first flagged line and the
+footer separately. A text banner can break strict JSON replay even when
+all 76 expected paired events (68 for a single control) are present. A
+completion count alone says nothing about drops. The Swift app saves
+`observer-failure.json` on replay failure with line positions and bounded
+categories; its Foundation parser is not a duplicate-key audit.
+
 ## Single entry point (local review build)
 
 **Development preview, not a distribution release.** From Git, the launcher builds a native
@@ -184,6 +192,24 @@ roles cannot supply a missing `process` or thread identity. In the CI notice,
 `NOT_LISTED` means the decoded table has neither role; `NOT_MEASURED` includes
 archives from before this check. A saved column name alone cannot tell us
 which process it identified.
+
+**Diagnosing a mismatch.** The final hosted notice compares expected and
+observed counts when it can reproduce the saved assessment. Use these
+optional files in the compatibility artifact for follow-up:
+
+* `endpoint-process-details.json` compares the point roster to interval
+  rows. `endpoint-process-native-join-details.json` uses the independently
+  decoded native roster. Call indices start at zero; XML row and column
+  positions start at one. Compare the two views, do not add them. A zero
+  failure count without comparable calls is not a match.
+* `inner-point-details.json` requires eligible nested pairs. It shows
+  relative timing quartiles, thread comparisons and fixed framework hints.
+  A label match or a time interval inside a prediction does not demonstrate
+  device use or establish that a particular API emitted those events.
+
+The additional files are diagnostic only. They are not inputs to either
+verdict. Missing diagnostics mean unavailable, not zero. Raw XML, logs,
+identifiers, free text and output paths do not belong in public artifacts.
 
 **When a formatter changes.** On macOS 26, #49 showed a gap between the
 capture prefix and the token, but the original XML was not retained. The

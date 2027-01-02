@@ -982,9 +982,18 @@ class DualPaths:
         try:
             self._bound_source('native_interval_join.py','builtin_interval_check.py','native_intervals.py')
             from native_interval_join import inspect_native_interval_join
+            details=[]
             joined=inspect_native_interval_join(self.d,idx,receipt,self.sha,self.native_proof,
-                                                 receipt_stamp=getattr(self,'receipt_stamp',None))
+                                                 receipt_stamp=getattr(self,'receipt_stamp',None),endpoint_details=details)
             self.data['native_to_builtin']=joined
+            try:
+                from commission_state import write_once
+                write_once(self.path.parent/'endpoint-process-native-join-details.json',
+                           dict(schema='endpoint-process-details/1',scope='DESCRIPTIVE_ONLY',
+                                reader_state=joined['state'],tables=details))
+                self._log(f'Endpoint process detail (native join): {sum(t["calls"] for t in details)} comparisons across views, {sum(len(t["failures"]) for t in details)} discrepant role/call observations; see endpoint-process-native-join-details.json (descriptive only).')
+            except Exception:
+                self._log('Endpoint process detail (native join) unavailable; original join retained.')
             self._log(f'Native to built-in (independent of point text): {joined["state"]}; '
                       f'native={joined["native"]["state"]}; no attribution.')
             for v in joined['builtin']:

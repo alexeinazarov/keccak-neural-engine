@@ -35,6 +35,7 @@ def harness(app, helper):
     return ("import Foundation\nimport CoreFoundation\nimport CryptoKit\nimport Darwin\n"
             "typealias Obj = [String:Any]\nlet fm=FileManager.default\n"
             + f("enum Stop: Error", "func uniqueOutput(")
+            + f("func readLines(", "func ping(")
             + f("final class Tables:", "final class Cancellation:")
             + f("func profileKey(", "func devices(")
             + f("let verboseHints:", "// Supplementary measurements run after the workload.")
@@ -125,6 +126,102 @@ func tool(_ exe:URL,_ args:[String],_ log:URL,_ seconds:Int) throws {
 
 
 FIXTURES = r'''
+func observerFixture(_ root:URL) throws {
+    let labels=["PRE","CPU","GPU","PREDICT","POST"]
+    let kinds=["ping","cpu","gpu","predict","ping"]
+    let names=["Ready","KnownControl","KnownControl","Prediction","Ready"]
+    let counts=[1,2,2,32,1]
+    let tokens=["a","b","c","d","e"].map{String(repeating:$0,count:32)}
+    var doc:Obj=["capture":tokens[3],"producer_pid":42]
+    var controls=[String:[Obj]]()
+    for i in [1,2] {
+        controls[kinds[i]]=(0..<2).map{_ in ["token":tokens[i],"route":kinds[i],"exact":true]}
+    }
+    doc["controls"]=controls
+    var rows=[Obj]()
+    for group in labels.indices {
+        for call in 0..<counts[group] {
+            for phase in ["B","E"] {
+                let message="v2 cap=\(tokens[group]) call=\(call) mode=\(kinds[group]) phase=\(phase)"
+                let pid=(group==0 ? 11:group==4 ? 12:42)
+                rows.append(["eventMessage":message,"eventType":"signpostEvent","subsystem":"org.keccak.study",
+                             "category":"Permutation","signpostName":names[group],"processID":pid])
+            }
+        }
+    }
+    try require(rows.count==76)
+    for mode in ["clean","count-only","explicit-loss","positive-loss","wrong-pid","wrong-name","reorder",
+                 "duplicate","missing","wrong-token","bool-pid","no-tail","invalid-utf8","non-object","limit"] {
+        let d=root.appendingPathComponent("observer-"+mode)
+        try folder(d)
+        var pings:Obj=["pre":tokens[0],"post":tokens[4]]
+        if mode=="no-tail" {pings.removeValue(forKey:"post")}
+        try save(d.appendingPathComponent("pings.json"),pings)
+        var records=rows
+        if mode=="wrong-pid" {records[10]["processID"]=999}
+        if mode=="wrong-name" {records[10]["signpostName"]="PRIVATE_UNKNOWN_LABEL"}
+        if mode=="bool-pid" {records[10]["processID"]=true}
+        if mode=="reorder" {records.swapAt(12,13)}
+        if mode=="missing" {records.remove(at:12)}
+        if mode=="duplicate" {records.insert(records[12],at:12)}
+        if mode=="wrong-token" {records[10]["eventMessage"]="v2 cap="+String(repeating:"0",count:32)+" call=0 mode=predict phase=B"}
+        var bytes=Data()
+        if mode != "clean" {bytes.append(Data("Filtering the log data using PRIVATE_TEXT\n".utf8))}
+        for item in records {
+            bytes.append(try JSONSerialization.data(withJSONObject:item))
+            bytes.append(10)
+        }
+        if mode=="count-only" || mode=="explicit-loss" || mode=="positive-loss" {
+            var footer:Obj=["finished":1,"count":76]
+            if mode != "count-only" {footer["dropped"]=mode=="explicit-loss" ? 0:7}
+            bytes.append(10)
+            bytes.append(try JSONSerialization.data(withJSONObject:footer))
+            bytes.append(10)
+        }
+        if mode=="invalid-utf8" {bytes.append(contentsOf:[255,10])}
+        if mode=="non-object" {bytes.append(Data("[]\n".utf8))}
+        if mode=="limit" {bytes=Data(repeating:32,count:2*1024*1024+1)}
+        let path=d.appendingPathComponent("observer.ndjson")
+        try bytes.write(to:path,options:.withoutOverwriting)
+        var strictFailed=false
+        do {
+            let actual=try readLines(path,true)
+            try require(checkMarkers(actual,tokens[0],"ping",1),.observer)
+            try require(checkMarkers(actual,tokens[3],"predict",32,42),.observer)
+        } catch {strictFailed=true}
+        try require(strictFailed == (mode != "clean"))
+        let verdict=observerFailure(d,doc,mode=="no-tail","STRICT_OBSERVER")
+        try require(verdict["loss"] as? String=="UNKNOWN")
+        try require(verdict["placement"] as? String=="UNRESOLVED")
+        if mode=="limit" {try require(verdict["state"] as? String=="SCOPE_LIMIT");continue}
+        try require(verdict["state"] as? String=="SCANNED")
+        let rendered=String(decoding:try JSONSerialization.data(withJSONObject:verdict),as:UTF8.self)
+        try require(!rendered.contains("PRIVATE_") && !tokens.contains(where:{rendered.contains($0)}))
+        guard let groups=verdict["groups"] as? [String:Obj],let predict=groups["PREDICT"],
+              let footer=verdict["footer"] as? Obj else {throw Stop.invalid}
+        if mode != "clean" {try require(verdict["first_non_object_or_unreadable_line"] as? Int==1)}
+        if mode=="clean" || mode=="count-only" || mode=="explicit-loss" || mode=="positive-loss" {
+            try require(verdict["distinct_valid_endpoints"] as? Int==76 && verdict["order"] as? String=="AS_EXPECTED")
+        }
+        if mode=="count-only" || mode=="explicit-loss" || mode=="positive-loss" {
+            guard let fields=footer["known_fields"] as? [String:String] else {throw Stop.invalid}
+            try require(fields["count"]=="ROSTER_SIZE")
+            try require(footer["loss_fields"] as? String==(mode=="count-only" ? "NOT_REPORTED":"PRESENT_UNQUALIFIED"))
+            if mode != "count-only" {try require(fields["dropped"]==(mode=="explicit-loss" ? "ZERO":"POSITIVE_INTEGER"))}
+        }
+        if mode=="wrong-pid" {try require(predict["pid_mismatch"] as? Int==1)}
+        if mode=="wrong-name" {try require(predict["metadata_mismatch"] as? Int==1)}
+        if mode=="bool-pid" {try require(predict["pid_unresolved"] as? Int==1)}
+        if mode=="reorder" {try require(verdict["order"] as? String=="REORDERED")}
+        if mode=="duplicate" {try require(predict["duplicates"] as? Int==1 && verdict["order"] as? String=="INDETERMINATE")}
+        if mode=="missing" || mode=="wrong-token" {try require(predict["absent"] as? Int==1)}
+        if mode=="no-tail" {try require(groups["POST"]?["token_basis"] as? String=="UNAVAILABLE" && groups["POST"]?["absent"]==nil)}
+        if mode=="invalid-utf8" || mode=="non-object" {
+            guard let issues=verdict["issues"] as? [String:Int] else {throw Stop.invalid}
+            try require(issues[mode=="invalid-utf8" ? "BAD_UTF8":"NON_OBJECT"]==1)
+        }
+    }
+}
 func checkpointTest(_ root:URL) throws {
     let dir=root.appendingPathComponent("checkpoint")
     try folder(dir)
@@ -465,6 +562,7 @@ func runFixture(_ root:URL) throws {
     let package=verboseReport("PACKAGE",verboseHost(1),"CPU_PACKAGE_CHECK",nil)
     try require(package["recording_scope"] as? String=="PACKAGE_TEST_NO_TRACE")
     try require(verboseReport("CHECK",verboseHost(0),"HOST",nil)["recording_scope"] as? String=="NO_RECORDING_TEMPLATE")
+    try observerFixture(root)
     try timingFixture(root)
     try fixtureVerbose(root,"verboseOff",false)
     for mode in ["verboseOn","verboseTimeout","verboseStrictTimeout","verboseForeign","verboseLayout",

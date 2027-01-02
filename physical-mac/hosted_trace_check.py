@@ -483,10 +483,20 @@ def builtin_interval_diagnostics(context):
         # A bound but semantically rejected export may still explain its
         # own layout. Never pass this auxiliary handle to marker recheck.
         audit_input=dual.native_audit_proof or dual.native_proof
-        value=inspect_builtin_intervals(d,deepcopy(index),deepcopy(receipt),sha,deepcopy(audit_input))
+        details=[]
+        value=inspect_builtin_intervals(d,deepcopy(index),deepcopy(receipt),sha,deepcopy(audit_input),
+                                        endpoint_details=details)
         allowed={t['toc_ordinal'] for t in index['tables'] if t['schema']==SCHEMA}
         native={t['toc_ordinal'] for t in index['tables'] if t['schema']==CUSTOM}
         out=project_builtin(value,allowed,native)
+        # Descriptive, optional sidecar is never a source of verdicts or
+        # a member of the acceptance aggregate binding.
+        try:
+            write_once(dual.path.parent/'endpoint-process-details.json',dict(schema='endpoint-process-details/1',
+                       scope='DESCRIPTIVE_ONLY',reader_state=out['state'],tables=details))
+            dual._log(f'Endpoint process detail: {sum(t["calls"] for t in details)} comparisons across views, {sum(len(t["failures"]) for t in details)} discrepant role/call observations; see endpoint-process-details.json (descriptive only).')
+        except Exception:
+            dual._log('Endpoint process detail unavailable; original interval checks retained.')
     except Exception:pass
     return out
 
@@ -684,6 +694,27 @@ def main():
                     print(signal,file=out)
         except BaseException:
             _fixed_log(j,'No verified split verdict; strict recorder exit retained.')
+    # No extra recording/export. Run only on a reproducible baseline with
+    # qualified inner pairs, after the strict and compatibility handoffs.
+    # This sidecar never enters the assessment or either decision.
+    try:
+        if inner is not None:
+            need(type(inner) is dict and type(inner.get('projections')) is list,'inner detail shape')
+            eligible=[]
+            for view in inner['projections']:
+                need(type(view) is dict and type(view.get('pair_counts',{})) is dict,'inner detail shape')
+                count=view.get('pair_counts',{}).get('raw_duration_ratio_pairs',0)
+                need(type(count) is int and 0<=count<=32,'inner detail shape')
+                eligible.append(count)
+            if any(eligible):
+                from inner_point_check import inspect_inner_details
+                dual,od,idx,receipt=j.inner_context
+                dual._bound_source('inner_point_check.py')
+                extra=inspect_inner_details(od,idx,receipt,sha,inner)
+                write_once(d/'inner-point-details.json',extra)
+                _fixed_log(j,'Inner detail audit: '+extra['state']+'; diagnostic only.')
+    except Exception:
+        _fixed_log(j,'Inner detail audit unavailable; both decisions unchanged.')
     return rc
 
 

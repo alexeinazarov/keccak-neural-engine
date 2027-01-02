@@ -5,6 +5,7 @@ No capture, new export, interval-table reader or existing gate is changed.
 """
 from pathlib import Path
 import re
+import json
 import xml.etree.ElementTree as ET
 from collections import Counter
 from witness_v2 import FAMILIES, verify_instances, xml_bind
@@ -177,11 +178,210 @@ def classify_pairs(pairs,values,pid,sids):
     return dict(result)
 
 
-def parse_points(path,item,profile,pairs,pid,sids,sha):
+
+# Extra, deliberately non-qualifying vocabulary. A lexical segment is not
+# a decoded event type, framework owner, emitter identity, or device.
+DETAIL_BASIS='QUALIFIED_INNER_PAIR_FIXED_COUNTS_ONLY'
+FRAMEWORKS={'coreml':'CoreML','mlcompute':'MLCompute','ane':'ANE',
+            'neuralengine':'NeuralEngine','apple_ne':'AppleNeuralEngine',
+            'metal':'Metal','espresso':'Espresso','mps':'MetalPerformanceShaders',
+            'mpsgraph':'MetalPerformanceShadersGraph','bnns':'BNNS',
+            'accelerate':'Accelerate','coreai':'CoreAI','bnnsgraph':'BNNSGraph'}
+POSITIONS=('Q1','Q2','Q3','Q4')
+THREAD_RELATIONS=('ALL_FOUR_SAME','INNER_SAME_OUTER_SAME_DIFFERENT',
+                  'CORRESPONDING_ENDPOINTS','OTHER_RESOLVED','UNRESOLVED')
+SIMPLE_RELATIONS=('SAME','DIFFERENT','UNRESOLVED')
+IMAGE_STATES=('SYSTEM_PATH_SPELLING','OTHER_PATH','NO_PATH','REFERENCE_NOT_DECODED','OTHER_LAYOUT','UNRESOLVED')
+EMIT_STATES=('REFERENCE_NOT_DECODED','RETURN_LOCATION_FORM','OTHER_LAYOUT','UNRESOLVED')
+HINT_SEGMENTS={k:name.lower() for k,name in FRAMEWORKS.items()}
+
+
+def label_segments(raw):
+    if not raw or len(raw)>128 or not re.fullmatch(r'[A-Za-z0-9._ -]+',raw):return set()
+    return set(re.split(r'[._ -]+',raw.lower()))
+
+
+def apple_prefix(raw):
+    # A dotted domain prefix, not merely an occurrence inside arbitrary text.
+    return bool(raw and re.fullmatch(r'com\.apple(?:\.[A-Za-z0-9_-]+)+',raw))
+
+
+def reference_key(e,tag):
+    if (e.tag==tag and set(e.attrib)<={'ref','fmt'} and 'ref' in e.attrib and not len(e)
+        and not (e.text or '').strip() and not (e.tail or '').strip()):
+        return number(e.get('ref'))
+    return None
+
+
+def thread_tid(field,pid,threads,tids):
+    """Same-column typed thread TID; independent of the existing PID reader.
+
+    The caller has visited the element in the common ID registry first.
+    This extra local registry cannot supply PID/sid/time values to that reader.
+    """
+    if field.tag!='thread':return None
+    def prior(registry,key):
+        record=registry.get(key)
+        return record[1] if record is not None and record[0]==pid else None
+    if 'ref' in field.attrib:return prior(threads,reference_key(field,'thread')) if pid is not None else None
+    v=None
+    children=field.findall('tid')
+    if (pid is not None and set(field.attrib)<={'id','fmt'} and len(children)==1
+            and not (field.text or '').strip() and not (field.tail or '').strip()):
+        tid=children[0]
+        if 'ref' in tid.attrib:v=prior(tids,reference_key(tid,'tid'))
+        elif not len(tid) and set(tid.attrib)<={'id','fmt'} and not (tid.tail or '').strip():
+            n=number(tid.text)
+            if positive(n,2**64-1):v=n
+            if 'id' in tid.attrib:tids[number(tid.get('id'))]=(pid,v)
+    if 'id' in field.attrib:threads[number(field.get('id'))]=(pid,v)
+    return v
+
+
+def image_detail(field):
+    """Literal frame-list path spellings; no address, symbol or ref decoding."""
+    if field.tag=='sentinel':return 'UNRESOLVED',set(),False
+    if 'ref' in field.attrib:return 'REFERENCE_NOT_DECODED',set(),True
+    root=field
+    if field.tag=='tagged-backtrace' and len(field)==1 and field[0].tag=='backtrace':root=field[0]
+    if 'ref' in root.attrib:return 'REFERENCE_NOT_DECODED',set(),True
+    if root.tag!='backtrace' or not len(root) or not all(f.tag=='frame' for f in root):
+        return 'OTHER_LAYOUT',set(),any('ref' in e.attrib for e in root.iter())
+    found=system=unresolved=False;hints=set()
+    for f in root:
+        if 'ref' in f.attrib:unresolved=True;continue
+        bins=f.findall('binary')
+        if len(bins)!=1 or len(bins[0]):continue
+        b=bins[0]
+        if 'ref' in b.attrib:unresolved=True;continue
+        path=b.get('path')
+        if not path or len(path)>512 or not re.fullmatch(r'/[A-Za-z0-9_./+ -]+',path):continue
+        if any(x in ('.','..','') for x in path.split('/')[1:]):continue
+        found=True
+        if path.startswith('/System/Library/') or path.startswith('/usr/lib/'):system=True
+        for key,name in FRAMEWORKS.items():
+            if re.fullmatch('/System/Library/(?:Private)?Frameworks/'+re.escape(name)+
+                            r'\.framework/(?:Versions/[A-Z]/)?'+re.escape(name),path):
+                hints.add(key)
+    return ('SYSTEM_PATH_SPELLING' if system else 'OTHER_PATH' if found else
+            'REFERENCE_NOT_DECODED' if unresolved else 'NO_PATH'),hints,unresolved
+
+
+def emit_detail(field):
+    if field.tag=='sentinel':return 'UNRESOLVED'
+    if 'ref' in field.attrib:return 'REFERENCE_NOT_DECODED'
+    return 'RETURN_LOCATION_FORM' if field.tag=='return-location' else 'OTHER_LAYOUT'
+
+
+def detail_shape():
+    return dict(qualified_pairs=0,unqualified_pairs=0,
+        position_by_prediction=['NO_TWO_INNER_ROWS']*32,
+        raw_position_cells={a+'_'+b:0 for a in POSITIONS for b in POSITIONS},
+        thread_relation=dict.fromkeys(THREAD_RELATIONS,0),
+        inner_thread_relation=dict.fromkeys(SIMPLE_RELATIONS,0),
+        outer_thread_relation=dict.fromkeys(SIMPLE_RELATIONS,0),
+        apple_subsystem_domain_pairs=0,
+        framework_segment_pairs={r:dict.fromkeys(FRAMEWORKS,0) for r in ('subsystem','category','name')},
+        backtrace_path_forms=dict.fromkeys(IMAGE_STATES,0),
+        backtrace_rows_with_unresolved_refs=0,
+        backtrace_framework_path_rows=dict.fromkeys(FRAMEWORKS,0),
+        emit_location_forms=dict.fromkeys(EMIT_STATES,0))
+
+
+def details(pairs,values,pid,sids):
+    out=detail_shape()
+    for i,(b,e) in enumerate(pairs):
+        if e-b!=3:continue
+        a,x,y,z=(values.get(n,{}) for n in (b,b+1,b+2,e))
+        t=[r.get('time') for r in (a,x,y,z)]
+        sid=[r.get('os-signpost-identifier') for r in (a,x,y,z)]
+        expected=sids[i]
+        xl=[label_raw(x.get(k)) for k in LABEL_KEYS]
+        yl=[label_raw(y.get(k)) for k in LABEL_KEYS]
+        qualified=(expected is not None and None not in t and t[0]<t[1]<t[2]<t[3]
+                   and sid[0]==sid[3]==expected and sid[1] is not None and sid[1]==sid[2]!=expected
+                   and all(w.get(k)==pid for w in (a,x,y,z) for k in ('process','thread'))
+                   and x.get('event-type')=='B_SPELLING' and y.get('event-type')=='E_SPELLING'
+                   and None not in xl and xl==yl)
+        if not qualified:
+            out['unqualified_pairs']+=1;out['position_by_prediction'][i]='UNQUALIFIED';continue
+        out['qualified_pairs']+=1
+        period=t[3]-t[0]
+        positions=[POSITIONS[4*(v-t[0])//period] for v in t[1:3]]
+        cell='_'.join(positions)
+        out['raw_position_cells'][cell]+=1;out['position_by_prediction'][i]=cell
+        ids=[r.get('tid') for r in (a,x,y,z)]
+        def relation(l,r):return 'UNRESOLVED' if l is None or r is None else 'SAME' if l==r else 'DIFFERENT'
+        out['inner_thread_relation'][relation(*ids[1:3])]+=1
+        out['outer_thread_relation'][relation(ids[0],ids[3])]+=1
+        kind=('UNRESOLVED' if None in ids else 'ALL_FOUR_SAME' if len(set(ids))==1 else
+              'INNER_SAME_OUTER_SAME_DIFFERENT' if ids[0]==ids[3] and ids[1]==ids[2] else
+              'CORRESPONDING_ENDPOINTS' if ids[0]==ids[1] and ids[2]==ids[3] else 'OTHER_RESOLVED')
+        out['thread_relation'][kind]+=1
+        out['apple_subsystem_domain_pairs']+=int(apple_prefix(xl[0]))
+        for role,raw in zip(('subsystem','category','name'),xl):
+            for key,segment in HINT_SEGMENTS.items():
+                out['framework_segment_pairs'][role][key]+=int(segment in label_segments(raw))
+        for row in (x,y):
+            state,images,unresolved=row.get('backtrace',('UNRESOLVED',set(),False))
+            out['backtrace_rows_with_unresolved_refs']+=int(unresolved)
+            out['backtrace_path_forms'][state]+=1
+            for key in images:out['backtrace_framework_path_rows'][key]+=1
+            out['emit_location_forms'][row.get('emit-location','UNRESOLVED')]+=1
+    return out
+
+
+def checked_details(value,pairs):
+    """Closed projection; reject unknown keys and inconsistent partitions."""
+    shape=detail_shape()
+    need(type(value) is dict and set(value)==set(shape))
+    def clean_counts(v,expected,cap):
+        need(type(v) is dict and set(v)==set(expected))
+        need(all(type(v[k]) is int and 0<=v[k]<=cap for k in expected))
+        return {k:v[k] for k in expected}
+    qualified=value['qualified_pairs'];unqualified=value['unqualified_pairs']
+    need(type(qualified) is int and 0<=qualified<=pairs and type(unqualified) is int
+         and qualified+unqualified==pairs)
+    clean=dict(qualified_pairs=qualified,unqualified_pairs=unqualified)
+    for k in ('raw_position_cells','thread_relation','inner_thread_relation','outer_thread_relation'):
+        clean[k]=clean_counts(value[k],shape[k],qualified);need(sum(clean[k].values())==qualified)
+    both_same=clean['thread_relation']['ALL_FOUR_SAME']+clean['thread_relation']['INNER_SAME_OUTER_SAME_DIFFERENT']
+    corresponding=clean['thread_relation']['CORRESPONDING_ENDPOINTS']
+    inner=clean['inner_thread_relation'];outer=clean['outer_thread_relation']
+    need(both_same<=min(inner['SAME'],outer['SAME']) and corresponding<=min(inner['DIFFERENT'],outer['DIFFERENT']))
+    need(max(inner['UNRESOLVED'],outer['UNRESOLVED'])<=clean['thread_relation']['UNRESOLVED']
+         <=inner['UNRESOLVED']+outer['UNRESOLVED'])
+    ordered=value['position_by_prediction']
+    need(type(ordered) is list and len(ordered)==32 and all(type(v) is str and
+         v in (*clean['raw_position_cells'],'NO_TWO_INNER_ROWS','UNQUALIFIED') for v in ordered))
+    histogram=Counter(ordered)
+    need(histogram['NO_TWO_INNER_ROWS']==32-pairs and histogram['UNQUALIFIED']==unqualified
+         and all(histogram[k]==v for k,v in clean['raw_position_cells'].items()))
+    clean['position_by_prediction']=ordered[:]
+    need(all(clean['raw_position_cells'][a+'_'+b]==0 for i,a in enumerate(POSITIONS)
+             for b in POSITIONS[:i]))
+    clean.update(clean_counts({'apple_subsystem_domain_pairs':value['apple_subsystem_domain_pairs']},
+                              {'apple_subsystem_domain_pairs':0},qualified))
+    raw=value['framework_segment_pairs'];need(type(raw) is dict and set(raw)==set(shape['framework_segment_pairs']))
+    clean['framework_segment_pairs']={k:clean_counts(raw[k],shape['framework_segment_pairs'][k],qualified) for k in raw}
+    for k in ('backtrace_path_forms','emit_location_forms','backtrace_framework_path_rows'):
+        clean[k]=clean_counts(value[k],shape[k],2*qualified)
+        if k!='backtrace_framework_path_rows':need(sum(clean[k].values())==2*qualified)
+    clean.update(clean_counts({'backtrace_rows_with_unresolved_refs':value['backtrace_rows_with_unresolved_refs']},
+                              {'backtrace_rows_with_unresolved_refs':0},2*qualified))
+    need(clean['backtrace_path_forms']['REFERENCE_NOT_DECODED']<=clean['backtrace_rows_with_unresolved_refs'])
+    need(all(v<=clean['backtrace_path_forms']['SYSTEM_PATH_SPELLING'] for v in clean['backtrace_framework_path_rows'].values()))
+    return clean
+
+
+def parse_points(path,item,profile,pairs,pid,sids,sha,*,extended=False):
     digest(path,item['sha256'],sha)
     wanted={r for b,e in pairs if e-b==3 for r in range(b,e+1)}
-    if not wanted:return classify_pairs(pairs,{},pid,sids)
+    if not wanted:
+        counts=classify_pairs(pairs,{},pid,sids)
+        return (counts,detail_shape()) if extended else counts
     known={};stack=[];roles={};timecol=None;width=None
+    threads={};tids={};backtracecol=emitcol=None
     rows=nodes=elements=row_elements=0;values={}
     for event,e in ET.iterparse(path,events=('start','end')):
         if event=='start':
@@ -205,6 +405,8 @@ def parse_points(path,item,profile,pairs,pid,sids,sha):
                 if len(types)==1 and not len(types[0]):
                     if r is not None and types[0].text==r:roles[i]=r
                     if name=='time' and types[0].text=='event-time':timecol=i
+                    if extended and name=='backtrace' and types[0].text=='text-backtrace':backtracecol=i
+                    if extended and name=='emit-location' and types[0].text=='return-location':emitcol=i
             visit(e,None,known)
         elif e.tag=='row':
             valid=len(e)==width;current={}
@@ -212,6 +414,10 @@ def parse_points(path,item,profile,pairs,pid,sids,sha):
                 r=roles.get(i) if valid else None
                 v=label_value(f,r,known)
                 if r is not None:current[r]=v
+                if extended and r=='thread':current['tid']=thread_tid(f,v,threads,tids)
+                if extended and valid and rows in wanted:
+                    if i==backtracecol:current['backtrace']=image_detail(f)
+                    if i==emitcol:current['emit-location']=emit_detail(f)
                 if valid and i==timecol and rows in wanted:
                     try:current['time']=raw_time(f)
                     except NotComparable:current['time']=None
@@ -230,10 +436,11 @@ def parse_points(path,item,profile,pairs,pid,sids,sha):
         stack.pop()
     need(nodes==1 and width is not None and rows==item['rows'] and set(values)==wanted)
     digest(path,item['sha256'],sha)
-    return classify_pairs(pairs,values,pid,sids)
+    counts=classify_pairs(pairs,values,pid,sids)
+    return (counts,details(pairs,values,pid,sids)) if extended else counts
 
 
-def inspect_inner_points(folder,idx,receipt,sha):
+def inspect_inner_points(folder,idx,receipt,sha,*,extended=False):
     out=dict(state='UNAVAILABLE',basis=BASIS,projection_count=0,projections=[],
              placement='UNRESOLVED',event_loss='UNKNOWN',request_device_link='UNVERIFIED')
     try:
@@ -263,7 +470,10 @@ def inspect_inner_points(folder,idx,receipt,sha):
             try:
                 match=[t for t in selected if t['toc_ordinal']==ordinal];need(len(match)==1)
                 item=match[0]
-                record['pair_counts']=parse_points(folder/item['file'],item,profile,pairs,pid,checked_ids(receipt),sha)
+                parsed=parse_points(folder/item['file'],item,profile,pairs,pid,checked_ids(receipt),sha,extended=extended)
+                if extended:
+                    record['pair_counts'],record['extra_details']=parsed
+                else:record['pair_counts']=parsed
                 record['state']='DESCRIPTIVE_ONLY'
             except Limit:record['state']='SCOPE_LIMIT'
             except Exception:pass
@@ -273,4 +483,30 @@ def inspect_inner_points(folder,idx,receipt,sha):
         out['state']='DESCRIPTIVE_ONLY' if checked==len(locations) else 'PARTIAL' if checked else 'UNAVAILABLE'
     except Limit:out.update(state='SCOPE_LIMIT',projection_count=0,projections=[])
     except Exception:out.update(state='UNAVAILABLE',projection_count=0,projections=[])
+    return out
+
+
+def inspect_inner_details(folder,idx,receipt,sha,base):
+    """Separate optional sidecar; no new observation enters the old receipt."""
+    out=dict(schema='hosted-inner-detail/1',basis=DETAIL_BASIS,state='UNAVAILABLE',
+             placement='UNRESOLVED',event_loss='UNKNOWN',request_device_link='UNVERIFIED',
+             projections=[])
+    try:
+        # Same already-bound files; the second pass must reproduce the complete
+        # baseline receipt. Missing/mismatched detail can never replace it.
+        value=inspect_inner_points(folder,idx,receipt,sha,extended=True)
+        projections=[]
+        for entry in value['projections']:
+            if entry['state']!='DESCRIPTIVE_ONLY':continue
+            extra=entry.pop('extra_details')
+            pairs=entry['pair_counts']
+            clean=checked_details(extra,pairs['pairs_checked'])
+            need(clean['qualified_pairs']==pairs['raw_duration_ratio_pairs'])
+            projections.append(dict(ordinal=entry['ordinal'],**clean))
+        need(json.dumps(value,sort_keys=True,allow_nan=False)==json.dumps(base,sort_keys=True,allow_nan=False)
+             and 0<len(projections)<=16)
+        need(any(v['qualified_pairs'] for v in projections))
+        out.update(state='DESCRIPTIVE_ONLY' if value['state']=='DESCRIPTIVE_ONLY' else 'PARTIAL',
+                   projections=projections)
+    except Exception:pass
     return out

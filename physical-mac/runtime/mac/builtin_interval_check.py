@@ -78,6 +78,106 @@ def endpoint_process_check(v,out,pid):
     return conflict,unresolved
 
 
+def endpoint_shape(e,typ,known,registered,origins):
+    """Describe the exact reader's structural obstruction, never field data.
+
+    Called before visiting the supplemental registry to preserve backward
+    reference semantics. The existing visitor remains the only value reader.
+    """
+    def form(node):
+        return 'REFERENCE' if 'ref' in node.attrib else 'DIRECT'
+    shape=dict(process_form=form(e),pid_form='UNOBSERVED',
+               process_fmt='fmt' in e.attrib,pid_fmt=False)
+    def field_reason(node,role):
+        if node.tag!=role:return 'WRONG_TAG'
+        if 'ref' in node.attrib:
+            if len(node) or (node.text or '').strip() or set(node.attrib)-{'ref','fmt'}:
+                return 'MIXED_REFERENCE'
+            target=number(node.get('ref'))
+            if target is None:return 'INVALID_REFERENCE_ID'
+            # Only file-local row and column coordinates, never the ID.
+            if target in origins:
+                row,col=origins[target]
+                shape[role+'_definition_row']=row
+                shape[role+'_definition_column']=col
+            if target not in known:
+                return 'REFERENCE_NOT_ADMISSIBLE' if target in registered else 'REFERENCE_NOT_PREVIOUSLY_BOUND'
+            prior=known[target]
+            if prior is None:return 'REFERENCE_NOT_CLOSED'
+            if prior[0]!=role:return 'REFERENCE_ROLE_MISMATCH'
+            return 'REFERENCE_VALUE_UNRESOLVED' if prior[1] is None else 'REFERENCE_VALUE'
+        if set(node.attrib)-{'id','fmt'}:return 'UNSUPPORTED_ATTRIBUTES'
+        return None
+    def result(reason):
+        return dict(shape,reason=reason)
+    if typ!='process':return result('PROCESS_TYPE_NOT_DECLARED')
+    reason=field_reason(e,'process')
+    if reason is not None:
+        if reason=='REFERENCE_VALUE':shape['pid_form']='INDIRECT'
+        return result(reason)
+    pids=e.findall('pid')
+    if not pids:return result('PID_CHILD_MISSING')
+    if len(pids)!=1:return result('PID_CHILD_MULTIPLE')
+    p=pids[0];shape.update(pid_form=form(p),pid_fmt='fmt' in p.attrib)
+    reason=field_reason(p,'pid')
+    if reason is not None:return result(reason)
+    if len(p):return result('PID_NOT_SCALAR')
+    if not (p.text or '').strip():return result('PID_DISPLAY_ONLY' if 'fmt' in p.attrib else 'PID_TEXT_MISSING')
+    return result('RAW_VALUE' if positive(number(p.text,MAX_PID),MAX_PID) else 'PID_RAW_INVALID')
+
+
+def describe_endpoint_failures(rows,out,pid,roster,*,basis):
+    """Finite report of uniquely located calls; unrelated rows are excluded.
+
+    This function is not called by either gate. A missing or unreadable time
+    can conceal duplicates, so suppress the call labels in that case.
+    """
+    roles=out.get('endpoint_process_calls',{})
+    report=dict(ordinal=out['ordinal'],table_state=out['state'],basis=basis,
+                state='NOT_COMPARABLE',calls=0,ambiguous=0,missing=0,failures=[])
+    if rows is None:return report
+    if not roles:
+        report['state']='NO_DECLARED_ENDPOINT_PROCESS' if out['state'] in ('BOUND_ROWS','EMPTY','INCONSISTENT') else 'NOT_COMPARABLE'
+        return report
+    if basis=='OWN_CAPTURE_CALL':
+        # Audit fallback only: both private capture fields and both raw call
+        # fields must match. Never infer a call index from row order.
+        keys=[v.get('call-b') if (v.get('capture-b') is True and v.get('capture-e') is True
+               and v.get('call-b')==v.get('call-e')) else None for v in rows]
+        if len(rows)!=32 or set(keys)!=set(range(32)):return report
+        roster=range(32)
+    else:
+        keys=[v['time'] for v in rows]
+        if not roster or len(roster)!=32 or None in keys:return report
+    grouped={}
+    for row,(v,key) in enumerate(zip(rows,keys),1):grouped.setdefault(key,[]).append((row,v))
+    for i,interval in enumerate(roster):
+        candidates=grouped.get(interval,[])
+        if len(candidates)!=1:
+            report['ambiguous' if candidates else 'missing']+=1
+            continue
+        row,v=candidates[0];report['calls']+=1
+        for role in roles:
+            name=role.lower().replace('_','-')
+            raw=v.get(name)
+            if raw==pid:continue
+            shape=v.get('_endpoint_shapes',{}).get(name)
+            if shape is None:shape=dict(reason='SHAPE_UNAVAILABLE',column=0,process_form='UNOBSERVED',
+                                       pid_form='UNOBSERVED',process_fmt=False,pid_fmt=False)
+            if raw is not None:status='CONFLICTING'
+            else:status='UNRESOLVED'
+            report['failures'].append(dict(call_index=i,row_ordinal=row,role=role,status=status,**shape))
+    report['state']='DESCRIPTIVE_ONLY'
+    return report
+
+
+def record_endpoint_details(details,rows,out,pid,roster,*,basis):
+    """Diagnostics errors must not affect evidence already read."""
+    if details is None:return
+    try:details.append(describe_endpoint_failures(rows,out,pid,roster,basis=basis))
+    except Exception:pass
+
+
 def label(s,known):
     return s.upper().replace('-','_') if s in known else 'OTHER'
 
@@ -185,7 +285,7 @@ def times(v):
     return start,end
 
 
-def observations(path,item,capture,sha,out):
+def observations(path,item,capture,sha,out,*,diagnostic_pid=None):
     file_digest(path,item['sha256'],sha)
     if path.stat().st_size>MAX_BYTES:raise Limit()
     root=ET.parse(path).getroot()
@@ -212,7 +312,7 @@ def observations(path,item,capture,sha,out):
                                    for name,_ in layout if name in ENDPOINT_PROCESSES}
     if not rows:
         file_digest(path,item['sha256'],sha);out['state']='EMPTY';return []
-    identities={};scalars={};decoded=[];supplemental={}
+    identities={};scalars={};decoded=[];supplemental={};origins={}
     # Structural/schema IDs, when present, are never approved role sources.
     for e in (root,node,*node[0].iter()):
         need('ref' not in e.attrib)
@@ -220,14 +320,14 @@ def observations(path,item,capture,sha,out):
             k=number(e.get('id'));need(k is not None and k not in identities and e.get('ref') is None)
             if len(identities)>=MAX_IDS:raise Limit()
             identities[k]=(None,None);scalars[k]=(None,None,None)
-    for row in rows:
+    for row_number,row in enumerate(rows,1):
         need('ref' not in row.attrib)
         v={}
         if 'id' in row.attrib:
             k=number(row.get('id'));need(k is not None and k not in identities and 'ref' not in row.attrib)
             if len(identities)>=MAX_IDS:raise Limit()
             identities[k]=(None,None);scalars[k]=(None,None,None)
-        for e,(name,typ) in zip(row,layout):
+        for col,(e,(name,typ)) in enumerate(zip(row,layout),1):
             ir=semantic_role(name,typ);sr=scalar_role(name,typ)
             iv=visit(e,ir,identities);sv=scalar_visit(e,sr,typ,scalars,capture)
             # The original visitors still reserve *every* ID, but treat
@@ -235,6 +335,12 @@ def observations(path,item,capture,sha,out):
             # and PID definitions one way only, never re-evaluate primary
             # fields with the more permissive supplemental dictionary.
             if name in ENDPOINT_PROCESSES:
+                if diagnostic_pid is not None:
+                    try:
+                        shape=endpoint_shape(e,typ,supplemental,identities,origins)
+                        v.setdefault('_endpoint_shapes',{})[name]=dict(shape,column=col,
+                            engineering_type=out['columns'][col-1]['engineering_type'])
+                    except Exception:pass
                 v[name]=visit(e,typ,supplemental)
             elif out['endpoint_process_calls'] and ir in ('process','thread'):
                 for obj in e.iter():
@@ -243,7 +349,18 @@ def observations(path,item,capture,sha,out):
             if ir is not None:v[name if name in ('start-thread','end-thread') else ir]=iv
             if sr is not None:v[name if name not in ('name','signpost-name') else 'name']=sv
             elif name in ('start','duration','end'):v[name]=None
+            if diagnostic_pid is not None and out['endpoint_process_calls']:
+                try:
+                    for obj in e.iter():
+                        if 'id' in obj.attrib:origins[number(obj.get('id'))]=(row_number,col)
+                except Exception:pass
         v['time']=times(v)
+        if diagnostic_pid is not None:
+            # Retain only mismatch shapes; no need to accumulate the matched
+            # majority across thousands of unrelated rows.
+            shapes=v.get('_endpoint_shapes',{})
+            for name in tuple(shapes):
+                if v.get(name)==diagnostic_pid:del shapes[name]
         decoded.append(v)
     file_digest(path,item['sha256'],sha)
     out['state']='BOUND_ROWS'
@@ -345,9 +462,10 @@ def point_values(folder,idx,receipt,root,sha):
     except Exception:return [],0
 
 
-def inspect_builtin_intervals(folder,idx,receipt,sha,native_proof=None):
+def inspect_builtin_intervals(folder,idx,receipt,sha,native_proof=None,*,endpoint_details=None):
     """Only fixed states, counts and declaration positions are returned."""
     out=dict(state='UNAVAILABLE',scope=SCOPE,point_state='UNRESOLVED',point_projections=0,builtin=[],native=None)
+    collected=[]
     try:
         folder=Path(folder);pid=receipt.get('producer_pid');capture=receipt.get('capture')
         need(positive(pid,MAX_PID) and type(capture) is str and re.fullmatch('[a-f0-9]{32}',capture)
@@ -383,7 +501,12 @@ def inspect_builtin_intervals(folder,idx,receipt,sha,native_proof=None):
                 xml_bind(folder,dict(tables=candidates),require_selector_echo=True,hosted_toc=root)
             except Exception:bound=[]
             for t,q in bound:
-                try:count_matches(observations(folder/t['file'],t,capture,sha,q),q,pid,sids,point)
+                try:
+                    decoded=observations(folder/t['file'],t,capture,sha,q,
+                                         diagnostic_pid=pid if endpoint_details is not None else None)
+                    count_matches(decoded,q,pid,sids,point)
+                    record_endpoint_details(collected if endpoint_details is not None else None,
+                                            decoded,q,pid,point,basis='POINT_INTERVAL')
                 except Limit:q.update(table_out(t['toc_ordinal'],'SCOPE_LIMIT'))
                 except Exception:q.update(table_out(t['toc_ordinal']))
         native=[t for t in idx['tables'] if t['schema']==CUSTOM]
@@ -402,12 +525,19 @@ def inspect_builtin_intervals(folder,idx,receipt,sha,native_proof=None):
                     t.update(xpath=xpath,status='rows' if rows else 'empty',rows=rows,file=p.name,export={'exit':0},
                              sha256=native_proof['xml_sha256'])
                     xml_bind(work,dict(tables=[t]),require_selector_echo=True,hosted_toc=nt)
-                    count_matches(observations(p,t,capture,sha,q),q,pid,sids,point,native=True)
+                    decoded=observations(p,t,capture,sha,q,diagnostic_pid=pid if endpoint_details is not None else None)
+                    count_matches(decoded,q,pid,sids,point,native=True)
                     file_digest(ntoc,native_proof['toc_sha256'],sha)
+                    record_endpoint_details(collected if endpoint_details is not None else None,
+                                            decoded,q,pid,point,
+                                            basis='POINT_INTERVAL' if point else 'OWN_CAPTURE_CALL')
                 except Limit:q.update(table_out(t['toc_ordinal'],'SCOPE_LIMIT'))
                 except Exception:q.update(table_out(t['toc_ordinal']))
         file_digest(toc,idx['toc_sha256'],sha)
         out['state']='DESCRIPTIVE_ONLY'
+        if endpoint_details is not None:
+            try:endpoint_details.extend(collected)
+            except Exception:pass
         return out
     except Limit:return dict(state='SCOPE_LIMIT',scope=SCOPE,point_state='UNRESOLVED',
                              point_projections=0,builtin=[],native=None)

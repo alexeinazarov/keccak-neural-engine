@@ -217,6 +217,17 @@ def record(run,mode,template,key):
         r['valid_record']=False
         r['export_status']='NOT_RUN'
     dump(d/'index.json',r)
+    if observed and calls.is_file():
+        # This is not eligibility. Retain the independent observer projection
+        # before XML export, even if the legacy route never requests strict replay.
+        # A diagnostic write failure must not erase the existing capture verdict.
+        try:
+            from observer_census import physical_screen
+            from commission_state import write_once
+            write_once(d/'private-observer-screen.json',physical_screen(d,r,paired=False))
+        except Exception:
+            try:print('Private observer census unavailable; subsequent export unchanged.',file=sys.stderr)
+            except Exception:pass
     if trace.exists() and r['record']['exit']==0:
         if not combined:
             r['export_status']='INCOMPLETE'

@@ -13,7 +13,7 @@ from projection_identity import (need,positive,count,checked_ids,file_digest,
                                  MAX_PID,MAX_UINT,Limit)
 from builtin_interval_check import (SCHEMA,CUSTOM,MAX_ROWS,MAX_BYTES,MAX_TOTAL,
                                     MAX_PROJECTIONS,META,observations,table_out,
-                                    ENDPOINT_PROCESSES,endpoint_process_check)
+                                    ENDPOINT_PROCESSES,endpoint_process_check,record_endpoint_details)
 from native_intervals import read_intervals,MAX_XML
 from witness_v2 import verify_instances,xml_bind
 from commission_state import read
@@ -102,7 +102,7 @@ def count_join(rows,out,pid,sids,roster):
         out['joint_known_metadata_id_time_calls']+=int(joint and metadata)
 
 
-def inspect_native_interval_join(folder,idx,receipt,sha,native_proof=None,*,receipt_stamp=None):
+def inspect_native_interval_join(folder,idx,receipt,sha,native_proof=None,*,receipt_stamp=None,endpoint_details=None):
     """Reread verified native call roster and bound built-in interval views.
 
     The caller must pass the original successful native-roster proof, not
@@ -110,6 +110,7 @@ def inspect_native_interval_join(folder,idx,receipt,sha,native_proof=None,*,rece
     decoder or evaluator is called. No result can qualify marker transport.
     """
     out=output()
+    collected=[]
     try:
         folder=Path(folder)
         trace=folder/'activity.trace';calls=folder/'traced.json';ip=folder/'index.json'
@@ -192,11 +193,14 @@ def inspect_native_interval_join(folder,idx,receipt,sha,native_proof=None,*,rece
             for item,q,p in selected:
                 try:
                     detail=table_out(q['ordinal'])
-                    rows=observations(p,item,capture,sha,detail)
+                    rows=observations(p,item,capture,sha,detail,
+                                      diagnostic_pid=pid if endpoint_details is not None else None)
                     need(detail['state'] in TABLE_STATES)
                     q.update(state=detail['state'],rows=detail['rows'],
                              endpoint_process_calls=detail['endpoint_process_calls'])
                     if rows is not None:count_join(rows,q,pid,sids,roster)
+                    record_endpoint_details(collected if endpoint_details is not None else None,
+                                            rows,q,pid,roster,basis='NATIVE_INTERVAL')
                 except Limit:q.update(table_output(q['ordinal'],'SCOPE_LIMIT'))
                 except Exception:q.update(table_output(q['ordinal']))
         # Final digest checks erase any previously accumulated positive count on
@@ -205,6 +209,9 @@ def inspect_native_interval_join(folder,idx,receipt,sha,native_proof=None,*,rece
         digest(nxml,native_proof['xml_sha256'],sha,MAX_XML);digest(ntoc,stamp,sha,MAX_XML)
         digest(toc,stamp,sha,MAX_BYTES);digest(calls,receipt_stamp,sha,MAX_BYTES);digest(ip,index_stamp,sha,MAX_BYTES)
         out['state']='DESCRIPTIVE_ONLY'
+        if endpoint_details is not None:
+            try:endpoint_details.extend(collected)
+            except Exception:pass
         return out
     except Limit:return output('SCOPE_LIMIT')
     except Exception:return output()

@@ -26,6 +26,10 @@ class NativeContract(unittest.TestCase):
         self.assertIn(contract.fragment(app,"let verboseHints:","final class XMLScreen:"),fixture)
         self.assertIn(contract.fragment(app,"func checkTiming(","func verifyBaseline("),fixture)
         self.assertIn("try timingFixture(root)",fixture)
+        self.assertIn(contract.fragment(app,"func readLines(","func ping("),fixture)
+        self.assertIn("try observerFixture(root)",fixture)
+        self.assertIn('let lines=try readLines(d.appendingPathComponent("observer.ndjson"),true)',app)
+        self.assertIn('try? save(d.appendingPathComponent("observer-failure.json"),observerFailure(d,doc,missedTail,reason))',app)
         for option in ("verboseOff","verboseOn","verboseTimeout","verboseStrictTimeout","verboseForeign","verboseLayout","verboseNoOutput","verboseMissingEcho"):
             self.assertIn('"'+option+'"',fixture)
         self.assertIn("ControlOptions.parse(Array(CommandLine.arguments.dropFirst()))",app)

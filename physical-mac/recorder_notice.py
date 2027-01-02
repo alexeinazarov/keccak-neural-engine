@@ -309,7 +309,119 @@ def endpoint_process_notice(check):
     return fields
 
 
-def interval_notice(folder,doc,marker,headline=None):
+def failure_panel(result,doc):
+    """Compare independent checks once the retained assessment is reproduced.
+
+    All values are finite labels or bounded counts from the aggregate reader.
+    No original trace, process names, private identifiers or device verdict.
+    Missing inputs are not zero measurements; views are never summed.
+    """
+    checks=result['checks']
+    states=('SUPPORTED','OBSERVED','BLOCKED','NOT_MEASURED','INCONSISTENT')
+    names=('legacy','recording','traced_outputs','plain_panel','coverage','xml_binding',
+           'literal','coreml','observer_body','observer_footer','observer_sentinels',
+           'event_loss','structured_xml','xml_pid_ids','xml_metadata','native_package',
+           'native_roster','native_pid','raw_clock','inner_points','interval_layout',
+           'marker_only','request_device','clock_alignment')
+    if set(checks)!=set(names):raise ValueError()
+    def value(name,k,cap=2**31):
+        x=checks[name][k]
+        if type(x) is not int or not 0<=x<=cap:raise ValueError()
+        return x
+    def ratio(name,k,required,states_allowed,cap=None):
+        c=checks[name]
+        if c['state'] not in states_allowed or k not in c:return 'UNVERIFIED'
+        return str(value(name,k,required if cap is None else cap))+'/'+str(required)
+    def classify(name,labels):
+        c=checks[name]
+        return labels.get(c['reason'],c['state'])
+    fields=dict(failure_panel='REPRODUCED_AGGREGATES_ONLY')
+    fields['observed_cpu_calls']=ratio('traced_outputs','calls',32,('SUPPORTED','BLOCKED'))
+    fields['flat_leaf_endpoints']=ratio('literal','marker_distinct',64,('SUPPORTED','BLOCKED'),32768)
+    # A refused roster returns endpoints=0 as a placeholder, not a measured
+    # zero in any view. Only a supported complete roster has a cardinality.
+    fields['structured_endpoints_per_view']=ratio('structured_xml','endpoints',64,('SUPPORTED',))
+    fields['structured_check']=classify('structured_xml',dict(
+        CONTRADICTORY_PROJECTIONS='CONTRADICTORY_PROJECTIONS',
+        INCOMPLETE_TYPED_ROSTER='INCOMPLETE_TYPED_ROSTER'))
+    if checks['structured_xml']['state']=='SUPPORTED':
+        fields['structured_views']=value('structured_xml','projections',16)
+    fields['coreml_expected']='NONEMPTY_EXPORT'
+    fields['coreml_observed']=classify('coreml',dict(
+        SCHEMA_NOT_LISTED='NOT_LISTED',EXPORT_INCOMPLETE='EXPORT_INCOMPLETE',
+        EXPORTED_EMPTY='EXPORTED_EMPTY',ROWS_PRESENT_NOT_REQUEST_ATTRIBUTED='ROWS_NOT_ATTRIBUTED',
+        NO_CENSUS='NO_CENSUS'))
+    if fields['coreml_observed'] in ('NOT_LISTED','EXPORT_INCOMPLETE','EXPORTED_EMPTY','ROWS_NOT_ATTRIBUTED'):
+        fields['coreml_tables_listed']=value('coreml','listed',512)
+        if fields['coreml_observed']!='NOT_LISTED':
+            fields['coreml_tables_exported']=value('coreml','exported',512)
+            fields['coreml_exported_rows']=value('coreml','rows')
+    fields['observer_body_records']=ratio('observer_body','records',68,('SUPPORTED',))
+    fields['observer_workload_endpoints']=ratio('observer_body','workload_endpoints',64,('SUPPORTED',))
+    fields['observer_sentinel_endpoints']=ratio('observer_sentinels','endpoints',4,('SUPPORTED','BLOCKED'))
+    fields['observer_expected']='STRICT_REPLAY'
+    fields['observer_footer_observed']=classify('observer_footer',dict(
+        STRICT_UNFRAMED_REPLAY='STRICT_UNFRAMED',STRICT_FRAME='COUNT_68_DROPPED_0',
+        FINISHED_COUNT_NOT_LEGACY_DROPPED_COUNT='COUNT_ONLY_NO_DROPS_FIELD',
+        UNRECOGNIZED_OR_INCOMPLETE_FRAME='UNRECOGNIZED_OR_INCOMPLETE',
+        NO_RETAINED_FRAME='NO_FRAME'))
+    if fields['observer_footer_observed']=='UNRECOGNIZED_OR_INCOMPLETE':
+        screen=doc.get('observer_screen')
+        frame=screen.get('frame') if type(screen) is dict else None
+        shape=frame.get('shape') if type(frame) is dict else None
+        # A parse-failure projection has exactly these fields. Unlike a
+        # count-only frame, this cannot support even diagnostic body replay.
+        if (type(shape) is dict and set(shape)=={'banner','blank','terminated','summary','footer_parse'}
+                and all(type(shape[k]) is bool for k in ('banner','blank','terminated'))
+                and shape['summary']=='UNKNOWN' and shape['footer_parse'] in
+                ('UTF8','DUPLICATE_KEY','NONFINITE','INVALID','NON_OBJECT')):
+            fields['observer_footer_census_parse']=shape['footer_parse']
+    fields['native_pid_bound']=ratio('native_pid','bound',32,('SUPPORTED','BLOCKED'))
+    fields['native_process_observed']=classify('native_pid',dict(
+        NATIVE_PROCESS_BOUND='BOUND',NATIVE_PROCESS_UNBOUND='UNBOUND',
+        NATIVE_PID_EXPLICIT_CONTRADICTION='EXPLICIT_CONTRADICTION',
+        NATIVE_PID_DECLARATION_CONTRADICTION='DECLARATION_CONTRADICTION',
+        NATIVE_ENDPOINT_PROCESS_UNRESOLVED='ENDPOINT_PROCESS_UNRESOLVED',
+        NATIVE_DIRECT_PROCESS_NOT_CORROBORATED='DIRECT_PROCESS_NOT_CORROBORATED',
+        NATIVE_CONFLICT_PREVENTED_PID_BIND='NATIVE_CONFLICT',NOT_MEASURED='NOT_MEASURED'))
+    pid=checks['native_pid']
+    process=pid.get('process_fields')
+    if process in ('NO_KNOWN_PROCESS_COLUMN_LISTED','KNOWN_PROCESS_COLUMNS_LISTED','NOT_ESTABLISHED'):
+        fields['native_process_columns']=process
+    if fields['native_process_observed']=='EXPLICIT_CONTRADICTION':
+        fields['native_pid_conflicting_rows']=value('native_pid','native_pid_conflicting_rows',4096)
+    # These are simultaneous findings, not a causal diagnosis from the first
+    # stop. An inconsistency may coexist with independently observed counts.
+    for label,seq in (
+            ('legacy_gaps',result['legacy_compatibility_gaps']),
+            ('measured_blocks',result['remaining_measured_blocks']),
+            ('not_measured',result['not_measured']),
+            ('inconsistencies',result['inconsistencies'])):
+        if type(seq) is not list or len(seq)>len(names) or any(n not in names for n in seq):raise ValueError()
+        fields['panel_'+label]=','.join(seq) or 'NONE'
+    for name in names:
+        if checks[name]['state'] not in states:raise ValueError()
+    conflicts=[]
+    allowed=('AGGREGATE_VALIDATOR_REFUSED','CURRENT_AGGREGATE_NOT_BOUND',
+             'NATIVE_PID_EXPLICIT_CONTRADICTION','NATIVE_PID_DECLARATION_CONTRADICTION',
+             'NATIVE_LAYOUT_ROW_CONTRADICTION','NATIVE_LAYOUT_NUMERIC_CONTRADICTION',
+             'POINT_PROJECTION_COHORT_CONTRADICTION','NATIVE_ROSTER_REQUIRED_FOR_CLOCK_COMPARISON')
+    for name in result['inconsistencies']:
+        reason=checks[name]['reason']
+        conflicts.append(name+':'+(reason if reason in allowed else 'UNRESOLVED'))
+    fields['panel_conflict_reasons']=','.join(conflicts) or 'NONE'
+    # Reader-validated measured discrepancies may also be BLOCKED, rather
+    # than internally inconsistent. Make these distinctions actionable.
+    reasons=('MEASURED_CONTRADICTION','CONTRADICTORY_PROJECTIONS','NUMERIC_MISMATCH',
+             'NATIVE_CONFLICT','XML_NATIVE_COMPARISON_CONFLICT','NATIVE_PID_EXPLICIT_CONTRADICTION',
+             'NATIVE_PID_DECLARATION_CONTRADICTION','NATIVE_LAYOUT_ROW_CONTRADICTION',
+             'NATIVE_LAYOUT_NUMERIC_CONTRADICTION')
+    fields['panel_measured_conflicts']=','.join(n+':'+checks[n]['reason'] for n in names
+        if checks[n]['state']=='BLOCKED' and checks[n]['reason'] in reasons) or 'NONE'
+    return fields
+
+
+def interval_notice(folder,doc,marker,headline=None,panel=None):
     """Report one unambiguous view, only after reproducing the bounded receipts.
 
     These are the built-in view's PID counts, not a way to repair a missing
@@ -325,7 +437,10 @@ def interval_notice(folder,doc,marker,headline=None):
     expected={}
     for key,(filename,cap) in ha.SOURCES.items():
         path=folder/filename
-        if key not in ('recorder','marker','dual','builtin') and not path.exists():continue
+        # A stopped recorder can legitimately have no built-in receipt. Its
+        # absence is captured in the saved assessment; do not require one to
+        # diagnose the other lanes, and never skip a broken symlink.
+        if key not in ('recorder','marker','dual') and not path.exists() and not path.is_symlink():continue
         value,_=mc.bounded_document(path,cap)
         if key=='panel':
             source=value['source']
@@ -339,6 +454,11 @@ def interval_notice(folder,doc,marker,headline=None):
     if checked:
         from hosted_decision import recheck
         headline.append(recheck(folder,doc,result))
+    # The independent assessment is reproduced before considering the
+    # built-in join. Its missing/conflicting layout must not conceal the
+    # other validated findings.
+    if panel is not None:
+        panel.update(failure_panel(result,doc))
     check=result['checks']['interval_layout']
     mc.need(check['state']=='OBSERVED' and result['source_states']['builtin']=='MATCHED_LOCAL_AGGREGATE')
     supplemental=endpoint_process_notice(check)
@@ -449,13 +569,19 @@ def notice(path):
             fields.update(marker_fields(marker))
             try:fields.update(marker_breakdown(doc,marker))
             except (KeyError,ValueError,TypeError,AttributeError):pass
-            try:fields.update(interval_notice(path.parent,doc,marker,headline))
+            panel={}
+            try:fields.update(interval_notice(path.parent,doc,marker,headline,
+                                              panel if doc.get('state')=='STOPPED' else None))
             except Exception:
                 # Missing or stale optional evidence must not hide either
                 # of the independent, already reproduced decisions.
                 fields['builtin_interval_check']='UNVERIFIED'
+            if doc.get('state')=='STOPPED':
+                fields.update(panel or {'failure_panel':'UNVERIFIED'})
     except Exception:
         pass
+    if doc.get('schema')=='hosted-recorder/4' and doc.get('state')=='STOPPED':
+        fields.setdefault('failure_panel','UNVERIFIED')
     # Keep the older counters intact, but label their scope. No trace
     # certification follows from application markers alone.
     first=(headline[0]+' | legacy_recorder: ') if len(headline)==1 else ''

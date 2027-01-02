@@ -35,7 +35,7 @@ def banner_ok(header):
                for predicate in (PRED, '"'+PRED+'"'))
 
 
-def frame_shape(header, separator, footer):
+def frame_shape(header, separator, footer, *, roster_size=68):
     """Fixed typed projection; unknown object keys and values never leave local storage."""
     result = dict(banner=banner_ok(header), blank=separator==b'\n', terminated=footer.endswith(b'\n'),
                   summary='UNKNOWN')
@@ -50,12 +50,12 @@ def frame_shape(header, separator, footer):
         result['footer_parse']='NON_OBJECT'
         return result
     # Retain exactly the old strict success schema and conditions.
-    if all(type(v) is int for v in obj.values()) and obj==dict(count=68,dropped=0):
+    if all(type(v) is int for v in obj.values()) and roster_size==68 and obj==dict(count=68,dropped=0):
         result['summary']='COUNT_68_DROPPED_0'
     else:
         def kind(value):
             if type(value) is not int:return 'NON_INTEGER'
-            return {0:'ZERO',1:'ONE',68:'ROSTER_SIZE'}.get(value,'OTHER_INTEGER')
+            return {0:'ZERO',1:'ONE',roster_size:'ROSTER_SIZE'}.get(value,'OTHER_INTEGER')
         def typed(value):
             if type(value) is int:return kind(value)
             if value is True:return 'TRUE'
@@ -139,7 +139,7 @@ def completion_records(source,*,progress):
     yield from _fixed_records(source,progress,True)
 
 
-def census(folder, index, receipt, *, paired):
+def census(folder, index, receipt, *, paired, physical=False):
     """Audit the one NDJSON file even if the live matcher failed.
 
     pings are helper processes: require their marker metadata, NOT the workload PID.
@@ -151,7 +151,10 @@ def census(folder, index, receipt, *, paired):
     if paired:
         for mode in ('cpu', 'gpu'):
             spec.append((mode, mode, 2, receipt['controls'][mode][0]['token']))
-    spec.extend([('predict', 'predict', 32, receipt.get('capture')),
+    # Hosted callers retain their exact historical schema and prediction role.
+    mode=receipt.get('mode') if physical and not paired else 'predict'
+    if mode not in ('predict','cpu','gpu'):return dict(state='UNBOUND_MODE')
+    spec.extend([(mode, mode, 32, receipt.get('capture')),
                  ('post', 'ping', 1, obs.get('post_token'))])
     ping_pids = {}
     roster = {}
@@ -187,6 +190,8 @@ def census(folder, index, receipt, *, paired):
     malformed = unexpected = total = 0
     # Compare physical line positions to the first and last roster hits.
     line_no=first=last=0
+    size=76 if paired else 68
+    framed_diagnostic=physical or not paired
     reasons=Counter();examples=[];boundary=[]
     def issue(code):
         reasons[code]+=1
@@ -198,7 +203,7 @@ def census(folder, index, receipt, *, paired):
                 return dict(state='SCOPE_LIMIT')
             digest.update(line)
             line_no+=1
-            if not paired and line_no in (1,70,71):boundary.append(line)
+            if framed_diagnostic and line_no in (1,size+2,size+3):boundary.append(line)
             if line_no>32768:return dict(state='SCOPE_LIMIT')
             try:
                 obj=json.loads(line.decode('utf-8'),object_pairs_hook=unique,
@@ -259,19 +264,21 @@ def census(folder, index, receipt, *, paired):
         if not first:return 'NO_WINDOW'
         return 'BEFORE' if n<first else 'AFTER' if n>last else 'INSIDE'
     extra={}
-    if not paired:
+    if framed_diagnostic:
         extra['lines']=dict(total=line_no,bad=sum(reasons.values()),counts=dict(reasons),
             first=first,last=last,locations=[[n,where(n),k] for n,k in examples])
         clean=clean and not reasons
-        if line_no==71 and examples[:1]==[(1,'FILTER_LIKE')]:
-            shape=frame_shape(*boundary)
+        if line_no==size+3 and examples[:1]==[(1,'FILTER_LIKE')]:
+            shape=frame_shape(*boundary,roster_size=size)
             # Even an unknown trailer gets a separate interior diagnostic. The
             # fixed positions, exact cohort and byte inventory are all mandatory.
-            interior=(first==2 and last==69 and order=='AS_EXPECTED'
-                      and len(valid)==len(roster)==68 and not unexpected and
-                      not any(2<=n<=69 for n,_ in examples))
-            extra['frame']=dict(shape=shape,interior='EXACT_68' if interior else 'INVALID')
-            if interior and shape==VALID_FRAME and reasons==Counter(FILTER_LIKE=1,BLANK=1,NO_MESSAGE=1):
+            interior=(first==2 and last==size+1 and order=='AS_EXPECTED'
+                      and len(valid)==len(roster)==size and not unexpected and
+                      not any(2<=n<=size+1 for n,_ in examples))
+            extra['frame']=dict(shape=shape,interior=f'EXACT_{size}' if interior else 'INVALID')
+            # Only the existing hosted census recognizes its strict frame.
+            # Physical replay rejects its banner even if the body and footer match.
+            if not physical and interior and shape==VALID_FRAME and reasons==Counter(FILTER_LIKE=1,BLANK=1,NO_MESSAGE=1):
                 clean=True;malformed=0
                 extra['lines'].update(bad=0,counts={},locations=[])
     return dict(state='STRUCTURE_ONLY' if clean else 'UNRESOLVED',**extra,
@@ -285,3 +292,31 @@ def observe(folder, index, receipt, *, paired):
         return census(folder, index, receipt, paired=paired)
     except (OSError, KeyError, TypeError, IndexError, ValueError):
         return dict(state='UNAVAILABLE')
+
+def physical_screen(folder,index,receipt=None,*,paired):
+    """Private, non-qualifying projection of one physical Python capture.
+
+    The caller's actual strict eligibility result is separate. Even a coherent
+    envelope does not establish loss, strict replay or operation placement.
+    """
+    info=dict(scope='PHYSICAL_PAIRED' if paired else 'PHYSICAL_SINGLE',
+              transport='NOT_QUALIFIED',event_loss='UNKNOWN',placement='UNRESOLVED')
+    try:
+        path=folder/'traced.json'
+        if path.is_symlink() or not path.is_file() or path.stat().st_size>16*1024**2:
+            return dict(info,state='UNBOUND_RECEIPT')
+        raw=path.read_bytes()
+        if len(raw)>16*1024**2 or hashlib.sha256(raw).hexdigest()!=index.get('workload_receipt'):
+            return dict(info,state='UNBOUND_RECEIPT')
+        actual=json.loads(raw,object_pairs_hook=unique,parse_constant=finite,parse_float=finite)
+        if not isinstance(actual,dict):
+            return dict(info,state='UNBOUND_RECEIPT')
+        canonical=lambda x:json.dumps(x,sort_keys=True,allow_nan=False)
+        if receipt is not None and canonical(receipt)!=canonical(actual):
+            return dict(info,state='UNBOUND_RECEIPT')
+        result=census(folder,index,actual,paired=paired,physical=True)
+        if path.is_symlink() or not path.is_file() or path.stat().st_size!=len(raw) or path.read_bytes()!=raw:
+            return dict(info,state='UNBOUND_RECEIPT')
+        return dict(info,**result)
+    except (OSError,ValueError,TypeError,KeyError,IndexError,RecursionError):
+        return dict(info,state='UNAVAILABLE')

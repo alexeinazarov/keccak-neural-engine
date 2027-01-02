@@ -2,6 +2,31 @@
 
 **Research status:** exact permutation implementation, the pilot investigator reported evidence consistent with ANE involvement, exclusive execution of all 24 rounds not demonstrated. This version is a candidate for independent review and Mac commissioning, not a released or physically validated product. The frozen [original kit and instructions](https://github.com/alexeinazarov/keccak-neural-engine/tree/b72f882dfd875270ce420f200226b3d70ffa4e7d/physical-mac) remain citable; their eager strict cohort is retired in this candidate.
 
+## One-time table inventory (standalone RECORD app only)
+
+Tick **Once per setup** when approving the first recording. This is separate
+from Very verbose and off by default. After the ordinary result is written,
+the app can inventory the same trace even if strict screening stopped.
+No second recording, model run, elevation or upload. A missing or inconsistent
+table index, cancellation, insufficient space or unreaped process prevents admission.
+
+The app reserves one attempt per local user profile, template bytes, macOS build
+and Xcode version using an exclusive ControlSurvey-v1 marker in Application Support.
+It does not fingerprint a device: a migrated home can carry the marker to another
+Mac. An interrupted or partial reservation is not repeated automatically.
+Keep the raw trace, ordinary XML and tables.json private and intact. Read
+private-survey.json by one-based TOC ordinal. RETAINED_* references ordinary
+exports without validating them anew. Other safe selectors (including duplicates)
+are exported one at a time; only counts, fixed hints and outcomes survive normal
+cleanup. No evidence is promoted. EMPTY differs from skipped, failed or unbound.
+
+The additional admission budget is 360 seconds, at most 30 seconds per export.
+The app checks for >2 GiB free, monitors scratch XML and log sizes at 200 ms
+intervals during export and refuses to parse XML above 64 MiB. These are not
+filesystem quotas: bursts, blocking I/O and process shutdown can overshoot.
+A crash or cleanup failure can leave private scratch files. The original
+strict receipt, error and exit do not depend on these diagnostics.
+
 ## Optional detailed evidence (`--vvv`)
 
 For a supervised control check, use the same launcher:

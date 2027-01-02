@@ -10,7 +10,7 @@ import Darwin
 typealias Obj = [String: Any]
 let fm = FileManager.default
 let recordingBuild = Bundle.main.url(forResource:"combined",withExtension:"tracetemplate") != nil
-enum Stop: Error { case input, hardware, approval, blocked, operation, timeout, invalid, observer, storage, cancelled, unreaped, noTools, sentinelDisabled }
+enum Stop: Error { case surveySize, input, hardware, approval, blocked, operation, timeout, invalid, observer, storage, cancelled, unreaped, noTools, sentinelDisabled }
 func require(_ v: Bool, _ why: Stop = .invalid) throws { if !v { throw why } }
 func hex(_ u: URL) throws -> String {
     var hash=SHA256()
@@ -54,7 +54,7 @@ func freeSpace(_ d:URL) throws {
     let info=try fm.attributesOfFileSystem(forPath:d.path)
     guard let n=info[.systemFreeSize] as? NSNumber, n.uint64Value>2_147_483_648 else { throw Stop.storage }
 }
-func tool(_ exe:URL,_ args:[String],_ log:URL,_ seconds:Int) throws {
+func tool(_ exe:URL,_ args:[String],_ log:URL,_ seconds:Int,watch:URL?=nil,limit:Int=0) throws {
     let proc=Process(),handle=try uniqueOutput(log)
     defer {try? handle.close()}
     proc.executableURL=exe;proc.arguments=args;proc.standardOutput=handle;proc.standardError=handle
@@ -70,6 +70,12 @@ func tool(_ exe:URL,_ args:[String],_ log:URL,_ seconds:Int) throws {
             if ProcessInfo.processInfo.systemUptime>=deadline { throw Stop.timeout }
             if exe.lastPathComponent=="xcrun" && args.first=="xctrace" {
                 try freeSpace(log.deletingLastPathComponent())
+                if let path=watch {
+                    for u in [path,log] {
+                        if let attrs=try? fm.attributesOfItem(atPath:u.path),
+                           let bytes=attrs[.size] as? NSNumber,bytes.intValue>limit {throw Stop.surveySize}
+                    }
+                }
             }
         } catch {
             if proc.isRunning {proc.interrupt()}
@@ -810,6 +816,7 @@ final class XMLScreen:NSObject, XMLParserDelegate {
         self.init(x,messages)
         binding=expected
     }
+    var surveyDeadline:Double?
     var verboseColumns:VerboseColumns?
     var nodes=0,depth=0,node=0,row=0,rows=0,column=0,ambiguous=0
     var value="",format="",eligible=false,echo=false
@@ -826,6 +833,9 @@ final class XMLScreen:NSObject, XMLParserDelegate {
         }
     }
     func parser(_ p:XMLParser,didStartElement tag:String,namespaceURI:String?,qualifiedName:String?,attributes attrs:[String:String]) {
+        if let end=surveyDeadline, ProcessInfo.processInfo.systemUptime>=end || (try? cancellation.check())==nil {
+            reject(p);return
+        }
         guard depth<256,!tag.contains(":"),namespaceURI==nil,
               !attrs.keys.contains(where:{$0=="xmlns" || $0.contains(":")}) else {reject(p);return}
         depth+=1
@@ -1170,6 +1180,114 @@ func exportTables(_ d:URL,_ trace:URL,_ xcrun:URL,_ stage:inout String,_ wanted:
     try require(coreRows>0 && coreContent)
     // The local reviewer must rebind the actual XML. No event assertion here.
 }
+// Diagnostic only. Called after the strict receipt has been finalized.
+// The claim is local and exclusive: a partial attempt is not silently retried.
+func surveyOnce(_ d:URL,_ claim:URL,_ xcrun:URL,seconds:Double=360,limit:Int=64*1024*1024) throws ->String {
+    let toc=d.appendingPathComponent("toc.xml")
+    let index=try object(d.appendingPathComponent("tables.json"))
+    let trace=d.appendingPathComponent("session.trace")
+    let until=ProcessInfo.processInfo.systemUptime+seconds
+    let tables=Tables()
+    guard fm.fileExists(atPath:trace.path),
+          let attrs=try? fm.attributesOfItem(atPath:toc.path),attrs[.type] as? FileAttributeType == .typeRegular,
+          (attrs[.size] as? NSNumber)?.intValue ?? Int.max <= 16_777_216,
+          let prior=index["tables"] as? [Obj],
+          let stamp=index["toc_sha256"] as? String,
+          try hex(toc)==stamp,let xml=XMLParser(contentsOf:toc) else {throw Stop.invalid}
+    xml.delegate=tables;xml.shouldResolveExternalEntities=false
+    try require(xml.parse() && xml.parserError==nil && tables.complete && prior.count==tables.list.count)
+    for (i,pair) in tables.list.enumerated() {
+        try require(prior[i]["ordinal"] as? Int==i+1 && prior[i]["schema"] as? String==pair.1 &&
+                    prior[i]["run"] as? String==pair.0)
+    }
+    try cancellation.check()
+    try freeSpace(d)
+    do {try save(claim,["schema":"control-survey-claim/1"])}
+    catch {if fm.fileExists(atPath:claim.path) {return "ALREADY_CLAIMED"};throw error}
+    var result=[Obj](),halt:String?
+    var counts=[String:Int]()
+    let totals=Dictionary(grouping:tables.list,by:{$0.1})
+    func scan(_ i:Int,_ xpath:String,_ row:inout Obj)throws->String {
+        let scratch=d.appendingPathComponent("survey-"+UUID().uuidString)
+        try folder(scratch)
+        let fd=open(scratch.path,O_RDONLY|O_DIRECTORY|O_NOFOLLOW)
+        guard fd>=0 else {throw Stop.storage}
+        let path=scratch.appendingPathComponent("sample.xml")
+        let log=scratch.appendingPathComponent("sample.log")
+        defer {
+            // Never recurse into an unexpected directory or follow a replaced path.
+            for u in [path,log] {
+                if unlinkat(fd,u.lastPathComponent,0) != 0 && errno != ENOENT {halt="CLEANUP_FAILED"}
+            }
+            _=close(fd)
+            if rmdir(scratch.path) != 0 {halt="CLEANUP_FAILED"}
+        }
+        let remaining=min(30,Int(until-ProcessInfo.processInfo.systemUptime))
+        guard remaining>=1 else {halt="TIME_BUDGET";return "TIME_BUDGET"}
+        let args=["xctrace","export","--input",trace.path,"--xpath",xpath,"--output",path.path]
+        try tool(xcrun,args,log,remaining,watch:path,limit:limit)
+        guard let meta=try? fm.attributesOfItem(atPath:path.path),meta[.type] as? FileAttributeType == .typeRegular,
+              let bytes=meta[.size] as? NSNumber else {return "OUTPUT_UNAVAILABLE"}
+        row["bytes"]=bytes
+        guard bytes.intValue<=limit else {return "SIZE_LIMIT"}
+        guard let p=XMLParser(contentsOf:path),let s=XMLScreen(xpath,[],toc:tables,index:i) else {return "OPEN_FAILED"}
+        s.verboseColumns=VerboseColumns();s.surveyDeadline=until
+        p.delegate=s;p.shouldResolveExternalEntities=false
+        let parsed=p.parse()
+        try cancellation.check()
+        if ProcessInfo.processInfo.systemUptime>=until {halt="TIME_BUDGET";return "PARSE_TIMEOUT"}
+        guard parsed,p.parserError==nil,s.complete else {return "XML_OR_BINDING_FAILED"}
+        guard s.echo else {return "SELECTOR_MISSING"}
+        row["rows"]=s.rows
+        row["columns"]=s.verboseColumns?.evidence
+        return s.rows==0 ? "EMPTY":"NONEMPTY"
+    }
+    for (i,pair) in tables.list.enumerated() {
+        let (run,name)=pair
+        counts[name,default:0]+=1
+        let instance=counts[name] ?? 0
+        var item:Obj=["ordinal":i+1,"instance":instance,"hints":verboseKinds(name).sorted()]
+        let previous=prior[i]["status"] as? String ?? ""
+        if ["exported","oversize","parse_or_selector_failure","xml_open_failed"].contains(previous) &&
+           fm.fileExists(atPath:d.appendingPathComponent("table-\(i).xml").path) {
+            item["status"]="RETAINED_"+previous.uppercased()
+            if let n=prior[i]["rows"] as? Int {item["rows"]=n}
+            if let echo=prior[i]["selector_echo"] as? Bool {item["echo"]=echo}
+        } else if name.utf8.count>256 || name.range(of:"^[a-zA-Z0-9._-]+\\z",options:.regularExpression)==nil {
+            item["status"]="UNSAFE_SELECTOR"
+        } else if let reason=halt {item["status"]="SKIPPED_"+reason}
+        else {
+            let suffix=(totals[name]?.count ?? 0)>1 ? "[\(instance)]":""
+            let selector="/trace-toc/run[@number=\"\(run)\"]/data/table[@schema=\"\(name)\"]"+suffix
+            do {
+                try cancellation.check()
+                try freeSpace(d)
+                let state=try scan(i,selector,&item)
+                item["status"]=state
+            } catch Stop.timeout {item["status"]="EXPORT_TIMEOUT"}
+              catch Stop.operation {item["status"]="EXPORT_FAILED"}
+              catch Stop.surveySize {item["status"]="SIZE_LIMIT"}
+              catch {
+                if halt==nil {
+                    switch error {
+                    case Stop.cancelled: halt="CANCELLED"
+                    case Stop.storage: halt="STORAGE"
+                    case Stop.unreaped: halt="UNREAPED"
+                    default: halt="IO_ERROR"
+                    }
+                }
+                item["status"]=halt
+              }
+        }
+        result.append(item)
+    }
+    let report:Obj=["schema":"control-survey/1","scope":"DIAGNOSTIC_ONLY","placement":"UNRESOLVED",
+        "limit_bytes":limit,"budget_s":seconds,"halt":halt ?? "NONE","tables":result]
+    try JSONSerialization.data(withJSONObject:report,options:.sortedKeys)
+        .write(to:d.appendingPathComponent("private-survey.json"),options:.withoutOverwriting)
+    return "INDEX_SAVED"
+}
+
 // Supplementary measurements run after the workload. No performance report is synthesized.
 final class PlanResult: @unchecked Sendable {
     private let lock=NSLock()
@@ -1681,12 +1799,22 @@ ask.informativeText="Research preview. Proceed only with approval. No target mod
 let verboseBox=NSButton(checkboxWithTitle:"Very verbose (private coverage report; no extra recording)",target:nil,action:nil)
 verboseBox.state=options.verbose ? .on:.off
 verboseBox.sizeToFit()
-ask.accessoryView=verboseBox
+let surveyBox=NSButton(checkboxWithTitle:"Once per setup: inventory all safe tables (+ up to ~6 min)",target:nil,action:nil)
+surveyBox.state = .off
+if recordingBuild {
+    ask.informativeText+=" Optional inventory uses this same private trace, saves counts and marks this setup locally."
+    let stack=NSStackView(views:[verboseBox,surveyBox])
+    stack.orientation = .vertical
+    stack.alignment = .leading
+    stack.setFrameSize(stack.fittingSize)
+    ask.accessoryView=stack
+} else {ask.accessoryView=verboseBox}
 ask.addButton(withTitle:"Cancel")
 ask.addButton(withTitle:recordingBuild ? "Record controls" : "Check only")
 // Process success is reserved for a completed, requested control.
 if ask.runModal() != .alertSecondButtonReturn {exit(2)}
 let verbose=verboseBox.state == .on
+let surveyRequested=recordingBuild && surveyBox.state == .on
 let output:URL
 do {output=try fresh()} catch {
     let warning=NSAlert()
@@ -1706,6 +1834,22 @@ terminationGuard.running=true
 DispatchQueue.global(qos:.userInitiated).async {
     let diagnostics=DiagnosticWrites()
     let status=perform(output,false,diagnostics,verbose:verbose)
+    let surveyNote:String
+    if surveyRequested {
+        do {
+            let receipt=try object(output.appendingPathComponent("return.json"))
+            guard receipt["mode"] as? String=="RECORD",let reason=receipt["reason"] as? String,
+                  !["cancelled","storage","unreaped"].contains(reason),
+                  let template=Bundle.main.url(forResource:"combined",withExtension:"tracetemplate")
+                  else {throw Stop.invalid}
+            let support=try fm.url(for:.applicationSupportDirectory,in:.userDomainMask,appropriateFor:nil,create:true)
+            let inputs=[template,output.appendingPathComponent("build.txt"),output.appendingPathComponent("tool-0.txt")]
+            let setup=try inputs.map{try hex($0)}.joined(separator:"-")
+            let claim=support.appendingPathComponent("ControlSurvey-v1-"+setup+".json")
+            let outcome=try surveyOnce(output,claim,URL(fileURLWithPath:"/usr/bin/xcrun"))
+            surveyNote=outcome=="INDEX_SAVED" ? " See private-survey.json for coverage and omissions.":" Inventory already claimed for this setup."
+        } catch {surveyNote=" Inventory unavailable. Strict result unchanged."}
+    } else {surveyNote=""}
     let detailSaved=diagnostics.saved.contains(.verbose)
     let warning=diagnostics.warning
     let receiptFailed=diagnostics.issues.contains(where:{$0.hasPrefix("receipt:")})
@@ -1715,7 +1859,7 @@ DispatchQueue.global(qos:.userInitiated).async {
         info.messageText=status=="STOPPED" ? "Stopped. No automatic retry." : (recordingBuild ? "Control capture ready for independent review." : "Control outputs matched. No trace recorded.")
         let detail=output.appendingPathComponent("verbose.json")
         let detailPresent=verbose && detailSaved && fm.fileExists(atPath:detail.path)
-        info.informativeText="No placement is certified. Keep this folder private. No retry or upload." + warning +
+        info.informativeText="No placement is certified. Keep this folder private. No retry or upload." + warning + surveyNote +
             (verbose ? (detailPresent ? " Verbose report separates exported XML counts, missing evidence and name hints.":" Verbose report unavailable."):"")
         info.runModal()
         var receipts=[receiptFailed ? output:output.appendingPathComponent("return.json")]

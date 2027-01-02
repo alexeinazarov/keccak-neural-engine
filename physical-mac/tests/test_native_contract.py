@@ -49,6 +49,20 @@ class NativeContract(unittest.TestCase):
         with self.assertRaises(ValueError):
             contract.harness(app.replace("func profileKey(","func renamedKey("),helper)
 
+    def test_inventory_after_strict_app_decision_only(self):
+        app,helper=((ROOT/name).read_text() for name in contract.SOURCES[:2])
+        harness=contract.harness(app,helper)
+        self.assertIn('let surveyRequested=recordingBuild && surveyBox.state == .on',app)
+        self.assertIn('surveyBox.state = .off',app)
+        self.assertEqual(app.count('try surveyOnce('),1)
+        self.assertLess(app.index('let status=perform(output,false'),app.index('if surveyRequested {'))
+        self.assertLess(app.index('if surveyRequested {'),app.index('try surveyOnce('))
+        self.assertIn('try surveyFixture(root)',harness)
+        scan=contract.fragment(app,'func surveyOnce(','// Supplementary measurements run after the workload.')
+        self.assertIn(scan,harness)
+        for forbidden in ('return.json','removeItem','"record"','diagnostics.','--launch'):
+            self.assertNotIn(forbidden,scan)
+
     def test_native_dispatch_receipts(self):
         for fault in ("none","helper","timeout","wrong-output","constraint"):
             with self.subTest(fault=fault),tempfile.TemporaryDirectory() as td:

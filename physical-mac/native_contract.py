@@ -62,10 +62,23 @@ let recordTags=["id":"55555555555555555555555555555555",
     "cpu":"66666666666666666666666666666666","ne":"77777777777777777777777777777777",
     "gpu":"88888888888888888888888888888888"]
 let session=String(repeating:"9",count:32)
-func tool(_ exe:URL,_ args:[String],_ log:URL,_ seconds:Int) throws {
+func tool(_ exe:URL,_ args:[String],_ log:URL,_ seconds:Int,watch:URL?=nil,limit:Int=0) throws {
     // All trace bytes in this fixture are synthetic. Do not execute exe.
     guard let name=args.last,seconds>=1 else {throw Stop.invalid}
     let path=URL(fileURLWithPath:name)
+    if let url=watch {
+        let q=args[5]
+        try Data("HIDDEN".utf8).write(to:log)
+        if q.contains("thread-state") {throw Stop.surveySize}
+        if q.contains("wait") {throw Stop.timeout}
+        if q.contains("last") {throw Stop.operation}
+        let n=q.hasSuffix("[1]") ? 2:3
+        let body=n==2 ? "":"<row><string>HIDDEN</string></row>"
+        let x="//trace-toc[1]/run[1]/data[1]/table[\(n)]"
+        let doc="<trace-query-result><node xpath=\""+x+"\"><schema name=\"HIDDEN_VALUE\"/>"+body+"</node></trace-query-result>"
+        try Data(doc.utf8).write(to:url)
+        return
+    }
     let xml:String
     if args.contains("--toc") {
         let extra=fixtureMode=="extra" || fixtureMode=="split" ? "<table schema=\"os-signpost-arg\"/>" : ""
@@ -595,7 +608,47 @@ func timingFixture(_ root:URL) throws {
     do {try checkTiming(broken,cell,invalid,false,verbose:blocked)} catch {rejected=true}
     try require(rejected && (blocked.evidence["plain"] as? Obj)?["status"] as? String=="NOT_RECONCILED")
 }
+func surveyFixture(_ root:URL) throws {
+    let d=root.appendingPathComponent("survey")
+    try folder(d)
+    try folder(d.appendingPathComponent("session.trace"))
+    let names=["os-signpost","HIDDEN_VALUE","HIDDEN_VALUE","bad/name","thread-state","wait","other","last"]
+    let toc=d.appendingPathComponent("toc.xml")
+    let body=names.map{"<table schema=\""+$0+"\"/>"}.joined()
+    let content="<trace-toc><run number=\"1\"><data>"+body+"</data></run></trace-toc>"
+    try Data(content.utf8).write(to:toc)
+    let rows:[Obj]=names.enumerated().map {i,name in
+        ["ordinal":i+1,"schema":name,"run":"1","status":i==0 ? "exported":"outside_filter"]
+    }
+    let preserved=d.appendingPathComponent("table-0.xml")
+    try Data("original".utf8).write(to:preserved)
+    try save(d.appendingPathComponent("tables.json"),["tables":rows,"toc_sha256":try hex(toc)] as Obj)
+    let claim=d.appendingPathComponent("claim")
+    let timeout=root.appendingPathComponent("survey-budget")
+    try fm.copyItem(at:d,to:timeout)
+    let timed=try surveyOnce(timeout,timeout.appendingPathComponent("claim"),d,seconds:0)
+    let partial=try object(timeout.appendingPathComponent("private-survey.json"))
+    try require(timed=="INDEX_SAVED" && partial["halt"] as? String=="TIME_BUDGET")
+    let altered=root.appendingPathComponent("survey-altered")
+    try fm.copyItem(at:d,to:altered)
+    let rejected=altered.appendingPathComponent("claim")
+    try Data("wrong".utf8).write(to:altered.appendingPathComponent("toc.xml"))
+    let bad=try? surveyOnce(altered,rejected,d)
+    try require(bad==nil && !fm.fileExists(atPath:rejected.path))
+    let out=try surveyOnce(d,claim,d)
+    let next=try surveyOnce(d,claim,d)
+    try require(out=="INDEX_SAVED" && next=="ALREADY_CLAIMED")
+    let report=d.appendingPathComponent("private-survey.json")
+    let info=try object(report)
+    let states=(info["tables"] as? [Obj])?.compactMap{$0["status"] as? String}
+    try require(states==["RETAINED_EXPORTED","EMPTY","NONEMPTY","UNSAFE_SELECTOR","SIZE_LIMIT","EXPORT_TIMEOUT","XML_OR_BINDING_FAILED","EXPORT_FAILED"])
+    let text=try String(contentsOf:report,encoding:.utf8)
+    let original=try Data(contentsOf:preserved)
+    let files=try fm.contentsOfDirectory(atPath:d.path)
+    try require(!text.contains("HIDDEN") && original==Data("original".utf8) && !files.contains{$0.hasPrefix("survey-")})
+}
 func runFixture(_ root:URL) throws {
+    try surveyFixture(root)
     try checkpointTest(root)
     let cases:[(Double?,Double,Int,String)]=[
         (nil,1,40,"PER_TABLE"),(nil,100,40,"GLOBAL"),(nil,139,1,"GLOBAL"),

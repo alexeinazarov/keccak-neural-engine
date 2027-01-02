@@ -4,6 +4,14 @@
 
 **[Supervised calibration procedure](../docs/recorder-calibration.md).** One launcher can gather evidence; no file certifies an unfamiliar setup. Establish coverage with known controls, then stop for review before testing a target.
 
+## Optional duration-only shadow replay
+
+After the existing workflow finishes, the separate local diagnostic can replay
+an independently checked hosted CPU panel or untraced cell receipt. Kalman is
+primary; the fixed stochastic reset and rolling-four predictors are logged
+beside it for backtesting. No live measurement or acceptance gate is changed.
+See [the duration-shadow instructions](tools/DURATION_SHADOW.md).
+
 ## One-time table inventory (standalone RECORD app only)
 
 Tick **Once per setup** when approving the first recording. This is separate

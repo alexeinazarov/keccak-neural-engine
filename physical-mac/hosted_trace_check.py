@@ -285,9 +285,11 @@ def run(t,j):
                 j.mark('RECORD')
                 # Capture the actual parent result BEFORE any subsequent
                 # journal write or observer teardown can fail.
-                record=invoke(['/usr/bin/xcrun','xctrace','record',*options,'--output',str(trace),
-                               '--time-limit','45s','--launch','--',str(probe),'predict',str(src),
-                               str(calls),'trace','32'],d/'record.log',RECORD_TOOL_TIMEOUT_SECONDS)
+                from hosted_receipt_watch import ReceiptWatch
+                with ReceiptWatch(calls,lambda line:_fixed_log(j,line)):
+                    record=invoke(['/usr/bin/xcrun','xctrace','record',*options,'--output',str(trace),
+                                   '--time-limit','45s','--launch','--',str(probe),'predict',str(src),
+                                   str(calls),'trace','32'],d/'record.log',RECORD_TOOL_TIMEOUT_SECONDS)
                 report.update(record_ms=int(1000*record['elapsed']),record_result=tool_state(record,trace.is_dir()))
                 j.mark('OBSERVER_TAIL')
                 return record

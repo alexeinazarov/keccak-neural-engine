@@ -180,6 +180,16 @@ make an empty Core ML table or an unverified observer complete. A secondary
 write, observer drain or cleanup error may also be reported in
 `hosted-exit-diagnostics.json`. A successful upload is not a successful capture.
 
+**While the hosted recorder is running.** A parent-side observer checks the
+CPU receipt's file metadata every ten seconds. It logs the first nonempty
+regular file and gives progress about every thirty seconds. The final
+`CPU receipt visibility` line compares that sample with the return of
+the recording command using one monotonic clock. The gap is not model
+latency or proof of a stalled exporter. A file can be incomplete, replaced
+or written between polls. This observer never opens the file or the trace,
+does not change the 45-second recording or 150-second tool limit, and has
+no vote in either result.
+
 **Check the evidence behind the counts.** The final hosted recheck now verifies
 the full selected table inventory, selector echoes, row counts and file digests,
 including empty exports, rather than only the point views. It refuses a changed

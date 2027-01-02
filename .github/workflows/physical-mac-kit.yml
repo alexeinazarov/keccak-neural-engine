@@ -7,6 +7,11 @@ on:
         required: false
         type: boolean
         default: false
+      pid_control_diagnostic:
+        description: Separate PID-limited CPU-only Core ML diagnostic (no raw logs or ANE claim)
+        required: false
+        type: boolean
+        default: false
       macos_runner:
         description: Standard hosted ARM64 macOS runner (compatibility only)
         required: true
@@ -23,6 +28,12 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
+      - name: Reject combined diagnostic modes
+        if: ${{ inputs.trace_calibration && inputs.pid_control_diagnostic }}
+        shell: bash
+        run: |
+          echo 'Choose only one diagnostic mode.'
+          exit 2
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
@@ -55,6 +66,7 @@ jobs:
   build:
     name: ${{ inputs.trace_calibration && 'Hosted VM compatibility' || 'build' }}
     needs: portable
+    if: ${{ !inputs.pid_control_diagnostic }}
     runs-on: ${{ inputs.macos_runner }}
     timeout-minutes: 45
     outputs:
@@ -392,6 +404,32 @@ jobs:
         with:
           name: static-audit-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/static-audit/
+          if-no-files-found: warn
+          retention-days: 7
+  pid-control:
+    name: Hosted PID-scoped CPU-only diagnostic (no physical attribution)
+    needs: portable
+    if: ${{ inputs.pid_control_diagnostic && !inputs.trace_calibration }}
+    runs-on: ${{ inputs.macos_runner }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Observe six exact CPU-only controls without persisting raw events
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/pid-control-receipt"
+          python -B physical-mac/tools/hosted_pid_control.py "$RUNNER_TEMP/pid-control-receipt/diagnostic.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: pid-control-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pid-control-receipt/diagnostic.json
           if-no-files-found: warn
           retention-days: 7
 # No public push, publication job, physical Mac commissioning, or paid runner.

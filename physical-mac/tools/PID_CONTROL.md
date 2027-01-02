@@ -1,0 +1,61 @@
+# Private PID-scoped control diagnostic (separate tool)
+
+This is not the regular recorder, release, or strict placement test. On a
+supervised Apple Silicon Mac with macOS 15+, Python 3.10+ and Xcode command-line tools, from
+the reviewed source checkout, explicitly consent:
+
+    python3 -B physical-mac/tools/pid_log_capture.py --consent-pid-log
+
+CPU_ONLY is the requested policy. To request CPU_AND_NE for exactly the same
+noncryptographic, hash-pinned Conv/ReLU/skip stack, separately select:
+
+    python3 -B physical-mac/tools/pid_log_capture.py --consent-pid-log --allow-ne-policy
+
+No arbitrary PID, workload or policy is accepted. The launched child waits
+for a private parent gate; the parent asks the system `log stream` for debug
+level messages from its PID, with an exact predicate and no message filter.
+A random readiness notice must be observed before any model compile/load or
+prediction. Missing readiness prevents workload execution. Six deterministic
+distinct input arrays are checked independently against the integer recurrence.
+The child is held alive until the logger has exited; on a failure the logger
+is terminated/reaped before the child. The stream is limited to 4 MiB and the
+capture phase to 45 seconds (plus bounded reaping/drain). Build timeout is 120
+seconds. Non-PID, malformed, duplicate-key and truncated records are not
+retained. Logger stderr is counted, never saved. Fixed startup notice is
+counted separately. A short tail collects possible delayed messages; loss is
+always UNKNOWN. An unexpected logger exit or forced kill is incomplete. A requested policy is not proof of actual device use.
+
+The default raw envelope stays in memory; no raw output is printed or stored
+by this script. If retaining raw logs, use an existing trusted local Age install
+at /opt/homebrew/bin/age or /usr/local/bin/age, an approved public recipient,
+and a new private destination:
+
+    python3 -B physical-mac/tools/pid_log_capture.py --consent-pid-log --encrypt-to AGE_PUBLIC_RECIPIENT --out private-capture.age
+
+Encryption/recipient preflight is required before capture. The command writes
+only authenticated Age ciphertext (0600, exclusive create), never a plaintext
+temporary raw log. If encryption later fails, the result records the failure
+and exits nonzero; do not assume the capture was saved. Raw records may contain
+test-process identifiers, timestamps and model/runtime details; keep the
+encrypted file private. The source checkout, compiler temporary directory and
+model compilation artifacts do not contain this tool's raw log stream.
+
+To replay with authorized access, use a pipe without writing a plaintext file:
+
+    age --decrypt -i PRIVATE_AGE_IDENTITY private-capture.age | python3 -B physical-mac/tools/pid_log_analysis.py -
+
+The output is aggregate diagnostic-only, with clock bounds and classifications.
+No raw message, path, process identifier or readiness token is printed by the
+capture/analyzer. An exit code zero indicates bounded collector and analysis
+completion, not proof of loss-free logging, successful hardware requests or
+exclusive placement. A nonzero result does not imply the hardware was idle.
+The regular marker stream and strict gates are untouched. Do not start a target
+run or publish receipts on the basis of this tool.
+
+Portable test:
+
+    python3 -B -m unittest discover -s physical-mac/tests -p test_pid_log_capture.py -v
+
+These tests use simulated subprocesses and never invoke macOS logging or
+Core ML. The native Swift compiler, Core ML execution and actual log dialect
+require separate authorized physical commissioning.

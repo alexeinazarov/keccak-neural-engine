@@ -196,6 +196,117 @@ def raw_stack_census(node,cols,stack_col):
     return out
 
 
+# A supplemental, non-qualifying view. A tagged stack can have a named
+# backtrace child AND other children. Keep this out of sample_stack: even
+# one opaque sibling means we do not claim a complete decoded stack.
+_AUX_ROLES=frozenset(('thread','process','pid','tid','tag','tags','tagged-backtrace',
+    'backtrace','frame','binary','symbol','category','subsystem','weight','sentinel',
+    'string','uint32','uint64','int32','int64','thread-state','address','text-address',
+    'library','image','name','identifier','os-signpost-identifier','event-time','sample-time'))
+
+
+class AdditionalFrames:
+    """Trace only declared STACK → unique direct backtrace → frame → binary.
+
+    Input references already passed the main reader's same-file/closed
+    definition checks. Independently validate the role of each target in
+    this path; never accept frames defined inside a sibling or other column.
+    The report describes literal contents, not the meaning of sibling tags.
+    """
+    def __init__(self):
+        self.approved={};self.seen=Counter();self.siblings=Counter()
+        self.sizes=Counter();self.inside=set();self.selectors=set()
+        self.paths=Counter();self.nodes=0;self.overflow=False
+
+    def use(self,el,role,ids):
+        obj=_resolve(el,ids)
+        if 'ref' in el.attrib:
+            require(self.approved.get(id(obj),self.pending.get(id(obj)))==role)
+        else:
+            require(obj.tag==role)
+            self.pending[id(obj)]=role
+        return obj
+
+    def read(self,raw,ids):
+        stack=self.use(raw,'tagged-backtrace',ids)
+        self.nodes+=len(stack)
+        require(self.nodes<=MAX_ELEMENTS)
+        if not 2<=len(stack)<=16:return 'NOT_MIXED',None
+        choices=stack.findall('backtrace')
+        if len(choices)!=1:return 'NO_SINGLE_DIRECT_BACKTRACE',None
+        side=[v for v in stack if v is not choices[0]]
+        self.sizes[str(len(side))]+=1
+        for tag in {w.tag if w.tag in _AUX_ROLES else 'other' for w in side}:
+            self.siblings[tag.upper().replace('-','_')]+=1
+        forbidden={'frame','binary','backtrace','tagged-backtrace','sentinel','text-address','image','library'}
+        for sibling in side:
+            value=_resolve(sibling,ids)
+            if value.tag in ('thread','process','pid','tid'):return 'EXTRA_IDENTITY',None
+            for x in value.iter():
+                self.nodes+=1
+                require(self.nodes<=MAX_ELEMENTS)
+                # A second frame-bearing branch, even via an alias, is
+                # ambiguous. Nested opaque references are never expanded.
+                if x.tag in ('thread','process','pid','tid'):return 'EXTRA_IDENTITY',None
+                if x.tag in forbidden or (x is not value and 'ref' in x.attrib):
+                    return 'AMBIGUOUS_SIBLING',None
+        frames=self.use(choices[0],'backtrace',ids)
+        if not 1<=len(frames)<=512 or any(v.tag!='frame' for v in frames):
+            return 'NO_DIRECT_FRAME_LIST',None
+        image=selector=path=hint=False
+        for v in frames:
+            f=self.use(v,'frame',ids)
+            self.nodes+=len(f)+1
+            require(self.nodes<=MAX_ELEMENTS)
+            binaries=f.findall('binary')
+            if len(binaries)>1:return 'AMBIGUOUS_BINARY',None
+            if not binaries:continue
+            binary=self.use(binaries[0],'binary',ids)
+            require(not len(binary))
+            p=binary.get('path')
+            path|=bool(p)
+            if binary.get('name')!='CoreML':continue
+            if p not in COREML_PATHS:
+                hint=True
+                continue
+            image=True
+            selector|=SELECTOR.fullmatch(f.get('name','')) is not None
+        return 'LITERAL_FRAME_LIST',(path,image,selector,hint)
+
+    def visit(self,raw,ids,same,window):
+        if self.overflow or raw.tag!='tagged-backtrace':return
+        # Register direct definitions for all rows, but never count a row
+        # unless both source PID paths identify this run's process.
+        self.pending={}
+        try:
+            state,values=self.read(raw,ids)
+            if values is not None:self.approved.update(self.pending)
+        except (ValueError,TypeError,KeyError,AttributeError,RecursionError):
+            if self.nodes>MAX_ELEMENTS:
+                self.overflow=True
+                return
+            state,values='UNRESOLVED_ROLE_OR_REF',None
+        if not same:return
+        self.seen[state]+=1
+        if values is None:return
+        path,image,selector,hint=values
+        for k,b in [('with_image_path',path),('coreml_path',image),
+                    ('prediction_selector',selector),('unconfirmed_name',hint and not image),
+                    ('inside_any_window',window is not None),
+                    ('coreml_path_inside',image and window is not None),
+                    ('selector_inside',selector and window is not None)]:
+            self.paths[k]+=int(b)
+        if window is not None and image:self.inside.add(window)
+        if window is not None and selector:self.selectors.add(window)
+
+    def report(self):
+        if self.overflow:return dict(state='SCOPE_LIMIT')
+        return dict(state='LITERAL_CONTENT_ONLY',scope='NOT_STACK_ATTRIBUTION_OR_DEVICE_EVIDENCE',
+          sibling_tags_all_rows=dict(self.siblings),sibling_counts_all_rows=dict(self.sizes),
+          same_pid_forms=dict(self.seen),same_pid_counts=dict(self.paths),
+          raw_windows_with_image=len(self.inside),raw_windows_with_selector=len(self.selectors))
+
+
 def sample_stack(stack,ids,stats):
     # Exact direct frame/binary roles, recognized typed objects and canonical
     # framework path. A sentinel NEVER borrows a previous stack.
@@ -307,6 +418,7 @@ def sample_table(folder,item,root,sha,pid,ranges,progress):
     by_pos={cols['time']:'sample-time',cols['thread']:'thread',cols[stack_col]:'stack'}
     for col in ('process','thread-state'):
         if col in cols:by_pos[cols[col]]=col
+    extra=AdditionalFrames()
     img_calls=set();sel_calls=set()
     elements=0
     for row in node[1:]:
@@ -339,6 +451,8 @@ def sample_table(folder,item,root,sha,pid,ranges,progress):
         # coincidence or matching symbol alone never supplies process identity.
         i=next((i for i,(a,b) in enumerate(ranges) if timestamp is not None and a<timestamp<b),None)
         counts['raw_inside_samples_all_pid_states']+=int(i is not None)
+        try:extra.visit(row[cols[stack_col]],ids,relation=='pid_both_match',i)
+        except Exception:extra.overflow=True
         if relation!='pid_both_match':continue
         counts['same_pid_raw_inside']+=int(i is not None)
         progress['stage']='BACKTRACE'
@@ -367,6 +481,7 @@ def sample_table(folder,item,root,sha,pid,ranges,progress):
             and sum(stack_stats['unresolved'].values())==counts['same_pid_stack_unresolved'])
     report['decoded_stack_shape']=dict(scope='BOTH_RAW_PID_PATHS_MATCH_ONLY',
         **{k:dict(v) for k,v in stack_stats.items()})
+    report['additional_frames']=extra.report()
     return dict(report,**counts,state='SAMPLE_COUNTS_ONLY')
 
 

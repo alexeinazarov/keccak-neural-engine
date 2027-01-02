@@ -1017,6 +1017,17 @@ class DualPaths:
                           f'same-PID framework observations={observed("same_pid_coreml_image")}; '
                           f'public-selector spelling observations={observed("same_pid_prediction_selector")}; '
                           f'raw-window framework observations={observed("same_pid_coreml_image_raw_inside")}.')
+                extra=v.get('additional_frames',{})
+                if extra.get('state')=='LITERAL_CONTENT_ONLY':
+                    n=extra['same_pid_forms'].get('LITERAL_FRAME_LIST',0)
+                    if uint(n,32768) and n>0:
+                        counts=extra['same_pid_counts']
+                        paths=counts['coreml_path'];named=counts['prediction_selector']
+                        windows=extra['raw_windows_with_selector']
+                        if uint(paths,n) and uint(named,paths) and uint(windows,min(named,32)):
+                            self._log(f'Extra-child projection only: explicit frame lists={n}; '
+                                      f'CoreML path={paths}; prediction spelling={named}; '
+                                      f'raw windows with spelling={windows}; not stack attribution.')
                 # Only fixed labels and bounded integer values enter the
                 # console, never XML tags, attributes, names or exception text.
                 for field,field2,labels,prefix in (

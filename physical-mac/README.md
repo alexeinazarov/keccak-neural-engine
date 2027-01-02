@@ -141,6 +141,14 @@ time is ambiguous. If any row lacks readable time the comparison is
 unmeasured. Neither this path nor the point path can repair missing data
 in the other; the two counts must not be added.
 
+**What the workflow failed.** Start with `hosted-checks.json` and the
+first part of the final notice. Read `marker_check`, `activity`, `observer`
+and `process_crosscheck` separately. The part following `legacy_recorder:`
+records the older raw reader. Matching the application markers does not
+make an empty Core ML table or an unverified observer complete. A secondary
+write, observer drain or cleanup error may also be reported in
+`hosted-exit-diagnostics.json`. A successful upload is not a successful capture.
+
 **Check the evidence behind the counts.** The final hosted recheck now verifies
 the full selected table inventory, selector echoes, row counts and file digests,
 including empty exports, rather than only the point views. It refuses a changed
@@ -174,6 +182,12 @@ paths from unsupported nesting, see `raw_stack_shape` and
 same-process rows. A single tagged wrapper can enclose a backtrace; an
 empty marker never inherits a preceding stack. An image path is not a
 proof of complete symbolization or exclusive execution.
+The supplemental `additional_frames` projection checks for one explicit
+backtrace next to additional children within a tagged stack. It rejects
+competing frame sources, unsupported identity context and references without
+an approved source. Its counts describe literal framework paths and selector
+spellings only. Unknown sibling names are never copied. Neither projection
+can promote the other, and no supplemental count changes the exit code.
 This uses existing XML; no new tracing permission or raw upload is requested.
 See Apple's [Core ML instrument overview](https://developer.apple.com/videos/play/wwdc2022/10027/)
 and [sample-based CPU profiling](https://developer.apple.com/videos/play/wwdc2025/308/).

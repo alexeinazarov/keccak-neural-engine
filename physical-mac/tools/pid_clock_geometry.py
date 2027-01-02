@@ -98,6 +98,128 @@ def step(rectangles,labels):
                 positive_compatible_gaps=positive,negative_compatible_gaps=negative,zero_compatible_gaps=zero)
 
 
+# Three rates are fixed before any observation. They are hypotheses, not a
+# correction applied to events or an estimate from the all-sample affine fit.
+RATE_PPM=(("ZERO_PPM",0),("POS_500_PPM",500),("NEG_500_PPM",-500))
+RATE_SCALE=1_000_000
+
+
+def rate_holdout(rectangles,labels):
+    """Endpoint calibration (8) and held-out middle (32), same intercept set.
+
+    For y=a+k*x, k=(10^6+ppm)/10^6, eliminate denominators by forming
+    [10^6*w-(10^6+ppm)*h, 10^6*v-(10^6+ppm)*l]. All comparisons below
+    are exact integers in millionths of a nanosecond. Only widths and
+    separations are reported, rounded outward to ns for presentation.
+    Do not choose an intercept from the middle and call it a prediction.
+    """
+    base=dict(scope="PREDECLARED_RATES_ENDPOINT_CALIBRATION_ONLY",strict_gate_effect="NONE",
+              cause="UNRESOLVED",hypothesis="UNRESOLVED")
+    endpoint_labels=["before"]*4+["after"]*4
+    full_labels=[p for p in ALL_PHASES for _ in range(4)]
+    if labels==endpoint_labels and len(rectangles)==8:
+        middle=False
+    elif labels==full_labels and len(rectangles)==40:
+        middle=True
+    else:
+        return dict(base,state="INSUFFICIENT_OR_INVALID_SERIES")
+    # Rectangles came through the caller's validated phase/clock checks.
+    # This additional guard prevents partial/invalid direct use.
+    if any(type(r) not in (tuple,list) or len(r)!=4 or not all(type(v) is int for v in r)
+           or r[0]>r[1] or r[2]>r[3] for r in rectangles):
+        return dict(base,state="INSUFFICIENT_OR_INVALID_SERIES")
+    def geometry(lo,hi):
+        return dict(state="FEASIBLE" if lo<=hi else "DISJOINT",
+                    width_ns_ceil=ceil(max(0,hi-lo),1,RATE_SCALE),
+                    separation_ns_ceil=ceil(max(0,lo-hi),1,RATE_SCALE))
+    result={};cal_count=0;transfer_count=0;compatible=[]
+    for label,ppm in RATE_PPM:
+        k=RATE_SCALE+ppm
+        bands=[(RATE_SCALE*w-k*h,RATE_SCALE*v-k*l) for l,h,w,v in rectangles]
+        endpoints=bands[:4]+bands[-4:]
+        clo,chi=intersection(endpoints)
+        cal_ok=clo<=chi;cal_count+=int(cal_ok)
+        item=dict(ppm=ppm,calibration=geometry(clo,chi),holdout=None,combined=None,
+                  heldout_validation="NOT_TESTED_MISSING_MIDDLE",individually_compatible=None,
+                  individual_conflicts=None,all_calibration_intercepts_retained=None)
+        if middle:
+            held=bands[4:-4]
+            hlo,hhi=intersection(held)
+            flo,fhi=max(clo,hlo),min(chi,hhi)
+            item.update(holdout=geometry(hlo,hhi),combined=geometry(flo,fhi))
+            if not cal_ok:
+                item["heldout_validation"]="NOT_TESTED_CALIBRATION_FAILED"
+            else:
+                matched=sum(max(clo,lo)<=min(chi,hi) for lo,hi in held)
+                item.update(individually_compatible=matched,individual_conflicts=len(held)-matched,
+                            all_calibration_intercepts_retained=hlo<=clo<=chi<=hhi)
+                # Independent per-row overlap is necessary but insufficient:
+                # require ONE common intercept for all 32 held-out samples
+                # and the frozen calibration interval.
+                if flo>fhi:
+                    item["heldout_validation"]="HELDOUT_CONTRADICTION"
+                else:
+                    transfer_count+=1;compatible.append(label)
+                    item["heldout_validation"]="ALL_CALIBRATED_INTERCEPTS_RETAINED" if item["all_calibration_intercepts_retained"] else "COMMON_INTERCEPT_SUBSET"
+        result[label]=item
+    out=dict(base,state="FULL_SERIES_EVALUATED" if middle else "ENDPOINT_ONLY",
+             calibration_samples=8,heldout_samples=32 if middle else 0,
+             calibration_compatible_rates=cal_count,
+             heldout_compatible_rates=transfer_count if middle else None,rates=result)
+    if not middle:
+        out["verdict"]="INSUFFICIENT_HELDOUT"
+    elif not cal_count:
+        out["verdict"]="NO_CALIBRATION_CANDIDATE"
+    elif not transfer_count:
+        out["verdict"]="NO_HELDOUT_GENERALIZATION"
+    elif transfer_count>1:
+        out["verdict"]="MULTIPLE_COMPATIBLE_RATES"
+    else:
+        out["verdict"]="ONE_CALIBRATED_RATE_CONSISTENT_WITH_HELDOUT" if cal_count==1 else "ONE_TRANSFERABLE_AMONG_MULTIPLE_CALIBRATION_CANDIDATES"
+        out["hypothesis"]={"ZERO_PPM":"FLAT_COMPATIBLE",
+                           "POS_500_PPM":"POSITIVE_500_PPM_COMPATIBLE",
+                           "NEG_500_PPM":"NEGATIVE_500_PPM_COMPATIBLE"}[compatible[0]]
+    return out
+
+
+# Retain only bounded, independently translated wall/absolute rectangles.
+# The capture deadline is 45 s; a larger fixed export cap leaves room for
+# boundary overhead without exposing epochs, boot time or absolute offsets.
+RELATIVE_SPAN_NS=120_000_000_000
+RELATIVE_BRACKET_NS=1_000_000_000
+
+
+def validate_relative_bounds(value):
+    """Return canonical data or None; no raw timestamps/identities/extra keys."""
+    if type(value) is not dict or set(value)!={"version","wall_resolution_ns","rectangles"}:
+        return None
+    q=value["wall_resolution_ns"];rows=value["rectangles"]
+    if type(value["version"]) is not int or value["version"]!=1 or type(q) is not int or q not in (1,1000):
+        return None
+    if type(rows) is not list or len(rows)!=40:return None
+    previous=-1
+    for row in rows:
+        if type(row) is not list or len(row)!=4 or any(type(v) is not int or abs(v)>RELATIVE_SPAN_NS for v in row):
+            return None
+        l,h,w,v=row
+        if not (0<=l<=h and l>=previous and h-l<=RELATIVE_BRACKET_NS and
+                v-w==q-1 and w%q==0):
+            return None
+        previous=l
+    if rows[0][0]!=0 or rows[0][2]!=0 or rows[-1][1]<=0:return None
+    # Outward rounding can overlap adjacent brackets by up to a timebase tick;
+    # phase chronology was checked on raw ticks before deriving this record.
+    if any(a[1]>b[1] for a,b in zip(rows,rows[1:])):return None
+    return dict(version=1,wall_resolution_ns=q,rectangles=[r.copy() for r in rows])
+
+
+def relative_bounds(rectangles,q):
+    if len(rectangles)!=40:return None
+    x0,_,y0,_=rectangles[0]
+    return validate_relative_bounds(dict(version=1,wall_resolution_ns=q,
+        rectangles=[[l-x0,h-x0,w-y0,v-y0] for l,h,w,v in rectangles]))
+
+
 def strict_consistency(groups,calls,n,d,q,rectangles,continuous_bands):
     """Fixed-clock proof checks on the measured host brackets only.
     No extra guard, no affine/step admission. Never returns raw endpoints.
@@ -163,7 +285,8 @@ def inspect(capture):
     returns an explicit diagnostic refusal, not an altered strict decision.
     """
     base=dict(scope="CLOCK_SERIES_HYPOTHESES_ONLY",placement="UNRESOLVED",
-              strict_gate_effect="NONE",cause="UNRESOLVED")
+              strict_gate_effect="NONE",cause="UNRESOLVED",
+              rate_holdout=dict(state="INVALID_OR_UNQUALIFIED_CLOCK",strict_gate_effect="NONE",cause="UNRESOLVED"))
     try:
         n,d,q=(capture.get(k) for k in ("timebase_numer","timebase_denom","wall_resolution_ns"))
         need(uint(n) and uint(d) and 0<n<2**32 and 0<d<2**32 and type(q) is int and q in (1,1000))
@@ -177,10 +300,11 @@ def inspect(capture):
             base["sample_scope"]="ENDPOINT_ONLY"
         elif type(version) is int and version==1:
             if len(mid)!=8 or any(type(c) is not dict or c.get("phase")!=p or c.get("status")!="COLLECTED" for c,p in zip(mid,PHASES)):
-                return dict(base,state="SERIES_INCOMPLETE",sample_scope="INTERMEDIATE_INCOMPLETE",clusters_received=len(mid))
+                return dict(base,state="SERIES_INCOMPLETE",sample_scope="INTERMEDIATE_INCOMPLETE",clusters_received=len(mid),
+                            rate_holdout=dict(state="INSUFFICIENT_OR_INVALID_SERIES",strict_gate_effect="NONE",cause="UNRESOLVED"))
             groups=[("before",anchors[:4])]+[(c["phase"],c.get("samples")) for c in mid]+[("after",anchors[4:])]
             base["sample_scope"]="INTERMEDIATE_COMPLETE"
-        else:return dict(base,state="SERIES_UNSUPPORTED")
+        else:return dict(base,state="SERIES_UNSUPPORTED",rate_holdout=dict(state="UNSUPPORTED_SERIES",strict_gate_effect="NONE",cause="UNRESOLVED"))
         calls=capture.get("calls")
         need(type(calls) is list and len(calls)==6 and all(type(c) is dict and type(c.get("index")) is int and c["index"]==i and c.get("exact") is True
              and uint(c.get("start_absolute")) and uint(c.get("end_absolute")) and c["start_absolute"]<c["end_absolute"] for i,c in enumerate(calls)))
@@ -228,6 +352,8 @@ def inspect(capture):
         return dict(base,state="DESCRIPTIVE_ONLY",wall_resolution_ns=q,clusters=len(groups),
                     samples=len(rectangles),elapsed_ns=rectangles[-1][1]-rectangles[0][0],
                     continuous_state=cont["state"],clusters_by_phase=cluster_results,
-                    constant=constant,affine=af,step=st,verdict=verdict,strict_consistency=strict)
+                    constant=constant,affine=af,step=st,verdict=verdict,strict_consistency=strict,
+                    rate_holdout=rate_holdout(rectangles,labels),
+                    relative_bounds=relative_bounds(rectangles,q))
     except (ValueError,TypeError,KeyError,AttributeError,IndexError,OverflowError):
         return dict(base,state="SERIES_INVALID")

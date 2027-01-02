@@ -6,8 +6,12 @@
   a manually selected `pid_control_diagnostic` mode in **Build and verify physical
   Mac research kit (manual)** runs only this hosted CPU-only control. The ordinary
   build and repository publication jobs are disabled in this mode on every ref,
-  including main. Only bounded diagnostic JSON is retained as a workflow artifact,
-  not raw unified logs. A green diagnostic additionally requires all ten clock
+  including main. Only bounded diagnostic JSON is retained as a workflow artifact:
+  aggregate counts, translated relative clock intervals (no epoch or boot-time
+  origins), and two optional read-only system clock metadata snapshots, not raw
+  unified logs or PID strings. The system reads never modify clocks or enable
+  logging; they cannot identify cause or correct event timestamps. A green
+  diagnostic additionally requires all ten clock
   clusters (forty validated samples), the unchanged endpoint checks, and the
   constant-offset wall/continuous consistency checks. Missing or contradictory
   middle evidence is a failure, even if the original endpoint diagnostic passed.

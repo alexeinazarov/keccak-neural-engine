@@ -4,6 +4,9 @@ from pathlib import Path
 import platform
 import subprocess as sp
 import sys
+from pid_clock_geometry import validate_relative_bounds
+
+from clock_os_snapshot import ClockOS, combined as clock_os_combined, console as clock_os_console
 
 TOOLS=Path(__file__).resolve().parent
 REASONS=set("""COMPLETED INCOMPLETE MODEL_UNAVAILABLE MODEL_UNVERIFIED PID_INVALID
@@ -109,6 +112,55 @@ def strict_series_summary(value):
                 continuous_with_calls=geometry(d.get("continuous_with_calls")))
 
 
+def rate_holdout_summary(value):
+    """Project exact-rate descriptive evidence; never export intercepts."""
+    if type(value) is not dict:return None
+    d=value
+    def geometry(v):
+        if type(v) is not dict:return None
+        return dict(state=enum(v.get("state"),("FEASIBLE","DISJOINT")),
+                    **select_counts(v,("width_ns_ceil","separation_ns_ceil")))
+    rates={}
+    for key,ppm in (("ZERO_PPM",0),("POS_500_PPM",500),("NEG_500_PPM",-500)):
+        r=obj(obj(d.get("rates")).get(key))
+        if not r:continue
+        rates[key]=dict(ppm=ppm if type(r.get("ppm")) is int and r["ppm"]==ppm else None,
+                        calibration=geometry(r.get("calibration")),holdout=geometry(r.get("holdout")),
+                        combined=geometry(r.get("combined")),
+                        heldout_validation=enum(r.get("heldout_validation"),(
+                            "NOT_TESTED_MISSING_MIDDLE","NOT_TESTED_CALIBRATION_FAILED",
+                            "HELDOUT_CONTRADICTION","ALL_CALIBRATED_INTERCEPTS_RETAINED","COMMON_INTERCEPT_SUBSET")),
+                        **select_counts(r,("individually_compatible","individual_conflicts")),
+                        all_calibration_intercepts_retained=boolean(r.get("all_calibration_intercepts_retained")))
+    return dict(state=enum(d.get("state"),("FULL_SERIES_EVALUATED","ENDPOINT_ONLY",
+                    "INSUFFICIENT_OR_INVALID_SERIES","INVALID_OR_UNQUALIFIED_CLOCK","UNSUPPORTED_SERIES")),
+                strict_gate_effect="NONE",cause="UNRESOLVED",
+                hypothesis=enum(d.get("hypothesis"),("UNRESOLVED","FLAT_COMPATIBLE","POSITIVE_500_PPM_COMPATIBLE","NEGATIVE_500_PPM_COMPATIBLE")),
+                verdict=enum(d.get("verdict"),("INSUFFICIENT_HELDOUT","NO_CALIBRATION_CANDIDATE","NO_HELDOUT_GENERALIZATION",
+                    "MULTIPLE_COMPATIBLE_RATES","ONE_CALIBRATED_RATE_CONSISTENT_WITH_HELDOUT","ONE_TRANSFERABLE_AMONG_MULTIPLE_CALIBRATION_CANDIDATES")),
+                **select_counts(d,("calibration_samples","heldout_samples","calibration_compatible_rates","heldout_compatible_rates")),
+                rates=rates)
+
+
+def rate_holdout_console(value):
+    # Safe fixed tokens and integer counts only.
+    d=rate_holdout_summary(value)
+    keys=("ZERO_PPM","POS_500_PPM","NEG_500_PPM")
+    if d is None:
+        return "rate_holdout=NOT_RECORDED rate_candidates="+",".join(k+":NOT_RECORDED/NOT_TESTED" for k in keys)
+    labels=[]
+    for key in keys:
+        row=obj(d["rates"].get(key))
+        calibration=obj(row.get("calibration")).get("state") or "NOT_EVALUATED"
+        validation=row.get("heldout_validation") or "NOT_TESTED"
+        labels.append(f"{key}:{calibration}/{validation}")
+    labels=",".join(labels)
+    return (f'rate_holdout={d["state"]}/{d["verdict"]} '
+            f'rate_hypothesis={d["hypothesis"]} rate_calibrated={d["calibration_compatible_rates"]} '
+            f'rate_heldout_compatible={d["heldout_compatible_rates"]} '
+            f'rate_samples={d["calibration_samples"]}/{d["heldout_samples"]} rate_candidates={labels}')
+
+
 def clock_series_summary(value):
     d=obj(value)
     phases=("before","after_compile","after_load",*(f"idle_{i}" for i in range(6)),"after")
@@ -119,7 +171,7 @@ def clock_series_summary(value):
         # Signed, bounded, scale-only values; never absolute clock readings.
         return v if type(v) is int and -(2**63)<=v<2**63 else None
     aff=obj(d.get("affine"));step=obj(d.get("step"))
-    return dict(state=enum(d.get("state"),("DESCRIPTIVE_ONLY","SERIES_INCOMPLETE","SERIES_UNSUPPORTED","SERIES_INVALID")),
+    summary=dict(state=enum(d.get("state"),("DESCRIPTIVE_ONLY","SERIES_INCOMPLETE","SERIES_UNSUPPORTED","SERIES_INVALID")),
                 sample_scope=enum(d.get("sample_scope"),("ENDPOINT_ONLY","INTERMEDIATE_INCOMPLETE","INTERMEDIATE_COMPLETE")),
                 strict_gate_effect="NONE",cause="UNRESOLVED",
                 strict_consistency=strict_series_summary(d.get("strict_consistency")),
@@ -138,6 +190,13 @@ def clock_series_summary(value):
                 verdict=enum(d.get("verdict"),("CONSTANT_COMPATIBLE","AFFINE_AND_STEP_AMBIGUOUS",
                     "AFFINE_COMPATIBLE_ONLY_AMONG_TESTED","STEP_COMPATIBLE_ONLY_AMONG_TESTED",
                     "NEITHER_TESTED_MODEL_FEASIBLE","STEP_UNRESOLVED_AMONG_TESTED")))
+
+
+    if type(d.get("rate_holdout")) is dict:
+        summary["rate_holdout"]=rate_holdout_summary(d["rate_holdout"])
+    if "relative_bounds" in d:
+        summary["relative_bounds"]=validate_relative_bounds(d["relative_bounds"])
+    return summary
 
 
 def analysis_summary(value):
@@ -254,7 +313,7 @@ def project(value,rc):
     return r
 
 
-def run(out,scope="HOSTED_COMPATIBILITY_DIAGNOSTIC_ONLY"):
+def _baseline():
     # No arbitrary process/PID, policy or artifact location can be passed
     # to the child CLI. Only the exact CPU-only memory-mode command is run.
     if platform.system()!="Darwin" or platform.machine()!="arm64":
@@ -274,8 +333,19 @@ def run(out,scope="HOSTED_COMPATIBILITY_DIAGNOSTIC_ONLY"):
         except (OSError,sp.TimeoutExpired):
             receipt=project({},2)
             receipt["adapter_reason"]="COMMAND_IO_OR_TIMEOUT"
+    return receipt
+
+
+def run(out,scope="HOSTED_COMPATIBILITY_DIAGNOSTIC_ONLY"):
     if scope not in ("HOSTED_COMPATIBILITY_DIAGNOSTIC_ONLY","LOCAL_CPU_COMPATIBILITY_DIAGNOSTIC_ONLY"):
         raise ValueError("invalid scope")
+    # The read-only SDK probes compile and query outside the single measured
+    # CPU-control process. Optional observations never alter its acceptance.
+    with ClockOS() as os_clock:
+        before=os_clock.sample()
+        receipt=_baseline()
+        after=os_clock.sample()
+    receipt["clock_os_snapshot"]=clock_os_combined(before,after)
     receipt["scope"]=scope
     # Artifact/console receive only the projection, never the child output.
     with out.open("x",encoding="utf-8") as f:json.dump(receipt,f,sort_keys=True,indent=2);f.write("\n")
@@ -302,7 +372,8 @@ def run(out,scope="HOSTED_COMPATIBILITY_DIAGNOSTIC_ONLY"):
           f'affine_rate_delta_ppb={series["affine"]["rate_delta_ppb_lower"]}:{series["affine"]["rate_delta_ppb_upper"]} '
           f'step_feasible_gaps={series["step"]["feasible_gaps"]}/{series["step"]["resolved_gaps"]} '
           f'step_nonzero_gaps={series["step"]["nonzero_compatible_gaps"]} '
-          f'failing_checks={failures}')
+          f'failing_checks={failures} '+rate_holdout_console(series.get("rate_holdout")))
+    print(clock_os_console(receipt["clock_os_snapshot"]))
     return 0 if receipt["state"]=="PASSED_DIAGNOSTIC_ONLY" else 2
 
 

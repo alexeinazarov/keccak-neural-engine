@@ -12,7 +12,8 @@ as the manual `pid_control_diagnostic` workflow with explicit consent:
 Choose a fresh private destination. This command launches only the pinned benign
 control, with no arbitrary PID, no target model or accelerator policy override,
 no raw-log retention, and no publication. It retains `diagnostic.json` (the
-original aggregate) and `strict-clock-series.json` (the additional verdict).
+bounded diagnostic receipt, including optional relative clock intervals and
+read-only clock metadata) and `strict-clock-series.json` (the additional verdict).
 A failed or unavailable check exits nonzero and keeps the available aggregate
 failure receipts when its new output directory can be created. A cancelled
 workflow can stop before it writes a receipt; cancellation is not a pass. A green result requires the unchanged endpoint checks plus a
@@ -63,8 +64,8 @@ selected bracket width above 100,000 ns cannot qualify the hosted diagnostic.
 The no-extra-guard (ZERO) comparator and fixed sensitivity guard are unchanged.
 The MEASURED sensitivity retains the original guard or reports unavailable
 if the original bracket was disjoint; this is not a condition for the selected
-ZERO comparator. Neither absolute
-clock values nor fitted offsets are uploaded. Both clock hypotheses may
+ZERO comparator. Absolute clock values and fitted clock-bridge intercepts are
+not uploaded; the optional translated interval and metadata fields are described below. Both clock hypotheses may
 be feasible without establishing the timestamp semantics of unified-log
 records, event loss, request completion or device assignment.
 
@@ -107,12 +108,60 @@ intermediate series remains a warning for the original endpoint diagnostic,
 which is unchanged. It is an explicit failure of the separate combined strict
 clock-series check above.
 
-Only bounded aggregate geometry leaves the process: resolution, elapsed
+Only bounded diagnostic data leaves the process: resolution, elapsed
 duration, counts, per-cluster widths/separations, affine rate bounds and
-candidate step magnitudes/counts. Raw clock samples follow exactly the
-existing in-memory/optional encrypted evidence workflow. No new
+candidate step magnitudes/counts, plus the independently translated relative
+rectangles and the read-only host clock metadata described below. Absolute wall
+epochs, boot-time origins, raw clock samples and process/log identities remain
+in the existing in-memory/optional encrypted evidence workflow. No new
 timestamp conversion of a unified-log row, no tolerance widening, and
 no device or cause claim.
+
+### Prospective fixed-rate holdout diagnostic
+
+The three candidate wall rates are predeclared for future runs:
+0, +500, and −500 ppm relative to the absolute clock. The selection
+follows run #76's observed all-sample affine range, but no rate is
+retroactively adjudicated for that run without its raw bracket data.
+Apple's public [XNU clock adjustment implementation](https://github.com/apple-oss-distributions/xnu/blob/xnu-12377.121.6/bsd/kern/kern_ntptime.c#L531-L576)
+includes a 500 ppm term under certain conditions, alongside other terms.
+This is motivation to test fixed rate hypotheses, not proof of an
+`adjtime` call, NTP behavior, or any particular cause in a guest or Mac.
+
+For each exact rate r, let k=(1,000,000+r)/1,000,000. The allowable
+scaled intercept for a sample rectangle is
+[1,000,000w−(1,000,000+r)h, 1,000,000v−(1,000,000+r)l].
+The **eight endpoint samples** alone define a frozen common intercept
+interval. The **32 middle samples** (eight clusters) are held out
+from calibration. Each middle sample's constraint is compared to the
+frozen endpoint interval, and then their **joint** intersection is
+checked. Even 32 individually compatible samples may lack a single
+common intercept, in which case the held-out test is contradictory.
+No independent midpoint intercept is chosen and no candidate rate is
+fit to held-out data. Comparisons are exact integer/rational operations;
+reported widths and separations alone are rounded upward to ns.
+
+Results distinguish missing/invalid coverage, no endpoint candidate,
+endpoint-only compatibility, no held-out generalization, multiple
+transferable rates, or one transferable fixed-rate hypothesis. A
+held-out subset of the calibration interval is weaker than all endpoint
+intercepts surviving: it establishes existence of a common interval
+solution, not a preselected point prediction. A unique candidate here
+means unique among these three fixed rates only, not among arbitrary
+affine or nonlinear clocks. No inference about unsampled intervals,
+clock origin, or physical device follows. Neither this feature, an
+affine fit nor a step changes the original endpoint or combined strict
+clock-series gates, event conversion, collection behavior or retry policy.
+
+The fixed-rate summary contains only fixed vocabulary, counts, rounded widths and
+separations. The separate replay and OS snapshot fields are bounded diagnostic
+data described below. Raw absolute readings, intercepts and fitted timestamps
+remain private. Old aggregate receipts lacking
+this optional report retain the same strict JSON and verdict; the
+console states `rate_holdout=NOT_RECORDED`
+rather than inventing a calibration. The consented local CPU path and
+hosted path use the identical analysis. No Instruments, ANE, or release
+validation is added by this diagnostic.
 
 The default raw envelope stays in memory; no raw output is printed or stored
 by this script. If retaining raw logs, use an existing trusted local Age install
@@ -148,3 +197,76 @@ Portable test:
 These tests use simulated subprocesses and never invoke macOS logging or
 Core ML. The native Swift compiler, Core ML execution and actual log dialect
 require separate authorized physical commissioning.
+
+### Offline replay of stored relative bounds
+
+New complete qualified clock series can include `analysis.clock_series.relative_bounds`
+in the projected receipt (version 1). The 40 ordered records are
+`[absolute_lower_relative_ns, absolute_upper_relative_ns, wall_lower_relative_ns,
+wall_upper_relative_ns]`. Before export, subtract the **first lower bound on
+each axis separately**; both first lower bounds are zero. Neither origin,
+their difference, UTC, boot time, raw ticks, event messages, nor identities
+are retained. Wall values may be signed to preserve backward changes.
+The fixed export limits are ±120 s per coordinate, ≤1 s per absolute
+bracket, 40 exact records, and the original 1 ns or 1 µs wall grid. Out-of-cap
+or invalid data is unavailable for relative replay, never clipped.
+
+```sh
+python3 -B physical-mac/tools/replay_pid_clock_rates.py diagnostic.json
+```
+
+Exit 0 means the stored flat full/phase bands and all three fixed-rate
+calibration/held-out/combined summaries agree exactly with the saved relative
+rectangles and metadata. Exit 2 means NOT_RECORDED (older receipts), invalid
+bounds/receipt, or a summary mismatch. A matching replay does not authenticate
+the source receipt, establish live coverage, reconstruct the individual origins,
+or detect all coordinated changes to both bounds and summaries. It cannot
+recheck continuous-clock or prediction/event placement from these rectangles.
+The observed relative offset change compares first and last y−x bands;
+hypothesized relative changes are the outward-rounded fixed rate times the
+possible elapsed interval. These are conservative relative differences,
+not absolute offsets or corrected event times. Replay never edits the receipt,
+changes an existing gate, or promotes a previously failed fixed-clock control.
+
+### Read-only system clock metadata (verbose, outside measured control)
+
+The combined hosted/local adapter now attempts two independent, tiny native
+feature probes from **public SDK headers and linker declarations**. It compiles
+once per available route before the CPU-control process starts, and samples each
+route before and after that one process. No sample is taken inside predictions
+or the child process's measurement interval. Unsupported platforms, unavailable
+compiler/SDK/header/linker symbols, query timeouts, denied access, unexposed
+settings, unreadable queries and unrecognized values are distinct fixed states;
+no missing state is zero. No compiler error text, arbitrary output, absolute
+clock origin, PID, log message, file path or other process's data is retained.
+
+- `ntp_adjtime` is **a query with a zero-initialized public `struct timex` and
+  `modes=0` only**. No private declaration, symbol lookup, fallback to
+  `adjtime`, entitlement or privilege is used. If the public SDK cannot
+  compile and link this exact query, that route is unavailable. The observed
+  nonnegative return state, status flags, raw kernel offset (units determined
+  from SDK `STA_NANO` if present), raw scaled frequency (2^-16 ppm), and
+  `STA_UNSYNC` / `STA_CLOCKERR` flags when the SDK defines them are bounded
+  numeric or boolean metadata. An unset flag does not independently prove
+  synchronization. The returned NTP state is a host-global kernel discipline
+  snapshot, **not** the event timestamp correction or the absolute-to-wall
+  bridge intercept. The pinned [XNU source](https://github.com/apple-oss-distributions/xnu/blob/xnu-12377.121.6/bsd/kern/kern_ntptime.c#L350-L365)
+  gates writes behind nonzero modes; the [copyout logic](https://github.com/apple-oss-distributions/xnu/blob/xnu-12377.121.6/bsd/kern/kern_ntptime.c#L450-L469)
+  supplies the returned offset units and frequency. These source facts do not
+  prove the API is exposed in any particular installed SDK or kernel.
+- `sysctlbyname("kern.log_clock_adjustments", ..., NULL, 0)` queries only that
+  one fixed host-global setting, without writing or probing write access.
+  The [pinned XNU source](https://github.com/apple-oss-distributions/xnu/blob/xnu-12377.121.6/bsd/kern/kern_ntptime.c#L217-L222)
+  declares the setting for development/debug builds; an ordinary kernel may
+  not expose it. Report observed enabled/disabled, denied, not exposed or
+  unavailable explicitly. The tool never enables the setting or reads a
+  system log; it cannot tell which process adjusted time or when.
+
+`diagnostic.json` records both snapshots under `clock_os_snapshot`, and the
+console displays the availability and bounded values. These are descriptive
+only: no actual correction, clock change, logging configuration change,
+clock-fit selection, event reclassification, threshold change, or strict
+exit policy change. The three fixed-rate comparisons (0, +500, −500 ppm)
+and relative offline replay remain separate hypotheses. The two snapshots
+cannot establish that an offset/rate was active throughout a prediction or
+identify a cause. Real Apple SDK execution remains to be commissioned.

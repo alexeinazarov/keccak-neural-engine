@@ -175,7 +175,8 @@ jobs:
           python -B - <<'PYTHON'
           import sys, unittest
           names = ('test_pid_log_capture', 'test_pid_log_analysis', 'test_pid_clock_geometry',
-                   'test_hosted_pid_control', 'test_duration_shadow', 'test_strict_pid_clock_series')
+                   'test_hosted_pid_control', 'test_duration_shadow', 'test_strict_pid_clock_series',
+                   'test_pid_clock_rates', 'test_pid_clock_rate_replay', 'test_clock_os_snapshot')
           suite = unittest.TestSuite()
           for name in names:
               tests = unittest.defaultTestLoader.loadTestsFromName(name)

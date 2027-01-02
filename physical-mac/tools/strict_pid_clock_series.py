@@ -8,6 +8,8 @@ import os
 from pathlib import Path
 import sys
 
+from hosted_pid_control import rate_holdout_summary, rate_holdout_console
+
 PHASES=("before","after_compile","after_load",*(f"idle_{i}" for i in range(6)),"after")
 CAP=100000
 MAX_RECEIPT=1024*1024
@@ -133,6 +135,10 @@ def audit(receipt):
             "checks":{k:bool(v) for k,v in checks.items()}}
     result["failed_checks"]=[k for k,v in result["checks"].items() if not v]
     result["state"]="PASSED_STRICT_CPU_CLOCK_CONSISTENCY_ONLY" if not result["failed_checks"] else "FAILED_OR_INCOMPLETE"
+    # Optional descriptive information only. Historical receipts without
+    # this report retain their exact prior JSON content.
+    if type(series.get("rate_holdout")) is dict:
+        result["rate_holdout"]=rate_holdout_summary(series["rate_holdout"])
     return result
 
 
@@ -163,7 +169,8 @@ def check_file(source,destination):
         json.dump(result,f,sort_keys=True,indent=2);f.write("\n")
     print(result["state"]+" original_endpoint="+result["original_endpoint_state"]+
           " failed_checks="+(",".join(result["failed_checks"]) or "none")+
-          " instruments=NOT_TESTED ane=NOT_TESTED release=NOT_TESTED placement=UNRESOLVED")
+          " instruments=NOT_TESTED ane=NOT_TESTED release=NOT_TESTED placement=UNRESOLVED "+
+          rate_holdout_console(result.get("rate_holdout")))
     return 0 if result["state"]=="PASSED_STRICT_CPU_CLOCK_CONSISTENCY_ONLY" else 2
 
 

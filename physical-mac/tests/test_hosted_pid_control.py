@@ -111,13 +111,13 @@ class HostedPID(unittest.TestCase):
     def test_cli_adapter_entry(self):
         with tempfile.TemporaryDirectory() as d:
             target=Path(d)/"receipt.json"
-            with patch.object(h.platform,"system",return_value="Darwin"),patch.object(h.platform,"machine",return_value="arm64"),patch.object(h.sp,"run",return_value=Mock(stdout=json.dumps(valid()).encode(),returncode=0)) as run:
+            with patch('clock_os_snapshot.IS_DARWIN',False),patch.object(h.platform,"system",return_value="Darwin"),patch.object(h.platform,"machine",return_value="arm64"),patch.object(h.sp,"run",return_value=Mock(stdout=json.dumps(valid()).encode(),returncode=0)) as run:
                 self.assertEqual(h.run(target),0)
                 self.assertEqual(run.call_args.args[0][-1],"--consent-pid-log")
                 self.assertNotIn("--allow-ne-policy",run.call_args.args[0])
             self.assertEqual(json.loads(target.read_text())["state"],"PASSED_DIAGNOSTIC_ONLY")
             target.unlink()
-            with patch.object(h.platform,"system",return_value="Darwin"),patch.object(h.platform,"machine",return_value="arm64"),patch.object(h.sp,"run",return_value=Mock(stdout=b"PRIVATE MALFORMED",returncode=1)):
+            with patch('clock_os_snapshot.IS_DARWIN',False),patch.object(h.platform,"system",return_value="Darwin"),patch.object(h.platform,"machine",return_value="arm64"),patch.object(h.sp,"run",return_value=Mock(stdout=b"PRIVATE MALFORMED",returncode=1)):
                 self.assertEqual(h.run(target),2)
             self.assertNotIn("PRIVATE",target.read_text())
 

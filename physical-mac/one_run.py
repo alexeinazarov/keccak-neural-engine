@@ -432,7 +432,7 @@ def inspect_transport(d, idx, receipt, *, diagnostic=None):
     toc=ET.parse(d/'toc.xml').getroot()
     verify_instances(toc,idx['tables'])
     need(len(list(toc.iter('run')))==1,'multiple trace runs')
-    xml = xml_bind(d,idx,require_selector_echo=True)
+    xml = xml_bind(d,idx,require_selector_echo=True,physical_control=True)
     obs=idx['observer']
     need(not obs.get('failure') and all(obs.get(k) is True for k in
          ('ready','alive_after','tail_ping','matched')), 'observer failed')
@@ -467,6 +467,11 @@ def inspect_transport(d, idx, receipt, *, diagnostic=None):
     # the complete cohort to be in ONE marker-bearing table, as in Swift.
     need(len(locations)==distinct_rows==72,'trace marker row reused across roles')
     need(marker_tables==1,'multiple marker-bearing tables; profile unqualified')
+    # The marker scanner reopens files by name. Don't report a successful screen
+    # if the inputs have changed since binding, even for an empty export.
+    need(sha(d/'toc.xml')==idx['toc_sha256'] and
+         all(sha(d/t['file'])==t['sha256'] for t in idx['tables'] if t['status']!='outside_filter'),
+         'control export changed during screen')
     return 64
 
 

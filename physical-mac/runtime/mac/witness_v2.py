@@ -45,8 +45,8 @@ def identities(root):
             attrs=json.dumps(dict(t.attrib),sort_keys=True,separators=(',',':')).encode()
             ids[rid,schema,counts[rid,schema]]=dict(toc_ordinal=pos,attributes_sha256=hashlib.sha256(attrs).hexdigest())
     return ids
-def verify_instances(toc,items):
-    ids=identities(toc);seen=set()
+def _requested_instances(ids,items):
+    seen=set()
     for i in items:
         r,s,n=i['run'],i['schema'],intval(i['instance'])
         ident=(r,s,n);need(ident in ids and ident not in seen,'TOC instance');seen.add(ident)
@@ -57,8 +57,56 @@ def verify_instances(toc,items):
         xpath=f'/trace-toc/run[@number="{r}"]/data/table[@schema="{s}"]'
         if i['matching_tables']>1:xpath+=f'[{n}]'
         need(i.get('xpath')==xpath,'ambiguous XPath')
-    need(len(seen)==len(ids)>0,'incomplete TOC')
-def xml_bind(folder,index,*,require_selector_echo=False,progress=None,hosted_toc=None):
+    return seen
+
+def verify_instances(toc,items):
+    ids=identities(toc)
+    need(len(_requested_instances(ids,items))==len(ids)>0,'incomplete TOC')
+
+def _control_instances(folder,index):
+    # Re-derive each requested selector from the retained, byte-bound TOC.
+    # A bound file is not a census: inspect_transport separately checks completeness.
+    import io
+    path=folder/'toc.xml'
+    need(not path.is_symlink() and path.is_file() and path.stat().st_size<=16*1024**2,'unsafe TOC')
+    raw=path.read_bytes()
+    need(hashlib.sha256(raw).hexdigest()==index.get('toc_sha256'),'toc digest')
+    stack=[];run=data=False
+    parser=ET.iterparse(io.BytesIO(raw),events=('start','end','start-ns'))
+    for ev,el in parser:
+        if ev=='end':
+            stack.pop();continue
+        need(ev=='start' and len(stack)<256 and '}' not in el.tag and
+             not any('}' in a for a in el.attrib),'TOC depth or namespace')
+        need((not stack)==(el.tag=='trace-toc'),'noncanonical TOC')
+        if el.tag=='run':
+            need(not run and stack==['trace-toc'] and re.fullmatch('[0-9]{1,9}',el.get('number','')),
+                 'multiple trace runs or invalid run')
+            run=True
+        if el.tag=='data':
+            need(not data and stack==['trace-toc','run'],'noncanonical data')
+            data=True
+        if el.tag=='table':
+            need(stack==['trace-toc','run','data'] and re.fullmatch('[a-zA-Z0-9._-]+',el.get('schema','')),
+                 'noncanonical table')
+        stack.append(el.tag)
+    ids=identities(parser.root)
+    need(0<len(ids)<=512 and index['tables'],'TOC scope')
+    for i in index['tables']:
+        intval(i['toc_ordinal']);intval(i['matching_tables'])
+        if i['status']!='outside_filter':
+            need(i['status'] in ('rows','empty'),'partial export')
+            intval(i['rows']);intval(i['export']['exit'])
+    _requested_instances(ids,index['tables'])
+
+def xml_bind(folder,index,*,require_selector_echo=False,progress=None,hosted_toc=None,
+             physical_control=False):
+    if physical_control:
+        need(physical_control is True and require_selector_echo is True and hosted_toc is None,
+             'invalid control binding mode')
+        _control_instances(folder,index)
+    structured=physical_control or hosted_toc is not None
+    events=('start','end','start-ns') if physical_control else ('start','end')
     # Limit to files in the recorder folder. Recheck even the empty tables.
     files={};seen=set();groups=defaultdict(list)
     if progress is None:progress={}
@@ -76,14 +124,20 @@ def xml_bind(folder,index,*,require_selector_echo=False,progress=None,hosted_toc
         path=folder/name
         progress['code']='HASH'
         need(not path.is_symlink() and path.is_file() and fingerprint(path)==i['sha256'],'xml hash')
+        if physical_control:
+            size=path.stat().st_size
+            need(size<=256*1024**2 and ('bytes' not in i or intval(i['bytes'])==size),'xml size')
         progress['code']='XML_PARSE'
         count=0;nodes=0;inside=False;inrow=False;stack=[];declaration=None;echo=None
-        for ev,el in ET.iterparse(path,events=('start','end')):
+        for ev,el in ET.iterparse(path,events=events):
+            if ev=='start-ns':raise ValueError('XML namespace')
             tag=el.tag.split('}')[-1]
             if ev=='start':
-                if hosted_toc is not None:
+                if structured:
                     need(len(stack)<256 and tag==el.tag and not any('}' in a for a in el.attrib),
                          'XML depth or namespace')
+                    if physical_control and stack==['trace-query-result']:
+                        need(tag=='node','noncanonical result')
                     if tag=='node':
                         need(stack in ([],['trace-query-result']),'noncanonical node')
                     if tag=='schema':
@@ -97,25 +151,37 @@ def xml_bind(folder,index,*,require_selector_echo=False,progress=None,hosted_toc
                     if require_selector_echo:
                         need('xpath' in el.attrib,'missing XML selector echo')
                     if 'xpath' in el.attrib:
-                        if hosted_toc is None:
+                        if physical_control:
+                            # Never evaluate XPath or accept any other hosted dialect.
+                            # Absolute ordinal counts *all* table siblings, including excluded ones.
+                            expected=f'//trace-toc[1]/run[1]/data[1]/table[{i["toc_ordinal"]}]'
+                            if el.get('xpath')==expected:
+                                need(stack==['trace-query-result','node'],'noncanonical positional node')
+                                echo='POSITIONAL'
+                            else:
+                                need(el.get('xpath')==i['xpath'],'foreign or noncanonical XML selector')
+                        elif hosted_toc is None:
                             need(el.get('xpath')==i.get('xpath'),'foreign or noncanonical XML selector')
                         else:
-                            # Only the hosted diagnostic caller opts in. Physical checks stay exact.
+                            # Only hosted diagnostics opt into the broader spelling set.
                             from hosted_echo import classify, ACCEPT
                             echo=classify(el.get('xpath'),i,hosted_toc)
                             need(echo in ACCEPT,'unbound XML selector')
                             if echo=='POSITIONAL':
                                 need(stack==['trace-query-result','node'],'noncanonical positional node')
                     progress['code']='XML_PARSE'
+                if physical_control and echo=='POSITIONAL' and len(stack)==3:
+                    need(tag in ('schema','row'),'unexpected positional child')
                 if tag=='row':
                     progress['code']='ROW_SCOPE'
-                    if hosted_toc is not None and echo=='POSITIONAL':
+                    if physical_control:need(len(stack)>=2 and stack[-2]=='node','noncanonical row')
+                    if echo=='POSITIONAL':
                         need(stack==['trace-query-result','node','row'] and declaration==i['schema'],
                              'positional row before declaration or not direct')
                     need(inside and not inrow,'unscoped or nested XML row');count+=1;inrow=True
                     progress['code']='XML_PARSE'
             else:
-                if hosted_toc is not None:stack.pop()
+                if structured:stack.pop()
                 if tag=='row':inrow=False
                 if tag=='node':inside=False
                 el.clear()
@@ -123,7 +189,7 @@ def xml_bind(folder,index,*,require_selector_echo=False,progress=None,hosted_toc
         need(count==i['rows'] and (count>0)==(i['status']=='rows'),'row count')
         progress['code']='NODE_COUNT'
         need(nodes==1,'unknown instance selection')
-        if hosted_toc is not None and echo=='POSITIONAL':
+        if echo=='POSITIONAL':
             progress['code']='SCHEMA_DIFFERENCE'
             need(declaration==i['schema'],'unbound schema declaration')
         files[name]=(i['schema'],count)

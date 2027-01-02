@@ -218,6 +218,18 @@ TOC, XML identity and the presence of marker text. None of those identifies all 
 The two idle intervals are controls, not timing samples. A reviewed real mixed request and
 independently validated decoder remain necessary. No control seals, target or release transitions.
 
+Only the paired Python recording diagnostic (`run.sh one --record` or the default in
+a recording kit) opts in to a second XML echo spelling. In addition to the exact
+requested predicate it recognizes `//trace-toc[1]/run[1]/data[1]/table[N]` for
+a single node with a matching direct schema declaration before any rows. N is
+the one-based TOC table position **including** unselected siblings, not the
+same-schema rank, file number or export order. The full index must still match
+the retained single-run TOC, including attributes, rank and multiplicity. A
+changed digest, grouped export, quote variant or missing marker is not repaired.
+This is table identity only. It does not upgrade historical evidence or change
+commissioning, placement, release, or the standalone Swift reader. Rebuild a
+fresh kit from reviewed, committed source; never modify a sealed kit in place.
+
 The local folder contains private records. Only the generated `return.json` is intended for
 owner-approved sharing. It has a closed schema with fixed status codes, source identity and counts.
 No shell transcript, filenames, logs, trace contents, process names, credentials or uploads.

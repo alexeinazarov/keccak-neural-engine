@@ -305,6 +305,14 @@ func observerFixture(_ root:URL) throws {
     simulated.attempt(.details) {throw CocoaError(.fileWriteOutOfSpace)}
     simulated.failed(.receipt,CocoaError(.fileWriteNoPermission))
     try require(simulated.issues==["details:OUT_OF_SPACE","receipt:PERMISSION"])
+    let staleVerbose=root.appendingPathComponent("stale-verbose.json")
+    try save(staleVerbose,["old":true])
+    simulated.attempt(.verbose) {try save(staleVerbose,["new":true])}
+    try require(simulated.attempted.contains(.verbose) && !simulated.saved.contains(.verbose))
+    try require(try object(staleVerbose)["old"] as? Bool==true)
+    let fresh=DiagnosticWrites()
+    try fresh.checked(.verbose) {try save(root.appendingPathComponent("fresh-verbose.json"),["new":true])}
+    try require(fresh.saved.contains(.verbose) && fresh.warning.isEmpty)
 }
 func checkpointTest(_ root:URL) throws {
     let dir=root.appendingPathComponent("checkpoint")

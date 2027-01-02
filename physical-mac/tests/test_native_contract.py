@@ -35,6 +35,8 @@ class NativeContract(unittest.TestCase):
         self.assertIn('diagnostics.attempt(.export)',fixture)
         self.assertIn('diagnostics.failed(.receipt,error);return "STOPPED"',app)
         self.assertIn('No retry or upload." + warning',app)
+        self.assertIn('if verbose && !diagnostics.attempted.contains(.verbose)',app)
+        self.assertIn('let detailPresent=verbose && detailSaved && fm.fileExists',app)
         for option in ("verboseOff","verboseOn","verboseTimeout","verboseStrictTimeout","verboseForeign","verboseLayout","verboseNoOutput","verboseMissingEcho"):
             self.assertIn('"'+option+'"',fixture)
         self.assertIn("ControlOptions.parse(Array(CommandLine.arguments.dropFirst()))",app)

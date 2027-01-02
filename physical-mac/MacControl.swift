@@ -337,7 +337,9 @@ func observerFailure(_ dir:URL,_ doc:Obj,_ missedTail:Bool,_ replayKind:String) 
 // Local failure diagnostics must never replace a primary stop. Preserve a
 // bounded in-memory warning even if the entire output directory is unwritable.
 final class DiagnosticWrites {
-    enum Kind:String { case observer, export, details, sizes, receipt, verbose }
+    enum Kind:String { case observer, export, details, sizes, receipt, verbose, trace }
+    private(set) var saved=Set<Kind>()
+    private(set) var attempted=Set<Kind>()
     private(set) var issues=[String]()
     func failed(_ kind:Kind,_ error:Error) {
         let why:String
@@ -349,8 +351,13 @@ final class DiagnosticWrites {
         }
         issues.append(kind.rawValue+":"+why)
     }
+    func checked(_ kind:Kind,_ operation:() throws -> Void) throws {
+        attempted.insert(kind)
+        do {try operation();saved.insert(kind)} catch {failed(kind,error);throw error}
+    }
     func attempt(_ kind:Kind,_ operation:() throws -> Void) {
-        do {try operation()} catch {failed(kind,error)}
+        // checked has already recorded the failure. Preserve the caller's stop.
+        do {try checked(kind,operation)} catch {return}
     }
     var warning:String {
         issues.isEmpty ? "" : " Incomplete local diagnostics: "+issues.joined(separator:", ")+"."
@@ -967,7 +974,7 @@ func exportTables(_ d:URL,_ trace:URL,_ xcrun:URL,_ stage:inout String,_ wanted:
     var returned=Set<Int>()
     defer {
         if verbose {
-            diagnostics.attempt(.verbose) {
+            diagnostics.attempt(.trace) {
                 try save(d.appendingPathComponent("private-verbose-trace.json"),verboseTrace(rows,columnEvidence,returned,reconciled))
             }
         }
@@ -1551,16 +1558,20 @@ func measurement(_ d:URL, _ test:Bool, _ stage:inout String,_ diagnostics:Diagno
         let endText=try small(powerEnd)
         try require(endText.contains("AC Power"),.hardware)
     }
-    if verbose {try saveVerbose(d,test,stage,timing)}
+    if verbose {
+        try diagnostics.checked(.verbose) {
+            try saveVerbose(d,test,stage,timing,diagnostics.saved.contains(.trace))
+        }
+    }
     try save(d.appendingPathComponent("private-sizes.json"),storageSummary(d))
     try save(d.appendingPathComponent("private-inventory.json"),inventory(d))
 }
-func saveVerbose(_ dir:URL,_ test:Bool,_ stage:String,_ timing:VerboseTiming?) throws {
+func saveVerbose(_ dir:URL,_ test:Bool,_ stage:String,_ timing:VerboseTiming?,_ traceWritten:Bool) throws {
     var flag:Int32=0
     var size=MemoryLayout<Int32>.size
     let result=sysctlbyname("kern.hv_vmm_present",&flag,&size,nil,0)
     let host=verboseHost(result==0 && size==MemoryLayout<Int32>.size ? flag:nil)
-    let trace=try? object(dir.appendingPathComponent("private-verbose-trace.json"))
+    let trace=traceWritten ? (try? object(dir.appendingPathComponent("private-verbose-trace.json"))):nil
     try save(dir.appendingPathComponent("verbose.json"),
              verboseReport(test ? "PACKAGE":(recordingBuild ? "RECORD":"CHECK"),host,stage,trace,timing))
     if test {print("Verbose host: "+host+". Package test records no trace; physical telemetry unmeasured.")}
@@ -1587,8 +1598,10 @@ func perform(_ dir:URL,_ test:Bool,_ diagnostics:DiagnosticWrites,verbose:Bool=f
         if !diagnostics.issues.isEmpty {detail["diagnostic_write_failures"]=diagnostics.issues}
         diagnostics.attempt(.details) {try save(dir.appendingPathComponent("private-error.json"),detail)}
     }
-    if verbose && !fm.fileExists(atPath:dir.appendingPathComponent("verbose.json").path) {
-        diagnostics.attempt(.verbose) {try saveVerbose(dir,test,stage,timing)}
+    if verbose && !diagnostics.attempted.contains(.verbose) {
+        diagnostics.attempt(.verbose) {
+            try saveVerbose(dir,test,stage,timing,diagnostics.saved.contains(.trace))
+        }
     }
     do {
         let finished=(try? object(dir.appendingPathComponent("private-output-check.json"))) ?? [:]
@@ -1638,7 +1651,7 @@ if options.package {
     }
     print(status)
     if options.verbose {
-        print(fm.fileExists(atPath:destination.appendingPathComponent("verbose.json").path) ?
+        print(diagnostics.saved.contains(.verbose) && fm.fileExists(atPath:destination.appendingPathComponent("verbose.json").path) ?
             "Verbose structural report saved locally; package test records no trace.":"Verbose report unavailable.")
     }
     exit(status=="PACKAGE_CPU_EXACT" ? 0:2)
@@ -1693,6 +1706,7 @@ terminationGuard.running=true
 DispatchQueue.global(qos:.userInitiated).async {
     let diagnostics=DiagnosticWrites()
     let status=perform(output,false,diagnostics,verbose:verbose)
+    let detailSaved=diagnostics.saved.contains(.verbose)
     let warning=diagnostics.warning
     let receiptFailed=diagnostics.issues.contains(where:{$0.hasPrefix("receipt:")})
     DispatchQueue.main.async {
@@ -1700,7 +1714,7 @@ DispatchQueue.global(qos:.userInitiated).async {
         let info=NSAlert()
         info.messageText=status=="STOPPED" ? "Stopped. No automatic retry." : (recordingBuild ? "Control capture ready for independent review." : "Control outputs matched. No trace recorded.")
         let detail=output.appendingPathComponent("verbose.json")
-        let detailPresent=verbose && fm.fileExists(atPath:detail.path)
+        let detailPresent=verbose && detailSaved && fm.fileExists(atPath:detail.path)
         info.informativeText="No placement is certified. Keep this folder private. No retry or upload." + warning +
             (verbose ? (detailPresent ? " Verbose report separates exported XML counts, missing evidence and name hints.":" Verbose report unavailable."):"")
         info.runModal()

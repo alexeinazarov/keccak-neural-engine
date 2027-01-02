@@ -81,6 +81,50 @@ class NativeJoin(TestCase):
         self.assertEqual(r['state'],'UNAVAILABLE')
         self.assertEqual(r['builtin'],[])
 
+    def test_endpoint_process_without_points_checks_only_unique_work_rows(self):
+        for case in ('ok','foreign','wrong_type','absent_type','fmt','wrong_role','ambiguous'):
+            def change(x):
+                layout49(x)
+                c=x.find('./node/schema')[8];c.find('mnemonic').text='end-process'
+                rows=x.findall('./node/row')
+                for row in rows[:32]:row[8].clear();row[8].set('ref','50')
+                # Unrelated foreign processes stay out of the denominator.
+                rows[32][8].clear();rows[32][8].set('id','60')
+                ET.SubElement(rows[32][8],'pid').text='1'
+                r=rows[5][8]
+                if case=='foreign':
+                    r.clear();ET.SubElement(r,'pid',fmt=str(PID)).text='1'
+                if case=='wrong_type':c.find('engineering-type').text='thread'
+                if case=='absent_type':c.remove(c.find('engineering-type'))
+                if case=='fmt':r.clear();ET.SubElement(r,'pid',fmt=str(PID))
+                if case=='wrong_role':r.set('ref','61')
+                if case=='ambiguous':rows[-1][0].text=rows[5][0].text
+            with self.subTest(case=case):
+                q=self.examine(builtin_change=change)[0]['builtin'][0]
+                n=31 if case=='ambiguous' else 32
+                unknown=32 if case in ('wrong_type','absent_type') else int(case in ('fmt','wrong_role'))
+                conflict=int(case=='foreign');matches=n-unknown-conflict
+                self.assertEqual(q['endpoint_process_calls'],
+                                 {'END_PROCESS':dict(matched=matches,conflicting=conflict,unresolved=unknown)})
+                self.assertEqual(q['conflicting_time_calls'],conflict)
+                self.assertEqual(q['unresolved_identity_time_calls'],unknown)
+                self.assertEqual(q['joint_known_metadata_id_time_calls'],matches)
+
+    def test_native_supplemental_is_a_veto_not_a_pid_binding(self):
+        for case in ('matched','foreign','fmt'):
+            def change(x):
+                column(x.find('./node/schema'),'start-process','process')
+                for i,row in enumerate(x.findall('./node/row')):
+                    p=ET.SubElement(ET.SubElement(row,'process'),'pid',fmt=str(PID))
+                    if case!='fmt':p.text='1' if case=='foreign' and i==7 else str(PID)
+            with self.subTest(case=case):
+                r,_=self.examine(native_change=change)
+                if case=='matched':
+                    self.assertEqual(r['native']['state'],'UNBOUND_PROCESS')
+                    self.assertEqual(r['native']['pid_bound'],0)
+                    self.assertEqual(r['builtin'][0]['joint_known_metadata_id_time_calls'],32)
+                else:self.assertEqual(r,join.output())
+
     def test_foreign_native_capture_and_duplicate_call_no_roster(self):
         for fault in ('capture','call','overlap'):
             def change(x):

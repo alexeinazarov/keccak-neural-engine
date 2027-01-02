@@ -1,20 +1,41 @@
 """Diagnostic cohort only. No global logging changes. A second consumer of os_signpost."""
 from pathlib import Path
 import re,threading,subprocess as sp,sys,time,json,secrets,signal,os,selectors
-from collections import Counter
+from observer_census import unique,finite
 RX=re.compile(r'v2 cap=([a-f0-9]{32}) call=([0-9]+) mode=(predict|gpu|cpu|ping) phase=([BE])\b')
 PRED='subsystem == "org.keccak.study" AND category == "Permutation"'
-def normalized(line):
-    try:v=json.loads(line)
-    except (ValueError,RecursionError):return None
+
+def _strict_json(data):
+    try:
+        if isinstance(data,bytes):data=data.decode('utf-8')
+        return json.loads(data,object_pairs_hook=unique,parse_constant=finite,parse_float=finite)
+    except (ValueError,RecursionError):
+        raise ValueError('invalid observer JSON') from None
+
+def _event(v):
     if not isinstance(v,dict) or v.get('subsystem')!='org.keccak.study' or v.get('category')!='Permutation':return None
     if not isinstance(v.get('eventMessage'),str):return None
     m=RX.fullmatch(v['eventMessage'])
     if not m:return None
     tok,n,mode,phase=m.groups()
-    if len(n)>10:return None
+    if len(n)>10 or (len(n)>1 and n.startswith('0')):
+        raise ValueError('noncanonical observer index')
     return dict(token=tok,i=int(n),mode=mode,phase=phase)
+
+def normalized(line):
+    # Live observation is best effort. Only raw replay may validate the bytes.
+    try:return _event(_strict_json(line))
+    except ValueError:return None
+
+def _typed_rows(rows):
+    # Python container equality alone would accept False == 0 == 0.0.
+    return type(rows) is list and all(
+        type(r) is dict and len(r)==4 and type(r.get('i')) is int
+        and all(type(r.get(k)) is str for k in ('token','mode','phase'))
+        for r in rows)
+
 def pairs(rows,tok,mode,n):
+    if not _typed_rows(rows):raise ValueError('invalid observer endpoints')
     r=[(v['i'],v['mode'],v['phase']) for v in rows if v['token']==tok]
     want=[(i,mode,ph) for i in range(n) for ph in 'BE']
     if r!=want:raise ValueError('missing, duplicate, reordered or mismatched observer endpoints')
@@ -49,10 +70,9 @@ def _replay_raw(folder,index,capture,mode,*,progress=None,hosted=False,completio
     check_inventory()
     raw=d/'observer-private.ndjson';need(raw.stat().st_size<=128*1024**2,'observer XML/NDJSON too large for bounded replay')
     # Explicit, uncommissioned transport profile. Unknown variants require local review.
-    obs=index['observer'];rows=[];pids=set()
+    obs=index['observer'];rows=[];pids=set();ping_pids={}
     progress['raw_gate']='EXIT'
-    need(obs.get('observer_exit') in (0,-signal.SIGINT,130),'observer exit')
-    if hosted:need(type(obs.get('observer_exit')) is int,'hosted observer exit type')
+    need(type(obs.get('observer_exit')) is int and obs['observer_exit'] in (0,-signal.SIGINT,130),'observer exit')
     progress['raw_gate']='RECORDS'
     with raw.open('rb') as f:
         framed=hosted and f.peek(1).startswith(b'Filtering the log data using ')
@@ -70,9 +90,11 @@ def _replay_raw(folder,index,capture,mode,*,progress=None,hosted=False,completio
                 hosted_body_records(f,progress=progress) if hosted else f)
         if hosted:progress['raw_gate']='RECORDS'
         for line in source:
-            obj=json.loads(line)
+            obj=_strict_json(line)
             need(isinstance(obj,dict),'observer record type')
-            row=normalized(line)
+            # Hosted rejects every unrecognized line. Physical replay allows
+            # unrelated messages but must not silently skip an aliased call.
+            row=normalized(line) if hosted else _event(obj)
             if hosted:need(row is not None,'foreign record in hosted body')
             if row is None:continue
             expected={'predict':'Prediction','cpu':'KnownControl','gpu':'KnownControl','ping':'Ready'}[row['mode']]
@@ -81,16 +103,26 @@ def _replay_raw(folder,index,capture,mode,*,progress=None,hosted=False,completio
                 pid=obj.get('processID')
                 need(type(pid) is int and pid>0,'missing workload process')
                 pids.add(pid)
+            elif hosted and row['mode']=='ping':
+                ping_pids.setdefault(row['token'],[]).append(obj.get('processID'))
             rows.append(row)
     progress['raw_gate']='PID_SET'
     need(len(pids)==1,'conflicting workload processes')
     progress['raw_gate']='DERIVATION'
-    need(rows==json.loads((d/'observer-tokens.json').read_text()),'observer token derivation differs')
+    tokens=_strict_json((d/'observer-tokens.json').read_bytes())
+    need(_typed_rows(tokens) and rows==tokens,'observer token derivation differs')
     progress['raw_gate']='PHASES'
-    need(pairs(rows,capture,mode,32)==64 and [r for r in rows if r['token']==capture]==index['observer']['phases'],'observer phases differ')
+    phases=obs.get('phases')
+    need(_typed_rows(phases) and pairs(rows,capture,mode,32)==64 and
+         [r for r in rows if r['token']==capture]==phases,'observer phases differ')
     loc=[i for i,r in enumerate(rows) if r['token']==capture]
     def ping_in(chunk,tok):
-        if tok and tok!=capture and re.fullmatch('[a-f0-9]{32}',tok):
+        if type(tok) is str and tok!=capture and re.fullmatch('[a-f0-9]{32}',tok):
+            # Each helper owns its own B/E pair, not the workload PID.
+            if hosted:
+                ids=ping_pids.get(tok,[])
+                if len(ids)!=2 or not all(type(p) is int and p>0 for p in ids) or ids[0]!=ids[1]:
+                    return False
             actual=[(r['i'],r['mode'],r['phase']) for r in rows if r['token']==tok]
             local=[(r['i'],r['mode'],r['phase']) for r in chunk if r['token']==tok]
             if actual==local==[(0,'ping','B'),(0,'ping','E')]:return True

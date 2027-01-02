@@ -264,7 +264,7 @@ class Builtin(unittest.TestCase):
                 self.assertEqual(q['metadata_id_time_calls'],0)
                 self.assertEqual(q['conflicting_time_calls'],1 if fault=='different_name' else 0)
 
-    def test_explicit_endpoint_process_column_names_are_labels_only(self):
+    def test_explicit_endpoint_processes_veto_once_per_call(self):
         def edit(x):
             endpoint_layout(x);decl=x.find('./node/schema')
             decl[8].find('mnemonic').text='start-process'
@@ -274,7 +274,37 @@ class Builtin(unittest.TestCase):
                 row[11].clear();row[11].tag='process';ET.SubElement(row[11],'pid').text='1'
         q=self.inspect(builtin_change=edit)[0]['builtin'][0]
         self.assertEqual([q['columns'][i]['mnemonic'] for i in (8,11)],['START_PROCESS','END_PROCESS'])
-        self.assertEqual(q['direct_and_both_endpoint_thread_pid_id_time_calls'],32)
+        self.assertEqual(q['endpoint_process_calls'],{role:dict(matched=0,conflicting=32,unresolved=0)
+                                                     for role in ('START_PROCESS','END_PROCESS')})
+        self.assertEqual(q['conflicting_time_calls'],32)
+        self.assertEqual(q['direct_and_both_endpoint_thread_pid_id_time_calls'],0)
+
+    def test_supplemental_role_can_read_but_not_seed_primary_registries(self):
+        for case in ('match','seed_pid','seed_process','seed_thread','forward','wrong_role'):
+            def edit(x):
+                endpoint_layout(x)
+                x.find('./node/schema')[8].find('mnemonic').text='end-process'
+                rows=x.findall('./node/row')
+                p=rows[0][8][0];p.set('id','89');p.text=str(PID)
+                if case=='seed_pid':
+                    rows[1][7].clear();ET.SubElement(rows[1][7],'pid',ref='89')
+                if case=='seed_process':rows[1][7].set('ref','60')
+                if case=='seed_thread':rows[0][9][0].set('ref','60')
+                if case=='forward':
+                    rows[1][8].set('ref','92');rows[2][8].clear()
+                    rows[2][8].set('id','92');ET.SubElement(rows[2][8],'pid').text=str(PID)
+                if case=='wrong_role':rows[1][8].set('ref','61')
+                rows[3][8].set('ref','50') # primary process -> supplementary
+                # Extra unrelated row does not belong to this call cohort.
+                rows[-1][8].clear();ET.SubElement(rows[-1][8],'pid').text='1'
+            with self.subTest(case=case):
+                q=self.inspect(builtin_change=edit)[0]['builtin'][0]
+                unknown=int(case in ('forward','wrong_role'))
+                self.assertEqual(q['endpoint_process_calls'],
+                                 {'END_PROCESS':dict(matched=32-unknown,conflicting=0,unresolved=unknown)})
+                self.assertEqual(q['conflicting_time_calls'],0)
+                expected=32 if case=='match' else 0 if case=='seed_thread' else 31
+                self.assertEqual(q['direct_and_both_endpoint_thread_pid_id_time_calls'],expected)
 
     def test_native_thread_bound_and_contradiction_separate(self):
         for direct in (False,True):

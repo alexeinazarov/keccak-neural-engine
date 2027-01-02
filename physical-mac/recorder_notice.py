@@ -1,4 +1,5 @@
 """Fixed projection of the hosted CPU recorder summary to one CI notice."""
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -203,8 +204,52 @@ def failure_details(doc):
         if type(candidates) is dict:
             m=candidates.get('unique')
             if type(m) is int and 0<=m<=min(n,64):out['candidate_endpoints']=m
+        if 'typed' in out:out['typed_scope']='DIRECT_TEMPLATE_ONLY'
+        if 'candidate_endpoints' in out:out['candidate_scope']='BEFORE_REFERENCE_RESOLUTION'
         out['attribution']='UNVERIFIED'
     return out
+
+
+def marker_breakdown(doc,marker):
+    """Explain a reproduced marker-only decision, never replace either reader.
+
+    The old screen requires contiguous prefix+token and a childless field
+    with an allowed tag. A nested display can fail either or both conditions.
+    Report a common breakdown only if every matching view supports it.
+    """
+    from marker_calibration import exact_fields,need,same
+    if marker['state']!='MATCHED_STRUCTURED_MARKERS_ONLY':return {}
+    messages={t['ordinal'] for t in doc['tables'] if t['family']=='os'}
+    views=[t for t in doc['marker_explanation']['tables']
+           if t['ordinal'] in messages and t['row_flags'].get('TOKEN')]
+    need(len(views)==marker['projections'])
+    breakdowns=set()
+    for t in views:
+        display=t['display_fmt'];ref=t['reference_decode']
+        exact_fields(ref,dict(state='EXACT_64_TYPED_SCALARS_AGREE_ONLY',
+                              scope='SAME_TABLE_SCALAR_REFERENCE_DIAGNOSTIC_ONLY'))
+        exact_fields(display,dict(scope='DIRECT_DECLARED_MESSAGE_FMT_TEXT_ONLY',own_token_rows=64,
+                                  slot=ref['typed_agreement'],isolated=ref['typed_agreement']))
+        exact_fields(ref['typed_agreement'],dict(unique=64,duplicates=0,complete_call_pairs=32))
+        flags=t['row_flags']
+        exact_fields(flags,dict(CARRIER_FMT_TOKEN_WITH_CHILDREN=64,STRICT_WRONG_TAG=64,STRICT_HAS_CHILDREN=64))
+        if display['state']=='EXACT_64_PADDED_DISPLAY_ONLY':
+            shape='NESTED_PADDED_FMT'
+            exact_fields(flags,dict(TOKEN_HORIZONTAL_PADDING=64,PREFIX_TOKEN_NOT_CONTIGUOUS_IN_ROW=64))
+        else:
+            need(display['state']=='EXACT_64_DISPLAY_TEXT_ONLY')
+            shape='NESTED_CANONICAL_FMT'
+            exact_fields(flags,dict(ADJACENT_PREFIX_TOKEN=64,CANONICAL_TEXT=64))
+        direct=ref['direct_agree_rows'];assisted=ref['reference_assisted_agree_rows']
+        counts=ref['row_flags']
+        need(same(flags.get('TYPED_TEMPLATE_EXACT',0),direct))
+        need(same(counts.get('DIRECT_TYPED_AGREES',0),direct))
+        need(same(counts.get('REFERENCE_ASSISTED_AGREES',0),assisted))
+        breakdowns.add((shape,direct,assisted))
+    if len(breakdowns)!=1:return {}
+    shape,direct,assisted=breakdowns.pop()
+    return dict(literal_gap_shape=shape,typed_direct_per_view=direct,
+                typed_via_refs_per_view=assisted,marker_roster_scope='PER_VIEW_NOT_ADDITIVE')
 
 
 def cpu_sample_notice(samples):
@@ -233,6 +278,35 @@ def cpu_sample_notice(samples):
         if inside>matched:raise ValueError()
         result['cpu_raw_window_samples']=inside
     return result
+
+
+def endpoint_process_notice(check):
+    """Render the already validated partitions, never infer a PID from a thread.
+
+    The aggregate reader verified declarations and partition totals against
+    each source table's unique numeric calls. Never pool views or roles.
+    """
+    fields={}
+    def show(prefix,view):
+        counts=view.get('endpoint_process_calls')
+        if counts is None or view['state'] not in ('BOUND_ROWS','INCONSISTENT','EMPTY'):
+            fields[prefix+'_endpoint_process']='NOT_MEASURED'
+        elif not counts:
+            fields[prefix+'_endpoint_process']='NOT_LISTED'
+        else:
+            for role in ('START_PROCESS','END_PROCESS'):
+                if role not in counts:continue
+                v=counts[role]
+                parts=('matched','conflicting','unresolved')
+                if not all(type(v[k]) is int and 0<=v[k]<=32 for k in parts):raise ValueError()
+                fields[prefix+'_'+role.lower()]=(','.join(f'{k}:{v[k]}' for k in parts)
+                    if any(v[k] for k in parts) else 'NO_UNIQUE_CALLS')
+    views=check['builtin']
+    for view in views:
+        prefix='builtin' if len(views)==1 else 'builtin_table_%d'%view['ordinal']
+        show(prefix,view)
+    if check['native'] is not None:show('native',check['native'])
+    return fields
 
 
 def interval_notice(folder,doc,marker,headline=None):
@@ -265,25 +339,34 @@ def interval_notice(folder,doc,marker,headline=None):
     if checked:
         from hosted_decision import recheck
         headline.append(recheck(folder,doc,result))
-    mc.need(not result['inconsistencies'])
+    check=result['checks']['interval_layout']
+    mc.need(check['state']=='OBSERVED' and result['source_states']['builtin']=='MATCHED_LOCAL_AGGREGATE')
+    supplemental=endpoint_process_notice(check)
+    # A reproduced contradiction can itself veto a join. Show why without
+    # presenting any of the rejected joined counts as a successful check.
+    rejected=dict(builtin_interval_check='UNVERIFIED',**supplemental)
     flat=nominal(doc)
+    if (result['marker_requirement']=='NATIVE_PID_EXPLICIT_CONTRADICTION' and
+            (result['checks']['marker_only']['state']=='SUPPORTED' or (flat and checked)) and
+            marker['private_binding']=='RECHECKED' and not set(result['inconsistencies'])-{'native_pid'}):
+        return rejected
+    mc.need(not result['inconsistencies'])
     if flat:
         # The gap-only v1 receipt cannot describe a nominal flat success.
         # Show the independently reproduced built-in counts, not a replayed
         # structured verdict: that further check requires live inputs.
         from hosted_decision import both_endpoints
-        mc.need(checked and marker['private_binding']=='RECHECKED' and both_endpoints(result['checks']))
+        mc.need(checked and marker['private_binding']=='RECHECKED')
+        if not both_endpoints(result['checks']):return rejected
     else:
         mc.need(result['marker_assessment']=='MATCHED_STRUCTURED_MARKERS_ONLY')
-    check=result['checks']['interval_layout']
-    mc.need(check['state']=='OBSERVED')
     views=check['builtin']
-    if len(views)!=1:return {'builtin_views':len(views)}
+    if len(views)!=1:return dict(builtin_views=len(views),**supplemental)
     view=views[0]
     mc.need(view['state']=='BOUND_ROWS')
     # No addition across tables. A null count means that the reader did not
     # measure the required fields, not that zero events matched.
-    fields=dict(builtin_table=view['ordinal'])
+    fields=dict(builtin_table=view['ordinal'],**supplemental)
     if flat:fields['structured_vote']='SEE_LIVE_COMPATIBILITY_JOB'
     for k,out in [('direct_pid_id_numeric_calls','builtin_direct_pid_id_time_calls'),
                   ('direct_and_split_pid_id_numeric_calls','builtin_direct_and_endpoint_pid_id_time_calls'),
@@ -306,6 +389,7 @@ def notice(path):
                 if (isinstance(candidate,dict) and candidate.get('schema') in ('hosted-recorder/2','hosted-recorder/3','hosted-recorder/4')
                         and candidate.get('scope')=='HOSTED_W8_CPU'):
                     doc=candidate
+                    recorder_digest=hashlib.sha256(raw).hexdigest()
                     if doc.get('state')=='DIAGNOSTIC_ONLY' and not nominal(doc):doc={}
     except (OSError,ValueError,RecursionError):
         pass
@@ -332,6 +416,7 @@ def notice(path):
     for key,limit in COUNTS.items():
         value=doc.get(key)
         fields[key]=value if type(value) is int and 0<=value<=limit else -1
+    if fields['marker_distinct']>=0:fields['marker_distinct_scope']='FLAT_LEAF_ONLY'
     # Extra terse triage. No strings from an unvalidated field are echoed.
     issue=doc.get('first_xml_fault')
     if type(issue) is dict:
@@ -359,7 +444,11 @@ def notice(path):
         from marker_calibration import check_receipt,fields as marker_fields
         if path.name=='recorder-summary.json' and doc:
             marker=check_receipt(path.parent)
+            # Do not splice a newer receipt into the earlier literal counts.
+            if marker['aggregate_binding']['recorder_sha256']!=recorder_digest:raise ValueError()
             fields.update(marker_fields(marker))
+            try:fields.update(marker_breakdown(doc,marker))
+            except (KeyError,ValueError,TypeError,AttributeError):pass
             try:fields.update(interval_notice(path.parent,doc,marker,headline))
             except Exception:
                 # Missing or stale optional evidence must not hide either

@@ -28,6 +28,8 @@ NAMES=('start','duration','end','process','thread','start-thread','end-thread','
        'name','signpost-name','subsystem','category','scope','capture-b','capture-e','call-b','call-e')
 TYPES=('start-time','event-time','end-time','duration','process','thread','pid','string','uint64',
        'os-signpost-identifier','signpost-name','subsystem','category')
+# Supplemental roles are vetoes only. Never add them to semantic_role().
+ENDPOINT_PROCESSES=('start-process','end-process')
 # Independent endpoint roles must not overwrite the old single THREAD slot.
 # Keep the new count family version-detectable in archived summaries.
 ENDPOINT_ROWS=('start_thread_pid_rows','end_thread_pid_rows',
@@ -47,6 +49,7 @@ META={'name':'Prediction','subsystem':'org.keccak.study','category':'Permutation
 FIELD_TYPES={'start':{'start-time','event-time'},'duration':{'duration'},
              'end':{'start-time','event-time','end-time'},'process':{'process'},'thread':{'thread'},
              'start-thread':{'thread'},'end-thread':{'thread'},
+             'start-process':{'process'},'end-process':{'process'},
              'identifier':{'os-signpost-identifier'},'signpost-id':{'os-signpost-identifier'},
              'name':{'signpost-name','string'},'signpost-name':{'signpost-name'},'subsystem':{'subsystem'},
              'category':{'category'},'scope':{'string'},'capture-b':{'string'},'capture-e':{'string'},
@@ -55,7 +58,24 @@ FIELD_TYPES={'start':{'start-time','event-time'},'duration':{'duration'},
 
 def table_out(ordinal,state='UNAVAILABLE'):
     return dict(ordinal=ordinal,state=state,rows=0,column_count=0,columns=[],
-                **dict.fromkeys((*ROW_COUNTS,*CALL_COUNTS),0))
+                endpoint_process_calls={},**dict.fromkeys((*ROW_COUNTS,*CALL_COUNTS),0))
+
+
+def endpoint_process_check(v,out,pid):
+    """Partition uniquely timed calls for each declared supplementary role.
+
+    An absent mnemonic has no entry. Unsupported types and unresolved refs
+    are not matches. A single call may disagree at both ends; veto it once.
+    """
+    conflict=unresolved=False
+    for role,counts in out['endpoint_process_calls'].items():
+        raw=v.get(role.lower().replace('_','-'))
+        if raw is None:
+            counts['unresolved']+=1;unresolved=True
+        elif raw!=pid:
+            counts['conflicting']+=1;conflict=True
+        else:counts['matched']+=1
+    return conflict,unresolved
 
 
 def label(s,known):
@@ -177,8 +197,6 @@ def observations(path,item,capture,sha,out):
     out['rows']=len(rows)
     if layout is None or any(r.tag!='row' or len(r)!=len(layout) for r in rows):
         out['state']='LAYOUT_UNRECOGNIZED';return None
-    if not rows:
-        file_digest(path,item['sha256'],sha);out['state']='EMPTY';return []
     # Limit tree complexity before recursive visitors. IDs are local to this
     # one file. No alias, subtree expansion, forward or duplicate definition.
     elements=0;stack=[(root,0)]
@@ -190,7 +208,11 @@ def observations(path,item,capture,sha,out):
         if len(e) and (e.text or '').strip() or (e.tail or '').strip():
             out['state']='LAYOUT_UNRECOGNIZED';return None
         stack.extend((c,depth+1) for c in e)
-    identities={};scalars={};decoded=[]
+    out['endpoint_process_calls']={label(name,NAMES):dict(matched=0,conflicting=0,unresolved=0)
+                                   for name,_ in layout if name in ENDPOINT_PROCESSES}
+    if not rows:
+        file_digest(path,item['sha256'],sha);out['state']='EMPTY';return []
+    identities={};scalars={};decoded=[];supplemental={}
     # Structural/schema IDs, when present, are never approved role sources.
     for e in (root,node,*node[0].iter()):
         need('ref' not in e.attrib)
@@ -208,6 +230,16 @@ def observations(path,item,capture,sha,out):
         for e,(name,typ) in zip(row,layout):
             ir=semantic_role(name,typ);sr=scalar_role(name,typ)
             iv=visit(e,ir,identities);sv=scalar_visit(e,sr,typ,scalars,capture)
+            # The original visitors still reserve *every* ID, but treat
+            # endpoint process fields as opaque. Copy closed primary process
+            # and PID definitions one way only, never re-evaluate primary
+            # fields with the more permissive supplemental dictionary.
+            if name in ENDPOINT_PROCESSES:
+                v[name]=visit(e,typ,supplemental)
+            elif out['endpoint_process_calls'] and ir in ('process','thread'):
+                for obj in e.iter():
+                    if 'id' in obj.attrib and obj.tag in ('process','pid'):
+                        k=number(obj.get('id'));supplemental[k]=identities[k]
             if ir is not None:v[name if name in ('start-thread','end-thread') else ir]=iv
             if sr is not None:v[name if name not in ('name','signpost-name') else 'name']=sv
             elif name in ('start','duration','end'):v[name]=None
@@ -252,17 +284,24 @@ def count_matches(decoded,out,pid,sids,point,*,native=False):
         if len(candidates)>1:out['ambiguous_time_calls']+=1;continue
         if not candidates:continue
         v=candidates[0];out['unique_time_calls']+=1
+        process_conflict,process_unknown=endpoint_process_check(v,out,pid)
         sid=v.get('os-signpost-identifier')
         direct=v.get('process');thread=v.get('thread')
         start=v.get('start-thread');end=v.get('end-thread')
         endpoint_conflict=any(raw is not None and raw!=pid for raw in (start,end))
         out['endpoint_pid_conflicting_time_calls']+=int(endpoint_conflict)
+        if (native and process_conflict and v.get('capture-b') is True and v.get('capture-e') is True
+                and v.get('call-b')==v.get('call-e')==i
+                and not any(raw is not None and raw!=pid for raw in (direct,thread,start,end))):
+            # Do not double count a native row already rejected above.
+            out['native_pid_conflicting_rows']+=1;out['state']='INCONSISTENT'
         meta_conflict=any(v.get(k) is False for k in META)
-        contradiction=(direct is not None and direct!=pid or thread is not None and thread!=pid or
+        contradiction=(process_conflict or direct is not None and direct!=pid or thread is not None and thread!=pid or
                        endpoint_conflict or sid is not None and sid!=sids[i] or meta_conflict or
                        any(v.get(k) is False for k in ('capture-b','capture-e')) or
                        any(v.get(k) is not None and v[k]!=i for k in ('call-b','call-e')))
         if contradiction:out['conflicting_time_calls']+=1;continue
+        if process_unknown:continue
         # Unknown declared PID path is not a match. Keep direct and nested
         # counts separate; only 'both' proves two countable raw paths.
         if sid==sids[i] and sid is not None:

@@ -12,7 +12,8 @@ import xml.etree.ElementTree as ET
 from projection_identity import (need,positive,count,checked_ids,file_digest,
                                  MAX_PID,MAX_UINT,Limit)
 from builtin_interval_check import (SCHEMA,CUSTOM,MAX_ROWS,MAX_BYTES,MAX_TOTAL,
-                                    MAX_PROJECTIONS,META,observations,table_out)
+                                    MAX_PROJECTIONS,META,observations,table_out,
+                                    ENDPOINT_PROCESSES,endpoint_process_check)
 from native_intervals import read_intervals,MAX_XML
 from witness_v2 import verify_instances,xml_bind
 from commission_state import read
@@ -36,7 +37,8 @@ def output(state='UNAVAILABLE'):
 
 
 def table_output(ordinal,state='UNAVAILABLE'):
-    return dict(ordinal=ordinal,state=state,rows=0,**dict.fromkeys((*JOIN_ROW_COUNTS,*JOIN_CALL_COUNTS),0))
+    return dict(ordinal=ordinal,state=state,rows=0,endpoint_process_calls={},
+                **dict.fromkeys((*JOIN_ROW_COUNTS,*JOIN_CALL_COUNTS),0))
 
 
 def digest(path,stamp,sha,cap):
@@ -73,18 +75,20 @@ def count_join(rows,out,pid,sids,roster):
             continue
         if not candidates:continue
         r=candidates[0];out['unique_time_calls']+=1
+        process_conflict,process_unknown=endpoint_process_check(r,out,pid)
         sid=r.get('os-signpost-identifier')
         direct,start,end=(r.get(k) for k in ('process','start-thread','end-thread'))
         endpoint_conflict=any(v is not None and v!=pid for v in (start,end))
         out['endpoint_pid_conflicting_time_calls']+=int(endpoint_conflict)
-        if (endpoint_conflict or any(v is not None and v!=pid for v in (direct,r.get('thread')))
+        if (process_conflict or endpoint_conflict or any(v is not None and v!=pid for v in (direct,r.get('thread')))
                 or (sid is not None and sid!=sids[i])
                 or any(r.get(k) is False for k in (*META,'capture-b','capture-e'))
                 or any(r.get(k) is not None and r[k]!=i for k in ('call-b','call-e'))):
             out['conflicting_time_calls']+=1
             continue
-        if any(v is None for v in (sid,direct,start,end)):
+        if process_unknown or any(v is None for v in (sid,direct,start,end)):
             out['unresolved_identity_time_calls']+=1
+        if process_unknown:continue
         if sid!=sids[i]:continue
         out['id_time_calls']+=1
         out['direct_pid_id_time_calls']+=int(direct==pid)
@@ -160,6 +164,11 @@ def inspect_native_interval_join(folder,idx,receipt,sha,native_proof=None,*,rece
                  and r.get('call-b')==r.get('call-e')==i
                  and not any(r.get(k) is not None and r[k]!=pid for k in
                              ('process','thread','start-thread','end-thread')))
+            # Only a veto on the independently verified native roster. A
+            # supplementary definition cannot supply a missing direct PID.
+            if any(k in r for k in ENDPOINT_PROCESSES):
+                need(all(r[k]==pid for k in ENDPOINT_PROCESSES if k in r)
+                     and (bound==0 or r.get('process')==pid))
         out['native'].update(state=state,calls=32,pid_bound=bound)
         candidates=[t for t in idx['tables'] if t['schema']==SCHEMA]
         if len(candidates)>MAX_PROJECTIONS:raise Limit()
@@ -185,7 +194,8 @@ def inspect_native_interval_join(folder,idx,receipt,sha,native_proof=None,*,rece
                     detail=table_out(q['ordinal'])
                     rows=observations(p,item,capture,sha,detail)
                     need(detail['state'] in TABLE_STATES)
-                    q.update(state=detail['state'],rows=detail['rows'])
+                    q.update(state=detail['state'],rows=detail['rows'],
+                             endpoint_process_calls=detail['endpoint_process_calls'])
                     if rows is not None:count_join(rows,q,pid,sids,roster)
                 except Limit:q.update(table_output(q['ordinal'],'SCOPE_LIMIT'))
                 except Exception:q.update(table_output(q['ordinal']))

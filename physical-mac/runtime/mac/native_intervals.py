@@ -172,6 +172,37 @@ def _process_pid(element,ids):
     return _number(_field(pids[0],ids,{'pid'},check_fmt='number'))
 
 
+def _primary_definitions(col,field,declared,primary):
+    """Record original nodes only, never promote a reference's destination.
+
+    The general intern registry still validates the entire file. A process
+    or pid first seen in an opaque or supplemental process column cannot
+    become primary evidence just because a later primary column uses it.
+    """
+    if col=='thread' or (col in ('start-thread','end-thread') and declared.get(col)=='thread'):
+        if field.tag!='thread' or 'ref' in field.attrib:
+            return
+        procs=field.findall('process')
+        if len(procs)!=1:
+            return
+        primary.add(field)
+        field=procs[0]
+    elif col!='process':
+        return
+    if field.tag=='process' and 'ref' not in field.attrib:
+        pids=field.findall('pid')
+        if len(pids)==1:
+            primary.add(field)
+            if 'ref' not in pids[0].attrib:
+                primary.add(pids[0])
+
+
+def _primary_pid(element,ids,primary):
+    # _process_pid has already verified the numeric PID and single child.
+    proc=_resolve(element,ids)
+    return proc in primary and _resolve(proc.find('pid'),ids) in primary
+
+
 def _columns(schema):
     # Every name has exactly one nonempty mnemonic; do not silently prefer
     # a first declaration in a duplicate or mixed-content column.
@@ -261,13 +292,14 @@ def read_intervals(folder, tables, capture, pid, *, count=32):
             return finish('LAYOUT_UNRECOGNIZED')
         if not rows:
             return finish('EMPTY')
-        ids={};roster={}
+        ids={};roster={};primary=set()
         for row_index,row in enumerate(rows):
             # Traverse in actual order, not a forward reference lookup.
             bycol={}
             for col,elem in zip(cols,row):
                 bycol[col]=_resolve(elem,ids)
                 _register(elem,ids)
+                _primary_definitions(col,elem,declared_types,primary)
             def value(col,check_fmt=None):
                 tags=FIELD_TYPES[col]
                 if col in declared_types:
@@ -302,7 +334,13 @@ def read_intervals(folder, tables, capture, pid, *, count=32):
                     return finish('LAYOUT_UNRECOGNIZED')
                 if _process_pid(procs[0],ids)!=pid:
                     return finish('FOREIGN_OR_CONFLICT')
+            # Preserve explicit foreign-PID failures above. Equal numbers
+            # from an unsupported source are unresolved, not a match.
+            if 'thread' in bycol and (thread not in primary or not _primary_pid(procs[0],ids,primary)):
+                return finish('LAYOUT_UNRECOGNIZED')
             if 'process' in bycol:
+                if not _primary_pid(proc,ids,primary):
+                    return finish('LAYOUT_UNRECOGNIZED')
                 report['pid_bound']+=1
             roster[b]=(a,a+dur)
         report['matched']=len(roster)

@@ -175,6 +175,40 @@ class HostedCompatibility(unittest.TestCase):
         self.assertEqual(self.entry(nominal='flat-only'), 'strict_nominal=true\n')
         self.assertEqual(self.entry(enabled=False), '')
 
+    def test_supplemental_process_is_required_and_cross_checked_on_both_routes(self):
+        def mutate(s,d,p,l):
+            view=l['builtin'][0];peer=d['native_to_builtin']['builtin'][0]
+            view['column_count']+=1
+            view['columns'].append(dict(position=view['column_count'],mnemonic='END_PROCESS',engineering_type='PROCESS'))
+            for table in (view,peer):
+                counts=dict(matched=32,conflicting=0,unresolved=0)
+                table['endpoint_process_calls']={'END_PROCESS':counts}
+                if fault=='legacy':del table['endpoint_process_calls']
+                if fault=='bool':counts['unresolved']=False
+                if fault=='inflated':counts['conflicting']=1
+                if fault=='wrong_role':table['endpoint_process_calls']={'START_PROCESS':counts}
+                if fault in ('conflict','unresolved'):
+                    counts['matched']=31
+                    counts['conflicting' if fault=='conflict' else 'unresolved']=1
+                    table['conflicting_time_calls']=int(fault=='conflict')
+                    for k in ('id_time_calls','direct_pid_id_time_calls','start_thread_pid_id_time_calls',
+                              'end_thread_pid_id_time_calls','both_endpoint_thread_pid_id_time_calls',
+                              'direct_and_both_endpoint_thread_pid_id_time_calls'):table[k]=31
+                    if table is peer:
+                        table.update(unresolved_identity_time_calls=int(fault=='unresolved'),
+                                     known_metadata_id_time_calls=31,joint_known_metadata_id_time_calls=31)
+            if fault=='peer_missing':del peer['endpoint_process_calls']
+            if fault=='peer_changed':peer['endpoint_process_calls']['END_PROCESS'].update(matched=31,unresolved=1)
+            if fault=='native_missing':del l['native']['endpoint_process_calls']
+            if fault=='type':view['columns'][-1].update(engineering_type='OTHER')
+        for fault in ('ok','legacy','peer_missing','peer_changed','native_missing','wrong_role',
+                      'bool','inflated','type','conflict','unresolved'):
+            with self.subTest(fault=fault):
+                self.assertEqual(self.entry(mutate),'hosted_vote=structured_at_2\n' if fault=='ok' else '')
+                if fault in ('ok','conflict','unresolved','legacy'):
+                    expected='strict_nominal=true\n'+('hosted_vote=structured_at_0\n' if fault=='ok' else '')
+                    self.assertEqual(self.entry(mutate,nominal=True),expected)
+
     def test_better_evidence_is_not_a_failure(self):
         self.assertEqual(self.entry(improved), 'hosted_vote=structured_at_2\n')
         self.assertEqual(self.entry(improved, nominal=True), 'strict_nominal=true\nhosted_vote=structured_at_0\n')

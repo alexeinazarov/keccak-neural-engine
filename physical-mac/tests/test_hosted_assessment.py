@@ -178,11 +178,33 @@ class Assessment(unittest.TestCase):
             v=deepcopy(value);v['builtin'][0][k]=bad
             with self.subTest(k=k),self.assertRaises(ValueError):ha.project_builtin(v)
         v=deepcopy(value)
+        del v['builtin'][0]['endpoint_process_calls']
         for k in (*bi.ENDPOINT_ROWS,*bi.ENDPOINT_CALLS):del v['builtin'][0][k]
         self.assertNotIn('start_thread_pid_rows',ha.project_builtin(v)['builtin'][0])
         with self.assertRaises(ValueError):ha.project_builtin(v,{87},set())
         v['builtin'][0]['start_thread_pid_rows']=0
         with self.assertRaises(ValueError):ha.project_builtin(v)
+
+    def test_endpoint_process_not_backfilled_or_inferred_from_legacy_projection(self):
+        import builtin_interval_check as bi
+        t=bi.table_out(4,'BOUND_ROWS')
+        t.update(rows=32,time_rows=32,unique_time_calls=32,column_count=1,
+                 columns=[dict(position=1,mnemonic='END_PROCESS',engineering_type='PROCESS')])
+        del t['endpoint_process_calls']
+        value=dict(state='DESCRIPTIVE_ONLY',scope=bi.SCOPE,point_state='MATCHED',point_projections=2,
+                   builtin=[t],native=None)
+        self.assertEqual(ha.project_builtin(value),value)
+        with self.assertRaises(ValueError):ha.project_builtin(value,{4},set())
+        r,_=self.entry(builtin=value)
+        self.assertNotIn('endpoint_process_calls',r['checks']['interval_layout']['builtin'][0])
+        valid=dict(matched=30,conflicting=1,unresolved=1)
+        t.update(endpoint_process_calls={'END_PROCESS':valid},conflicting_time_calls=1)
+        self.assertEqual(ha.project_builtin(value,{4},set()),value)
+        r,_=self.entry(builtin=value)
+        self.assertEqual(r['checks']['interval_layout']['builtin'][0]['endpoint_process_calls'],{'END_PROCESS':valid})
+        for change in (dict(matched=31),dict(unresolved=True),dict(extra=SECRET),dict(conflicting=-1)):
+            t['endpoint_process_calls']['END_PROCESS']=dict(valid,**change)
+            with self.assertRaises(ValueError):ha.project_builtin(value)
 
     def test_native_missing_fields_vs_explicit_conflict(self):
         # The source-bound reader itself has separate raw XML tests; here
@@ -328,6 +350,15 @@ class Assessment(unittest.TestCase):
         self.assertEqual(r['checks']['native_pid']['state'],'INCONSISTENT')
         self.assertEqual(r['marker_assessment'],'UNRESOLVED')
         self.assertEqual(r['checks']['raw_clock']['state'],'SUPPORTED')
+        # A matching ancillary process cannot rescue a direct-process
+        # declaration without independently readable raw PIDs.
+        insufficient=deepcopy(value);t=insufficient['native']
+        t['columns'].extend([dict(position=7,mnemonic='END_PROCESS',engineering_type='PROCESS'),
+                             dict(position=8,mnemonic='PROCESS',engineering_type='PROCESS')])
+        t.update(column_count=8,endpoint_process_calls={'END_PROCESS':dict(matched=32,conflicting=0,unresolved=0)})
+        r,_=self.entry(claimed,builtin=insufficient)
+        self.assertEqual(r['checks']['native_pid']['reason'],'NATIVE_DIRECT_PROCESS_NOT_CORROBORATED')
+        self.assertEqual(r['checks']['native_pid']['state'],'BLOCKED')
         # Missing optional raw numeric interpretation is NOT a refutation.
         native.update(time_rows=0,unique_time_calls=0,capture_call_time_calls=0)
         r,_=self.entry(builtin=value)

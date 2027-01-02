@@ -125,6 +125,59 @@ def metadata_matched(metadata,ordinals):
     need(seen==set(ordinals))
 
 
+def corroborate_projection(table):
+    """Check redundant claims for one exact roster, never infer missing ones.
+
+    typed_roster already checks 32 ordered pairs and their row locators. Some
+    older summaries omit the display or declaration breakdown. Compare only
+    known fields if retained; the pre-reference candidate screen is distinct.
+    """
+    def reported(doc,expected):
+        need(type(doc) is dict)
+        for key,value in expected.items():
+            if key in doc:need(same(doc[key],value))
+
+    ref=table['reference_decode']
+    agree=ref['typed_agreement']
+    roster=dict(rows=64,unique=64,duplicates=0,missing_candidates=0,
+                complete_call_pairs=32,begins=32,ends=32,sequence='EXPECTED',
+                per_call=agree['per_call'],row_indices_per_call=agree['row_indices_per_call'],
+                row_indices_omitted=0)
+    reported(agree,roster)
+    reported(ref,dict(noncanonical_id_occurrences=0,shadowed_id_occurrences=0,
+                      possible_own_indirect_rows=0,possible_own_indirect_refs=0))
+    display=table.get('display_fmt',{})
+    reported(display,dict(own_token_rows=64,token_rows_without_canonical_slot=0))
+    if 'state' in display:
+        need(display['state'] in ('EXACT_64_DISPLAY_TEXT_ONLY','EXACT_64_PADDED_DISPLAY_ONLY'))
+    for key in ('slot','isolated'):
+        if key in display:reported(display[key],roster)
+
+    # If retained, the schema must support the claimed raw time, identity
+    # and metadata reads. The message field alone may lack a declared type
+    # for the canonical (not padded) display. Ignore unrelated columns.
+    declaration=table.get('declaration',{})
+    need(type(declaration) is dict)
+    if 'declared_roles' not in declaration:return
+    roles=declaration['declared_roles']
+    need(type(roles) is list and len(roles) in (12,13))
+    reported(table,dict(profile='MESSAGE' if len(roles)==13 else 'MESSAGE_12'))
+    reported(declaration,dict(columns=len(roles),matching_positions=len(roles),
+                              target_mnemonic_positions=[12]))
+    required={0:('TIME','EVENT_TIME'),1:('THREAD','THREAD'),2:('PROCESS','PROCESS'),
+              3:('EVENT_TYPE','EVENT_TYPE'),4:('SCOPE','STRING'),
+              5:('IDENTIFIER','OS_SIGNPOST_IDENTIFIER'),6:('NAME','SIGNPOST_NAME'),
+              9:('SUBSYSTEM','SUBSYSTEM'),10:('CATEGORY','CATEGORY'),11:('MESSAGE','OS_LOG_METADATA')}
+    for index,(name,expected) in required.items():
+        field=roles[index]
+        need(type(field) is list and len(field)==2 and field[0]==name)
+        if name=='MESSAGE' and field[1]=='ABSENT':
+            reported(ref,dict(engineering_type='ABSENT'))
+        else:
+            need(field[1]==expected)
+            if name=='MESSAGE':reported(ref,dict(engineering_type='MATCH'))
+
+
 def evaluate(strict,dual,*,live_binding='REPLAY_ONLY'):
     """Refuse the first unfulfilled evidence requirement. LIVE binding is set
     only by the hosted entry after rechecking private inputs, not by this
@@ -185,6 +238,8 @@ def evaluate(strict,dual,*,live_binding='REPLAY_ONLY'):
         need(roster==expected and same(typed,dual['typed']))
         ordinals=typed['exact_table_ordinals']
         need(1<=len(ordinals)<=16 and typed['projected_endpoint_rows']==64*len(ordinals))
+        for t in msg['tables']:
+            if t['ordinal'] in ordinals:corroborate_projection(t)
         # The alternative branch replaces one representation obstruction,
         # not arbitrary extra flat/literal hits or unresolved ambiguities.
         # A padded display does not contribute a flat prefix+token hit.

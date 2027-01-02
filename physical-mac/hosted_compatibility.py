@@ -49,6 +49,13 @@ def process_agreement(strict, dual, layout):
     Never substitute a PID from another table.
     """
     native = layout['native']
+    def supplemental(table):
+        counts = ha.endpoint_process_projection(table)
+        for values in counts.values():
+            exact_fields(values, dict(matched=32, conflicting=0, unresolved=0))
+        return counts
+
+    supplemental(native)
     exact_fields(native, dict(state='BOUND_ROWS', rows=32, time_rows=32, unique_time_calls=32,
                               ambiguous_time_calls=0, conflicting_time_calls=0,
                               capture_call_time_calls=32, native_pid_conflicting_rows=0,
@@ -74,6 +81,7 @@ def process_agreement(strict, dual, layout):
                             native=dict(state=state, ordinal=native['ordinal'], calls=32, pid_bound=bound)))
     view, = layout['builtin']
     peer, = join['builtin']
+    need(same(supplemental(view), peer.get('endpoint_process_calls')))
     tables = {t['ordinal']: t for t in strict['tables']}
     exact_fields(tables[view['ordinal']], dict(status='rows', rows=view['rows'], family='other'))
     exact_fields(tables[native['ordinal']], dict(status='outside_filter', family='other'))

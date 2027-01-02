@@ -32,6 +32,15 @@ The flag is optional. It never grants permission to bypass a missing recording t
   go to stderr, not the machine-readable receipt. Never send or commit the raw folder.
   This remains a controls-only preview; no target or exclusive placement claim follows.
 
+On the paired Python recording path, an observer failure no longer discards an
+independently readable XML screen. Check the private `private-xml-screen.json`
+for `observer_failure` and `xml_status`. The XML screen looks for 72 workload
+endpoints (64 prediction, four CPU, four GPU); the observer also expects four
+sentinel endpoints. Counts are withheld if the receipt or selected exports
+cannot be rechecked. The original observer failure still stops the run, even
+when all 72 XML literals are present. This is separate from the hosted CPU
+calibration below and does not change the standalone Swift reader.
+
 ## Single entry point (local review build)
 
 **Development preview, not a distribution release.** From Git, the launcher builds a native
@@ -68,6 +77,15 @@ can qualify for hosted compatibility. Both require the typed roster, metadata
 and process checks. For a nominal result, the typed reader's input is checked
 in memory because the flat success receipt does not contain a marker
 explanation. Flat success alone cannot turn both checks green.
+
+**Why zero and 64 can both be correct.** `marker_distinct=0` counts only
+complete literal markers in supported XML leaf fields. The structured reader
+also checks nested typed values and resolves references within that table.
+For example, one direct endpoint plus 63 reference-assisted endpoints gives
+64 in one view. A second view of those events still describes 32 calls, not
+64 calls. The notice reports this split only when all checked views agree.
+`NESTED_CANONICAL_FMT` and `NESTED_PADDED_FMT` describe the display format,
+not independent proof of an event.
 
 An empty Core ML Activity export, a count-only completion footer and the
 absence of a native PID column remain visible limitations. They are not
@@ -117,6 +135,10 @@ missing evidence, conflicting projections or changed private bytes keep this dec
 recomputes the retained marker decision and checks the exact aggregate file bindings; exit 0 means
 a documented matching marker-only result, not a fresh raw examination or archive authentication.
 Use `--replay` instead of `--check` to examine older aggregate pairs without a recorded marker result.
+Replay checks retained counts, ordering, row indices and declared column roles
+for contradictions. It cannot recover omitted fields. The observer separately
+requires exact integer call numbers in the saved tokens and phases. A Boolean,
+a float or a duplicate JSON key is not equivalent to the recorded integer.
 No recorder exit, legacy strict qualification, or physical eligibility is overridden.
 The observed footer does not report event loss; numeric equality does not establish clock units,
 epoch or alignment to the host clock; native PID may remain unbound. Even complete markers and
@@ -152,6 +174,16 @@ The GitHub notice now reports `builtin_direct_pid_id_time_calls` and
 The second value requires matching direct, start-thread and end-thread process
 IDs along with the same signpost ID and times. UNMEASURED is not a mismatch.
 For multiple views, read each projection in the JSON file instead of summing.
+
+The additional `endpoint_process_calls` map reports `START_PROCESS` and
+`END_PROCESS` separately when declared. Each role partitions the **uniquely
+timed calls** into matched, conflicting and unresolved, not every row in the
+table. If a role is present, all 32 calls must match for hosted compatibility.
+One disagreement or unreadable value is enough to withhold the pass. These
+roles cannot supply a missing `process` or thread identity. In the CI notice,
+`NOT_LISTED` means the decoded table has neither role; `NOT_MEASURED` includes
+archives from before this check. A saved column name alone cannot tell us
+which process it identified.
 
 **When a formatter changes.** On macOS 26, #49 showed a gap between the
 capture prefix and the token, but the original XML was not retained. The

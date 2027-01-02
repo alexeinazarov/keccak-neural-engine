@@ -81,6 +81,35 @@ def same_session(folder,expected,stamps=None):
     return docs,states,bindings
 
 
+PROCESS_ROLES=('START_PROCESS','END_PROCESS')
+
+
+def endpoint_process_projection(t):
+    """Return only closed role/count dictionaries, never XML values.
+
+    Empty means no such declaration in a decoded layout. A missing map
+    means an older reader did not perform this check, not zero conflicts.
+    """
+    measured=t.get('endpoint_process_calls')
+    mc.need(type(measured) is dict)
+    if t['state'] not in ('BOUND_ROWS','EMPTY','INCONSISTENT'):
+        mc.need(not measured)
+        return {}
+    cols=[c for c in t['columns'] if c['mnemonic'] in PROCESS_ROLES]
+    mc.need(len(cols)==len(measured) and set(measured)=={c['mnemonic'] for c in cols})
+    unique=integer(t['unique_time_calls'],0,32)
+    clean={}
+    for c in cols:
+        role=c['mnemonic'];v=measured[role]
+        mc.need(type(v) is dict and set(v)=={'matched','unresolved','conflicting'})
+        counts={k:integer(v[k],0,unique) for k in ('matched','unresolved','conflicting')}
+        mc.need(sum(counts.values())==unique and counts['conflicting']<=t['conflicting_time_calls']
+                and max(t['id_time_calls'],t['capture_call_time_calls'])<=counts['matched'])
+        if c['engineering_type']!='PROCESS':mc.need(counts['unresolved']==unique)
+        clean[role]=counts
+    return clean
+
+
 def project_builtin(value,allowed_builtin=None,allowed_native=None):
     """Fixed schema/column/count projection of optional interval diagnostics.
     This reader is descriptive; no join promotes the marker or PID gate.
@@ -150,6 +179,10 @@ def project_builtin(value,allowed_builtin=None,allowed_native=None):
                 and q['endpoint_pid_conflicting_time_calls']<=q['conflicting_time_calls']
                 and q['name_id_time_calls']<=min(q['name_match_rows'],q['id_time_calls']))
         if point=='UNRESOLVED':mc.need(not any(q.get(k,0) for k in bi.CALL_COUNTS))
+        # Live capture must include the complete new family. Historical
+        # assessment replay must neither invent fields nor certify them.
+        if allowed is not None or 'endpoint_process_calls' in t:
+            counts['endpoint_process_calls']=endpoint_process_projection(t)
         return dict(ordinal=ordinal,state=st,rows=rows,column_count=width,columns=clean,**counts)
     rows=value['builtin'];mc.need(type(rows) is list and len(rows)<=16)
     builtin=[table(t,allowed_builtin) for t in rows]
@@ -534,6 +567,7 @@ def assess(docs,states,bindings,live_binding):
                     pid_id_numeric_calls=t['both_pid_id_time_calls'],conflicting_calls=t['conflicting_time_calls'])
                for t in value['builtin']]
         for t,summary in zip(value['builtin'],built):
+            if 'endpoint_process_calls' in t:summary['endpoint_process_calls']=t['endpoint_process_calls']
             # Preserve the old single THREAD statistic. It is not the same
             # field as Instruments' two endpoint threads. Do not invent 0/32
             # when a layout, column or measurement was not available.
@@ -553,7 +587,9 @@ def assess(docs,states,bindings,live_binding):
         n=value['native'];native=None
         if n is not None:
             cols=n['columns']
-            role_cols=[c for c in cols if c['mnemonic'] in ('PROCESS','THREAD','START_THREAD','END_THREAD')]
+            supplemental=n.get('endpoint_process_calls')
+            role_cols=[c for c in cols if c['mnemonic'] in ('PROCESS','THREAD','START_THREAD','END_THREAD')
+                       or supplemental is not None and c['mnemonic'] in PROCESS_ROLES]
             full=n['state'] in ('BOUND_ROWS','EMPTY','INCONSISTENT') and len(cols)==n['column_count']>0
             contradiction=n['state']=='INCONSISTENT' or n.get('native_pid_conflicting_rows',0)>0
             native=dict(ordinal=n['ordinal'],state=n['state'],rows=n['rows'],columns=n['column_count'],
@@ -562,6 +598,9 @@ def assess(docs,states,bindings,live_binding):
                 direct_pid_rows=n['direct_pid_rows'],thread_pid_rows=n['thread_pid_rows'],
                 direct_pid_matches=n['direct_pid_match_rows'],thread_pid_matches=n['thread_pid_match_rows'],
                 conflicting_calls=n['conflicting_time_calls'],native_pid_conflicting_rows=n.get('native_pid_conflicting_rows',0))
+            if supplemental is not None:
+                native['endpoint_process_calls']=supplemental
+                contradiction=contradiction or any(v['conflicting'] for v in supplemental.values())
             # Explicit native contradictory values are different from absent
             # process fields. Never substitute PID from matching point views.
             if contradiction:
@@ -569,6 +608,9 @@ def assess(docs,states,bindings,live_binding):
                 emit('native_pid','INCONSISTENT' if previous['state']=='SUPPORTED' else 'BLOCKED',
                      'NATIVE_PID_EXPLICIT_CONTRADICTION',**{k:native[k] for k in
                        ('direct_pid_rows','thread_pid_rows','direct_pid_matches','thread_pid_matches','native_pid_conflicting_rows')})
+            elif (supplemental and any(v['matched']!=32 for v in supplemental.values())
+                  and checks['native_pid']['state']!='INCONSISTENT'):
+                blocked('native_pid','NATIVE_ENDPOINT_PROCESS_UNRESOLVED',process_fields=native['process_fields'])
             elif full:
                 checks['native_pid']['process_fields']=native['process_fields']
                 # The native reader's sole positive PID binding basis is a
@@ -579,6 +621,13 @@ def assess(docs,states,bindings,live_binding):
                     and not any(c['mnemonic']=='PROCESS' for c in cols)):
                     emit('native_pid','INCONSISTENT','NATIVE_PID_DECLARATION_CONTRADICTION',
                          process_fields=native['process_fields'])
+                elif (checks['native_pid']['state']=='SUPPORTED' and supplemental is not None
+                      and (n['direct_pid_match_rows']!=32
+                           or not any(c['mnemonic']==c['engineering_type']=='PROCESS' for c in cols))):
+                    # The current reader must corroborate direct binding
+                    # without help from the supplemental ID registry.
+                    blocked('native_pid','NATIVE_DIRECT_PROCESS_NOT_CORROBORATED',
+                            direct_pid_matches=n['direct_pid_match_rows'])
             if full and dual.get('native',{}).get('state') in ('UNBOUND_PROCESS','DIAGNOSTIC_MATCHED') and n['rows']!=32:
                 emit('native_roster','INCONSISTENT','NATIVE_LAYOUT_ROW_CONTRADICTION',observed_rows=n['rows'])
                 if checks['raw_clock']['state']=='SUPPORTED':

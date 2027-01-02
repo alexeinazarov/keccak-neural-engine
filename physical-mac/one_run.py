@@ -312,6 +312,12 @@ def _trace_explanation(idx):
 
 
 def _marker_explanation(screen):
+    if screen.get('interrupted') is True:_say('Marker checks interrupted; transport not established.')
+    if screen.get('observer_failure') in ('READINESS','RAW_REPLAY','CONTROL_PAIRS','COHORT','FINAL_INVENTORY'):
+        _say(f'Observer check failed at {screen["observer_failure"]}. Independent XML counts cannot qualify transport.')
+    if screen.get('xml_status') in ('INPUT_UNVERIFIED','SCREEN_FAILED','INTERRUPTED',
+                                    'LITERAL_GAP','ROW_REUSED','MULTIPLE_TABLES'):
+        _say(f'XML literal check: {screen["xml_status"]}.')
     if all(_uint(screen.get(k)) for k in ('literal_locations','distinct_rows','marker_tables_with_literals')):
         _say(f'Literal screen: {screen["literal_locations"]} locations, {screen["distinct_rows"]} distinct rows, {screen["marker_tables_with_literals"]} marker-bearing tables. Presence alone does not establish loss or placement.')
     else:
@@ -421,30 +427,41 @@ def check_pair(receipt, key, order, order_hash, expected, *, traced=True):
         anchors(timeline)
 
 
-def inspect_transport(d, idx, receipt, *, diagnostic=None):
-    """Reconcile observer and retained XML tokens. Never infer operation placement."""
+def _check_observer(d,idx,receipt,progress):
     from stream_v2 import verify_raw, pairs
     from observer_census import observe
-    from witness_v2 import verify_instances, xml_bind, FAMILIES
-    need(idx['valid_record'] and idx['status']=='enumerated' and
-         idx['workload_receipt']==sha(d/'traced.json') and
-         sha(d/'toc.xml')==idx['toc_sha256'], 'missing trace or TOC')
-    toc=ET.parse(d/'toc.xml').getroot()
-    verify_instances(toc,idx['tables'])
-    need(len(list(toc.iter('run')))==1,'multiple trace runs')
-    xml = xml_bind(d,idx,require_selector_echo=True,physical_control=True)
+    progress['stage']='READINESS'
     obs=idx['observer']
     need(not obs.get('failure') and all(obs.get(k) is True for k in
          ('ready','alive_after','tail_ping','matched')), 'observer failed')
+    progress['stage']='RAW_REPLAY'
     verify_raw(d,idx,receipt['capture'],'predict')
+    progress['stage']='CONTROL_PAIRS'
     tokens = read(d/'observer-private/observer-tokens.json')
     for mode in ('cpu','gpu'):
         pairs(tokens,receipt['controls'][mode][0]['token'],mode,2)
-    identities={receipt['capture']:'predict', **{
-        receipt['controls'][m][0]['token']:m for m in ('cpu','gpu')}}
+    progress['stage']='COHORT'
     need(observe(d,idx,receipt,paired=True)['state']=='STRUCTURE_ONLY',
          'observer cohort order or identity unresolved')
+
+
+def _check_screen_inputs(d,idx,receipt):
+    # The observer and the literal scanner reopen files by name. Check all
+    # selected projections (even empty ones) and the actual decoded receipt.
+    need(sha(d/'toc.xml')==idx['toc_sha256'] and
+         all(sha(d/t['file'])==t['sha256'] for t in idx['tables'] if t['status']!='outside_filter'),
+         'control export changed during screen')
+    canonical=lambda x:json.dumps(x,sort_keys=True,allow_nan=False)
+    need(sha(d/'traced.json')==idx['workload_receipt'] and
+         canonical(receipt)==canonical(read(d/'traced.json')), 'control receipt changed during screen')
+
+
+def _inspect_literals(d,idx,receipt,xml,diagnostic):
+    # The receipt, not the observer, supplies all three workload tokens.
+    diagnostic['xml_status']='SCREEN_FAILED'
     from telemetry_diag import screen,complete
+    identities={receipt['capture']:'predict', **{
+        receipt['controls'][m][0]['token']:m for m in ('cpu','gpu')}}
     need(len(identities)==3,'overlapping capture tokens')
     locations=[]
     screens={}
@@ -453,26 +470,76 @@ def inspect_transport(d, idx, receipt, *, diagnostic=None):
         screens[mode]=screen(d,xml,tok,mode,count,locators=locations)
     distinct_rows=len({(x[0],x[1]) for x in locations})
     marker_tables=len({x[0] for x in locations})
-    # Retain transport counts even for an unqualified union. No decoder or
-    # device claim follows from matching row literals across projections.
-    if diagnostic is not None:
-        diagnostic.update(binding='LITERALS_ONLY',placement='UNRESOLVED',
-                          marker_tables_with_literals=marker_tables,
-                          literal_locations=len(locations),distinct_rows=distinct_rows,
-                          per_mode=screens)
-    need(all(complete(screens[m],32 if m=='predict' else 2) for m in screens),
-         'trace marker literals unresolved')
     # The same ordinal in different files identifies distinct rows; a row
-    # reused across roles is invalid. The narrow profile also requires
-    # the complete cohort to be in ONE marker-bearing table, as in Swift.
-    need(len(locations)==distinct_rows==72,'trace marker row reused across roles')
-    need(marker_tables==1,'multiple marker-bearing tables; profile unqualified')
-    # The marker scanner reopens files by name. Don't report a successful screen
-    # if the inputs have changed since binding, even for an empty export.
-    need(sha(d/'toc.xml')==idx['toc_sha256'] and
-         all(sha(d/t['file'])==t['sha256'] for t in idx['tables'] if t['status']!='outside_filter'),
-         'control export changed during screen')
+    # reused across roles is invalid. The profile also requires one table.
+    status,reason='LITERALS_ONLY',None
+    if not all(complete(screens[m],32 if m=='predict' else 2) for m in screens):
+        status,reason='LITERAL_GAP','trace marker literals unresolved'
+    elif not len(locations)==distinct_rows==72:
+        status,reason='ROW_REUSED','trace marker row reused across roles'
+    elif marker_tables!=1:
+        status,reason='MULTIPLE_TABLES','multiple marker-bearing tables; profile unqualified'
+    # Stage counts until the final digest checks, including on rejected unions.
+    # Preserve the existing first marker error if rechecking also fails.
+    diagnostic['xml_status']='INPUT_UNVERIFIED'
+    try:
+        _check_screen_inputs(d,idx,receipt)
+    except Exception:
+        if reason:raise ValueError(reason)
+        raise
+    diagnostic.update(binding='LITERALS_ONLY',xml_status=status,
+                      marker_tables_with_literals=marker_tables,
+                      literal_locations=len(locations),distinct_rows=distinct_rows,
+                      per_mode=screens)
+    if reason:raise ValueError(reason)
     return 64
+
+
+def inspect_transport(d, idx, receipt, *, diagnostic=None):
+    """Reconcile observer and retained XML tokens. Never infer operation placement."""
+    report={} if diagnostic is None else diagnostic
+    report.clear()  # A reused output object must never retain another session's counts.
+    report.update(binding='UNVERIFIED',placement=UNKNOWN,xml_status='INPUT_UNVERIFIED')
+    from witness_v2 import verify_instances, xml_bind
+    need(idx['valid_record'] and idx['status']=='enumerated' and
+         idx['workload_receipt']==sha(d/'traced.json') and
+         sha(d/'toc.xml')==idx['toc_sha256'], 'missing trace or TOC')
+    toc=ET.parse(d/'toc.xml').getroot()
+    verify_instances(toc,idx['tables'])
+    need(len(list(toc.iter('run')))==1,'multiple trace runs')
+    xml = xml_bind(d,idx,require_selector_echo=True,physical_control=True)
+    progress={}
+    try:
+        _check_observer(d,idx,receipt,progress)
+    except Exception:
+        # A failed observer cannot authorize transport. Retain the independent
+        # screen on request, but re-raise the original observer error. Never
+        # start further work on cancellation, or swallow a new cancellation.
+        if diagnostic is not None:
+            report['observer_failure']=progress.get('stage','READINESS')
+            try:
+                _check_screen_inputs(d,idx,receipt)
+                _inspect_literals(d,idx,receipt,xml,report)
+            except KeyboardInterrupt:
+                report['xml_status']='INTERRUPTED'
+                raise
+            except Exception:
+                pass  # The XML outcome is already recorded separately.
+        raise
+    n=_inspect_literals(d,idx,receipt,xml,report)
+    # The observer was verified before the XML passes. Reject a late change
+    # without erasing independently bound marker counts.
+    private=d/'observer-private'
+    expected=idx['observer_files']
+    try:
+        need(private.is_dir() and not private.is_symlink() and
+             {p.name for p in private.iterdir()}==set(expected) and
+             all(sha(private/name)==digest for name,digest in expected.items()),
+             'observer inventory changed during screen')
+    except Exception:
+        report['observer_failure']='FINAL_INVENTORY'
+        raise
+    return n
 
 
 def screen_and_retain(d,idx,receipt,verbose=False):
@@ -480,7 +547,8 @@ def screen_and_retain(d,idx,receipt,verbose=False):
     complete=False
     try:
         n=inspect_transport(d,idx,receipt,diagnostic=screening)
-    except (Exception,KeyboardInterrupt):
+    except (Exception,KeyboardInterrupt) as exc:
+        if isinstance(exc,KeyboardInterrupt):screening['interrupted']=True
         # Optional diagnostic persistence must not replace the primary failure.
         if screening:
             try:write_once(d/'private-xml-screen.json',screening)

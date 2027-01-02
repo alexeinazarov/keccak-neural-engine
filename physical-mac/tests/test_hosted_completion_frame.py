@@ -131,7 +131,8 @@ class CompletionFrame(unittest.TestCase):
     def test_strict_faults_not_hidden_inside_diagnostic(self):
         early={'argv':'FILTER','stderr':'STDERR','exit':'EXIT','exit_bool':'EXIT','hash':'INVENTORY',
                'banner':'ENVELOPE_HEADER','metadata':'RECORDS','body_duplicate_key':'RECORDS'}
-        late={'pid_set':'PID_SET','wrong_pid':'WORKLOAD_PID','ping_pid':'COHORT','tokens':'DERIVATION',
+        # Helper PID conflicts now fail within replay, before the independent census.
+        late={'pid_set':'PID_SET','wrong_pid':'WORKLOAD_PID','ping_pid':'SENTINELS','tokens':'DERIVATION',
               'phase':'PHASES','reorder':'PHASES','foreign':'PHASES','sentinel':'SENTINELS',
               'live':'LIVE_FLAGS','tail':'ENVELOPE_TAIL','record_count':'ENVELOPE'}
         for fault,gate in {**early,**late}.items():

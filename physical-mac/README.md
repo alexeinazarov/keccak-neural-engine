@@ -735,3 +735,26 @@ raw names, identifiers, paths, stack contents or private labels are uploaded.
 The traced W8 CPU-only control waits two seconds before loading Core ML, outside
 the timed calls. This tests the missing-prefix hypothesis from run 61. No calls
 are discarded. A complete later run would not establish causation on its own.
+
+### Post-verdict diagnostic: can one clock translation fit the markers?
+
+The hosted diagnostic does not change either decision. When the original marker inputs
+can be rechecked, it rereads the private tables after the handoff and checks the same
+32 calls. It does not record again. The producer took host readings immediately around
+the begin and end markers. For host brackets [a, s] and [e, b], and a trace pair x, y,
+an equal-unit constant offset would have to belong to both [a−x, s−x] and [e−y, b−y].
+
+`hosted-bracket-check.json` reports the intersection width across all 64 endpoints
+and separately across the first and last 16 calls and the begin and end groups.
+A zero width can be a single feasible value; check `feasible`. A positive mismatch
+is the amount by which the largest lower bound exceeds the smallest upper bound.
+The first-half range may intersect the second-half range without every first-half
+choice surviving. The smallest symmetric integer expansion is half the mismatch,
+rounded up. The exclusion count asks how many individual calls, if omitted one
+at a time, would remove a contradiction. No omission or expansion is applied.
+
+`FEASIBLE` is consistency only, not a proof of clock units, calibration, marker
+ownership, Core ML activity, event completeness or device placement. `INFEASIBLE`
+rejects the joint assumptions, not a specific component. `UNAVAILABLE` gives a stage
+only. A missing file means no usable result. No offsets, paths, identifiers or raw
+times are exported by this diagnostic.

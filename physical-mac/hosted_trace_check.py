@@ -418,6 +418,10 @@ def run(t,j):
                     j.marker_binding=recheck_marker_inputs(d,trace,calls,verified_receipt_stamp,
                                                            verified_receipt,retained_index,report,dual.native_proof,
                                                            index_stamp=index_stamp)
+                    if j.marker_binding=='RECHECKED':
+                        j.bracket_recheck=lambda:recheck_marker_inputs(
+                            d,trace,calls,verified_receipt_stamp,verified_receipt,retained_index,
+                            report,dual.native_proof,index_stamp=index_stamp)
         except BaseException as secondary:
             # A diagnostic failure cannot replace an already-active recorder
             # error. An otherwise unhandled interruption still stops the run.
@@ -733,6 +737,15 @@ def main():
             run_once(ROOT,j,d,write_once,lambda text:_fixed_log(j,text))
         except Exception:
             _fixed_log(j,'Inventory unavailable; both original decisions retained.')
+    # Last, purely geometric sidecar: no result enters either verdict.
+    if not optional_interrupted and receipt_saved and getattr(j,'marker_binding',None)=='RECHECKED':
+        try:
+            from hosted_bracket_check import inspect,console
+            bracket=inspect(j.inner_context,j.bracket_recheck,sha)
+            write_once(d/'hosted-bracket-check.json',bracket)
+            _fixed_log(j,'Host/trace bracket consistency: '+console(bracket)+'; diagnostic only.')
+        except Exception:
+            _fixed_log(j,'Host/trace bracket consistency unavailable; both decisions unchanged.')
     return rc
 
 

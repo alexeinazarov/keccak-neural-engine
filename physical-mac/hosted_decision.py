@@ -7,6 +7,19 @@ success. It is not a physical eligibility or a device selection test.
 import marker_calibration as mc
 
 
+def both_endpoints(c):
+    """Built-in point comparison only, not the native PID or live CI vote."""
+    layout=c['interval_layout']
+    views=layout.get('builtin',[])
+    if layout['state']=='OBSERVED' and len(views)==1:
+        v=views[0]
+        if all(mc.same(v.get(k),n) for k,n in [('unique_numeric_calls',32),('ambiguous_numeric_calls',0),
+                ('conflicting_calls',0),('direct_pid_id_numeric_calls',32),
+                ('direct_and_split_pid_id_numeric_calls',32),('endpoint_conflicts',0)]):
+            return True
+    return False
+
+
 def summary(legacy_rc,strict,marker,a):
     """Only call with this invocation's fresh, byte-rechecked assessment."""
     mc.need(type(legacy_rc) is int and legacy_rc in (0,2))
@@ -34,6 +47,13 @@ def summary(legacy_rc,strict,marker,a):
         from recorder_notice import nominal
         mc.need(nominal(strict))
         status['marker_check']='FLAT_VERIFIED'
+        # The v1 marker receipt covers the literal-gap path only. Its
+        # absence of a verdict does not erase the independent built-in join.
+        if (marker.get('private_binding')=='RECHECKED' and not a['inconsistencies']
+                and both_endpoints(c)):
+            status['process_crosscheck']='BOTH_ENDPOINTS_32'
+        if c['native_pid'].get('reason')=='NATIVE_PROCESS_UNBOUND':
+            status['blockers'].append('NATIVE_DIAGNOSTIC_PID_UNBOUND')
         return status
     if strict.get('reason')!='ROW_LITERAL_GAP':
         status['blockers']=['RECORDING_TIMEOUT' if strict.get('reason')=='TIMEOUT' else 'RECORDER_FAILURE']
@@ -51,14 +71,7 @@ def summary(legacy_rc,strict,marker,a):
     if status['activity']!='ROWS_NOT_ATTRIBUTED':
         status['blockers'].append('COREML_ACTIVITY_EMPTY' if status['activity']=='EMPTY' else 'COREML_ACTIVITY_UNVERIFIED')
     if status['observer']!='VERIFIED':status['blockers'].append('STRICT_OBSERVER_UNVERIFIED')
-    layout=c['interval_layout']
-    views=layout.get('builtin',[])
-    if layout['state']=='OBSERVED' and len(views)==1:
-        v=views[0]
-        if all(mc.same(v.get(k),n) for k,n in [('unique_numeric_calls',32),('ambiguous_numeric_calls',0),
-                ('conflicting_calls',0),('direct_pid_id_numeric_calls',32),
-                ('direct_and_split_pid_id_numeric_calls',32),('endpoint_conflicts',0)]):
-            status['process_crosscheck']='BOTH_ENDPOINTS_32'
+    if both_endpoints(c):status['process_crosscheck']='BOTH_ENDPOINTS_32'
     if status['process_crosscheck']!='BOTH_ENDPOINTS_32':
         status['blockers'].append('BUILTIN_PROCESS_JOIN_UNVERIFIED')
     # Never infer an unavailable direct native PID from a different table.

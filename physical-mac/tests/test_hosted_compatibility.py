@@ -3,6 +3,7 @@ from contextlib import redirect_stderr, redirect_stdout
 from copy import deepcopy
 from io import StringIO
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -114,7 +115,7 @@ class HostedCompatibility(unittest.TestCase):
     def setUpClass(cls):
         cls.good = fixture()
 
-    def entry(self, change=None, *, source=SOURCE, secondary=False, nominal=False, late=False, enabled=True):
+    def entry(self, change=None, *, source=SOURCE, secondary=False, nominal=False, late=False, enabled=True, inspect=None):
         strict, dual, inner, panel, layout = deepcopy(self.good)
         if change:
             change(strict, dual, panel, layout)
@@ -160,6 +161,11 @@ class HostedCompatibility(unittest.TestCase):
                  patch.object(host, 'builtin_interval_diagnostics', return_value=layout), \
                  redirect_stdout(StringIO()), redirect_stderr(StringIO()):
                 self.assertEqual(host.main(), 0 if nominal else 2)
+            if inspect:
+                notice = subprocess.check_output(
+                    [sys.executable, '-IB', str(Path(host.__file__).with_name('recorder_notice.py')),
+                     str(d/'recorder-summary.json')], env=dict(host.os.environ, GITHUB_SHA=source), text=True)
+                inspect(host.read(d/'hosted-checks.json'), notice)
             return output.read_text() if output.exists() else ''
 
     def test_one_capture_separate_signals(self):
@@ -178,6 +184,35 @@ class HostedCompatibility(unittest.TestCase):
         ):
             with self.subTest(line=change.__code__.co_firstlineno):
                 self.assertEqual(self.entry(change, nominal=True), 'strict_nominal=true\n')
+
+    def test_nominal_reports_builtin_without_changing_flat_result(self):
+        def verified(checks, notice):
+            self.assertEqual(checks['marker_check'], 'FLAT_VERIFIED')
+            self.assertEqual(checks['process_crosscheck'], 'BOTH_ENDPOINTS_32')
+            self.assertIn('process_crosscheck=BOTH_ENDPOINTS_32', notice)
+            self.assertIn('builtin_direct_and_endpoint_pid_id_time_calls=32', notice)
+            self.assertIn('structured_vote=SEE_LIVE_COMPATIBILITY_JOB', notice)
+            self.assertIn('marker_calibration=UNRESOLVED', notice)  # v1 gap-only reader
+            self.assertNotIn('builtin_interval_check=UNVERIFIED', notice)
+        def refused(checks, notice):
+            self.assertEqual(checks['process_crosscheck'], 'NOT_VERIFIED')
+            self.assertNotIn('process_crosscheck=BOTH_ENDPOINTS_32', notice)
+            self.assertNotIn('builtin_direct_and_endpoint_pid_id_time_calls=32', notice)
+        self.assertEqual(self.entry(improved, nominal=True, inspect=verified),
+                         'strict_nominal=true\nhosted_vote=structured_at_0\n')
+        def unbound(checks, notice):
+            verified(checks, notice)
+            self.assertIn('NATIVE_DIAGNOSTIC_PID_UNBOUND', checks['blockers'])
+        self.assertEqual(self.entry(nominal=True, inspect=unbound),
+                         'strict_nominal=true\nhosted_vote=structured_at_0\n')
+        self.assertEqual(self.entry(nominal='flat-only', inspect=refused), 'strict_nominal=true\n')
+        def incomplete(s, d, p, layout):
+            improved(s, d, p, layout)
+            layout['builtin'][0].update(end_thread_pid_id_time_calls=31,
+                both_endpoint_thread_pid_id_time_calls=31, direct_and_both_endpoint_thread_pid_id_time_calls=31)
+        self.assertEqual(self.entry(incomplete, nominal=True, inspect=refused), 'strict_nominal=true\n')
+        self.assertEqual(self.entry(improved, nominal=True, late='builtin-interval-diagnostics.json'),
+                         'strict_nominal=true\n')
 
     def test_no_pass_on_corruption_or_different_stop(self):
         for mutation in (

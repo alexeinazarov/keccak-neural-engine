@@ -261,10 +261,20 @@ def interval_notice(folder,doc,marker,headline=None):
     mc.need(mc.same(doc,expected['recorder']) and mc.same(marker,expected['marker']))
     result=ha.capture(folder,expected,marker['private_binding'])
     mc.need(mc.same(saved,result))
-    if headline is not None and (folder/'hosted-checks.json').exists():
+    checked=headline is not None and (folder/'hosted-checks.json').exists()
+    if checked:
         from hosted_decision import recheck
         headline.append(recheck(folder,doc,result))
-    mc.need(result['marker_assessment']=='MATCHED_STRUCTURED_MARKERS_ONLY' and not result['inconsistencies'])
+    mc.need(not result['inconsistencies'])
+    flat=nominal(doc)
+    if flat:
+        # The gap-only v1 receipt cannot describe a nominal flat success.
+        # Show the independently reproduced built-in counts, not a replayed
+        # structured verdict: that further check requires live inputs.
+        from hosted_decision import both_endpoints
+        mc.need(checked and marker['private_binding']=='RECHECKED' and both_endpoints(result['checks']))
+    else:
+        mc.need(result['marker_assessment']=='MATCHED_STRUCTURED_MARKERS_ONLY')
     check=result['checks']['interval_layout']
     mc.need(check['state']=='OBSERVED')
     views=check['builtin']
@@ -274,6 +284,7 @@ def interval_notice(folder,doc,marker,headline=None):
     # No addition across tables. A null count means that the reader did not
     # measure the required fields, not that zero events matched.
     fields=dict(builtin_table=view['ordinal'])
+    if flat:fields['structured_vote']='SEE_LIVE_COMPATIBILITY_JOB'
     for k,out in [('direct_pid_id_numeric_calls','builtin_direct_pid_id_time_calls'),
                   ('direct_and_split_pid_id_numeric_calls','builtin_direct_and_endpoint_pid_id_time_calls'),
                   ('conflicting_calls','builtin_conflicting_time_calls')]:

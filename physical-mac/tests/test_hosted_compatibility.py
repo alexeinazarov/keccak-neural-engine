@@ -115,7 +115,8 @@ class HostedCompatibility(unittest.TestCase):
     def setUpClass(cls):
         cls.good = fixture()
 
-    def entry(self, change=None, *, source=SOURCE, secondary=False, nominal=False, late=False, enabled=True, inspect=None):
+    def entry(self, change=None, *, source=SOURCE, secondary=False, nominal=False, late=False, enabled=True, inspect=None,
+              expected_rc=None):
         strict, dual, inner, panel, layout = deepcopy(self.good)
         if change:
             change(strict, dual, panel, layout)
@@ -160,7 +161,8 @@ class HostedCompatibility(unittest.TestCase):
                  patch.object(host, 'inner_point_diagnostics', return_value=inner), \
                  patch.object(host, 'builtin_interval_diagnostics', return_value=layout), \
                  redirect_stdout(StringIO()), redirect_stderr(StringIO()):
-                self.assertEqual(host.main(), 0 if nominal else 2)
+                expected = 0 if nominal else 2
+                self.assertEqual(host.main(), expected if expected_rc is None else expected_rc)
             if inspect:
                 notice = subprocess.check_output(
                     [sys.executable, '-IB', str(Path(host.__file__).with_name('recorder_notice.py')),
@@ -243,3 +245,20 @@ class HostedCompatibility(unittest.TestCase):
                      *(v[0] for v in ha.SOURCES.values())]:
             with self.subTest(name=name):
                 self.assertEqual(self.entry(late=name), '')
+
+    def test_receipt_mutation_during_final_recomputation(self):
+        import hosted_compatibility as gate
+        real = gate.panel_outputs
+        for name in ['hosted-assessment.json', 'hosted-checks.json', 'hosted-exit-diagnostics.json',
+                     *(v[0] for v in ha.SOURCES.values())]:
+            with self.subTest(name=name):
+                def change(panel, source):
+                    folder = Path(host.os.environ['RUNNER_TEMP'])/'compatibility-receipt'
+                    with (folder/name).open('ab') as out:
+                        out.write(b' ')
+                    return real(panel, source)
+                with patch.object(gate, 'panel_outputs', new=change):
+                    self.assertEqual(self.entry(), '')
+                    damaged = name == 'recorder-summary.json'
+                    result = self.entry(improved, nominal=True, expected_rc=2 if damaged else 0)
+                    self.assertEqual(result, '' if damaged else 'strict_nominal=true\n')

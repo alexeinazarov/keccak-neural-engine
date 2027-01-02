@@ -631,6 +631,16 @@ def main():
             decision=None
             optional_failure('CHECKS_RECEIPT',extra)
     final_check()
+    # Do expensive work before the last recorder, console and stdout checks.
+    # A vote is provisional until the exact output bytes are checked again.
+    signal=None
+    if os.environ.get('HOSTED_SPLIT')=='1' and receipt_saved and not optional_interrupted:
+        try:
+            from hosted_compatibility import vote
+            signal=vote(d,os.environ['GITHUB_SHA'],rc,j,assessment,decision,marker,inner,builtin,stamps)
+        except BaseException:
+            _fixed_log(j,'No verified split verdict; strict recorder exit retained.')
+        final_check()
     phase='UNKNOWN'
     try:
         from recorder_notice import PHASES
@@ -665,12 +675,19 @@ def main():
     # Optional CI handoff only. Never change the strict recorder's exit or
     # stdout. No signal (including a failed output write) means no pass.
     if os.environ.get('HOSTED_SPLIT')=='1' and receipt_saved and not optional_interrupted:
+        if signal is not None:
+            try:
+                from hosted_compatibility import recheck_handoff
+                recheck_handoff(d,assessment,decision)
+            except BaseException:
+                signal=None
+                _fixed_log(j,'No verified split verdict; strict recorder exit retained.')
+            final_check()
         try:
             with open(os.environ['GITHUB_OUTPUT'],'a',encoding='utf-8') as out:
                 if rc==0:print('strict_nominal=true',file=out,flush=True)
-                from hosted_compatibility import vote
-                signal=vote(d,os.environ['GITHUB_SHA'],rc,j,assessment,decision,marker,inner,builtin,stamps)
-                print(signal,file=out)
+                if signal==f'hosted_vote=structured_at_{rc}' and not getattr(j,'secondary_failures',None):
+                    print(signal,file=out)
         except BaseException:
             _fixed_log(j,'No verified split verdict; strict recorder exit retained.')
     return rc

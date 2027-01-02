@@ -172,3 +172,16 @@ def vote(folder, source, rc, journal, assessment, decision, marker, inner, built
     need(same(journal.assessment_panel, (source, digest, 640)) and digest == fresh['aggregate_binding']['panel'])
     panel_outputs(panel, source)
     return f'hosted_vote=structured_at_{rc}'
+
+
+def recheck_handoff(folder, assessment, decision):
+    """Confirm the same evidence bytes after panel verification and reporting."""
+    need(folder.is_dir() and not folder.is_symlink())
+    for key, (name, cap) in ha.SOURCES.items():
+        _, digest = bounded_document(folder/name, cap)
+        need(digest == assessment['aggregate_binding'][key])
+    for name, value in [('hosted-assessment.json', assessment), ('hosted-checks.json', decision)]:
+        _, digest = bounded_document(folder/name, 256*1024)
+        need(digest == stamp(value))
+    side = folder/'hosted-exit-diagnostics.json'
+    need(not side.exists() and not side.is_symlink())

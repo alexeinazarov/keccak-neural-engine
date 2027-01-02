@@ -117,7 +117,19 @@ class Handoffs(unittest.TestCase):
         # Native setup and home isolation are mocked; actual one_run main exception
         # and finalization paths, original private error and exit run unchanged.
         with patch.object(one_run,'ROOT',self.root),patch.object(one_run.panel,'RELOCATED',True),patch.object(sys,'platform','darwin'),patch.object(one_run.platform,'machine',return_value='arm64'),patch.object(os,'geteuid',return_value=1000),patch.object(sys,'version_info',(3,12,0)),patch.object(one_run,'verify'),patch.object(sys.stdin,'isatty',return_value=True),patch('builtins.input',return_value='CHECK'),patch.object(Path,'home',return_value=home),patch.object(one_run,'private_base',side_effect=lambda p:p.resolve()),patch.object(one_run.shutil,'disk_usage',return_value=types.SimpleNamespace(free=6*1024**3)),patch.object(one_run,'plan_panel'),patch.object(one_run,'controls',side_effect=failed),patch.object(one_run,'write_once',side_effect=fail_write),contextlib.redirect_stdout(io.StringIO()) as stdout,contextlib.redirect_stderr(io.StringIO()) as stderr:
-            rc=one_run.main(['--check'])
+            # Exercise the production host guard before isolating the mocked
+            # physical test. Neither operation ever invokes real Mac controls.
+            parent={key:os.environ.get(key) for key in ('CI','GITHUB_ACTIONS')}
+            for flag in ('CI','GITHUB_ACTIONS'):
+                with self.subTest(flag=flag),patch.dict(os.environ,{flag:'true'},clear=True):
+                    with self.assertRaisesRegex(ValueError,'not a physical session'):
+                        one_run.main(['--check'])
+                    self.assertEqual(list(home.iterdir()),[])
+            # Only the synthetic, already mocked unit fixture has this
+            # isolated environment. The workflow and host guard are unchanged.
+            with patch.dict(os.environ,{},clear=True):
+                rc=one_run.main(['--check'])
+            self.assertEqual(parent,{key:os.environ.get(key) for key in parent})
         self.assertEqual(rc,2)
         work,=list(home.iterdir())
         self.assertEqual((work/'private-error.txt').read_text(),'original marker failure')

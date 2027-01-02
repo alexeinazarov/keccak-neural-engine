@@ -25,6 +25,9 @@ with patch.dict(sys.modules,{'device':stub}):
 PYTHON=sys.executable
 TOKEN='b'*32
 LOG_CHILD="""import sys,time,signal,os
+# Background POSIX shells may cause Python to inherit SIGINT ignored.
+# This synthetic logger implements deliberate signal-based termination.
+signal.signal(signal.SIGINT, signal.SIG_DFL)
 with open(sys.argv[1],'rb',buffering=0) as source:
     while True:
         chunk=source.read()
@@ -138,6 +141,20 @@ class Lifecycle(TestCase):
                 if fault=='observer_log_close':
                     self.assertIn('LOG_CLOSE_ERROR',state['cleanup_issues'])
                     self.assertEqual(state['failure'],'observer_log_close')
+
+    def test_synthetic_logger_resets_inherited_ignored_sigint(self):
+        # Set the test parent's actual signal disposition so exec inherits
+        # SIG_IGN, then exercise the true direct child/observer cleanup path.
+        original=signal.signal(signal.SIGINT,signal.SIG_IGN)
+        try:
+            with TemporaryDirectory() as td:
+                rec,state=self.run_observer(Path(td))
+            self.assertEqual(rec['exit'],0)
+            self.assertTrue(state['matched'])
+            self.assertEqual(state['observer_exit'],-signal.SIGINT)
+            self.assertNotIn('cleanup_issues',state)
+        finally:
+            signal.signal(signal.SIGINT,original)
 
     def test_callback_fault_and_returned_record_exit_preserved(self):
         for fault,code,reason in [('callback_timeout',None,'timeout'),('callback_permission',None,'PermissionError'),

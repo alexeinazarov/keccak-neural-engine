@@ -8,6 +8,11 @@ on:
         type: choice
         options: [macos-15, macos-26]
         default: macos-15
+      pid_control_diagnostic:
+        description: Run only the hosted CPU PID-clock diagnostic; no ordinary build or repository publication
+        required: true
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -15,6 +20,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
+    if: ${{ !inputs.pid_control_diagnostic }}
     runs-on: ${{ inputs.macos_runner }}
     timeout-minutes: 45
     steps:
@@ -110,7 +116,7 @@ jobs:
           retention-days: 7
   publish-evidence:
     needs: build
-    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/main' && github.actor == github.repository_owner && (needs.build.result == 'success' || needs.build.result == 'failure') }}
+    if: ${{ always() && !inputs.pid_control_diagnostic && !cancelled() && github.ref == 'refs/heads/main' && github.actor == github.repository_owner && (needs.build.result == 'success' || needs.build.result == 'failure') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     permissions:
@@ -147,3 +153,63 @@ jobs:
           git diff --cached --name-only | python -c 'import sys; p=sys.argv[1]+"/"; files=sys.stdin.read().splitlines(); assert files and all(f.startswith(p) or f in {"results/latest.json","results/latest.md"} for f in files)' "$destination"
           git commit -m "Record physical-mac-kit build and VM smoke results for $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT" -m "Tested $GITHUB_SHA; $RESULT. Ordinary verified evidence; no physical ANE claim."
           git push origin HEAD:main
+  pid-control:
+    name: Hosted PID-scoped CPU-only diagnostic (no physical attribution)
+    if: ${{ inputs.pid_control_diagnostic }}
+    runs-on: ${{ inputs.macos_runner }}
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Validate portable diagnostics without recording
+        shell: bash
+        working-directory: physical-mac/tests
+        run: |
+          set -euo pipefail
+          python -B - <<'PYTHON'
+          import sys, unittest
+          names = ('test_pid_log_capture', 'test_pid_log_analysis', 'test_pid_clock_geometry',
+                   'test_hosted_pid_control', 'test_duration_shadow', 'test_strict_pid_clock_series')
+          suite = unittest.TestSuite()
+          for name in names:
+              tests = unittest.defaultTestLoader.loadTestsFromName(name)
+              if tests.countTestCases() == 0:
+                  sys.exit('No tests loaded for ' + name)
+              suite.addTests(tests)
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          sys.exit(0 if result.wasSuccessful() and result.testsRun > 0 else 1)
+          PYTHON
+      - name: Observe six exact CPU-only controls without persisting raw events
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir "$RUNNER_TEMP/pid-control-receipt"
+          echo 'Probe Instruments recording: NOT TESTED; physical ANE: NOT TESTED; release: NOT TESTED.'
+          python -B physical-mac/tools/hosted_pid_control.py "$RUNNER_TEMP/pid-control-receipt/diagnostic.json"
+      - name: Require complete and consistent clock-series control evidence
+        if: ${{ always() && !cancelled() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p "$RUNNER_TEMP/pid-control-receipt"
+          python -B physical-mac/tools/strict_pid_clock_series.py "$RUNNER_TEMP/pid-control-receipt/diagnostic.json" "$RUNNER_TEMP/pid-control-receipt/strict-clock-series.json"
+          test -s "$RUNNER_TEMP/pid-control-receipt/diagnostic.json"
+          test -s "$RUNNER_TEMP/pid-control-receipt/strict-clock-series.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: pid-control-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/pid-control-receipt/diagnostic.json
+            ${{ runner.temp }}/pid-control-receipt/strict-clock-series.json
+          if-no-files-found: error
+          retention-days: 7
+# No public push, publication job, physical Mac commissioning, or paid runner in diagnostic mode.

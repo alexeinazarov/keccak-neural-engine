@@ -1,5 +1,36 @@
 # Physical Apple Silicon Keccak research kit
 
+## Optional, separate diagnostics (not placement evidence)
+
+- [PID-scoped CPU control and wall/monotonic clock geometry](tools/PID_CONTROL.md):
+  a manually selected `pid_control_diagnostic` mode in **Build and verify physical
+  Mac research kit (manual)** runs only this hosted CPU-only control. The ordinary
+  build and repository publication jobs are disabled in this mode on every ref,
+  including main. Only bounded diagnostic JSON is retained as a workflow artifact,
+  not raw unified logs. A green diagnostic additionally requires all ten clock
+  clusters (forty validated samples), the unchanged endpoint checks, and the
+  constant-offset wall/continuous consistency checks. Missing or contradictory
+  middle evidence is a failure, even if the original endpoint diagnostic passed.
+  With the mode unchecked, the existing workflow is unchanged.
+  The same memory-only CPU control and strict check can run on a supervised Apple
+  Silicon Mac (macOS 15+, Python 3.10+; Python 3.12 matches CI, Xcode command-line
+  tools), with explicit consent and a new private output folder:
+
+  ```sh
+  python3 -B physical-mac/tools/strict_pid_clock_series.py --consent-pid-log --local-out "$HOME/pid-clock-review-01"
+  ```
+
+  This command does not run Instruments, the target model, or a release check.
+  Do not mistake a green CPU control for a physical ANE result.
+- [Duration-only forecast replay](tools/DURATION_SHADOW.md): a standalone offline
+  command for existing verified receipts or a supplied duration stream. It neither
+  records nor launches predictions and cannot alter the strict placement gate.
+
+**Validation scope:** the two diagnostics do not establish Neural Engine ownership,
+exclusive placement, raw-event completeness or operation mapping. Portable tests
+validate parsing, numerical logic, simulated lifecycle and workflow refusal
+contracts; hosted/native Apple execution must be commissioned separately.
+
 **Status: experimental, no demonstrated physical Neural Engine placement.** This kit binds the exact function/model packages, builds an arm64 Swift executable with public Core ML/Metal APIs, performs independent known-answer validation and records candidate timings and device plan. It does not force placement. CPU+NE is an allowed-unit policy and not an execution attestation.
 
 ## Build and run

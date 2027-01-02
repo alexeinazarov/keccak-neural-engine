@@ -715,6 +715,24 @@ def main():
                 _fixed_log(j,'Inner detail audit: '+extra['state']+'; diagnostic only.')
     except Exception:
         _fixed_log(j,'Inner detail audit unavailable; both decisions unchanged.')
+    # Keep a partial suffix visible even when the complete-roster check
+    # correctly gives zero. These are per-projection pairs, never a new vote.
+    try:
+        from hosted_table_survey import projection_summary,export_summary
+        for line in projection_summary(j.data):
+            _fixed_log(j,line)
+        for line in export_summary(j.data):
+            _fixed_log(j,line)
+    except Exception:
+        _fixed_log(j,'Descriptive coverage summary unavailable; both original decisions retained.')
+    # Post-verdict, opt-in and one hosted run only. Never change selection,
+    # retry a recording, publish XML or provide evidence to the two checks.
+    if not optional_interrupted and receipt_saved and not getattr(j,'secondary_failures',None):
+        try:
+            from hosted_table_survey import run_once
+            run_once(ROOT,j,d,write_once,lambda text:_fixed_log(j,text))
+        except Exception:
+            _fixed_log(j,'Inventory unavailable; both original decisions retained.')
     return rc
 
 

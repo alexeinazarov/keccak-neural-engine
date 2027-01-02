@@ -681,3 +681,29 @@ python3 -B ci/hosted_recheck.py --replay "$ART/shortlist-evidence" "$ART/shortli
 
 This does not run the local CPU target experiment, authorize a physical
 trial or demonstrate ANE placement.
+
+### One-off hosted inventory
+
+The normal pass deliberately selects table names before export. A name outside
+that list says nothing about a table's contents. An explicitly reserved,
+first-attempt manual hosted run may inventory **all** directory entries on the
+same CPU control trace after both decisions. The reservation is a single
+workflow run number in `physical-mac/hosted-survey-once.txt`; absent by default.
+The guard excludes physical computers, forks, other branches and later attempts.
+This is not a request for a second recording or elevated access.
+
+Read `table-survey-details.json` in the compatibility artifact. Verify
+`bound == total` before saying the inventory is complete. Ordinals and schema
+group numbers are local to this directory. The survey reuses original and native
+exports with digest and selector checks. Only previously unrequested entries or
+ones not admitted for time or disk use the extra export allowance (360 s,
+40 s per process, 1 GiB free-space floor). No retries of failed exports.
+Unbound, timed-out, changed, unreadable and oversized results are not zeros.
+A fixed vocabulary labels recognized column types after export. Unrecognized
+ones still have positions and counts. PID and token counts are literal sightings,
+not resolved references, workload attribution or proof of coverage. No XML,
+raw names, identifiers, paths, stack contents or private labels are uploaded.
+
+The traced W8 CPU-only control waits two seconds before loading Core ML, outside
+the timed calls. This tests the missing-prefix hypothesis from run 61. No calls
+are discarded. A complete later run would not establish causation on its own.

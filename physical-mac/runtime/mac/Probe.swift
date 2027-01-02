@@ -282,6 +282,13 @@ func predictions(_ dir: URL, _ traced: Bool, _ reps: Int, _ ticket:RunTicket?) t
               (0..<8).allSatisfy({ bits[$0] + bits[$0+8] == 1 }) else { throw Issue.binding }
         order = bits
     }
+    // One trace-only commissioning change: match the paired control's
+    // settling period BEFORE loading the model, outside the model-load and prediction timings.
+    // This is a startup-lag experiment, not evidence that recording is ready.
+    if traced && args[1]=="predict" && reps==32 && policy=="CPU_ONLY"
+        && info["label"] as? String=="W8" {
+        Thread.sleep(forTimeInterval: 2)
+    }
     let config = MLModelConfiguration()
     switch policy {
         case "CPU_ONLY":config.computeUnits = .cpuOnly

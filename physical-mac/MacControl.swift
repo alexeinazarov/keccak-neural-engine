@@ -113,14 +113,22 @@ func readLines(_ path:URL,_ strict:Bool=false) throws -> [Obj] {
         return r
     }
 }
-func checkMarkers(_ lines:[Obj],_ t:String,_ kind:String,_ count:Int,_ pid:Int?=nil) -> Bool {
+func checkMarkers(_ lines:[Obj],_ t:String,_ kind:String,_ count:Int,_ pid:Int?=nil,readinessOnly:Bool=false) -> Bool {
+    // A live sentinel only establishes readiness. Strict replay also requires
+    // both edges of each ping to share a positive, integer process ID.
+    guard (kind=="ping" && pid==nil) || (!readinessOnly && (pid ?? 0)>0) else {return false}
+    var expectedPID=pid
     var actual=[String]()
     let expected=(0..<count).flatMap { i in ["B","E"].map { "v2 cap=\(t) call=\(i) mode=\(kind) phase=\($0)" } }
     let name=kind=="ping" ? "Ready" : (kind=="predict" ? "Prediction" : "KnownControl")
     for item in lines {
         guard let msg=item["eventMessage"] as? String,msg.hasPrefix("v2 cap="+t+" ") else {continue}
         if item["signpostName"] as? String != name || item["eventType"] as? String != "signpostEvent" {return false}
-        if let n=pid, item["processID"] as? Int != n {return false}
+        if !readinessOnly {
+            guard let actualPID=observerNumber(item["processID"]), actualPID>0 else {return false}
+            if let n=expectedPID, actualPID != n {return false}
+            expectedPID=actualPID
+        }
         actual.append(msg)
     }
     return actual==expected
@@ -326,13 +334,90 @@ func observerFailure(_ dir:URL,_ doc:Obj,_ missedTail:Bool,_ replayKind:String) 
     } catch {report["scan_reason"]="READ_IO_ERROR";return report}
 }
 
+// Local failure diagnostics must never replace a primary stop. Preserve a
+// bounded in-memory warning even if the entire output directory is unwritable.
+final class DiagnosticWrites {
+    enum Kind:String { case observer, export, details, sizes, receipt, verbose }
+    private(set) var issues=[String]()
+    func failed(_ kind:Kind,_ error:Error) {
+        let why:String
+        switch (error as? CocoaError)?.code {
+        case .fileWriteFileExists: why="ALREADY_EXISTS"
+        case .fileWriteOutOfSpace: why="OUT_OF_SPACE"
+        case .fileWriteNoPermission: why="PERMISSION"
+        default: why="IO_OR_FORMAT"
+        }
+        issues.append(kind.rawValue+":"+why)
+    }
+    func attempt(_ kind:Kind,_ operation:() throws -> Void) {
+        do {try operation()} catch {failed(kind,error)}
+    }
+    var warning:String {
+        issues.isEmpty ? "" : " Incomplete local diagnostics: "+issues.joined(separator:", ")+"."
+    }
+}
+
+// Exercise the same ordering, strict reader and recovery path with real files
+// in the native contract. Only the checkpoint and Instruments are injected.
+func replayAndExport(_ d:URL,_ doc:Obj,_ orderHash:String,_ missedTail:Bool,
+                     _ stage:inout String,_ diagnostics:DiagnosticWrites,
+                     begin:(inout String) throws -> Void,
+                     export:(inout String) throws -> Void) throws {
+    var replayError:Error?
+    do {
+        try begin(&stage)
+        if missedTail { throw Stop.observer }
+        guard let tok=doc["capture"] as? String,let pid=observerNumber(doc["producer_pid"]),pid>0,
+              doc["order_sha256"] as? String==orderHash,let controls=doc["controls"] as? [String:[Obj]] else {throw Stop.invalid}
+        let lines=try readLines(d.appendingPathComponent("observer.ndjson"),true)
+        let pings=try object(d.appendingPathComponent("pings.json"))
+        guard let pre=pings["pre"] as? String,let post=pings["post"] as? String,
+              let cpu=controls["cpu"]?.first?["token"] as? String,
+              let gpu=controls["gpu"]?.first?["token"] as? String,
+              Set([pre,cpu,gpu,tok,post]).count==5 else {throw Stop.observer}
+        let tokens=[pre,cpu,gpu,tok,post]
+        let sequence=lines.compactMap { row -> String? in
+            guard let msg=row["eventMessage"] as? String else {return nil}
+            return tokens.first(where:{ msg.hasPrefix("v2 cap="+$0+" ") })
+        }
+        let expectedTokens:[String]=zip(tokens,[2,4,4,64,2]).flatMap{ pair in
+            Array(repeating:pair.0,count:pair.1)
+        }
+        try require(sequence==expectedTokens && checkMarkers(lines,pre,"ping",1) && checkMarkers(lines,post,"ping",1),.observer)
+        try require(checkMarkers(lines,tok,"predict",32,pid),.observer)
+        for kind in ["cpu","gpu"] {
+            guard let c=controls[kind],c.count==2,let unique=c[0]["token"] as? String,
+                  c.allSatisfy({$0["route"] as? String==kind && $0["exact"] as? Bool==true && $0["token"] as? String==unique}) else {throw Stop.observer}
+            try require(checkMarkers(lines,unique,kind,2,pid),.observer)
+        }
+    } catch {
+        if let stop=error as? Stop, stop == .cancelled || stop == .unreaped {throw error}
+        replayError=error
+        let reason=(error as? Stop)==Stop.observer ? "STRICT_OBSERVER":"OTHER_REPLAY_ERROR"
+        diagnostics.attempt(.observer) {
+            try save(d.appendingPathComponent("observer-failure.json"),observerFailure(d,doc,missedTail,reason))
+        }
+    }
+    do {
+        try export(&stage)
+    } catch {
+        diagnostics.attempt(.export) {
+            try save(d.appendingPathComponent("private-export-failure.json"),
+                     ["stage":stage,"error":String(describing:error)])
+        }
+        if let stop=error as? Stop, stop == .cancelled || stop == .unreaped {throw error}
+        if replayError==nil {throw error}
+    }
+    if let prior=replayError {stage=missedTail ? "TAIL":"OBSERVER_REPLAY";throw prior}
+}
+
 func ping(_ dir:URL,_ probe:URL,_ stage:String,_ observer:Process) throws -> String {
     try require(observer.isRunning,.observer)
     let t=token()
     try tool(probe,["--signpost-ping",t],dir.appendingPathComponent(stage+".txt"),6)
     for _ in 0..<20 {
         Thread.sleep(forTimeInterval:0.1)
-        if checkMarkers(try readLines(dir.appendingPathComponent("observer.ndjson")),t,"ping",1) {return t}
+        if checkMarkers(try readLines(dir.appendingPathComponent("observer.ndjson")),t,"ping",1,readinessOnly:true) {return t}
     }
     throw Stop.observer
 }
@@ -825,7 +910,7 @@ final class XMLScreen:NSObject, XMLParserDelegate {
 }
 func validatedMessages(_ receipt:Obj) throws ->Set<String> {
     guard let controls=receipt["controls"] as? [String:[Obj]],let calls=receipt["calls"] as? [Obj],
-          let token=receipt["capture"] as? String,let pid=receipt["producer_pid"] as? Int,pid>0,
+          let token=receipt["capture"] as? String,let pid=observerNumber(receipt["producer_pid"]),pid>0,
           let first=receipt["producer_first_uptime_ns"] as? UInt64,let last=receipt["producer_last_uptime_ns"] as? UInt64,
           receipt["schema"] as? String=="paired-calibration/1",calls.count==32 else {throw Stop.invalid}
     var previous=first,previousCPU:UInt64=0,lower=Int64.min,upper=Int64.max
@@ -877,12 +962,14 @@ struct ExportAllowance {
         return o
     }
 }
-func exportTables(_ d:URL,_ trace:URL,_ xcrun:URL,_ stage:inout String,_ wanted:Set<String>,verbose:Bool=false) throws {
+func exportTables(_ d:URL,_ trace:URL,_ xcrun:URL,_ stage:inout String,_ wanted:Set<String>,verbose:Bool=false,diagnostics:DiagnosticWrites=DiagnosticWrites()) throws {
     var rows=[Obj](),columnEvidence=[Int:Obj](),reconciled=false
     var returned=Set<Int>()
     defer {
         if verbose {
-            try? save(d.appendingPathComponent("private-verbose-trace.json"),verboseTrace(rows,columnEvidence,returned,reconciled))
+            diagnostics.attempt(.verbose) {
+                try save(d.appendingPathComponent("private-verbose-trace.json"),verboseTrace(rows,columnEvidence,returned,reconciled))
+            }
         }
     }
     let toc=d.appendingPathComponent("toc.xml")
@@ -1264,7 +1351,7 @@ func deviceInventory()->Obj {
     return out
 }
 
-func measurement(_ d:URL, _ test:Bool, _ stage:inout String,verbose:Bool=false,timing:VerboseTiming?=nil) throws {
+func measurement(_ d:URL, _ test:Bool, _ stage:inout String,_ diagnostics:DiagnosticWrites,verbose:Bool=false,timing:VerboseTiming?=nil) throws {
     let traceRequested = recordingBuild && !test
     guard let res=Bundle.main.resourceURL,let helpers=Bundle.main.executableURL?.deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Helpers") else {throw Stop.input}
     let src=res.appendingPathComponent("inputs"),probe=helpers.appendingPathComponent("probe")
@@ -1443,54 +1530,12 @@ func measurement(_ d:URL, _ test:Bool, _ stage:inout String,verbose:Bool=false,t
             }
         }
     }
-    var replayError:Error?
     if traceRequested {
         try checkpoint(d,"CLOCK_AND_IDENTITIES",&stage)
         let wanted=try validatedMessages(doc)
-        do {
-        try checkpoint(d,"OBSERVER_REPLAY",&stage)
-        if missedTail { throw Stop.observer }
-        guard let tok=doc["capture"] as? String,let pid=doc["producer_pid"] as? Int,pid>0,
-              doc["order_sha256"] as? String==orderHash,let controls=doc["controls"] as? [String:[Obj]] else {throw Stop.invalid}
-        let lines=try readLines(d.appendingPathComponent("observer.ndjson"),true)
-        let pings=try object(d.appendingPathComponent("pings.json"))
-        guard let pre=pings["pre"] as? String,let post=pings["post"] as? String,
-              let cpu=controls["cpu"]?.first?["token"] as? String,
-              let gpu=controls["gpu"]?.first?["token"] as? String,
-              Set([pre,cpu,gpu,tok,post]).count==5 else {throw Stop.observer}
-        let tokens=[pre,cpu,gpu,tok,post]
-        let sequence=lines.compactMap { row -> String? in
-            guard let msg=row["eventMessage"] as? String else {return nil}
-            return tokens.first(where:{ msg.hasPrefix("v2 cap="+$0+" ") })
-        }
-        let expectedTokens:[String]=zip(tokens,[2,4,4,64,2]).flatMap{ pair in
-            Array(repeating:pair.0,count:pair.1)
-        }
-        try require(sequence==expectedTokens && checkMarkers(lines,pre,"ping",1) && checkMarkers(lines,post,"ping",1),.observer)
-        try require(checkMarkers(lines,tok,"predict",32,pid),.observer)
-        for kind in ["cpu","gpu"] {
-            guard let c=controls[kind],c.count==2,let unique=c[0]["token"] as? String,
-                  c.allSatisfy({$0["route"] as? String==kind && $0["exact"] as? Bool==true && $0["token"] as? String==unique}) else {throw Stop.observer}
-            try require(checkMarkers(lines,unique,kind,2,pid),.observer)
-        }
-        } catch {
-            if let stop=error as? Stop, stop == .cancelled || stop == .unreaped {throw error}
-            replayError=error
-            let reason=(error as? Stop)==Stop.observer ? "STRICT_OBSERVER":"OTHER_REPLAY_ERROR"
-            try? save(d.appendingPathComponent("observer-failure.json"),observerFailure(d,doc,missedTail,reason))
-        }
-        do {
-            try exportTables(d,d.appendingPathComponent("session.trace"),xcrun,&stage,wanted,verbose:verbose)
-        } catch {
-            // Preserve a prior observer failure AND the export stop. A
-            // cancellation or an unreaped process takes precedence.
-            try? save(d.appendingPathComponent("private-export-failure.json"),
-                      ["stage":stage,"error":String(describing:error)])
-            if let stop=error as? Stop, stop == .cancelled || stop == .unreaped {throw error}
-            if let prior=replayError {stage=missedTail ? "TAIL":"OBSERVER_REPLAY";throw prior}
-            throw error
-        }
-        if let prior=replayError {stage=missedTail ? "TAIL":"OBSERVER_REPLAY";throw prior}
+        try replayAndExport(d,doc,orderHash,missedTail,&stage,diagnostics,
+            begin:{ try checkpoint(d,"OBSERVER_REPLAY",&$0) },
+            export:{ try exportTables(d,d.appendingPathComponent("session.trace"),xcrun,&$0,wanted,verbose:verbose,diagnostics:diagnostics) })
     }
     if planTimeout {stage="PLAN_TIMEOUT";throw Stop.timeout}
     try checkpoint(d,"SEAL",&stage)
@@ -1520,7 +1565,7 @@ func saveVerbose(_ dir:URL,_ test:Bool,_ stage:String,_ timing:VerboseTiming?) t
              verboseReport(test ? "PACKAGE":(recordingBuild ? "RECORD":"CHECK"),host,stage,trace,timing))
     if test {print("Verbose host: "+host+". Package test records no trace; physical telemetry unmeasured.")}
 }
-func perform(_ dir:URL,_ test:Bool,verbose:Bool=false) -> String {
+func perform(_ dir:URL,_ test:Bool,_ diagnostics:DiagnosticWrites,verbose:Bool=false) -> String {
     var stage="PREFLIGHT"
     var status="STOPPED"
     var reason="NONE"
@@ -1530,18 +1575,20 @@ func perform(_ dir:URL,_ test:Bool,verbose:Bool=false) -> String {
     do {
         try checkpoint(dir,"PREFLIGHT",&stage)
         try freeSpace(dir)
-        try measurement(dir,test,&stage,verbose:verbose,timing:timing)
+        try measurement(dir,test,&stage,diagnostics,verbose:verbose,timing:timing)
         try cancellation.check()
         status=test ? "PACKAGE_CPU_EXACT" : (recordingBuild ? "CAPTURE_REQUIRES_REVIEW" : "UNTRACED_CONTROL_OUTPUTS_EXACT")
     } catch {
         if let stop=error as? Stop {reason=String(describing:stop)} else {reason="IO_OR_FORMAT"}
         if reason != "cancelled" && reason != "unreaped" && reason != "storage" {
-            try? save(dir.appendingPathComponent("private-sizes.json"),storageSummary(dir))
+            diagnostics.attempt(.sizes) {try save(dir.appendingPathComponent("private-sizes.json"),storageSummary(dir))}
         }
-        try? save(dir.appendingPathComponent("private-error.json"),["stage":stage,"error":String(describing:error)])
+        var detail:Obj=["stage":stage,"error":String(describing:error)]
+        if !diagnostics.issues.isEmpty {detail["diagnostic_write_failures"]=diagnostics.issues}
+        diagnostics.attempt(.details) {try save(dir.appendingPathComponent("private-error.json"),detail)}
     }
     if verbose && !fm.fileExists(atPath:dir.appendingPathComponent("verbose.json").path) {
-        try? saveVerbose(dir,test,stage,timing)
+        diagnostics.attempt(.verbose) {try saveVerbose(dir,test,stage,timing)}
     }
     do {
         let finished=(try? object(dir.appendingPathComponent("private-output-check.json"))) ?? [:]
@@ -1562,7 +1609,7 @@ func perform(_ dir:URL,_ test:Bool,verbose:Bool=false) -> String {
             "literal_missing":screening["missing_literals"] as? Int ?? -1,
             "literal_duplicates":screening["duplicate_literals"] as? Int ?? -1,
             "coreml_rows":screening["coreml_rows"] as? Int ?? -1,"table_status_counts":coverage,"placement":"UNRESOLVED"] as Obj)
-    } catch {return "STOPPED"}
+    } catch {diagnostics.failed(.receipt,error);return "STOPPED"}
     return status
 }
 func fresh() throws -> URL {
@@ -1584,7 +1631,11 @@ guard let options=ControlOptions.parse(Array(CommandLine.arguments.dropFirst()))
 if options.package {
     let destination:URL
     do {destination=try fresh()} catch {print("STOPPED");exit(2)}
-    let status=perform(destination,true,verbose:options.verbose)
+    let diagnostics=DiagnosticWrites()
+    let status=perform(destination,true,diagnostics,verbose:options.verbose)
+    if !diagnostics.issues.isEmpty {
+        try? FileHandle.standardError.write(contentsOf:Data((diagnostics.warning+"\n").utf8))
+    }
     print(status)
     if options.verbose {
         print(fm.fileExists(atPath:destination.appendingPathComponent("verbose.json").path) ?
@@ -1640,17 +1691,20 @@ window.contentView?.addSubview(cancelButton)
 window.contentView?.addSubview(label);window.center();window.makeKeyAndOrderFront(nil)
 terminationGuard.running=true
 DispatchQueue.global(qos:.userInitiated).async {
-    let status=perform(output,false,verbose:verbose)
+    let diagnostics=DiagnosticWrites()
+    let status=perform(output,false,diagnostics,verbose:verbose)
+    let warning=diagnostics.warning
+    let receiptFailed=diagnostics.issues.contains(where:{$0.hasPrefix("receipt:")})
     DispatchQueue.main.async {
         window.orderOut(nil)
         let info=NSAlert()
         info.messageText=status=="STOPPED" ? "Stopped. No automatic retry." : (recordingBuild ? "Control capture ready for independent review." : "Control outputs matched. No trace recorded.")
         let detail=output.appendingPathComponent("verbose.json")
         let detailPresent=verbose && fm.fileExists(atPath:detail.path)
-        info.informativeText="No placement is certified. Keep this folder private. No retry or upload." +
+        info.informativeText="No placement is certified. Keep this folder private. No retry or upload." + warning +
             (verbose ? (detailPresent ? " Verbose report separates exported XML counts, missing evidence and name hints.":" Verbose report unavailable."):"")
         info.runModal()
-        var receipts=[output.appendingPathComponent("return.json")]
+        var receipts=[receiptFailed ? output:output.appendingPathComponent("return.json")]
         if detailPresent {receipts.append(detail)}
         NSWorkspace.shared.activateFileViewerSelecting(receipts)
         // The direct launcher propagates this status, not merely whether

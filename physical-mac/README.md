@@ -45,9 +45,23 @@ For observer mismatches, the Python recorder saves a private
 `private-observer-screen.json`. Look at the first flagged line and the
 footer separately. A text banner can break strict JSON replay even when
 all 76 expected paired events (68 for a single control) are present. A
-completion count alone says nothing about drops. The Swift app saves
+completion count alone says nothing about drops. The Swift app attempts to save
 `observer-failure.json` on replay failure with line positions and bounded
-categories; its Foundation parser is not a duplicate-key audit.
+categories; its Foundation parser is not a duplicate-key audit. If that
+write also fails, the original stop remains primary. Look for an
+**Incomplete local diagnostics** warning in the app and, when available,
+`diagnostic_write_failures` in the private error report. A pre-existing file
+is not overwritten or evidence of a successful write. The app attempts
+the independent export even after a replay error; cancellation or an
+unreaped child process takes priority. A missing final receipt is a stop.
+
+The live readiness ping only checks the observed marker pair. During
+strict replay each ping's begin and end must identify one positive integer
+process ID. Different pings may use different processes. Workload events
+must identify the producer. Neither a Boolean nor a floating-point
+Foundation number counts as an integer PID, even if it converts to one.
+The native synthetic fixture exercises the same replay and error handoff
+with local files and a simulated export, not live device attribution.
 
 ## Single entry point (local review build)
 

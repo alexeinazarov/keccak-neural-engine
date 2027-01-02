@@ -29,7 +29,12 @@ class NativeContract(unittest.TestCase):
         self.assertIn(contract.fragment(app,"func readLines(","func ping("),fixture)
         self.assertIn("try observerFixture(root)",fixture)
         self.assertIn('let lines=try readLines(d.appendingPathComponent("observer.ndjson"),true)',app)
-        self.assertIn('try? save(d.appendingPathComponent("observer-failure.json"),observerFailure(d,doc,missedTail,reason))',app)
+        self.assertIn('try save(d.appendingPathComponent("observer-failure.json"),observerFailure(d,doc,missedTail,reason))',fixture)
+        self.assertIn('try replayAndExport(d,doc,orderHash,missedTail,&stage,diagnostics,',app)
+        self.assertIn('diagnostics.attempt(.observer)',fixture)
+        self.assertIn('diagnostics.attempt(.export)',fixture)
+        self.assertIn('diagnostics.failed(.receipt,error);return "STOPPED"',app)
+        self.assertIn('No retry or upload." + warning',app)
         for option in ("verboseOff","verboseOn","verboseTimeout","verboseStrictTimeout","verboseForeign","verboseLayout","verboseNoOutput","verboseMissingEcho"):
             self.assertIn('"'+option+'"',fixture)
         self.assertIn("ControlOptions.parse(Array(CommandLine.arguments.dropFirst()))",app)

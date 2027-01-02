@@ -221,6 +221,90 @@ func observerFixture(_ root:URL) throws {
             try require(issues[mode=="invalid-utf8" ? "BAD_UTF8":"NON_OBJECT"]==1)
         }
     }
+    // Cross replay, export and output failures. Real strict replay and real
+    // exclusive file writes, synthetic observer bytes and no hardware access.
+    doc["order_sha256"]="test-order"
+    for mode in ["success","header","both","stale","missing-tail","export-only",
+                 "cancel","unreaped","late-cancel","late-unreaped","io"] {
+        let d=root.appendingPathComponent("handoff-"+mode)
+        try folder(d)
+        let log=d.appendingPathComponent("observer.ndjson")
+        let detail=d.appendingPathComponent("observer-failure.json")
+        let exportFile=d.appendingPathComponent("private-export-failure.json")
+        let noReplay=mode=="cancel" || mode=="unreaped"
+        let clean=mode=="success" || mode=="export-only"
+        try save(d.appendingPathComponent("pings.json"),["pre":tokens[0],"post":tokens[4]])
+        if mode != "io" {
+            let donor=clean ? "clean":"count-only"
+            try fm.copyItem(at:root.appendingPathComponent("observer-"+donor).appendingPathComponent("observer.ndjson"),to:log)
+        }
+        let sentinel=Data("PRIVATE_UNTOUCHED".utf8)
+        if mode=="stale" {
+            for target in [detail,exportFile] {try sentinel.write(to:target,options:.withoutOverwriting)}
+        }
+        let diag=DiagnosticWrites()
+        var stage="START",exports=0,caught:Error?
+        do {
+            try replayAndExport(d,doc,"test-order",mode=="missing-tail",&stage,diag,begin:{ step in
+                step="OBSERVER_REPLAY"
+                if mode=="cancel" {throw Stop.cancelled}
+                if mode=="unreaped" {throw Stop.unreaped}
+            },export:{ step in
+                exports+=1
+                step="EXPORT"
+                if mode=="late-cancel" {throw Stop.cancelled}
+                if mode=="late-unreaped" {throw Stop.unreaped}
+                if ["stale","both","export-only"].contains(mode) {throw Stop.timeout}
+            })
+        } catch {caught=error}
+        try require(exports==(noReplay ? 0:1))
+        let stop=caught as? Stop
+        switch mode {
+        case "success": try require(caught==nil)
+        case "cancel","late-cancel": try require(stop == .cancelled)
+        case "unreaped","late-unreaped": try require(stop == .unreaped)
+        case "export-only": try require(stop == .timeout && stage=="EXPORT")
+        case "io": try require(caught != nil && stop==nil && stage=="OBSERVER_REPLAY")
+        case "missing-tail": try require(stop == .observer && stage=="TAIL")
+        default: try require(stop == .observer && stage=="OBSERVER_REPLAY")
+        }
+        try require(fm.fileExists(atPath:detail.path)==(!noReplay && !clean))
+        try require(fm.fileExists(atPath:exportFile.path)==["stale","both","export-only","late-cancel","late-unreaped"].contains(mode))
+        if mode=="stale" {
+            for target in [detail,exportFile] {try require(try Data(contentsOf:target)==sentinel)}
+            try require(diag.issues.count==2 && diag.issues[0].hasPrefix("observer:") && diag.issues[1].hasPrefix("export:"))
+            try require(!diag.warning.contains("PRIVATE") && !diag.warning.contains(d.path))
+        } else {
+            try require(diag.warning.isEmpty)
+            if !noReplay && !clean {
+                let report=try object(detail)
+                try require(report["replay_reason"] as? String==(mode=="io" ? "OTHER_REPLAY_ERROR":"STRICT_OBSERVER"))
+            }
+        }
+    }
+    // NSNumber bridging alone admits integral doubles and even true as 1.
+    // Test the typed predicate separately, without a header masking the bug.
+    let pair=Array(rows.prefix(2))
+    for wrong in [NSNumber(value:12),NSNumber(value:true),NSNumber(value:11.0),NSNull(), "11" as NSString] as [Any] {
+        var changed=pair
+        changed[1]["processID"]=wrong
+        try require(!checkMarkers(changed,tokens[0],"ping",1))
+        try require(checkMarkers(changed,tokens[0],"ping",1,readinessOnly:true))
+    }
+    var absent=pair
+    absent[0].removeValue(forKey:"processID")
+    try require(!checkMarkers(absent,tokens[0],"ping",1))
+    let work=Array(rows[10..<74])
+    for (number,expected) in [(NSNumber(value:42.0),42),(NSNumber(value:true),1)] {
+        var changed=work
+        for i in changed.indices {changed[i]["processID"]=number}
+        try require(!checkMarkers(changed,tokens[3],"predict",32,expected))
+        try require(!checkMarkers(changed,tokens[3],"predict",32,expected,readinessOnly:true))
+    }
+    let simulated=DiagnosticWrites()
+    simulated.attempt(.details) {throw CocoaError(.fileWriteOutOfSpace)}
+    simulated.failed(.receipt,CocoaError(.fileWriteNoPermission))
+    try require(simulated.issues==["details:OUT_OF_SPACE","receipt:PERMISSION"])
 }
 func checkpointTest(_ root:URL) throws {
     let dir=root.appendingPathComponent("checkpoint")

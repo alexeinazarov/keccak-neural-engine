@@ -3,6 +3,7 @@ from dataclasses import replace
 import hashlib
 import importlib.util
 import json
+import os
 from pathlib import Path
 import sys
 import tempfile
@@ -137,12 +138,16 @@ class DisabledEmitter(unittest.TestCase):
     def test_disabled_is_not_lost(self):
         for rc,reason in [(78,'sentinel_disabled_pre_token'),(0,'readiness_or_ndjson_schema')]:
             with self.subTest(rc=rc),tempfile.TemporaryDirectory() as td:
-                observer = Mock(stdout=[],returncode=0)
-                observer.poll.return_value=None
+                # A real EOF pipe matches the cancel-aware drain's input.
+                reader,writer=os.pipe();os.close(writer)
+                observer=Mock(stdout=os.fdopen(reader,'rb'),returncode=0)
+                observer.poll.return_value=None;observer.wait.return_value=0
+                ping=Mock(returncode=rc);ping.wait.return_value=rc
                 command=Mock()
+                def popen(argv,**kwargs):
+                    return observer if argv[0]=='/usr/bin/log' else ping
                 with patch.object(stream_v2.sys,'platform','darwin'), \
-                     patch.object(stream_v2.sp,'Popen',return_value=observer), \
-                     patch.object(stream_v2.sp,'run',return_value=SimpleNamespace(returncode=rc)), \
+                     patch.object(stream_v2.sp,'Popen',side_effect=popen), \
                      patch.object(stream_v2.time,'sleep'):
                     rec, state = stream_v2.run('fixture','predict',command,Path(td),Path(td)/'none')
                 command.assert_not_called()

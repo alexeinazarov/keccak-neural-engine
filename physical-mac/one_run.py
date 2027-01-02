@@ -99,6 +99,13 @@ def _say(message):
     print('[vvv] '+message, file=sys.stderr)
 
 
+def _stop_notice(message):
+    # A broken diagnostic stream or second interruption must not replace the
+    # already observed stop.
+    try:print(message,file=sys.stderr,flush=True)
+    except (Exception,KeyboardInterrupt):pass
+
+
 def _verbose(enabled, reporter, *args):
     if enabled:
         try:
@@ -463,6 +470,27 @@ def inspect_transport(d, idx, receipt, *, diagnostic=None):
     return 64
 
 
+def screen_and_retain(d,idx,receipt,verbose=False):
+    screening={}
+    complete=False
+    try:
+        n=inspect_transport(d,idx,receipt,diagnostic=screening)
+    except (Exception,KeyboardInterrupt):
+        # Optional diagnostic persistence must not replace the primary failure.
+        if screening:
+            try:write_once(d/'private-xml-screen.json',screening)
+            except (Exception,KeyboardInterrupt):
+                _stop_notice('Private marker diagnostic could not be saved; original marker failure retained.')
+        raise
+    else:
+        if screening:write_once(d/'private-xml-screen.json',screening)
+        complete=True
+    finally:
+        try:_verbose(verbose,_marker_explanation,screening)
+        except KeyboardInterrupt:
+            if complete:raise
+    return n
+
 def controls(work, build, *, traced, phase, verbose=False):
     """One diagnostic recording only, outside the formal commissioning journal."""
     import commission
@@ -543,12 +571,7 @@ def controls(work, build, *, traced, phase, verbose=False):
     need(binding(cell)[1]==key and sha(cell/'order.json')==order_hash
          and sha(template)==idx['template_sha256'],'changed during capture')
     phase[0]='MARKER_CHECK'
-    screening={}
-    try:
-        n=inspect_transport(d,idx,receipt,diagnostic=screening)
-    finally:
-        if screening:write_once(d/'private-xml-screen.json',screening)
-        _verbose(verbose,_marker_explanation,screening)
+    n=screen_and_retain(d,idx,receipt,verbose)
     return dict(calls=32,matched_pairs=16,xml_prediction_tokens=n,
                 known_cpu=2,known_gpu=2,mixed_request='NOT ESTABLISHED',
                 exclusive_ane='NOT DEMONSTRATED',event_loss='UNKNOWN',
@@ -646,6 +669,7 @@ def main(argv=None):
     result=outbound(source,traced,stopped=phase[0])
     print('Private output:',work,flush=True)
     rc=2
+    primary_failed=False
     try:
         # Keep all path-bearing diagnostics private. This directory is never uploaded.
         plan_panel(work)
@@ -662,15 +686,26 @@ def main(argv=None):
         result=validate_return(candidate,source,traced)
         rc=0
     except (Exception,KeyboardInterrupt) as exc:
+        primary_failed=True
+        rc=2
         result=outbound(source,traced,stopped=phase[0])
-        (work/'private-error.txt').write_text(str(exc))
+        try:(work/'private-error.txt').write_text(str(exc))
+        except (Exception,KeyboardInterrupt):
+            _stop_notice(f'Private failure details could not be saved; original stop stage {phase[0]}.')
     finally:
-        private_base(work)
-        write_once(work/'return.json',validate_return(result,source,traced))
-        validate_return(read(work/'return.json'),source,traced)
-        print(result['status'],'| Share only if approved:',work/'return.json')
+        try:
+            private_base(work)
+            write_once(work/'return.json',validate_return(result,source,traced))
+            validate_return(read(work/'return.json'),source,traced)
+            print(result['status'],'| Share only if approved:',work/'return.json')
+        except (Exception,KeyboardInterrupt):
+            # A finalization failure still blocks success, but must not hide an
+            # earlier operational stop or emit a shareable success announcement.
+            if not primary_failed:raise
+            _stop_notice(f'STOPPED at {phase[0]}; return receipt could not be finalized.')
         if phase[0] in STAGES and rc!=0:
-            _verbose(a.vvv,_say,f'Diagnostic stopped at {phase[0]}; later checks are not established.')
+            try:_verbose(a.vvv,_say,f'Diagnostic stopped at {phase[0]}; later checks are not established.')
+            except KeyboardInterrupt:pass
     return rc
 
 

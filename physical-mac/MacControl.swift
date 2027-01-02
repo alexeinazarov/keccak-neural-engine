@@ -1274,9 +1274,19 @@ func measurement(_ d:URL, _ test:Bool, _ stage:inout String,verbose:Bool=false,t
         }
         } catch Stop.observer {
             replayError=Stop.observer
-            try save(d.appendingPathComponent("observer-failure.json"),["status":"OBSERVER_REPLAY_FAILED"])
+            try? save(d.appendingPathComponent("observer-failure.json"),["status":"OBSERVER_REPLAY_FAILED"])
         }
-        try exportTables(d,d.appendingPathComponent("session.trace"),xcrun,&stage,wanted,verbose:verbose)
+        do {
+            try exportTables(d,d.appendingPathComponent("session.trace"),xcrun,&stage,wanted,verbose:verbose)
+        } catch {
+            // Preserve a prior observer failure AND the export stop. A
+            // cancellation or an unreaped process takes precedence.
+            try? save(d.appendingPathComponent("private-export-failure.json"),
+                      ["stage":stage,"error":String(describing:error)])
+            if let stop=error as? Stop, stop == .cancelled || stop == .unreaped {throw error}
+            if let prior=replayError {stage=missedTail ? "TAIL":"OBSERVER_REPLAY";throw prior}
+            throw error
+        }
         if let prior=replayError {stage=missedTail ? "TAIL":"OBSERVER_REPLAY";throw prior}
     }
     if planTimeout {stage="PLAN_TIMEOUT";throw Stop.timeout}
@@ -1318,6 +1328,7 @@ func perform(_ dir:URL,_ test:Bool,verbose:Bool=false) -> String {
         try checkpoint(dir,"PREFLIGHT",&stage)
         try freeSpace(dir)
         try measurement(dir,test,&stage,verbose:verbose,timing:timing)
+        try cancellation.check()
         status=test ? "PACKAGE_CPU_EXACT" : (recordingBuild ? "CAPTURE_REQUIRES_REVIEW" : "UNTRACED_CONTROL_OUTPUTS_EXACT")
     } catch {
         if let stop=error as? Stop {reason=String(describing:stop)} else {reason="IO_OR_FORMAT"}
@@ -1368,7 +1379,8 @@ guard let options=ControlOptions.parse(Array(CommandLine.arguments.dropFirst()))
     print("Use no arguments, --vvv, --package-test, or --package-test --vvv.");exit(2)
 }
 if options.package {
-    let destination=try fresh()
+    let destination:URL
+    do {destination=try fresh()} catch {print("STOPPED");exit(2)}
     let status=perform(destination,true,verbose:options.verbose)
     print(status)
     if options.verbose {
@@ -1377,7 +1389,23 @@ if options.package {
     }
     exit(status=="PACKAGE_CPU_EXACT" ? 0:2)
 }
+// A normal Quit during measurement asks for a controlled stop. Do not
+// let an AppKit success exit race the worker's final receipt.
+final class ControlTermination: NSObject, NSApplicationDelegate {
+    var running=false
+    var completed=false
+    func applicationShouldTerminate(_ sender:NSApplication) -> NSApplication.TerminateReply {
+        if completed {return .terminateNow}
+        if running {
+            cancellation.request(nil)
+            return .terminateCancel
+        }
+        exit(2)
+    }
+}
 let app=NSApplication.shared
+let terminationGuard=ControlTermination()
+app.delegate=terminationGuard
 app.setActivationPolicy(.regular)
 app.activate(ignoringOtherApps:true)
 let ask=NSAlert()
@@ -1389,9 +1417,16 @@ verboseBox.sizeToFit()
 ask.accessoryView=verboseBox
 ask.addButton(withTitle:"Cancel")
 ask.addButton(withTitle:recordingBuild ? "Record controls" : "Check only")
-if ask.runModal() != .alertSecondButtonReturn {exit(0)}
+// Process success is reserved for a completed, requested control.
+if ask.runModal() != .alertSecondButtonReturn {exit(2)}
 let verbose=verboseBox.state == .on
-let output=try fresh()
+let output:URL
+do {output=try fresh()} catch {
+    let warning=NSAlert()
+    warning.messageText="Stopped before measurement. Private output folder unavailable."
+    warning.runModal()
+    exit(2)
+}
 let window=NSWindow(contentRect:NSRect(x:0,y:0,width:500,height:110),styleMask:[.titled],backing:.buffered,defer:false)
 window.title="Mac Control • private diagnostic"
 let label=NSTextField(labelWithString:"Checking prerequisites and running controls. No upload.")
@@ -1400,6 +1435,7 @@ let cancelButton=NSButton(title:"Stop",target:cancellation,action:#selector(Canc
 cancelButton.frame=NSRect(x:405,y:5,width:85,height:30)
 window.contentView?.addSubview(cancelButton)
 window.contentView?.addSubview(label);window.center();window.makeKeyAndOrderFront(nil)
+terminationGuard.running=true
 DispatchQueue.global(qos:.userInitiated).async {
     let status=perform(output,false,verbose:verbose)
     DispatchQueue.main.async {
@@ -1414,6 +1450,11 @@ DispatchQueue.global(qos:.userInitiated).async {
         var receipts=[output.appendingPathComponent("return.json")]
         if detailPresent {receipts.append(detail)}
         NSWorkspace.shared.activateFileViewerSelecting(receipts)
+        // The direct launcher propagates this status, not merely whether
+        // Launch Services could open a window. Only allow the expected mode.
+        let expected=recordingBuild ? "CAPTURE_REQUIRES_REVIEW" : "UNTRACED_CONTROL_OUTPUTS_EXACT"
+        if status != expected {exit(2)}
+        terminationGuard.completed=true
         app.terminate(nil)
     }
 }

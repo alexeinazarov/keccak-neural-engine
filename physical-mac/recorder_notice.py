@@ -235,7 +235,7 @@ def cpu_sample_notice(samples):
     return result
 
 
-def interval_notice(folder,doc,marker):
+def interval_notice(folder,doc,marker,headline=None):
     """Report one unambiguous view, only after reproducing the bounded receipts.
 
     These are the built-in view's PID counts, not a way to repair a missing
@@ -260,8 +260,11 @@ def interval_notice(folder,doc,marker):
         expected[key]=value
     mc.need(mc.same(doc,expected['recorder']) and mc.same(marker,expected['marker']))
     result=ha.capture(folder,expected,marker['private_binding'])
-    mc.need(mc.same(saved,result) and result['marker_assessment']=='MATCHED_STRUCTURED_MARKERS_ONLY'
-            and not result['inconsistencies'])
+    mc.need(mc.same(saved,result))
+    if headline is not None and (folder/'hosted-checks.json').exists():
+        from hosted_decision import recheck
+        headline.append(recheck(folder,doc,result))
+    mc.need(result['marker_assessment']=='MATCHED_STRUCTURED_MARKERS_ONLY' and not result['inconsistencies'])
     check=result['checks']['interval_layout']
     mc.need(check['state']=='OBSERVED')
     views=check['builtin']
@@ -295,6 +298,22 @@ def notice(path):
                     if doc.get('state')=='DIAGNOSTIC_ONLY' and not nominal(doc):doc={}
     except (OSError,ValueError,RecursionError):
         pass
+    # If the final stop could not be persisted, do not announce the
+    # last successful checkpoint as the outcome of that invocation.
+    side=path.with_name('hosted-exit-diagnostics.json')
+    if path.name=='recorder-summary.json' and (side.exists() or side.is_symlink()):
+        try:
+            if side.is_symlink() or not side.is_file():raise ValueError()
+            with side.open('rb') as f:raw=f.read(16385)
+            if len(raw)>16384:raise ValueError()
+            final=json.loads(raw,object_pairs_hook=unique)
+            if (type(final) is not dict or final.get('schema')!='hosted-recorder-exit/1' or
+                final.get('final_recorder_receipt')!='SAVED' or
+                type(final.get('recorder_exit')) is not int or
+                final['recorder_exit']!=(0 if doc.get('state')=='DIAGNOSTIC_ONLY' else 2)):
+                raise ValueError()
+        except (OSError,ValueError,TypeError,RecursionError):
+            return '::notice title=Hosted CPU recorder::state=UNVERIFIED final_receipt=UNVERIFIED'
     fields={}
     for key,allowed in ENUMS.items():
         value=doc.get(key)
@@ -319,6 +338,7 @@ def notice(path):
     if doc.get('coverage') in ('PARTIAL','SELECTED_ONLY'):fields['coverage']=doc['coverage']
     if doc.get('stream') in ('REPLAY_ERROR','COHORT_CONFLICT','MATCHED','INVENTORY_ERROR'):fields['stream']=doc['stream']
     fields.update(failure_details(doc))
+    headline=[]
     # Reproduce the separate versioned marker receipt from its exact paired
     # aggregates. A malformed, missing or stale receipt cannot imply success.
     try:
@@ -329,14 +349,17 @@ def notice(path):
         if path.name=='recorder-summary.json' and doc:
             marker=check_receipt(path.parent)
             fields.update(marker_fields(marker))
-            try:fields.update(interval_notice(path.parent,doc,marker))
+            try:fields.update(interval_notice(path.parent,doc,marker,headline))
             except Exception:
                 # Missing or stale optional evidence must not hide either
                 # of the independent, already reproduced decisions.
                 fields['builtin_interval_check']='UNVERIFIED'
     except Exception:
         pass
-    return "::notice title=Hosted CPU recorder::"+' '.join(f'{k}={v}' for k,v in fields.items())
+    # Keep the older counters intact, but label their scope. No trace
+    # certification follows from application markers alone.
+    first=(headline[0]+' | legacy_recorder: ') if len(headline)==1 else ''
+    return "::notice title=Hosted CPU recorder::"+first+' '.join(f'{k}={v}' for k,v in fields.items())
 
 
 if __name__=='__main__':

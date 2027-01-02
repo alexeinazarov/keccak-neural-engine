@@ -31,4 +31,10 @@ app="$out/Mac Control.app"
 m="$app/Contents/Resources/manifest.json"
 [[ "$(/usr/bin/plutil -extract source raw "$m")" == "$src" ]] || stop SOURCE
 [[ "$(/usr/bin/plutil -extract profile raw "$m")" == "$profile" ]] || stop PROFILE
-exec /usr/bin/open -n -W "$app"
+# Use the same signed executable as the local checkout launcher. Waiting
+# for a GUI window alone does not assert a successful measurement. Never
+# launch if any pin, code-signing or platform assessment above failed.
+bin="$app/Contents/MacOS/MacControl"
+[[ "$(/usr/bin/plutil -extract CFBundleExecutable raw "$app/Contents/Info.plist")" == MacControl ]] || stop EXECUTABLE
+[[ -f "$bin" && -x "$bin" && ! -L "$bin" ]] || stop EXECUTABLE
+exec "$bin"

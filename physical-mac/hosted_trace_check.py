@@ -45,7 +45,8 @@ def _check_bound_stream(d,idx,receipt,progress,replay):
             if rec is not None and rec['token']==tok:
                 need(json.loads(line).get('processID')==receipt['producer_pid'],'observer producer')
     progress['raw_gate']='LIVE_FLAGS'
-    need(not obs.get('failure') and all(obs.get(k) is True for k in
+    need(not obs.get('failure') and not obs.get('cleanup_issues') and not obs.get('drain_failure')
+         and all(obs.get(k) is True for k in
          ('ready','matched','alive_after','tail_ping')),'observer transport')
     return 64
 
@@ -89,6 +90,52 @@ def check_stream(d,idx,receipt,*,progress=None):
 
 from telemetry_diag import Journal,Stop,diagnose,screen,category,family
 from hosted_progress import RECORD_TOOL_TIMEOUT_SECONDS
+
+def _fixed_log(j,text):
+    """Fixed caller-supplied diagnostic wording only; never let a failed sink
+    replace the recorder failure. The authoritative JSON remains separate."""
+    try:j._safe(j._emit,text)
+    except BaseException:pass
+
+
+def _secondary_fact(j,stage,reason):
+    """Retain bounded, classified secondary failures outside the strict schema."""
+    try:
+        failures=getattr(j,'secondary_failures',[])
+        item=dict(stage=stage,reason=reason)
+        if len(failures)<32 and item not in failures:failures.append(item)
+        j.secondary_failures=failures
+        _fixed_log(j,f'Secondary failure: stage={stage}; reason={item["reason"]}.')
+    except BaseException:pass
+
+
+def _secondary(j,stage,error):
+    _secondary_fact(j,stage,category(error))
+
+
+def _cleanup_facts(j,record,observer):
+    # The observer/command helpers report fixed enums; never print exception
+    # strings, arbitrary tool results, or paths on this channel.
+    allowed={'SIGNAL_ERROR','WAIT_ERROR','WAIT_TIMEOUT','KILL_ERROR','REAP_ERROR','REAP_TIMEOUT',
+             'EXIT_UNVERIFIED','JOIN_ERROR','JOIN_TIMEOUT','DRAIN_ERROR','DRAIN_INCOMPLETE','SETUP_ERROR','LOG_CLOSE_ERROR'}
+    for stage,value in (('RECORD_CLEANUP',record),('OBSERVER_CLEANUP',observer)):
+        issues=value.get('cleanup_issues',[]) if type(value) is dict else []
+        if not issues:continue
+        if type(issues) is not list or len(issues)>16:
+            _secondary_fact(j,stage,'INVALID')
+            continue
+        for reason in issues:
+            _secondary_fact(j,stage,reason if type(reason) is str and reason in allowed else 'INVALID')
+
+
+def _record_failure(record):
+    if record is None:return None
+    if type(record) is not dict:return Stop('RECORD_FAILED')
+    if record.get('reason')=='timeout':return Stop('TIMEOUT')
+    if type(record.get('exit')) is not int or record['exit']!=0 or record.get('cleanup_issues'):
+        return Stop('RECORD_FAILED')
+    return None
+
 
 def count_tokens(d,xml,token):
     return screen(d,xml,token)
@@ -219,35 +266,71 @@ def run(t,j):
     obsdir=d/'observer-private';obsdir.mkdir(mode=0o700)
     calls=d/'traced.json';trace=d/'activity.trace';probe=src/'probe'
     record=None
+    callback_error=None
     verified_receipt=retained_index=verified_receipt_stamp=None
     try:
         j.mark('OBSERVER_START')
         def once():
-            need(report['record_attempts']==0,'single recording only')
-            report['record_attempts']=1
-            j.mark('RECORD')
-            result=invoke(['/usr/bin/xcrun','xctrace','record',*options,'--output',str(trace),
-                           '--time-limit','45s','--launch','--',str(probe),'predict',str(src),
-                           str(calls),'trace','32'],d/'record.log',RECORD_TOOL_TIMEOUT_SECONDS)
-            report.update(record_ms=int(1000*result['elapsed']),record_result=tool_state(result,trace.is_dir()))
-            j.mark('OBSERVER_TAIL')
-            return result
+            nonlocal record,callback_error
+            try:
+                need(report['record_attempts']==0,'single recording only')
+                report['record_attempts']=1
+                j.mark('RECORD')
+                # Capture the actual parent result BEFORE any subsequent
+                # journal write or observer teardown can fail.
+                record=invoke(['/usr/bin/xcrun','xctrace','record',*options,'--output',str(trace),
+                               '--time-limit','45s','--launch','--',str(probe),'predict',str(src),
+                               str(calls),'trace','32'],d/'record.log',RECORD_TOOL_TIMEOUT_SECONDS)
+                report.update(record_ms=int(1000*record['elapsed']),record_result=tool_state(record,trace.is_dir()))
+                j.mark('OBSERVER_TAIL')
+                return record
+            except BaseException as e:
+                callback_error=e
+                raise
         # One readiness attempt. Allow the consumer a short, fixed startup interval.
-        record,observer=observe(probe,'predict',once,obsdir,calls,ping_attempts=1)
-        report.update(pre_ping=observer.get('ready') is True,post_ping=observer.get('tail_ping') is True,
-                      trace_present=trace.is_dir(),receipt_present=calls.is_file())
-        for ping_key in ('pre_token','post_token'):
-            attempts=observer.get('sentinel_attempts',{}).get(ping_key,[])
-            report[ping_key.split('_')[0]+'_ping_result']=next((q for q in
-               ('observed','disabled','producer_error','no_matching_pair') if q in attempts),'unknown')
+        try:
+            observed_record,observer=observe(probe,'predict',once,obsdir,calls,ping_attempts=1)
+        except BaseException as e:
+            # Observer cleanup must not erase a parent timeout or tool failure,
+            # nor a prior exception thrown inside the record callback.
+            primary=_record_failure(record)
+            _cleanup_facts(j,record,{})
+            if primary is not None or callback_error is not None and callback_error is not e:
+                _secondary(j,'OBSERVER_LIFECYCLE',e)
+                if callback_error is not None:_secondary(j,'RECORD_CALLBACK',callback_error)
+                raise (primary if primary is not None else callback_error) from None
+            raise
+        if callback_error is not None:
+            primary=_record_failure(record)
+            if primary is None:raise callback_error
+            _secondary(j,'RECORD_CALLBACK',callback_error)
+        elif record is not None:
+            need(record==observed_record,'observer record result changed')
+        if record is None:record=observed_record
+        _cleanup_facts(j,record,observer)
+        try:
+            report.update(pre_ping=observer.get('ready') is True,post_ping=observer.get('tail_ping') is True,
+                          trace_present=trace.is_dir(),receipt_present=calls.is_file())
+            for ping_key in ('pre_token','post_token'):
+                attempts=observer.get('sentinel_attempts',{}).get(ping_key,[])
+                report[ping_key.split('_')[0]+'_ping_result']=next((q for q in
+                   ('observed','disabled','producer_error','no_matching_pair') if q in attempts),'unknown')
+        except BaseException as extra:
+            primary=_record_failure(record)
+            if primary is None:raise
+            _secondary(j,'OBSERVER_REPORT',extra)
+            raise primary from None
         # A failed recorder or invalid receipt cannot become a pass. Still inspect
         # safely retained files from this attempt. Never retry or export a timed-out child.
         receipt={}
         try:
             if not report['record_attempts']:raise Stop('PRE_PING')
+            primary=_record_failure(record)
+            if primary is not None:
+                try:j.mark('RECORD_CHECK')
+                except BaseException as extra:_secondary(j,'RECORD_CHECK_WRITE',extra)
+                raise primary
             j.mark('RECORD_CHECK')
-            if record.get('reason')=='timeout':raise Stop('TIMEOUT')
-            if record['exit']!=0:raise Stop('RECORD_FAILED')
             if not calls.is_file():raise Stop('NO_RECEIPT')
             j.mark('VERIFY_OUTPUTS')
             need(binding(src)[1]==key and sha(probe)==env['binary_sha256'],'binding changed')
@@ -282,11 +365,15 @@ def run(t,j):
             verified_receipt_stamp=stamp
         except Exception as e:
             report['producer_error']=dict(stage=report['phase'],reason=category(e))
-            j.flush()
-            if not report['record_attempts'] or record.get('exit')!=0 or record.get('reason')=='timeout':
-                from observer_census import observe
-                try:report['observer_screen']=observe(d,dict(observer=observer,observer_files=files(obsdir,obsdir)),{},paired=False)
-                except Exception:report['observer_screen']=dict(state='UNAVAILABLE')
+            try:j.flush()
+            except BaseException as extra:_secondary(j,'PRODUCER_ERROR_WRITE',extra)
+            if not report['record_attempts'] or _record_failure(record) is not None:
+                try:
+                    from observer_census import observe
+                    report['observer_screen']=observe(d,dict(observer=observer,observer_files=files(obsdir,obsdir)),{},paired=False)
+                except BaseException as extra:
+                    report['observer_screen']=dict(state='UNAVAILABLE')
+                    _secondary(j,'FAILED_RECORD_OBSERVER_SCREEN',extra)
                 raise
             if not isinstance(receipt,dict):receipt={}
         def measured_stream(folder,index,data):
@@ -330,9 +417,11 @@ def run(t,j):
                     j.marker_binding=recheck_marker_inputs(d,trace,calls,verified_receipt_stamp,
                                                            verified_receipt,retained_index,report,dual.native_proof,
                                                            index_stamp=index_stamp)
-        except Exception:
-            # A diagnostic failure cannot replace the original recorder outcome.
-            pass
+        except BaseException as secondary:
+            # A diagnostic failure cannot replace an already-active recorder
+            # error. An otherwise unhandled interruption still stops the run.
+            if exc is None and not isinstance(secondary,Exception):raise
+            _secondary(j,'DUAL_FINALIZATION',secondary)
 
 
 def inner_point_diagnostics(context):
@@ -402,23 +491,57 @@ def builtin_interval_diagnostics(context):
 
 
 def main():
-    os.umask(0o077)
-    t=Path(os.environ['RUNNER_TEMP']).resolve()
-    need(len(sys.argv)==2 and Path(sys.argv[1])==t and not t.is_relative_to(ROOT.parent),'unexpected root')
-    d=t/'compatibility-receipt'
-    need(d.is_dir() and not d.is_symlink(),'private output')
-    path=d/'recorder-summary.json'
-    if path.exists() or path.is_symlink():return 2
-    from hosted_progress import HostedJournal
-    j=HostedJournal(path,sink=sys.stderr)
+    try:
+        os.umask(0o077)
+        t=Path(os.environ['RUNNER_TEMP']).resolve()
+        need(len(sys.argv)==2 and Path(sys.argv[1])==t and not t.is_relative_to(ROOT.parent),'unexpected root')
+        d=t/'compatibility-receipt'
+        need(d.is_dir() and not d.is_symlink(),'private output')
+        path=d/'recorder-summary.json'
+        if path.exists() or path.is_symlink():return 2
+        from hosted_progress import HostedJournal
+        j=HostedJournal(path,sink=sys.stderr)
+    except BaseException as e:
+        try:print(f'Hosted recorder initialization failed; reason={category(e)}.',file=sys.stderr,flush=True)
+        except BaseException:pass
+        return 2
+    receipt_saved=True
+    exit_reason='NONE'
+    rc=2
+    def stop_preserving(e):
+        nonlocal rc,receipt_saved,exit_reason
+        rc=2
+        exit_reason=category(e)
+        try:
+            j.stop(e)
+            receipt_saved=True
+        except BaseException as extra:
+            # Journal.stop mutates memory before writing. Retain the original
+            # reason if its write fails; never claim stale bytes are final.
+            receipt_saved=False
+            j.data.update(state='STOPPED',reason=exit_reason)
+            _secondary(j,'FINAL_RECORDER_WRITE',extra)
     try:
         run(t,j)
         from recorder_notice import nominal
-        if not nominal(read(path)):raise Stop('CONFLICT')
+        from marker_calibration import same
+        from marker_calibration import bounded_document
+        persisted,accepted_digest=bounded_document(path,1024**2)
+        # A nominal file alone is insufficient if it is not the final
+        # in-memory journal of this invocation.
+        if not nominal(j.data) or not same(persisted,j.data):raise Stop('CONFLICT')
         rc=0
-    except BaseException as e:
-        j.stop(e)
-        rc=2
+    except BaseException as e:stop_preserving(e)
+    optional_interrupted=False
+    def optional_failure(stage,extra):
+        nonlocal optional_interrupted
+        _secondary(j,stage,extra)
+        # Ordinary diagnostic errors stay non-authoritative. An interruption
+        # on an otherwise successful run cannot become a green exit; if a
+        # primary error already exists, preserve it and skip later diagnostics.
+        if not isinstance(extra,Exception):
+            optional_interrupted=True
+            if rc==0:stop_preserving(extra)
     marker=inner=builtin=None
     # Bind output bytes when they are retained, independently of optional
     # subsequent analysis. Never echo these local receipt digests to console.
@@ -426,54 +549,112 @@ def main():
     def assessment_stamp(key,path):
         try:
             if path.is_file() and not path.is_symlink():stamps[key]=sha(path)
-        except Exception:pass
+        except BaseException as extra:optional_failure('ASSESSMENT_STAMP',extra)
     assessment_stamp('recorder',path)
     if getattr(j,'marker_dual',None) is not None:assessment_stamp('dual',d/'dual-path-diagnostics.json')
     # Separate marker-only receipt and status. Errors here must not change
     # the legacy outcome, its JSON, or its exit code.
-    try:
-        from marker_calibration import make_receipt,fields
-        marker=make_receipt(d,j.data,getattr(j,'marker_dual',{}),getattr(j,'marker_binding','NOT_RECHECKED'))
-        write_once(d/'marker-calibration.json',marker)
-        assessment_stamp('marker',d/'marker-calibration.json')
-        j._safe(j._emit,'Marker-only calibration: '+' '.join(f'{k}={v}' for k,v in fields(marker).items()))
-    except Exception:
-        try:j._safe(j._emit,'Marker-only calibration unavailable; legacy recorder status retained.')
-        except Exception:pass
+    if not optional_interrupted:
+        try:
+            from marker_calibration import make_receipt,fields
+            marker=make_receipt(d,j.data,getattr(j,'marker_dual',{}),getattr(j,'marker_binding','NOT_RECHECKED'))
+            write_once(d/'marker-calibration.json',marker)
+            assessment_stamp('marker',d/'marker-calibration.json')
+            j._safe(j._emit,'Marker-only calibration: '+' '.join(f'{k}={v}' for k,v in fields(marker).items()))
+        except BaseException as extra:
+            optional_failure('MARKER_RECEIPT',extra)
+            _fixed_log(j,'Marker-only calibration unavailable; legacy recorder status retained.')
     # The descriptive inner-point lane runs AFTER the marker decision.
     # No exception, unavailable field or result enters either verdict.
-    if hasattr(j,'inner_context'):
+    if not optional_interrupted and hasattr(j,'inner_context'):
         try:
             inner=inner_point_diagnostics(j.inner_context)
             write_once(d/'inner-point-diagnostics.json',inner)
             assessment_stamp('inner',d/'inner-point-diagnostics.json')
             try:j._safe(j._emit,f'Inner point audit: {inner["state"]}; projections={inner["projection_count"]}; no attribution.')
             except Exception:pass
-        except Exception:pass
+        except BaseException as extra:optional_failure('INNER_RECEIPT',extra)
     # Independently inspect already exported singular and custom interval views.
-    if hasattr(j,'inner_context'):
+    if not optional_interrupted and hasattr(j,'inner_context'):
         try:
             builtin=builtin_interval_diagnostics(j.inner_context)
             write_once(d/'builtin-interval-diagnostics.json',builtin)
             assessment_stamp('builtin',d/'builtin-interval-diagnostics.json')
             try:j._safe(j._emit,f'Interval layout audit: {builtin["state"]}; built-in views={len(builtin["builtin"])}; no attribution.')
             except Exception:pass
-        except Exception:pass
+        except BaseException as extra:optional_failure('INTERVAL_RECEIPT',extra)
+    assessment=None
     # One final independent assessment of the existing same-session outputs.
     # This never changes the legacy result, even if a diagnostic cannot read.
+    if not optional_interrupted:
+        try:
+            from hosted_assessment import capture,console
+            assessment=capture(d,dict(recorder=j.data,dual=getattr(j,'marker_dual',None),
+                               marker=marker,inner=inner,builtin=builtin,panel=getattr(j,'assessment_panel',None)),
+                               getattr(j,'marker_binding','NOT_RECHECKED'),stamps=stamps)
+            write_once(d/'hosted-assessment.json',assessment)
+            try:j._safe(j._emit,'Hosted assessment: '+console(assessment))
+            except Exception:pass
+        except BaseException as extra:
+            optional_failure('ASSESSMENT_RECEIPT',extra)
+            _fixed_log(j,'Hosted assessment unavailable; original recorder status retained.')
+    # A late writer can invalidate a previously valid receipt. Refuse even
+    # whitespace changes to the confirmed bytes after optional diagnostics.
+    def final_check():
+        if rc!=0:return
+        try:
+            current,digest=bounded_document(path,1024**2)
+            if digest!=accepted_digest or not same(current,j.data) or not nominal(current):
+                raise Stop('CONFLICT')
+        except BaseException as exc:stop_preserving(exc)
+    final_check()
+    # Keep status dimensions independent. The marker result can pass on
+    # validated typed rows while the full trace is still missing evidence.
+    decision=None
+    if assessment is not None and receipt_saved and not optional_interrupted:
+        try:
+            from hosted_decision import summary
+            from marker_calibration import same
+            need(same(read(d/'hosted-assessment.json'),assessment),'changed assessment')
+            need(same(read(path),j.data),'changed final recorder receipt')
+            decision=summary(rc,j.data,marker or {},assessment)
+            write_once(d/'hosted-checks.json',decision)
+            need(same(read(d/'hosted-checks.json'),decision),'changed checks')
+        except BaseException as extra:
+            decision=None
+            optional_failure('CHECKS_RECEIPT',extra)
+    final_check()
+    phase='UNKNOWN'
     try:
-        from hosted_assessment import capture,console
-        assessment=capture(d,dict(recorder=j.data,dual=getattr(j,'marker_dual',None),
-                           marker=marker,inner=inner,builtin=builtin,panel=getattr(j,'assessment_panel',None)),
-                           getattr(j,'marker_binding','NOT_RECHECKED'),stamps=stamps)
-        write_once(d/'hosted-assessment.json',assessment)
-        try:j._safe(j._emit,'Hosted assessment: '+console(assessment))
-        except Exception:pass
-    except Exception:
-        try:j._safe(j._emit,'Hosted assessment unavailable; original recorder status retained.')
-        except Exception:pass
-    j.finish_console(rc==0)
-    print(json.dumps({k:j.data[k] for k in ('phase','state','transport')},sort_keys=True))
+        from recorder_notice import PHASES
+        candidate=j.data.get('phase')
+        if type(candidate) is str and candidate in PHASES:phase=candidate
+    except BaseException as extra:optional_failure('TERMINAL_PHASE',extra)
+    if receipt_saved:
+        try:j.finish_console(rc==0)
+        except BaseException as extra:optional_failure('TERMINAL_CONSOLE',extra)
+    else:
+        _fixed_log(j,f'End: stopped at {phase}; reason={exit_reason}; final receipt WRITE_FAILED.')
+    if decision is not None and decision['exit_code']==rc and receipt_saved:
+        try:
+            from hosted_decision import line
+            _fixed_log(j,'Hosted checks: '+line(decision))
+        except BaseException as extra:optional_failure('CHECKS_CONSOLE',extra)
+    final_check()
+    # Normally unchanged machine-readable stdout. A secondary stdout failure
+    # cannot turn a stopped recorder into a success or discard its reason.
+    try:print(json.dumps({k:j.data[k] for k in ('phase','state','transport')},sort_keys=True),flush=True)
+    except BaseException as extra:
+        _secondary(j,'TERMINAL_STDOUT',extra)
+        if rc==0:stop_preserving(extra)
+    if getattr(j,'secondary_failures',None):
+        try:
+            write_once(d/'hosted-exit-diagnostics.json',dict(schema='hosted-recorder-exit/1',
+                recorder_exit=rc,primary_reason=exit_reason,primary_phase=phase,
+                final_recorder_receipt='SAVED' if receipt_saved else 'WRITE_FAILED',
+                secondary_failures=j.secondary_failures))
+        except BaseException:pass
+    final_check()
     return rc
 
 

@@ -1,6 +1,6 @@
 """Diagnostic cohort only. No global logging changes. A second consumer of os_signpost."""
 from pathlib import Path
-import re,threading,subprocess as sp,sys,time,json,secrets,signal
+import re,threading,subprocess as sp,sys,time,json,secrets,signal,os,selectors
 from collections import Counter
 RX=re.compile(r'v2 cap=([a-f0-9]{32}) call=([0-9]+) mode=(predict|gpu|cpu|ping) phase=([BE])\b')
 PRED='subsystem == "org.keccak.study" AND category == "Permutation"'
@@ -101,78 +101,201 @@ def _replay_raw(folder,index,capture,mode,*,progress=None,hosted=False,completio
         progress['raw_gate']='INVENTORY'
         check_inventory()
     return True
+def reap_direct(proc,*,graceful):
+    """Bounded cleanup of the one owned Popen child, never a process group.
+
+    A failed cleanup stays separately observable; it cannot erase the
+    primary recorder/observer error. Detached descendants are not measured.
+    """
+    issues=[]
+    def issue(code):
+        if code not in issues:issues.append(code)
+    if graceful:
+        try:
+            if proc.poll() is None:proc.send_signal(signal.SIGINT)
+        except Exception:issue('SIGNAL_ERROR')
+        try:proc.wait(timeout=3)
+        except sp.TimeoutExpired:issue('WAIT_TIMEOUT')
+        except Exception:issue('WAIT_ERROR')
+    # Force only the direct process we own, without an unbounded wait or
+    # a signal to a process group that may contain other workloads.
+    if not graceful or type(proc.returncode) is not int:
+        try:proc.kill()
+        except Exception:issue('KILL_ERROR')
+        try:proc.wait(timeout=3)
+        except sp.TimeoutExpired:issue('REAP_TIMEOUT')
+        except Exception:issue('REAP_ERROR')
+    if type(proc.returncode) is not int:issue('EXIT_UNVERIFIED')
+    return issues
+
+
 def run(target,mode,command,d,calls,*,ping_attempts=7):
     if sys.platform!='darwin':raise RuntimeError('Darwin observer only')
     cmd=['/usr/bin/log','stream','--signpost','--style','ndjson','--predicate',PRED]
     rows=[];lock=threading.Lock();state={'schema':'observer/2.2-local','argv':cmd,'ready':False,'matched':False}
     f=d/'observer-private.ndjson';err=d/'observer-private.err'
-    # Only public run tokens are used. Raw NDJSON may still include device metadata.
-    with err.open('xb') as el, f.open('xb') as out:
-        p=sp.Popen(cmd,stdout=sp.PIPE,stderr=el)
+    stop=threading.Event();drain_failed=threading.Event();eof=threading.Event()
+    drain_failure=[];cleanup=[]
+    def issue(code):
+        if code not in cleanup:cleanup.append(code)
+    # Reserve raw file first; the drain thread owns its own handle. A stuck
+    # worker must not leave the main thread closing its active file object.
+    with f.open('xb'):pass
+    el=err.open('xb')
+    try:
+        p=t=None
+        def append(line):
+            row=normalized(line)
+            if row:
+                with lock:rows.append(row)
         def drain():
-            for line in p.stdout:
-                out.write(line);out.flush()
-                row=normalized(line)
-                if row:
-                    with lock:rows.append(row)
-        t=threading.Thread(target=drain,daemon=True);t.start()
+            try:
+                # A cancel-aware pipe read remains bounded even if an escaped
+                # descendant keeps stdout open. Never signal that descendant.
+                pending=bytearray()
+                with f.open('ab') as out,selectors.DefaultSelector() as selector:
+                    fd=p.stdout.fileno();selector.register(fd,selectors.EVENT_READ)
+                    while not stop.is_set():
+                        if not selector.select(.1):continue
+                        if stop.is_set():break
+                        chunk=os.read(fd,65536)
+                        if not chunk:
+                            if pending:append(bytes(pending))
+                            eof.set()
+                            break
+                        if out.write(chunk)!=len(chunk):raise OSError('short observer write')
+                        out.flush()
+                        pending.extend(chunk)
+                        at=0
+                        while (end:=pending.find(b'\n',at))>=0:
+                            append(bytes(pending[at:end+1]));at=end+1
+                        if at:del pending[:at]
+                        if len(pending)>128*1024**2:raise ValueError('observer line too large')
+            except BaseException as exc:
+                drain_failure.append('READ_OR_WRITE' if isinstance(exc,Exception) else 'INTERRUPTED')
+                drain_failed.set()
+            finally:
+                try:p.stdout.close()
+                except Exception:
+                    if not drain_failure:drain_failure.append('READ_OR_WRITE')
+                    drain_failed.set()
         def snap():
             with lock:return list(rows)
         def ping(field):
             attempts=[]
             state.setdefault('sentinel_attempts',{})[field]=attempts
             for _ in range(ping_attempts):
-                if p.poll() is not None:break
+                if drain_failed.is_set() or p.poll() is not None:break
                 tok=secrets.token_hex(16)
-                r=sp.run([str(target),'--signpost-ping',tok],stdout=sp.DEVNULL,stderr=el,timeout=4)
-                if r.returncode==78:
-                    # Streaming may still be starting. Retain the original bounded
-                    # readiness window, but never accept a disabled attempt.
+                ping_child=sp.Popen([str(target),'--signpost-ping',tok],stdout=sp.DEVNULL,stderr=el)
+                try:code=ping_child.wait(timeout=4)
+                except BaseException:
+                    for code in reap_direct(ping_child,graceful=False):issue(code)
+                    raise
+                if type(code) is not int:raise ValueError('invalid sentinel exit')
+                if code==78:
                     attempts.append('disabled')
                     time.sleep(.80)
                     continue
-                if r.returncode:
+                if code:
                     attempts.append('producer_error')
                     raise ValueError('sentinel process failed')
                 attempts.append('no_matching_pair')
                 for _ in range(8):
                     time.sleep(.10)
+                    if drain_failed.is_set():return False
                     try:pairs(snap(),tok,'ping',1)
                     except ValueError:continue
                     attempts[-1]='observed'
                     state[field]=tok
                     return True
             if attempts and all(v=='disabled' for v in attempts):
-                state['failure']='sentinel_disabled_'+field
+                state.setdefault('failure','sentinel_disabled_'+field)
             return False
         rec={'exit':None,'reason':'observer_not_ready'}
+        setup=False
         try:
-            if ping_attempts==1:time.sleep(1)
-            state['ready']=ping('pre_token')
-            if state['ready']:
-                rec=command()
-                state['alive_after']=p.poll() is None
-                state['tail_ping']=ping('post_token')
-                if not state['tail_ping']:state.setdefault('failure','tail_sentinel')
-            else:state.setdefault('failure','readiness_or_ndjson_schema')
+            try:
+                p=sp.Popen(cmd,stdout=sp.PIPE,stderr=el)
+                t=threading.Thread(target=drain,daemon=True);t.start()
+                setup=True
+            except Exception:
+                issue('SETUP_ERROR')
+                state.setdefault('failure','observer_setup')
+                stop.set()
+            if setup:
+                if ping_attempts==1:time.sleep(1)
+                state['ready']=ping('pre_token')
+                if state['ready']:
+                    begin=time.monotonic()
+                    try:rec=command()
+                    except (ValueError,sp.TimeoutExpired,OSError) as exc:
+                        # Readiness succeeded; distinguish the recorder callback
+                        # failure from an observer which never started it.
+                        rec=dict(exit=None,reason='timeout' if isinstance(exc,sp.TimeoutExpired)
+                                 else type(exc).__name__,elapsed=time.monotonic()-begin)
+                        state.setdefault('failure','record_callback_failure')
+                    if (type(rec) is not dict or 'exit' not in rec or
+                            rec['exit'] is not None and type(rec['exit']) is not int):
+                        rec=dict(exit=None,reason='invalid_result',elapsed=time.monotonic()-begin)
+                        state.setdefault('failure','invalid_record_result')
+                    state['alive_after']=p.poll() is None
+                    if rec.get('cleanup_issues'):
+                        state['tail_ping']=False
+                        state.setdefault('failure','record_cleanup_unresolved')
+                    else:
+                        state['tail_ping']=ping('post_token')
+                        if not state['tail_ping']:state.setdefault('failure','tail_sentinel')
+                else:state.setdefault('failure','readiness_or_ndjson_schema')
         except (ValueError,sp.TimeoutExpired,OSError) as exc:
-            state['failure']=type(exc).__name__
+            state.setdefault('failure',type(exc).__name__)
         finally:
-            if p.poll() is None:p.send_signal(signal.SIGINT)
-            try:p.wait(timeout=3)
-            except sp.TimeoutExpired:
-                p.kill();p.wait();state['failure']='observer_drain_timeout'
-            t.join(timeout=3)
-            if t.is_alive():state['failure']='observer_incomplete'
-            state['observer_exit']=p.returncode
-    if not state.get('failure') and state.get('alive_after') and rec['exit']==0 and calls.is_file():
+            # Even setup/thread-start failure and cancellation must own a
+            # cleanup attempt. Do not mask an active failure via ordinary
+            # signal/wait/join errors.
+            if p is not None:
+                for code in reap_direct(p,graceful=True):issue(code)
+                state['observer_exit']=p.returncode
+            else:state['observer_exit']=None
+            if t is not None and t.ident is not None:
+                try:t.join(timeout=3)
+                except Exception:issue('JOIN_ERROR')
+                if t.is_alive():
+                    issue('JOIN_TIMEOUT');stop.set()
+                    try:t.join(timeout=1)
+                    except Exception:issue('JOIN_ERROR')
+            elif p is not None:
+                # No running worker owns stdout.
+                stop.set()
+                try:p.stdout.close()
+                except Exception:issue('DRAIN_ERROR')
+            if drain_failure:
+                state['drain_failure']=drain_failure[0];issue('DRAIN_ERROR')
+            if setup and not eof.is_set():issue('DRAIN_INCOMPLETE')
+            if cleanup:
+                state['cleanup_issues']=cleanup
+                state.setdefault('failure','observer_drain_timeout' if 'WAIT_TIMEOUT' in cleanup else
+                                 'observer_incomplete' if 'JOIN_TIMEOUT' in cleanup or 'DRAIN_INCOMPLETE' in cleanup
+                                 else 'observer_cleanup')
+    finally:
+        try:el.close()
+        except Exception:
+            issue('LOG_CLOSE_ERROR')
+            state['cleanup_issues']=cleanup
+            state.setdefault('failure','observer_log_close')
+    if (not state.get('failure') and state.get('alive_after') and type(rec.get('exit')) is int
+            and rec['exit']==0 and calls.is_file()):
         try:
             c=json.loads(calls.read_text())
             if c['mode']!=mode or len(c['calls'])!=32:raise ValueError('calls')
             state['count']=pairs(snap(),c['capture'],mode,32)
             state['phases']=[x for x in snap() if x['token']==c['capture']]
-            if state['observer_exit'] not in (0,-signal.SIGINT,130):raise ValueError('observer exit')
+            if type(state['observer_exit']) is not int or state['observer_exit'] not in (0,-signal.SIGINT,130):raise ValueError('observer exit')
             state['matched']=True
-        except (OSError,KeyError,TypeError,ValueError,RecursionError):state['failure']='workload_endpoints'
-    (d/'observer-tokens.json').write_text(json.dumps(snap(),sort_keys=True))
+        except (OSError,KeyError,TypeError,ValueError,RecursionError):state.setdefault('failure','workload_endpoints')
+    try:(d/'observer-tokens.json').write_text(json.dumps(snap(),sort_keys=True))
+    except OSError:
+        # Keep the actual recorder result even when final receipt I/O fails.
+        state.setdefault('failure','observer_token_write')
+        state['matched']=False
     return rec,state

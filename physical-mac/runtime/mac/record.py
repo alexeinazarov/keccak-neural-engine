@@ -22,13 +22,37 @@ def summarize(path,limit=256*1024**2):
         stack.pop();e.clear()
     return dict(status='rows' if count else 'empty',rows=count,columns=dict(tags),bytes=path.stat().st_size)
 def invoke(args,log,seconds):
-    start=time.monotonic()
-    with log.open('wb') as f:
-        try:
-            rc=sp.run(args,stdout=f,stderr=sp.STDOUT,timeout=max(1,seconds)).returncode
-            return dict(exit=rc,elapsed=time.monotonic()-start)
-        except sp.TimeoutExpired:return dict(exit=None,reason='timeout',elapsed=time.monotonic()-start)
-        except OSError as e:return dict(exit=None,reason=type(e).__name__,elapsed=time.monotonic()-start)
+    from stream_v2 import reap_direct
+    start=time.monotonic();child=f=result=None
+    def failure(reason,issues=()):
+        value=dict(exit=None,reason=reason,elapsed=time.monotonic()-start)
+        if issues:value['cleanup_issues']=list(issues)
+        return value
+    try:
+        f=log.open('wb')
+        child=sp.Popen(args,stdout=f,stderr=sp.STDOUT)
+        rc=child.wait(timeout=max(1,seconds))
+        if type(rc) is not int:result=failure('invalid_result',reap_direct(child,graceful=False))
+        else:result=dict(exit=rc,elapsed=time.monotonic()-start)
+    except sp.TimeoutExpired:
+        result=failure('timeout',reap_direct(child,graceful=False) if child is not None else ())
+    except OSError as e:
+        result=failure(type(e).__name__,reap_direct(child,graceful=False) if child is not None else ())
+    except BaseException:
+        if child is not None:reap_direct(child,graceful=False)
+        raise
+    finally:
+        if f is not None:
+            try:f.close()
+            except Exception:
+                # A log-close failure is later than the child result; keep the
+                # primary timeout/nonzero status, and never permit a nominal
+                # successful export to hide this missing diagnostic evidence.
+                if result is not None:
+                    result.setdefault('cleanup_issues',[]).append('LOG_CLOSE_ERROR')
+                    if result['exit']==0:
+                        result.update(exit=None,child_exit=0,reason='log_close_error')
+    return result
 def census(d,trace,seconds=180,*,journal=None,profile='full',secondary=30,audit=None):
     from telemetry_diag import order,tool_state,Stop
     if profile not in ('full','primary'):raise ValueError('bad profile')
@@ -186,14 +210,30 @@ def record(run,mode,template,key):
     else:r['record']=launch_capture()
     r['trace_present']=trace.exists();r['workload_receipt']=sha(calls) if calls.exists() else None
     r['valid_record']=r['record']['exit']==0 and trace.exists() and calls.is_file()
+    if not combined:
+        # Distinguish an intact capture from completion of the requested export.
+        # Keep a fail-closed index even if census raises before it can return.
+        r['capture_valid']=r['valid_record']
+        r['valid_record']=False
+        r['export_status']='NOT_RUN'
     dump(d/'index.json',r)
     if trace.exists() and r['record']['exit']==0:
+        if not combined:
+            r['export_status']='INCOMPLETE'
+            dump(d/'index.json',r)
         r.update(census(d,trace))
         if combined:
             try:eligible(run,r,read(calls),d)
             except Exception as e:
                 r.update(eligibility='blocked',failure=type(e).__name__,valid_record=False)
             else:r['eligibility']='transport_checked_semantics_pending'
+        else:
+            statuses=[t.get('status') for t in r.get('tables',[])]
+            complete=(r.get('status')=='enumerated' and
+                      any(s in ('rows','empty') for s in statuses) and
+                      all(s in ('rows','empty','outside_filter') for s in statuses))
+            r['export_status']='SELECTED_COMPLETE' if complete else 'FAILED'
+            r['valid_record']=r['capture_valid'] and complete
         dump(d/'index.json',r)
     print(key,'exit',r['record']['exit'],'receipt',bool(r['workload_receipt']),'schemas',collections.Counter(z['status'] for z in r.get('tables',[])))
     return r

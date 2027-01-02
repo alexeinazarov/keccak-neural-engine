@@ -120,7 +120,8 @@ def main():
         n=safe_archive(out,archive,omit_diagnostics=a.profile in ('strict','adaptive'));print(f'Private review required before sharing {archive} ({n} files). Keep {out} private.')
     complete='error' not in run and results and len(results)==len(cells)
     controls=all(r.get('cpu_exit')==0 and (r.get('gpu_exit')==0 or (a.profile in ('strict','adaptive') and r.get('gpu_status')=='NOT_EXPOSED')) for r in results if r['label']=='Control')
-    if any(v!=0 for r in results for v in r.get('diagnostics',{}).values()):
+    diagnostics_complete=all(v==0 for r in results for v in r.get('diagnostics',{}).values())
+    if not diagnostics_complete:
         print('Incomplete diagnostics. Retain private files for review. No placement verdict.',file=sys.stderr)
-    return 0 if complete and controls and all(r['passed'] for r in summary['cells']) else 2
+    return 0 if complete and controls and diagnostics_complete and all(r['passed'] for r in summary['cells']) else 2
 if __name__=='__main__':sys.exit(main())

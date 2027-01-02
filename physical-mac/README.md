@@ -2,6 +2,8 @@
 
 **Research status:** exact permutation implementation, the pilot investigator reported evidence consistent with ANE involvement, exclusive execution of all 24 rounds not demonstrated. This version is a candidate for independent review and Mac commissioning, not a released or physically validated product. The frozen [original kit and instructions](https://github.com/alexeinazarov/keccak-neural-engine/tree/b72f882dfd875270ce420f200226b3d70ffa4e7d/physical-mac) remain citable; their eager strict cohort is retired in this candidate.
 
+**[Supervised calibration procedure](../docs/recorder-calibration.md).** One launcher can gather evidence; no file certifies an unfamiliar setup. Establish coverage with known controls, then stop for review before testing a target.
+
 ## One-time table inventory (standalone RECORD app only)
 
 Tick **Once per setup** when approving the first recording. This is separate

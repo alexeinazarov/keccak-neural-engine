@@ -35,7 +35,7 @@ def envelope(rows,*,include_readiness=True):
         x=1000000+400000*i;y=x+50000
         calls.append(dict(index=i,start_absolute=x,end_absolute=y,
                           start_continuous=x+500,end_continuous=y+500,start_ns=x*2,end_ns=y*2,exact=True))
-    return dict(schema='pid-control-capture/1',pid=PID,readiness_nonce=NONCE,timebase_numer=2,timebase_denom=1,
+    return dict(schema='pid-control-capture/1',pid=PID,readiness_nonce=NONCE,timebase_numer=2,timebase_denom=1,wall_resolution_ns=1,
                 anchors=anchors,calls=calls,logger_started=True,sentinel_seen=True,
                 logger_stopped_before_child_exit=True,capture_state='COMPLETE',capture_complete=True,
                 rejected_log_lines=0,foreign_log_lines=0,malformed_log_lines=0,truncated_log_bytes=0,
@@ -171,4 +171,79 @@ class PIDTests(unittest.TestCase):
             proc=subprocess.run(cli,input=raw,capture_output=True)
             self.assertNotEqual(proc.returncode,0)
             self.assertEqual(json.loads(proc.stdout)['stage'],'INPUT_FILE')
+    def coarse_capture(self,step=100):
+        cap=envelope(successes())
+        cap['wall_resolution_ns']=1000
+        cap['anchors']=[]
+        for phase,base in [('before',900000),('after',4000000)]:
+            for i in range(4):
+                x=base+i*step
+                cap['anchors'].append(dict(phase=phase,absolute_before=x-10,continuous=x+500,
+                    absolute_after=x+10,wall_ns=(EPOCH+x*2)//1000*1000))
+        return cap
+    def test_microsecond_truncation_counterexample_and_cli(self):
+        cap=self.coarse_capture()
+        out=a.analyze(cap);d=out['wall_calibration']
+        self.assertEqual(d['resolution_state'],'VALID_1US')
+        self.assertEqual(d['selected_model'],'MICROSECOND_TRUNCATION_HYPOTHESIS')
+        self.assertEqual(d['original']['combined'],dict(state='WALL_ORDER_CONFLICT',width_ns=0,separation_ns=560))
+        self.assertEqual(d['corrected']['combined'],dict(state='FEASIBLE',width_ns=441,separation_ns=0))
+        self.assertEqual(d['corrected']['before'],d['corrected']['after'])
+        self.assertEqual(d['corrected']['phase_separation_direction'],'OVERLAP')
+        self.assertEqual(d['elapsed_ns'],(4000300+10-900000+10)*2)
+        self.assertEqual(d['original_policies']['ZERO']['state'],'CLOCK_DISCONTINUITY')
+        self.assertEqual(out['mappings']['wall']['policies']['ZERO']['single_calls'],6)
+        self.assertEqual(out['mappings']['wall']['policies']['ZERO']['guard_ns'],0)
+        self.assertEqual(out['mappings']['wall']['policies']['XU_FIXED']['guard_ns'],100000)
+        self.assertEqual(out['mappings']['wall']['policies']['MEASURED']['state'],'ORIGINAL_GUARD_UNAVAILABLE')
+        self.assertEqual(out['mappings']['mach']['measured_width_ns'],40)
+        self.assertEqual(out['placement'],'UNRESOLVED')
+        proc=subprocess.run([sys.executable,str(TOOLS/'pid_log_analysis.py'),'-'],
+                            input=json.dumps(cap).encode(),capture_output=True,check=True)
+        self.assertEqual(json.loads(proc.stdout),out)
+        self.assertNotIn(str(EPOCH),json.dumps(out))
+    def test_strictly_increasing_coarse_clock_can_still_be_disjoint(self):
+        out=a.analyze(self.coarse_capture(step=750));d=out['wall_calibration']
+        self.assertEqual(d['original']['combined'],dict(state='DISJOINT',width_ns=0,separation_ns=460))
+        self.assertEqual(d['corrected']['combined'],dict(state='FEASIBLE',width_ns=541,separation_ns=0))
+        self.assertEqual(out['mappings']['wall']['policies']['MEASURED']['state'],'ORIGINAL_GUARD_UNAVAILABLE')
+    def test_microsecond_original_feasible_no_new_guard(self):
+        out=a.analyze(self.coarse_capture(step=500));d=out['wall_calibration']
+        self.assertEqual(d['original']['combined'],dict(state='FEASIBLE',width_ns=40,separation_ns=0))
+        self.assertEqual(d['corrected']['combined'],dict(state='FEASIBLE',width_ns=1041,separation_ns=0))
+        self.assertEqual(out['mappings']['wall']['policies']['MEASURED']['guard_ns'],41)
+        self.assertEqual(d['original_policies']['MEASURED']['guard_ns'],41)
+    def test_quantization_does_not_hide_discontinuity(self):
+        cap=self.coarse_capture(step=500)
+        for anchor in cap['anchors'][4:]:anchor['wall_ns']+=2000
+        out=a.analyze(cap);d=out['wall_calibration']
+        self.assertEqual(d['original']['combined'],dict(state='DISJOINT',width_ns=0,separation_ns=1960))
+        self.assertEqual(d['corrected']['combined'],dict(state='DISJOINT',width_ns=0,separation_ns=959))
+        self.assertEqual(d['corrected']['phase_separation_direction'],'BEFORE_BELOW_AFTER')
+        self.assertEqual(out['mappings']['wall']['policies']['ZERO']['state'],'CLOCK_DISCONTINUITY')
+        self.assertEqual(out['mappings']['mach']['policies']['ZERO']['single_calls'],6)
+    def test_unsupported_resolution_and_bad_metadata(self):
+        for value,expected in [(False,'INVALID'),(-1,'INVALID'),(1000.0,'INVALID'),(100,'UNSUPPORTED'),(None,'MISSING')]:
+            cap=self.coarse_capture(step=500);cap['wall_resolution_ns']=value
+            out=a.analyze(cap);d=out['wall_calibration']
+            self.assertEqual(d['resolution_state'],expected)
+            self.assertIsNone(d['corrected'])
+            self.assertEqual(d['original']['combined']['state'],'FEASIBLE')
+            self.assertEqual(out['mappings']['wall']['policies']['ZERO']['state'],'CLOCK_RESOLUTION_UNQUALIFIED')
+        cap=self.coarse_capture();cap['anchors'][-1]['wall_ns']+=1
+        self.assertEqual(a.analyze(cap)['wall_calibration']['resolution_state'],'ANCHOR_GRID_MISMATCH')
+        cap=self.coarse_capture();cap['anchors'].pop()
+        self.assertEqual(a.analyze(cap)['wall_calibration']['resolution_state'],'ANCHOR_COUNT_MISMATCH')
+        cap=self.coarse_capture();cap['wall_resolution_ns']=1
+        out=a.analyze(cap)
+        self.assertEqual(out['wall_calibration']['selected_model'],'ORIGINAL_ZERO_PAD')
+        self.assertEqual(out['mappings']['wall']['policies']['ZERO']['state'],'CLOCK_DISCONTINUITY')
+    def test_coarse_wall_backwards_still_invalid(self):
+        cap=self.coarse_capture()
+        cap['anchors'][3]['wall_ns']-=1000
+        out=a.analyze(cap);d=out['wall_calibration']
+        self.assertEqual(d['corrected']['combined']['state'],'WALL_ORDER_CONFLICT')
+        self.assertEqual(out['mappings']['wall']['policies']['ZERO']['state'],'CLOCK_DISCONTINUITY')
+        self.assertEqual(out['mappings']['mach']['policies']['ZERO']['single_calls'],6)
+
 if __name__=='__main__':unittest.main()

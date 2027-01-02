@@ -16,7 +16,8 @@ import pid_log_capture as p
 HOST = r"""
 import json,os,sys
 def send(x): print(json.dumps(x),flush=True)
-send(dict(type='ready',pid=os.getpid(),timebase_numer=1,timebase_denom=1))
+resolution=int(sys.argv[2])
+send(dict(type='ready',pid=os.getpid(),timebase_numer=1,timebase_denom=1,wall_resolution_ns=resolution))
 for line in sys.stdin:
     if line.startswith('probe '):
         with open(sys.argv[1],'w') as f:f.write(line[6:].strip())
@@ -27,7 +28,7 @@ for line in sys.stdin:
                     send(dict(type='call',index=i,start_continuous=1000+i*10,end_continuous=1001+i*10,start_absolute=1000+i*10,end_absolute=1001+i*10,start_ns=1000+i*10,end_ns=1001+i*10,exact=True))
             for i in range(4):
                 t=(10 if phase=='before' else 2000)+4*i
-                send(dict(type='anchor',phase=phase,absolute_before=t,continuous=t+1,absolute_after=t+2,wall_ns=10**18+t+1))
+                send(dict(type='anchor',phase=phase,absolute_before=t,continuous=t+1,absolute_after=t+2,wall_ns=10**18+((t+1)//resolution)*resolution))
         send(dict(type='done'))
     elif line.strip()=='exit': break
 """
@@ -78,10 +79,10 @@ class PIDCaptureTests(unittest.TestCase):
         self.assertEqual(len(set(xs)),6)
         self.assertIn('index*3',(TOOLS/'PIDControl.swift').read_text())
 
-    def run_mock(self, mode, policy):
+    def run_mock(self, mode, policy, resolution=1):
         with tempfile.TemporaryDirectory() as d:
             token=str(Path(d)/'token')
-            child=sp.Popen([sys.executable,'-u','-c',HOST,token],stdin=sp.PIPE,stdout=sp.PIPE,stderr=sp.DEVNULL)
+            child=sp.Popen([sys.executable,'-u','-c',HOST,token,str(resolution)],stdin=sp.PIPE,stdout=sp.PIPE,stderr=sp.DEVNULL)
             try:
                 def cmd(pid): return [sys.executable,'-u','-c',LOGGER,token,mode,str(pid)]
                 with patch.object(p,'logger_command',cmd),patch.object(p,'HANDSHAKE',.5):
@@ -103,6 +104,7 @@ class PIDCaptureTests(unittest.TestCase):
             result=self.run_mock('ok',policy)
             self.assertTrue(result['capture_complete'])
             self.assertEqual(len(result['calls']),6)
+            self.assertEqual(result['wall_resolution_ns'],1)
             self.assertEqual(result['log_loss'],'UNKNOWN')
             from pid_log_analysis import analyze
             diagnostic=analyze(result)
@@ -119,6 +121,19 @@ class PIDCaptureTests(unittest.TestCase):
         self.assertFalse(result['capture_complete'])
         self.assertEqual(result['calls'],[])
         self.assertEqual(result['capture_reason'],'SENTINEL_UNOBSERVED')
+
+    def test_coarse_clock_integrated(self):
+        from pid_log_analysis import analyze
+        from hosted_pid_control import project
+        capture=self.run_mock("ok","CPU_ONLY",1000)
+        self.assertEqual(capture["wall_resolution_ns"],1000)
+        result=analyze(capture)
+        self.assertEqual(result["wall_calibration"]["resolution_state"],"VALID_1US")
+        self.assertEqual(result["wall_calibration"]["corrected"]["combined"]["state"],"FEASIBLE")
+        self.assertEqual(result["wall_calibration"]["original"]["combined"]["state"],"WALL_ORDER_CONFLICT")
+        hosted=project(p.public_summary(capture,"MEMORY_ONLY",result),0)
+        self.assertEqual(hosted["state"],"PASSED_DIAGNOSTIC_ONLY")
+        self.assertEqual(hosted["analysis"]["mappings"]["wall"]["policies"]["MEASURED"]["state"],"ORIGINAL_GUARD_UNAVAILABLE")
 
     def test_forced_logger_kill(self):
         result=self.run_mock('force','CPU_ONLY')

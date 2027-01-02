@@ -25,6 +25,25 @@ retained. Logger stderr is counted, never saved. Fixed startup notice is
 counted separately. A short tail collects possible delayed messages; loss is
 always UNKNOWN. An unexpected logger exit or forced kill is incomplete. A requested policy is not proof of actual device use.
 
+Clock calibration records the actual `mach_timebase_info` and the
+`clock_getres(CLOCK_REALTIME)` resolution before readiness. Each phase has
+four separate absolute–continuous–wall–absolute samples. A coarse wall
+reading is not an exact nanosecond timestamp. Apple's open-source
+[Libc clock implementation](https://github.com/apple-oss-distributions/Libc/blob/71bbe350ab79eef58113991d817ccc6165061a64/gen/clock_gettime.c#L133-L138)
+implements this clock with a timeval conversion; source precedent is not
+proof that a given host uses that implementation. The analyzer retains
+original bracket results and separately evaluates a resolution-bounded
+hypothesis only when live metadata and all samples support it. Unknown or
+unsupported resolution, a nonaligned lattice, a discontinuity or a
+selected bracket width above 100,000 ns cannot qualify the hosted diagnostic.
+The no-extra-guard (ZERO) comparator and fixed sensitivity guard are unchanged.
+The MEASURED sensitivity retains the original guard or reports unavailable
+if the original bracket was disjoint; this is not a condition for the selected
+ZERO comparator. Neither absolute
+clock values nor fitted offsets are uploaded. Both clock hypotheses may
+be feasible without establishing the timestamp semantics of unified-log
+records, event loss, request completion or device assignment.
+
 The default raw envelope stays in memory; no raw output is printed or stored
 by this script. If retaining raw logs, use an existing trusted local Age install
 at /opt/homebrew/bin/age or /usr/local/bin/age, an approved public recipient,

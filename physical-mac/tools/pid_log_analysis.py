@@ -111,20 +111,69 @@ def inventory(rows,base,capture):
                 collector_exclusions=collector,key_type_counts={k:dict(v) for k,v in types.items()},
                 distinct_unknown_keys=len(unknown_keys),distinct_identity_values={k:len(v) for k,v in ids.items()})
 
+def wall_calibration(raw,numer,denom,resolution):
+    """No clock fit or event tolerance adjustment from log observations.
+
+    Apple Libc 71bbe350ab79eef58113991d817ccc6165061a64 gen/clock_gettime.c:
+    realtime delegates to gettimeofday; clock_getres reports one microsecond.
+    Apple XNU f6217f891ac0bb64f3d375211650a4c1ff8ca1ea osfmk/kern/clock.c:
+    integer conversion to microseconds. This is a scoped truncation hypothesis,
+    not a calibrated guarantee for every Darwin build or wall timestamp.
+    """
+    before=[a for a in raw if a['phase']=='before'];after=[a for a in raw if a['phase']=='after']
+    def ordered(seq,strict):
+        return all(a['wall_ns']<b['wall_ns'] if strict else a['wall_ns']<=b['wall_ns']
+                   for a,b in zip(seq,seq[1:]))
+    def geometry(seq, q, strict):
+        # Original exact wall-value arithmetic (q=1) retained unchanged.
+        # With the explicit microsecond hypothesis, wall_ns is the lower
+        # edge of a truncated value [w,w+999]. Absolute endpoints are converted
+        # outward; one extra upper-end tick allows for the integer tick bin
+        # containing the final absolute read (lower edge needs no extra tick).
+        bands=[(a['wall_ns']-ceil(a['absolute_after']+(q==1000),numer,denom),
+                a['wall_ns']+(q-1)-floor(a['absolute_before'],numer,denom)) for a in seq]
+        lo,hi=intersect(bands)
+        if not ordered(seq,strict):
+            return dict(state='WALL_ORDER_CONFLICT',width_ns=max(0,hi-lo),separation_ns=max(0,lo-hi)),None
+        return dict(state='FEASIBLE' if lo<=hi else 'DISJOINT',
+                    width_ns=max(0,hi-lo),separation_ns=max(0,lo-hi)),(lo,hi)
+    def summary(q,strict):
+        b,bi=geometry(before,q,strict);a,ai=geometry(after,q,strict);c,ci=geometry(raw,q,strict)
+        direction='UNRESOLVED'
+        if bi is not None and ai is not None and bi[0]<=bi[1] and ai[0]<=ai[1]:
+            direction='BEFORE_BELOW_AFTER' if bi[1]<ai[0] else 'AFTER_BELOW_BEFORE' if ai[1]<bi[0] else 'OVERLAP'
+        return dict(before=b,after=a,combined=c,phase_separation_direction=direction),ci
+    original,orig_bounds=summary(1,True)
+    correction=None;corrected_bounds=None
+    if resolution is None:state='MISSING'
+    elif type(resolution) is not int or resolution<=0:state='INVALID'
+    elif resolution not in (1,1000):state='UNSUPPORTED'
+    elif resolution==1:state='VALID_1NS'
+    elif len(before)!=4 or len(after)!=4:state='ANCHOR_COUNT_MISMATCH'
+    elif any(a['wall_ns']%1000 for a in raw):state='ANCHOR_GRID_MISMATCH'
+    else:
+        state='VALID_1US';correction,corrected_bounds=summary(1000,False)
+    model='ORIGINAL_ZERO_PAD' if state=='VALID_1NS' else 'MICROSECOND_TRUNCATION_HYPOTHESIS' if state=='VALID_1US' else 'NONE'
+    selected=orig_bounds if model=='ORIGINAL_ZERO_PAD' else corrected_bounds if model=='MICROSECOND_TRUNCATION_HYPOTHESIS' else None
+    return dict(resolution_state=state,wall_resolution_ns=resolution if type(resolution) is int and resolution in (1,1000) else None,
+                selected_model=model,before_anchors=len(before),after_anchors=len(after),
+                elapsed_ns=ceil(raw[-1]['absolute_after']-raw[0]['absolute_before'],numer,denom),
+                original=original,corrected=correction),orig_bounds,selected
+
 def clocks(capture):
     numer,denom=capture['timebase_numer'],capture['timebase_denom']
     need(uint(numer) and uint(denom) and 0<numer<2**32 and 0<denom<2**32)
     raw=capture['anchors'];need(type(raw) is list and 2<=len(raw)<=64)
     phases=[x['phase'] for x in raw]
     need(set(phases)=={'before','after'} and phases==sorted(phases,key=lambda p:0 if p=='before' else 1))
-    cb=[];wb=[];previous=-1;pc=-1;pw=-1
+    cb=[];previous=-1;pc=-1
     for a in raw:
         lo,c,hi,w=(a[k] for k in ('absolute_before','continuous','absolute_after','wall_ns'))
-        need(all(uint(x) for x in (lo,c,hi,w)) and previous<=lo<=hi and pc<c and pw<w)
-        previous,pc,pw=hi,c,w
+        need(all(uint(x) for x in (lo,c,hi,w)) and previous<=lo<=hi and pc<c)
+        previous,pc=hi,c
         cb.append((c-hi,c-lo))
-        wb.append((w-ceil(hi,numer,denom),w-floor(lo,numer,denom)))
-    clo,chi=intersect(cb);wlo,whi=intersect(wb)
+    clo,chi=intersect(cb)
+    calibration,original_wall,selected_wall=wall_calibration(raw,numer,denom,capture.get('wall_resolution_ns'))
     calls=capture['calls'];need(type(calls) is list and len(calls)==6)
     wins=[];cont=[];previous=-1;pc=-1
     for i,c in enumerate(calls):
@@ -145,14 +194,18 @@ def clocks(capture):
     call_low=max(c['end_continuous']-c['end_absolute'] for c in calls)
     call_high=min(c['start_continuous']-c['start_absolute'] for c in calls)
     cw=ceil(chi-clo,numer,denom) if max(clo,call_low)<=min(chi,call_high) else None
-    ww=whi-wlo if wlo<=whi else None
     def mach(row):
         t=row.get('machTimestamp');need(uint(t) and t>=chi)
         return floor(t-chi,numer,denom),ceil(t-clo,numer,denom)
-    def wall(row):
-        a,b=timestamp(row.get('timestamp'))
-        return a-whi,b-wlo
-    return wins,dict(mach=(mach,cw),wall=(wall,ww))
+    def wall(bounds):
+        if bounds is None or bounds[0]>bounds[1]:return None,None
+        wlo,whi=bounds
+        def convert(row):
+            a,b=timestamp(row.get('timestamp'))
+            return a-whi,b-wlo
+        return convert,whi-wlo
+    return wins,dict(mach=(mach,cw),wall=wall(selected_wall)),calibration,wall(original_wall)
+
 
 def match(interval,wins,padding):
     lo,hi=interval
@@ -217,11 +270,15 @@ def classify(rows,pid):
     return counts,[r for k,r in target if n[k]==1],dict(duplicate_signature_groups=sum(v>1 for v in n.values()),
                                                         rows_in_duplicate_groups=dup)
 
-def map_rows(rows,wins,mapping,width,policy):
+_SAME_WIDTH=object()
+def map_rows(rows,wins,mapping,width,policy,guard_width=_SAME_WIDTH):
     if width is None:return dict(state='CLOCK_DISCONTINUITY'),None
     counts=[0]*len(wins);out=Counter();private=[]
-    if policy=='MEASURED' and width>FIXED:return dict(state='MEASURED_UNCERTAINTY_OVER_CAP'),None
-    pad=0 if policy=='ZERO' else FIXED if policy=='XU_FIXED' else width+1
+    original_guard=guard_width is not _SAME_WIDTH
+    if not original_guard:guard_width=width
+    if policy=='MEASURED' and guard_width is None:return dict(state='ORIGINAL_GUARD_UNAVAILABLE'),None
+    if policy=='MEASURED' and guard_width>FIXED:return dict(state='MEASURED_UNCERTAINTY_OVER_CAP'),None
+    pad=0 if policy=='ZERO' else FIXED if policy=='XU_FIXED' else guard_width+1
     if policy=='MEASURED' and pad>FIXED:return dict(state='MEASURED_UNCERTAINTY_OVER_CAP'),None
     for row in rows:
         try:
@@ -232,7 +289,7 @@ def map_rows(rows,wins,mapping,width,policy):
         except (ValueError,OverflowError,TypeError):ans,i='MALFORMED_CLOCK',None
         out[ans]+=1;private.append((ans,i))
         if i is not None:counts[i]+=1
-    return dict(state='DESCRIPTIVE_ONLY',guard_ns=pad,guard_basis=('MEASURED_WIDTH_SENSITIVITY_ONLY' if policy=='MEASURED' else 'XU_100US_GUARD_SENSITIVITY_ONLY' if policy=='XU_FIXED' else 'UNCERTAINTY_INTERVAL_NO_EXTRA_GUARD'),events=dict(out),call_count=len(wins),
+    return dict(state='DESCRIPTIVE_ONLY',guard_ns=pad,guard_basis=(('ORIGINAL_WIDTH_SENSITIVITY_ONLY' if original_guard else 'MEASURED_WIDTH_SENSITIVITY_ONLY') if policy=='MEASURED' else 'XU_100US_GUARD_SENSITIVITY_ONLY' if policy=='XU_FIXED' else 'UNCERTAINTY_INTERVAL_NO_EXTRA_GUARD'),events=dict(out),call_count=len(wins),
                 missing_calls=sum(c==0 for c in counts),single_calls=sum(c==1 for c in counts),
                 multiple_calls=sum(c>1 for c in counts),unique_assignments=sum(counts)),private
 
@@ -265,12 +322,17 @@ def analyze(capture):
         base['observed_coverage']=bool(observed) and not counts['blank_lines'] and not counts['malformed_lines']
         if not rows or counts['blank_lines'] or status_counts['MALFORMED_SENTINEL']:base['capture_complete']=False
         stage='CLOCKS'
-        wins,mappings=clocks(capture)
+        wins,mappings,wall_meta,original_wall=clocks(capture)
+        base['wall_calibration']=wall_meta
+        wall_meta['original_policies']={p:map_rows(target,wins,*original_wall,p)[0] for p in ('ZERO','XU_FIXED','MEASURED')}
         base['mappings']={};private={}
         for name,(mapping,width) in mappings.items():
             policies={};private[name]={}
             for p in ('ZERO','XU_FIXED','MEASURED'):
-                policies[p],private[name][p]=map_rows(target,wins,mapping,width,p)
+                guard=(original_wall[1] if name=='wall' and wall_meta['selected_model']=='MICROSECOND_TRUNCATION_HYPOTHESIS' else _SAME_WIDTH)
+                policies[p],private[name][p]=map_rows(target,wins,mapping,width,p,guard)
+                if name=='wall' and wall_meta['selected_model']=='NONE':
+                    policies[p]={'state':'CLOCK_RESOLUTION_UNQUALIFIED'}
             base['mappings'][name]=dict(measured_width_ns=width,clock_semantics='HYPOTHETICAL_NOT_ESTABLISHED',policies=policies)
         base['cross_clock']={}
         for p in ('ZERO','XU_FIXED','MEASURED'):

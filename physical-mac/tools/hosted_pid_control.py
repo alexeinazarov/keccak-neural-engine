@@ -18,7 +18,7 @@ COLS="""processID machTimestamp timestamp eventMessage messageType eventType sub
 processImagePath senderImagePath threadID activityIdentifier OTHER_KEY""".split()
 KINDS="STRING INTEGER BOOLEAN FLOAT ARRAY OBJECT NULL OTHER".split()
 POLICIES=("ZERO","XU_FIXED","MEASURED")
-CLOCK_STATE="DESCRIPTIVE_ONLY CLOCK_DISCONTINUITY MEASURED_UNCERTAINTY_OVER_CAP".split()
+CLOCK_STATE="DESCRIPTIVE_ONLY CLOCK_DISCONTINUITY MEASURED_UNCERTAINTY_OVER_CAP ORIGINAL_GUARD_UNAVAILABLE CLOCK_RESOLUTION_UNQUALIFIED".split()
 
 
 def obj(value):
@@ -58,6 +58,35 @@ def compile_summary(value):
     return dict(truncated=boolean(d.get("truncated")),locations=locations)
 
 
+RESOLUTION_STATES=("VALID_1NS","VALID_1US","MISSING","UNSUPPORTED","INVALID","ANCHOR_COUNT_MISMATCH","ANCHOR_GRID_MISMATCH")
+WALL_MODELS=("ORIGINAL_ZERO_PAD","MICROSECOND_TRUNCATION_HYPOTHESIS","NONE")
+WALL_FEASIBILITY=("FEASIBLE","DISJOINT","WALL_ORDER_CONFLICT")
+
+
+def policy_summary(value):
+    p=obj(value)
+    return dict(state=enum(p.get("state"),CLOCK_STATE),
+        **select_counts(p,("guard_ns","call_count","missing_calls","single_calls","multiple_calls","unique_assignments")),
+        events=select_counts(p.get("events"),("AMBIGUOUS","OUTSIDE","PARTIAL","UNIQUE","MALFORMED_CLOCK")))
+
+
+def wall_calibration_summary(value):
+    d=obj(value)
+    def phases(value):
+        if type(value) is not dict:return None
+        return dict(**{phase:dict(state=enum(obj(value.get(phase)).get("state"),WALL_FEASIBILITY),
+                        **select_counts(value.get(phase),("width_ns","separation_ns")))
+                      for phase in ("before","after","combined")},
+                    phase_separation_direction=enum(value.get("phase_separation_direction"),
+                        ("BEFORE_BELOW_AFTER","AFTER_BELOW_BEFORE","OVERLAP","UNRESOLVED")))
+    return dict(resolution_state=enum(d.get("resolution_state"),RESOLUTION_STATES),
+                selected_model=enum(d.get("selected_model"),WALL_MODELS),
+                **select_counts(d,("wall_resolution_ns","before_anchors","after_anchors","elapsed_ns")),
+                original=phases(d.get("original")),corrected=phases(d.get("corrected")),
+                original_policies={policy:policy_summary(obj(d.get("original_policies")).get(policy))
+                                   for policy in POLICIES})
+
+
 def analysis_summary(value):
     d=obj(value)
     inventory=obj(d.get("inventory"))
@@ -79,15 +108,13 @@ def analysis_summary(value):
                           key_type_counts={k:{kind:count(ks[k].get(kind,0)) if type(ks.get(k)) is dict else None for kind in KINDS} for k in COLS},
                           distinct_identity_values=select_counts(inventory.get("distinct_identity_values"),
                               ("processID","subsystem","category","processImagePath","senderImagePath","threadID","activityIdentifier"))),
+           wall_calibration=wall_calibration_summary(d.get("wall_calibration")),
            mappings={},cross_clock={})
     for clock in ("mach","wall"):
         c=obj(obj(d.get("mappings")).get(clock))
         policies={}
         for policy in POLICIES:
-            p=obj(obj(c.get("policies")).get(policy))
-            policies[policy]=dict(state=enum(p.get("state"),CLOCK_STATE),
-                **select_counts(p,("guard_ns","call_count","missing_calls","single_calls","multiple_calls","unique_assignments")),
-                events=select_counts(p.get("events"),("AMBIGUOUS","OUTSIDE","PARTIAL","UNIQUE","MALFORMED_CLOCK")))
+            policies[policy]=policy_summary(obj(c.get("policies")).get(policy))
         a["mappings"][clock]=dict(measured_width_ns=count(c.get("measured_width_ns")),policies=policies)
     for policy in POLICIES:
         cross=obj(obj(d.get("cross_clock")).get(policy))
@@ -106,11 +133,35 @@ def project(value,rc):
            requested_policy="CPU_ONLY",preservation="MEMORY_ONLY",
            capture=enum(d.get("capture",d.get("state")),("COMPLETE","INCOMPLETE","UNAVAILABLE")),
            reason=enum(d.get("reason"),REASONS),command_exit=count(rc),
-           control=dict(**select_counts(c,("call_count","exact_call_count","anchor_count","logger_stderr_bytes")),
+           control=dict(**select_counts(c,("call_count","exact_call_count","anchor_count","logger_stderr_bytes","wall_resolution_ns")),
                          **select_flags(c,("logger_started","sentinel_seen","logger_stopped_before_child_exit","forced_kill","capture_complete"))),
            analysis=a)
     if "compiler_diagnostics" in d:
         r["compiler_diagnostics"]=compile_summary(d["compiler_diagnostics"])
+    # Calibration is a diagnostic gate, not evidence of device use.
+    # Require validated resolution metadata, all eight phase samples and
+    # a feasible selected model. Retained original results alone do not pass.
+    wall=a["wall_calibration"]
+    resolution=r["control"]["wall_resolution_ns"]
+    model_ok=(resolution==1 and wall["resolution_state"]=="VALID_1NS" and
+              wall["selected_model"]=="ORIGINAL_ZERO_PAD") or (
+              resolution==1000 and wall["resolution_state"]=="VALID_1US" and
+              wall["selected_model"]=="MICROSECOND_TRUNCATION_HYPOTHESIS")
+    selected=wall["original"] if resolution==1 else wall["corrected"]
+    phases_ok=type(selected) is dict and all(
+        obj(selected.get(phase)).get("state")=="FEASIBLE" and
+        count(obj(selected.get(phase)).get("width_ns")) is not None
+        for phase in ("before","after","combined"))
+    # ZERO is the unchanged no-extra-guard comparator. MEASURED is a
+    # separate sensitivity exercise and may be unavailable when the
+    # original wall bracket was disjoint.
+    zero_ok=all(a["mappings"][clock]["policies"]["ZERO"]["state"]=="DESCRIPTIVE_ONLY" and
+                a["mappings"][clock]["policies"]["ZERO"]["guard_ns"]==0
+                for clock in ("mach","wall"))
+    widths_ok=all(a["mappings"][clock]["measured_width_ns"] is not None and
+                  a["mappings"][clock]["measured_width_ns"]<=100000
+                  for clock in ("mach","wall"))
+    widths_ok=widths_ok and phases_ok and selected["combined"]["width_ns"]==a["mappings"]["wall"]["measured_width_ns"]
     checks=dict(command_exit_zero=rc==0,completed_reason=r["reason"]=="COMPLETED",requested_cpu_only=d.get("requested_policy")=="CPU_ONLY",
                 memory_only=d.get("preservation")=="MEMORY_ONLY",
                 unresolved_placement=d.get("placement")=="UNRESOLVED" and obj(d.get("analysis")).get("placement")=="UNRESOLVED"
@@ -128,7 +179,11 @@ def project(value,rc):
                     and a["inventory"]["collector_exclusions"]["foreign_log_lines"]==0,
                 analysis_completed=a["state"]=="DESCRIPTIVE_ONLY",
                 nonreadiness_observed=a["observed_coverage"] is True and (a["observed_nonreadiness_message_rows"] or 0)>0,
-                both_clock_brackets=a["clock_comparability"]=="BOTH")
+                both_clock_brackets=a["clock_comparability"]=="BOTH",
+                wall_resolution_qualified=model_ok and wall["wall_resolution_ns"]==resolution and
+                    wall["before_anchors"]==wall["after_anchors"]==4,
+                selected_wall_brackets=phases_ok,
+                zero_extra_guard_feasible=zero_ok,clock_widths_bounded=widths_ok)
     r["checks"]=checks
     r["state"]="PASSED_DIAGNOSTIC_ONLY" if all(checks.values()) else "FAILED_OR_INCOMPLETE"
     return r
@@ -157,10 +212,23 @@ def run(out):
     # Artifact/console receive only the projection, never the child output.
     with out.open("x",encoding="utf-8") as f:json.dump(receipt,f,sort_keys=True,indent=2);f.write("\n")
     failures=",".join(k for k,v in receipt["checks"].items() if not v) or "none"
+    wall=receipt["analysis"]["wall_calibration"]
+    original=obj(obj(wall["original"]).get("combined"))
+    corrected=obj(obj(wall["corrected"]).get("combined"))
+    def split_phase(model):
+        return ",".join(f'{phase}:{obj(obj(wall[model]).get(phase)).get("state")}/'
+                        f'{obj(obj(wall[model]).get(phase)).get("width_ns")}/'
+                        f'{obj(obj(wall[model]).get(phase)).get("separation_ns")}'
+                        for phase in ("before","after"))
     print(f'{receipt["state"]} capture={receipt["capture"]} reason={receipt["reason"]} '
           f'exact={receipt["control"]["exact_call_count"]}/6 '
           f'nonreadiness_rows={receipt["analysis"]["observed_nonreadiness_message_rows"]} '
-          f'clocks={receipt["analysis"]["clock_comparability"]} failing_checks={failures}')
+          f'clocks={receipt["analysis"]["clock_comparability"]} '
+          f'wall_resolution_ns={wall["wall_resolution_ns"]} wall_model={wall["selected_model"]} '
+          f'wall_original_width_ns={original.get("width_ns")} wall_original_separation_ns={original.get("separation_ns")} '
+          f'wall_corrected_width_ns={corrected.get("width_ns")} wall_corrected_separation_ns={corrected.get("separation_ns")} '
+          f'wall_original_phases={split_phase("original")} wall_corrected_phases={split_phase("corrected")} '
+          f'failing_checks={failures}')
     return 0 if receipt["state"]=="PASSED_DIAGNOSTIC_ONLY" else 2
 
 

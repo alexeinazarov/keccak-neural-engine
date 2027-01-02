@@ -314,6 +314,7 @@ class Capture:
             "readiness_nonce":self.token,"forced_kill":self.forced_kill,
             "timebase_numer":(self.ready or {}).get("timebase_numer"),
             "timebase_denom":(self.ready or {}).get("timebase_denom"),
+            "wall_resolution_ns":(self.ready or {}).get("wall_resolution_ns"),
             "anchors":self.anchors,"calls":self.calls,
             "logger_started":self.logger is not None, "sentinel_seen":self.lines.sentinel,
             "logger_stopped_before_child_exit":self.logger_stopped_live,
@@ -406,7 +407,7 @@ def compiler_diagnostics(path: Path) -> dict:
 def public_summary(capture: dict,preservation: str,result: dict) -> dict:
     return {"capture":capture["capture_state"],"reason":capture["capture_reason"],
                           "preservation":preservation,"requested_policy":capture["requested_policy"],"analysis":result,"placement":"UNRESOLVED",
-                          "control":{"call_count":len(capture["calls"]),
+                          "control":{"call_count":len(capture["calls"]),"wall_resolution_ns":capture.get("wall_resolution_ns"),
                                      "exact_call_count":sum(c.get("exact") is True for c in capture["calls"]),
                                      "anchor_count":len(capture["anchors"]),
                                      "logger_started":capture["logger_started"],"sentinel_seen":capture["sentinel_seen"],

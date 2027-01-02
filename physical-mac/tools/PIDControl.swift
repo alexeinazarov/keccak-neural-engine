@@ -63,8 +63,14 @@ func run() throws {
     guard args.count==3,["CPU_ONLY","CPU_AND_NE"].contains(args[2]) else {throw Failure.input}
     var tb=mach_timebase_info_data_t()
     guard mach_timebase_info(&tb)==KERN_SUCCESS,tb.numer>0,tb.denom>0 else {throw Failure.clock}
+    var resolution=timespec()
+    guard clock_getres(CLOCK_REALTIME,&resolution)==0,
+          resolution.tv_sec>=0,resolution.tv_nsec>=0,resolution.tv_nsec<1_000_000_000 else {throw Failure.clock}
+    let (secondsNS,overflow)=UInt64(resolution.tv_sec).multipliedReportingOverflow(by:1_000_000_000)
+    let (resolutionNS,overflow2)=secondsNS.addingReportingOverflow(UInt64(resolution.tv_nsec))
+    guard !overflow && !overflow2 && resolutionNS>0 else {throw Failure.clock}
     let log=Logger(subsystem:"org.keccak.study.pid-control",category:"Readiness")
-    try emit(["type":"ready","pid":Int(getpid()),"timebase_numer":tb.numer,"timebase_denom":tb.denom])
+    try emit(["type":"ready","pid":Int(getpid()),"timebase_numer":tb.numer,"timebase_denom":tb.denom,"wall_resolution_ns":resolutionNS])
     var authorized=false
     while let command=readLine() {
         if command=="go" {authorized=true;break}

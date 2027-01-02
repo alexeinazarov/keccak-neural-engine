@@ -18,11 +18,16 @@ import pid_log_capture as capture
 
 def valid():
     return dict(capture="COMPLETE",reason="COMPLETED",requested_policy="CPU_ONLY",preservation="MEMORY_ONLY",placement="UNRESOLVED",
-                control=dict(call_count=6,exact_call_count=6,anchor_count=8,capture_complete=True,logger_started=True,
+                control=dict(call_count=6,exact_call_count=6,anchor_count=8,wall_resolution_ns=1,capture_complete=True,logger_started=True,
                              logger_stopped_before_child_exit=True,sentinel_seen=True,forced_kill=False),
                 analysis=dict(state="DESCRIPTIVE_ONLY",capture_complete=True,observed_coverage=True,
                     observed_nonreadiness_message_rows=1,clock_comparability="BOTH",readiness=dict(state="RECHECKED",matched_rows=1,conflicting_rows=0),
                     placement="UNRESOLVED",log_loss="UNKNOWN",status_counts={"OTHER":1},
+                    wall_calibration=dict(resolution_state="VALID_1NS",wall_resolution_ns=1,selected_model="ORIGINAL_ZERO_PAD",
+                        before_anchors=4,after_anchors=4,original={phase:dict(state="FEASIBLE",width_ns=2,separation_ns=0)
+                             for phase in ("before","after","combined")},corrected=None),
+                    mappings={clock:dict(measured_width_ns=2,policies={"ZERO":dict(state="DESCRIPTIVE_ONLY",guard_ns=0),"MEASURED":dict(state="DESCRIPTIVE_ONLY",guard_ns=3)})
+                              for clock in ("mach","wall")},
                     inventory=dict(distinct_identity_values={"processID":1},collector_exclusions={"foreign_log_lines":0})))
 
 
@@ -35,7 +40,11 @@ class HostedPID(unittest.TestCase):
                         ("control.sentinel_seen",False),("analysis.readiness.state","MISSING"),
                         ("analysis.state","UNAVAILABLE"),("analysis.capture_complete",False),("analysis.inventory.distinct_identity_values.processID",2),
                         ("analysis.observed_coverage",False),("analysis.observed_nonreadiness_message_rows",0),
-                        ("analysis.clock_comparability","PARTIAL_OR_UNAVAILABLE")):
+                        ("analysis.clock_comparability","PARTIAL_OR_UNAVAILABLE"),
+                        ("control.wall_resolution_ns",1000),("analysis.wall_calibration.resolution_state","ANCHOR_GRID_MISMATCH"),
+                        ("analysis.wall_calibration.before_anchors",3),("analysis.wall_calibration.original.combined.state","DISJOINT"),
+                        ("analysis.mappings.wall.measured_width_ns",100001),
+                        ("analysis.mappings.wall.policies.ZERO.state","CLOCK_DISCONTINUITY"),("analysis.mappings.wall.policies.ZERO.guard_ns",1)):
             d=valid();parent=d
             names=path.split(".")
             for key in names[:-1]:parent=parent[key]
@@ -47,6 +56,28 @@ class HostedPID(unittest.TestCase):
         self.assertIsNone(missing["analysis"]["inventory"]["raw_lines"])
         self.assertIsNone(missing["analysis"]["inventory"]["key_type_counts"]["eventMessage"]["STRING"])
 
+    def test_resolution_bounded_hypothesis(self):
+        d=valid()
+        d["control"]["wall_resolution_ns"]=1000
+        wall=d["analysis"]["wall_calibration"]
+        wall.update(resolution_state="VALID_1US",wall_resolution_ns=1000,selected_model="MICROSECOND_TRUNCATION_HYPOTHESIS",
+                    corrected=copy.deepcopy(wall["original"]))
+        wall["original"]["combined"].update(state="DISJOINT",width_ns=None,separation_ns=510)
+        wall["corrected"]["combined"]["width_ns"]=489
+        d["analysis"]["mappings"]["wall"]["measured_width_ns"]=489
+        d["analysis"]["mappings"]["wall"]["policies"]["MEASURED"]["state"]="ORIGINAL_GUARD_UNAVAILABLE"
+        result=h.project(d,0)
+        self.assertEqual(result["state"],"PASSED_DIAGNOSTIC_ONLY")
+        w=result["analysis"]["wall_calibration"]
+        self.assertEqual(w["original"]["combined"]["separation_ns"],510)
+        self.assertEqual(w["corrected"]["combined"]["width_ns"],489)
+        wide=copy.deepcopy(d)
+        wide["analysis"]["mappings"]["wall"]["measured_width_ns"]=100001
+        wide["analysis"]["wall_calibration"]["corrected"]["combined"]["width_ns"]=100001
+        self.assertEqual(h.project(wide,0)["state"],"FAILED_OR_INCOMPLETE")
+        d["analysis"]["wall_calibration"]["corrected"]["combined"]["state"]="DISJOINT"
+        self.assertEqual(h.project(d,0)["state"],"FAILED_OR_INCOMPLETE")
+
     def test_projection_no_raw(self):
         d=valid();secret="DO_NOT_PUBLISH_RAW_VALUE"
         d.update(raw_log_base64=secret,readiness_nonce=secret,pid=12345678,reason=secret)
@@ -55,6 +86,8 @@ class HostedPID(unittest.TestCase):
                                    "distinct_identity_values":{"processImagePath":7,secret:9}}
         d["analysis"]["status_counts"]={"OTHER":20,secret:22}
         d["analysis"]["mappings"]={"mach":{"measured_width_ns":35,"policies":{secret:{"state":secret}}}}
+        d["analysis"]["wall_calibration"]["original"]["combined"].update(offset=12345678,raw=secret)
+        d["analysis"]["wall_calibration"][secret]=secret
         d["compiler_diagnostics"]={"truncated":False,"locations":[{"line":4,"column":3,"kind":"ERROR","category":secret,"path":secret}]}
         r=h.project(d,0)
         text=json.dumps(r)
